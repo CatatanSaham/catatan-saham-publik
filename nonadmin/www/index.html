@@ -374,7 +374,8 @@ const BRKP=new Set(['bdet','bdm','bact','bactd','jejak','awal']);
 let CBSRC=['Clean Buy 1','Clean Buy 2','Clean Buy 3','Accum 1vs5','Buy >10K Lot'];
 function updRows(){const cbs={};D.cb.forEach(([d,t,sc])=>{if(!cbs[sc]||d>cbs[sc])cbs[sc]=d});const cbl=CBSRC.map(k=>cbs[k]).filter(Boolean).sort()[0]||null;
 const RB2=(()=>{let m=RBD;try{for(const id in UDS.saved){const o=UDS.saved[id];const d=String(o.date||'').replace(/-/g,'');if(o.key==='rb'&&d>m)m=d}}catch(x){}return m})();const od=OW.d.at(-1),BKL=[bd.at(-1),typeof BFD!=='undefined'&&BFD.length?[...BFD].sort().at(-1):null].filter(Boolean).sort().at(-1)||null,R=[['Broksum (transaksi broker)',BKL?ld(BKL):null,BKL],['Ringkasan Saham / OHLC',dates.at(-1)?ld(dates.at(-1)):null,dates.at(-1)],['Indeks / IHSG',ixd.at(-1)?ld(ixd.at(-1)):null,ixd.at(-1)],['Ringkasan Broker BEI',RB2?ld(RB2):null,RB2],['Clean Buy (screener broker)',cbl?ld(cbl):null,cbl],['Foreign Ownership (snapshot bulanan)',od?ld(od.replace(/-/g,'')):null]];return window.CS_FORMULA?R.filter(x=>/^(Broksum|Ringkasan Saham)/.test(x[0])):R}
-const updTl=r=>!!(r[1]&&r[2]&&dates.at(-1)&&String(r[2])<String(dates.at(-1)));
+/* 29 Nov 2026: baris harian (harga, indeks, Clean Buy) dibandingkan dengan tanggal terbaru yang DIKETAHUI (termasuk Broksum dari server), bukan hanya tanggalnya sendiri; kalau tidak, data harga yang gagal dimuat tetap tampil 100% selama berhenti di tanggal yang sama dengan dirinya. */
+const updTl=r=>{if(!(r[1]&&r[2]&&dates.at(-1)))return false;let ref=String(dates.at(-1));if(/^(Ringkasan Saham|Indeks|Clean Buy)/.test(r[0])){try{const B=updRows().find(x=>/^Broksum/.test(x[0])&&x[2]&&x[3]!=='muat'&&x[3]!=='err');if(B&&String(B[2])>ref)ref=String(B[2])}catch(e){}}return String(r[2])<ref};
 /* Tanggal versi aplikasi yang sedang berjalan: pembaruan otomatis (OTA) terakhir atau tanggal rakit APK; BUILT hanya tanggal data dasar. */
 function csBuilt(){try{const o=JSON.parse(localStorage.getItem('cs_ota')||'null'),B=window.CS_APK_BASE||{},a=o&&o.d&&o.bad!==o.c?o.d:'',d=a&&B.d?(a>B.d?a:B.d):(a||B.d||'');return (d&&wib(d))||BUILT}catch(e){return BUILT}}
 function upd(){const R2=updRows();
@@ -4054,11 +4055,14 @@ const PUB='https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik/m
    Bila isi repo berubah → harga harian, kepemilikan, dan pembaruan aplikasi (OTA) diperiksa lewat event 'na-pub'. */
 const PUBR='https://api.github.com/repos/CatatanSaham/catatan-saham-publik/';
 window.naPubJ=async(p,ref)=>{try{const r=await fetch(PUBR+'contents/'+p+'?ref='+encodeURIComponent(ref||'main'),{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
- try{const r=await fetch('https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik/main/'+p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){throw new Error(String(e&&e.message||e).replace(/\s+/g,' ').slice(0,40)+' (raw)')}};
+ try{const r=await fetch('https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik/main/'+p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){
+ /* 29 Nov 2026: raw dan API GitHub sama-sama bisa gagal (diblokir ISP / batas 60 permintaan per jam): coba lewat Worker sebagai jalur ketiga */
+ try{const r=await fetch(CSW+'/app/pub/'+p,{cache:'no-store'});if(r.ok)return await r.json()}catch(e2){}
+ throw new Error(String(e&&e.message||e).replace(/\s+/g,' ').slice(0,40)+' (raw)')}};
 /* Ambil satu berkas data/ (mis. 'harian/20261120.json'): raw.githubusercontent.com dulu (tanpa batas), bila gagal lewat API GitHub (jalur lain, bisa terbuka walau raw terblokir
    di jaringan tertentu). Diulang 2 putaran. Galat menyebut sumbernya supaya kelihatan di kepala halaman. */
-async function naFetchJ(path,tries){const u=[PUB+path,PUBR+'contents/data/'+path+'?ref='+encodeURIComponent(window.naRef||'main')];let err=null;
- for(let t=0;t<(tries||2);t++){for(let i=0;i<2;i++){try{const r=await fetch(u[i],i?{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'}:undefined);if(r.ok)return await r.json();err=new Error('HTTP '+r.status+' ('+(i?'api':'raw')+')')}catch(e){err=new Error(String(e&&e.message||e).replace(/\s+/g,' ').slice(0,40)+' ('+(i?'api':'raw')+')')}}
+async function naFetchJ(path,tries){const u=[PUB+path,PUBR+'contents/data/'+path+'?ref='+encodeURIComponent(window.naRef||'main'),CSW+'/app/pub/data/'+path],nm=['raw','api','server'];let err=null;
+ for(let t=0;t<(tries||2);t++){for(let i=0;i<3;i++){try{const r=await fetch(u[i],i===1?{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'}:undefined);if(r.ok)return await r.json();err=new Error('HTTP '+r.status+' ('+nm[i]+')')}catch(e){err=new Error(String(e&&e.message||e).replace(/\s+/g,' ').slice(0,40)+' ('+nm[i]+')')}}
   if(t+1<(tries||2))await new Promise(r=>setTimeout(r,800*(t+1)))}
  throw err}
 let NAS='',NAB=false;async function naPubCek(){if(!navigator.onLine||NAB)return;NAB=true;try{let s='';try{const r=await fetch(PUBR+'commits/main',{headers:{Accept:'application/vnd.github.sha'},cache:'no-store'});if(r.ok)s=(await r.text()).trim()}catch(e){}

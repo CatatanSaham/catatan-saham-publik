@@ -575,7 +575,8 @@ function lwFsCss(){if(document.getElementById('lwfs-css'))return;const st=docume
 #lwwrap.lwfs{position:fixed;inset:0;z-index:2147483000;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg,var(--card));padding:calc(8px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
 #lwwrap.lwfs #lwc{flex:1;height:auto;min-height:0}#lwwrap.lwfs #lwn{display:none}
 html.lwfson,html.lwfson body{overflow:hidden}`;document.head.appendChild(st)}
-function lwFs(on){S.lwfs=on;const de=document.documentElement;de.classList.toggle('lwfson',!!on);try{if(on){if(!document.fullscreenElement&&de.requestFullscreen)de.requestFullscreen().then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}}catch(e){}render()}
+/* 29 Nov 2026: layar penuh chart = lapisan CSS saja (seperti di APK). Dulu juga memanggil requestFullscreen + kunci landscape: di APK ditolak WebView sehingga tak berpengaruh, tapi di Chrome web memutar layar ke landscape otomatis dan muncul pesan "Untuk keluar dari layar penuh…". */
+function lwFs(on){S.lwfs=on;document.documentElement.classList.toggle('lwfson',!!on);render()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.lwfs&&document.getElementById('lwwrap'))lwFs(false)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S.lwfs&&document.getElementById('lwwrap'))lwFs(false)});
 /* ===== Chart Pro fase 1: indikator tambahan, tipe chart tambahan, time frame 6M/12M, tangkapan layar =====

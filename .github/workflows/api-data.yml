@@ -11,6 +11,11 @@ on:
     - cron: "27 16 * * 1-5"   # 23.27 WIB
     - cron: "27 0 * * 2-6"    # 07.27 WIB
   workflow_dispatch:
+    inputs:
+      ringkas:
+        description: "Ringkas riwayat api-data jadi satu commit (tidak bisa dibatalkan)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -59,3 +64,16 @@ jobs:
           git diff --cached --quiet && { echo "Tidak ada perubahan."; exit 0; }
           git commit -q -m "api-data $(python -c "import json;print(json.load(open('meta.json'))['as_of'])")"
           git push -q origin HEAD:api-data
+      - name: Ringkas riwayat api-data (tiap Sabtu 07.27 WIB, atau manual)
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.ringkas) || github.event_name == 'schedule' }}
+        run: |
+          # Data api-data hanya olahan yang bisa dibuat ulang; Worker membaca versi terbaru. Riwayat panjang hanya menggemukkan repo.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" != "6" ]; then echo "Bukan Sabtu: lewati."; exit 0; fi
+          cd out
+          git config user.name "Data API Otomatis"
+          git config user.email "noreply@github.com"
+          git checkout -q --orphan ringkas
+          git add -A
+          git commit -q -m "api-data diringkas $(date -u +%Y%m%d)"
+          git push -q -f origin ringkas:api-data
+          echo "Riwayat api-data diringkas jadi 1 commit."

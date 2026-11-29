@@ -4695,7 +4695,7 @@ function rasioKartu(c,q){const r=RS&&RS.d&&RS.d[c];if(!r)return'';const px=q&&q.
  const per=px&&r.eps_ttm>0?px/r.eps_ttm:null,psr=px&&r.sps_ttm>0?px/r.sps_ttm:null,yl=px&&r.dps>=0&&r.dps!=null?r.dps/px*100:null;
  const it=(k,v,ket)=>`<div class="st" style="padding:10px 12px"><div class="mu" style="font-size:11px">${k}</div><b style="font-size:17px;display:block">${v}</b>${ket?`<div class="mu" style="font-size:10px">${ket}</div>`:''}</div>`;
  const L=[];
- if(r.eps_ttm!=null)L.push(it('EPS TTM','Rp '+x(r.eps_ttm,0),'laba 4 kuartal terakhir'),it('PER TTM',per==null?'—':x(per,1)+'×',px?'harga Rp '+x(px,0):''));
+ if(r.eps_ttm!=null)L.push(it('EPS TTM','Rp '+x(r.eps_ttm,0),'laba 4 kuartal terakhir'+(r.usd?' · dolar, kurs perkiraan':'')),it('PER TTM',per==null?'—':x(per,1)+'×',px?'harga Rp '+x(px,0):''));
  if(r.sps_ttm!=null)L.push(it('PSR (harga/penjualan)',psr==null?'—':x(psr,2)+'×','penjualan 4 kuartal'));
  if(r.dps!=null)L.push(it('Dividen dibayar 2025','Rp '+x(r.dps,0),'per saham'+(yl==null?'':' · yield '+x(yl,1)+'%')));
  if(r.payout!=null)L.push(it('Payout 2025',x(r.payout,0)+'%','dividen ÷ laba 2025'));

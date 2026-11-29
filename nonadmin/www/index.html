@@ -2283,7 +2283,7 @@ function bfLoad(d){if(BF[d])return;BF[d]='L';fetch('shards/bf_'+d+'.json').then(
 function bfAgg(t,from,to){const A={};for(const d of BFD)if(d>=from&&d<=to){const j=BF[d];if(!j||typeof j==='string')continue;const a=j.t[t];if(!a)continue;for(let i=0;i<a.length;i+=7){const o=A[a[i]]??={bv:0,sv:0,bl:0,sl:0,bf:0,sf:0};o.bv+=a[i+1];o.sv+=a[i+2];o.bl+=a[i+3];o.sl+=a[i+4];o.bf+=a[i+5];o.sf+=a[i+6]}}return A}
 const baSt=a=>a>=40?'Big Akumulasi':a>10?'Akumulasi':a>=-10?'Netral':a>-40?'Distribusi':'Big Distribusi';
 const baM=v=>{const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1e12?'Rp '+N(a/1e12,2)+' triliun':a>=1e9?'Rp '+N(a/1e9,2)+' miliar':'Rp '+N(a/1e6,2)+' juta')};
-const baJ=v=>{const a=Math.abs(v);return a>=1e9?N(a/1e9,2)+' M':N(a/1e6,2)+' jt'};
+const baJ=v=>{const a=Math.abs(v);return a>=1e12?N(a/1e12,2)+' T':a>=1e9?N(a/1e9,2)+' M':N(a/1e6,2)+' jt'}; /* 29 Nov 2026: 1.000 M ke atas ditulis T */
 const baAvg=(v,l)=>l>0?v/(l*100):0;
 let BAC=null;
 function baOpen(side,b){const c=BAC;if(!c)return;const o=c.A[b];if(!o)return;const buy=side==='b',net=o.bv-o.sv,avB=baAvg(o.bv,o.bl),avS=baAvg(o.sv,o.sl),px=D.days[c.to]?pxm(c.to)[c.q]:null,vs=px&&avB?(px/avB-1)*100:null,gr=buy?o.bv:o.sv,conc=gr?Math.abs(net)/gr*100:0;
@@ -4464,7 +4464,7 @@ try{if((location.hash||'').slice(1)==='tekn'){S.p='tekn';render()}}catch(e){}
    semua tabel dan daftar hasil, dan bila hasilnya berhalaman (‹ Sebelumnya / Berikutnya ›) semua halamannya ikut.
    Tidak ada hitungan baru di sini; angka di CSV sama dengan angka di layar. */
 (function(){
-const DLX_P=new Set(['fsd','cleanbuy','own','pmg','pmh','htp','smart','smb','amb','stealth','bdet','bbroker','bdm','bdk','bact','bactd','flow','heat','fnb','bsaham','jejak','awal','gainer','market','sektor','dna','abot','aint','tekn','uji','ma','fsc','fund','jps','dup']);
+const DLX_P=new Set(['fsd','cleanbuy','own','pmg','pmh','htp','smart','smb','amb','stealth','bbroker','bdm','bdk','bact','bactd','flow','heat','fnb','bsaham','jejak','awal','gainer','market','sektor','dna','abot','aint','tekn','uji','ma','fsc','fund','jps','dup']);
 const DLX={jalan:false,t:0,pesan:''};
 const rapi=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
 const tunggu=ms=>new Promise(r=>setTimeout(r,ms));

@@ -1830,7 +1830,7 @@ async function igBfPrep(q){const ds=BFD.slice(-20);
  if(typeof window.naSahamX==='function'){for(let i=0;i<48;i++){if(window.naSahamX(q))return;await new Promise(r=>setTimeout(r,250))}return}
  await Promise.all(ds.map(async d=>{if(BF[d]&&typeof BF[d]!=='string')return;try{const r=await fetch('shards/bf_'+d+'.json');if(r.ok)BF[d]=await r.json()}catch(e){}}))}
 /* top-4 beli dan top-4 jual (net lot) satu saham pada satu hari, dari broksum lengkap */
-function igDay(q,d){const j=BF[d],a=j&&typeof j!=='string'&&j.t?j.t[q]:null;if(!a||!a.length)return null;const A=[];for(let k=0;k<a.length;k+=7){const v=a[k+3]-a[k+4];if(v)A.push([a[k],v])}
+function igDay(q,d){const j=BF[d],a=j&&typeof j!=='string'&&j.t?j.t[q]:null;if(!a||!a.length)return null;const A=[];for(let k=0;k<a.length;k+=7){const v=(a[k+1]-a[k+2])/1e6;if(Math.abs(v)>=0.001)A.push([a[k],v])}
  const pos=A.filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,4),neg=A.filter(x=>x[1]<0).sort((x,y)=>x[1]-y[1]).slice(0,4);return pos.concat(neg)}
 function igBsum(q,n,end,L){const i=L.indexOf(end),M={};for(let k=Math.max(0,i-n+1);k<=i;k++){const r=igDay(q,L[k]);if(!r)continue;for(const[b,v]of r){const o=M[b]??={v:0,h:0};o.v+=v;o.h++}}return M}
 async function igFund(q){try{const J=await fdLoad(),r=J.d[q];if(!r)return null;const f=k=>r[J.f.indexOf(k)],q3=J.q3&&J.q3[q];
@@ -1950,7 +1950,7 @@ const h4=y4+12,rowH2=Math.max(h3,h4)+44;
 const pl=v.plan;let y5=12,b5='';b5+=tx(14,y5+14,'Net top-4 broker per sesi (hijau = net beli, merah = net jual)',{s:12,f:IGC.mu,mw:CW-28});y5+=26;
 {const S5=v.broker.S5||[],mx=Math.max(1,...S5.map(x=>Math.abs(x.v))),cx=84+(CW-84-120)/2,hf=(CW-84-120)/2-2;
  if(!S5.length||S5.every(x=>!x.v)){b5+=tx(14,y5+16,na,{s:13,f:'#a56a00'});y5+=30}
- else S5.forEach((x,k)=>{const yy=y5+k*34,wd=Math.max(2,Math.abs(x.v)/mx*hf);b5+=rect(10,yy,CW-20,30,k%2?'#fff':'#f3f7ff',{r:3})+tx(18,yy+20,ld(x.d).slice(0,5),{s:13,f:IGC.mu})+rect(x.v>=0?cx:cx-wd,yy+7,wd,16,x.v>=0?IGC.up:IGC.dn,{r:3})+tx(CW-18,yy+20,(x.v>0?'+':x.v<0?'-':'')+igRp(Math.abs(x.v)),{s:13,w:700,a:'end',f:x.v>0?IGC.up:x.v<0?IGC.dn:IGC.mu,mw:104});y5+=0});
+ else S5.forEach((x,k)=>{const yy=y5+k*34,wd=Math.max(2,Math.abs(x.v)/mx*hf);b5+=rect(10,yy,CW-20,30,k%2?'#fff':'#f3f7ff',{r:3})+tx(18,yy+20,x.d.slice(6,8)+'/'+x.d.slice(4,6),{s:13,f:IGC.mu})+rect(x.v>=0?cx:cx-wd,yy+7,wd,16,x.v>=0?IGC.up:IGC.dn,{r:3})+tx(CW-18,yy+20,(x.v>0?'+':x.v<0?'-':'')+igRp(Math.abs(x.v)),{s:13,w:700,a:'end',f:x.v>0?IGC.up:x.v<0?IGC.dn:IGC.mu,mw:104});y5+=0});
  y5+=S5.length*34+6;b5+=`<line x1="${cx}" y1="${y5-S5.length*34-4}" x2="${cx}" y2="${y5-4}" stroke="#9aa9c4" stroke-dasharray="3 3"/>`}
 {const Bq=v.broker.B5,t=pg(14,y5,'Total 5 sesi: '+(Bq.net>0?'net beli ':'net jual ')+igRp(Math.abs(Bq.net))+(Bq.ratio==null?'':' · rasio beli÷jual '+igN(Bq.ratio,2)+'×')+'. Hanya top-4 broker per sisi per sesi, bukan seluruh transaksi.',CW-28,{s:12,max:4});b5+=t.s;y5+=t.h+8}
 const h5=y5+8;

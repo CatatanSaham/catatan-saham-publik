@@ -3978,6 +3978,8 @@ const naOnce=(k,f)=>{if(NA.busy[k])return NA.busy[k];const p=NA.busy[k]=f().then
 const naNote=()=>NA.err?`<div class="note">${esc(NA.err)}</div>`:'';
 // Daftar tanggal broker dari server → BFD (Broker Action/Cari Broker) dan bd (Broker Detector).
 function naDates(){if(NA.dates)return true;naOnce('dates',async()=>{const j=await naGet('daftar/status');NA.dates=j.tanggal||[];
+ /* 29 Nov 2026: broker yang ada di data server tapi belum ada di daftar tetap (mis. broker baru AN) ikut muncul di pilihan broker */
+ (j.daftar_broker||[]).forEach(b=>{if(/^[A-Z0-9]{2}$/.test(b)&&VZMED[b]==null)VZMED[b]=0});
  BFD.length=0;NA.dates.forEach(d=>{BFD.push(d);BFN[d]=89;BR[d]??={};if(!bd.includes(d))bd.push(d)});bd.sort()});return false}
 // Semua broker di satu saham, seluruh sesi → BF[d].t[K] (format broksum asli) + rincian Jejak Broker (JB).
 function naSaham(K){K=(K||'').toUpperCase();if(!/^[A-Z0-9-]{2,12}$/.test(K))return true;if(NA.t[K])return true;

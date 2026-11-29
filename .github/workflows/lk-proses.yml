@@ -44,14 +44,32 @@ jobs:
           ref: apk-data
           path: data
           sparse-checkout: apk-data/lk
+      - uses: actions/checkout@v4
+        if: steps.cek.outputs.ada == '1'
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: main
+          path: alat
+          sparse-checkout: tools/fundamental
+      - uses: actions/checkout@v4
+        if: steps.cek.outputs.ada == '1'
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: fundamental-edge
+          path: edge
       - name: Baca laporan keuangan
         if: steps.cek.outputs.ada == '1'
         run: |
           pip install -q openpyxl
           python3 next/tools/lk/lk.py data/apk-data/lk --fund next/apk/www/shards/fund.json --shards next/apk/www/shards --laporan laporan.md
           cat laporan.md >> $GITHUB_STEP_SUMMARY
+          python3 next/tools/lk/kuartal.py --lk data/apk-data/lk --shards next/apk/www/shards --alat alat/tools/fundamental --edge edge | tee kuartal.md
+          { echo; echo '## Tahap kuartal'; cat kuartal.md; } >> laporan.md
+          cat kuartal.md >> $GITHUB_STEP_SUMMARY
           cd next
-          if git diff --quiet -- apk/www/shards/fund.json; then echo "Tidak ada perubahan fund.json"; echo "BERUBAH=0" >> $GITHUB_ENV; else echo "BERUBAH=1" >> $GITHUB_ENV; fi
+          if git diff --quiet -- apk/www/shards; then echo "Tidak ada perubahan fund.json"; echo "BERUBAH=0" >> $GITHUB_ENV; else echo "BERUBAH=1" >> $GITHUB_ENV; fi
       - name: Draft PR pembaruan fund.json
         if: env.BERUBAH == '1'
         env:
@@ -61,7 +79,7 @@ jobs:
           cd next
           git config user.name "lk-robot"; git config user.email "lk-robot@users.noreply.github.com"
           git checkout -q -b lk/auto
-          git add apk/www/shards/fund.json
+          git add apk/www/shards
           git commit -q -m "Laporan keuangan: perbarui fund.json dari file Excel BEI"
           git push -q -f origin lk/auto
           { echo "Dibuat otomatis dari file di apk-data/lk/. Merge ke apk-next = rilis OTA, jadi tunggu persetujuan pemilik."; echo; cat ../laporan.md; } > ../body.md

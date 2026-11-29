@@ -4301,14 +4301,32 @@ try{P.agambar=()=>'<div class="brand">ANALISIS EMITEN</div><h1>Analisa Gambar</h
 
 })();
 /* ---- Chart TF kecil (15m/30m/1H/4H) di Non Admin ----
-   Data 15 menit tidak ikut paket Non Admin dan pengunduh massalnya (Data Otomatis) adalah fitur admin, jadi dulu chart TF kecil
-   selalu "Belum ada data 15 menit". Sekarang diambil PER SAHAM saat chart dibuka: Yahoo 15 menit, 60 hari terakhir (batas Yahoo).
-   Hanya di APK (CapacitorHttp, bebas CORS). Di web publik Yahoo menolak (CORS) sehingga yang tampil hanya penjelasan.
+   Riwayat PANJANG seperti Admin: bar 15 menit bulan-bulan yang sudah tutup diambil dari server (Worker /app/api/m15/KODE, satu
+   permintaan per saham, dibuat robot dari arsip 15 menit yang sama dengan Admin). Sisa bulan berjalan diambil dari Yahoo
+   (15 menit, 60 hari; hanya di APK lewat CapacitorHttp karena di web diblokir CORS). Yahoo hanya dipakai untuk hari SESUDAH data server.
    Hasil disimpan di memori selama aplikasi terbuka; format baris sama dengan m15Load asli: [menit WIB sejak epoch, O, H, L, C, volume lembar]. */
 (function(){
 const MEM={},ERR={},oLoad=m15Load;
 window.m15Why=q=>ERR[q]?' '+ERR[q]:'';
-const gagal=(q,m)=>{ERR[q]=m;return[]};
+const hari=m=>Math.floor(m/1440);
+// Server: {m:[{bulan,d:{YYYYMMDD:[[hhmm,o,h,l,c,vol],...]}}]} -> baris [menit WIB, O, H, L, C, vol]
+async function dariServer(q){
+ const r=await fetch(CSW+'/app/api/m15/'+encodeURIComponent(q),{headers:{'X-CS-Device':csDev()}});let j=null;try{j=await r.json()}catch(e){}
+ if(r.status===404)return[];
+ if(!r.ok||!j||!j.ok)throw new Error(r.status===429?'Batas permintaan tercapai. Coba lagi nanti.':(j&&j.error)||'Server data tidak bisa dihubungi.');
+ const A=[];for(const bl of j.m||[])for(const dt in bl.d||{}){const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;
+  for(const b of bl.d[dt]){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}
+ return A}
+async function dariYahoo(q){
+ const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;
+ if(!(H&&H.get))throw new Error('Data 15 menit terbaru hanya bisa dimuat di aplikasi Android, bukan di versi web.');
+ const r=await H.get({url:'https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(q)+'.JK?interval=15m&range=60d',headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/json'},connectTimeout:15000,readTimeout:20000});
+ if(r.status!==200)throw new Error('Sumber data 15 menit menolak (HTTP '+r.status+'). Coba lagi nanti.');
+ const j=typeof r.data==='string'?JSON.parse(r.data):r.data,res=j&&j.chart&&j.chart.result&&j.chart.result[0];
+ if(!res||!res.timestamp||!res.timestamp.length)return[];
+ const Q=res.indicators.quote[0],A=[];
+ res.timestamp.forEach((ts,k)=>{const cl=Q.close[k];if(cl==null)return;A.push([Math.floor(ts/60)+420,Math.round(Q.open[k]||0),Math.round(Q.high[k]||0),Math.round(Q.low[k]||0),Math.round(cl),Q.volume[k]||0])});
+ return A}
 m15Load=async function(q){
  let R=[];try{R=await oLoad(q)}catch(e){}
  /* 20 Nov 2026: data lokal bisa cuma sebagian (mis. hari ini saja) → lengkapi dari sumber 15 menit 60 hari, lalu gabungkan */
@@ -4316,21 +4334,18 @@ m15Load=async function(q){
  const gb=A=>{const m=new Map();for(const x of R)m.set(x[0],x);for(const x of A)m.set(x[0],x);return[...m.values()].sort((a,b)=>a[0]-b[0])};
  const c=MEM[q];if(c){if(c.R)return gb(c.R);if(c.p)return gb(await c.p);if(c.err&&Date.now()-c.at<6e4)return R}
  const job=(async()=>{
-  const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;
-  if(!(H&&H.get))return gagal(q,'Data 15 menit hanya bisa dimuat di aplikasi Android, bukan di versi web.');
-  if(!navigator.onLine)return gagal(q,'Tidak ada internet.');
-  try{
-   const r=await H.get({url:'https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(q)+'.JK?interval=15m&range=60d',headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/json'},connectTimeout:15000,readTimeout:20000});
-   if(r.status!==200)return gagal(q,'Sumber data 15 menit menolak (HTTP '+r.status+'). Coba lagi nanti.');
-   const j=typeof r.data==='string'?JSON.parse(r.data):r.data,res=j&&j.chart&&j.chart.result&&j.chart.result[0];
-   if(!res||!res.timestamp||!res.timestamp.length)return gagal(q,'Sumber data tidak punya data 15 menit untuk '+q+'.');
-   const Q=res.indicators.quote[0],A=[];
-   res.timestamp.forEach((ts,k)=>{const cl=Q.close[k];if(cl==null)return;A.push([Math.floor(ts/60)+420,Math.round(Q.open[k]||0),Math.round(Q.high[k]||0),Math.round(Q.low[k]||0),Math.round(cl),Q.volume[k]||0])});
-   A.sort((a,b)=>a[0]-b[0]);
-   if(!A.length)return gagal(q,'Sumber data tidak punya data 15 menit untuk '+q+'.');
-   delete ERR[q];return A
-  }catch(e){return gagal(q,'Gagal mengambil data 15 menit: '+((e&&e.message)||e))}
- })();
+  if(!navigator.onLine){ERR[q]='Tidak ada internet.';return[]}
+  const gal=[];
+  let S=[],Y=[];
+  try{S=await dariServer(q)}catch(e){gal.push((e&&e.message)||String(e))}
+  try{Y=await dariYahoo(q)}catch(e){gal.push((e&&e.message)||String(e))}
+  S.sort((a,b)=>a[0]-b[0]);Y.sort((a,b)=>a[0]-b[0]);
+  const akhir=S.length?hari(S[S.length-1][0]):-1;
+  const A=S.concat(Y.filter(x=>hari(x[0])>akhir));
+  if(!A.length){ERR[q]=gal[0]||'Belum ada data 15 menit untuk '+q+'.';return[]}
+  // Data server ada tetapi bulan berjalan tidak bisa dilengkapi (mis. di web): tampilkan apa adanya, tanpa menutup chart.
+  if(gal.length&&Y.length===0)ERR[q]='Data terbaru bulan ini belum termuat ('+gal[gal.length-1]+')';else delete ERR[q];
+  return A})();
  MEM[q]={p:job};
  const A=await job;MEM[q]=A.length?{R:A}:{err:1,at:Date.now()};return A.length?gb(A):R
 };

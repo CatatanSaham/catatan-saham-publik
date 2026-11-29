@@ -67,6 +67,8 @@ jobs:
           cat laporan.md >> $GITHUB_STEP_SUMMARY
           python3 next/tools/lk/kuartal.py --lk data/apk-data/lk --shards next/apk/www/shards --alat alat/tools/fundamental --edge edge | tee kuartal.md
           { echo; echo '## Tahap kuartal'; cat kuartal.md; } >> laporan.md
+          # pita PBV hanya untuk kartu Q3 yang baru (belum punya pita); keluaran dibuang agar log publik bersih
+          python3 next/tools/pband2.py next/apk/www/shards/fund.json next/apk/www/shards tulis baru > /dev/null 2>&1 || echo "gagal: pita PBV kartu baru"
           cat kuartal.md >> $GITHUB_STEP_SUMMARY
           cd next
           if git diff --quiet -- apk/www/shards; then echo "Tidak ada perubahan fund.json"; echo "BERUBAH=0" >> $GITHUB_ENV; else echo "BERUBAH=1" >> $GITHUB_ENV; fi

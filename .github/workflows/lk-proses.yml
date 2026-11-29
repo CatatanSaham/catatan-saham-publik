@@ -33,6 +33,9 @@ jobs:
           token: ${{ secrets.PRIVAT_TOKEN }}
           ref: apk-next
           path: next
+          sparse-checkout: |
+            tools/lk
+            apk/www/shards
       - uses: actions/checkout@v4
         if: steps.cek.outputs.ada == '1'
         with:

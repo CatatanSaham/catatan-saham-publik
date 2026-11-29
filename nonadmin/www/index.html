@@ -2119,7 +2119,7 @@ const fsdPilih=r=>r.nh>=-.02&&r.r20>-.20&&r.r5>-.10&&r.r1<.10&&r.vv<3,fsdBuang=r
 
 
 
-const ADMP=new Set(['fsd','mm','visit','smart','smb','amb','stealth','awal','dvg','dna','mdna','abot','aint','admin','mtfs','tunda','aud','vzip','pmgu','rencana','riset','akc','pelacak']);
+const ADMP=new Set(['fsd','mm','visit','smart','smb','amb','stealth','awal','dvg','dna','mdna','abot','aint','admin','mtfs','tunda','aud','vzip','pmgu','lku','rencana','riset','akc','pelacak']);
 ADMP.delete('smart');ADMP.delete('awal');
 const HUBH=new Set(['chart','achart','ai','profil','agambar']);/* 29 Nov 2026: susunan menu (permintaan pemilik). Dipanggil tiap menu dibangun (MENUX); aman dipanggil berulang, karena fragmen lain menambah item ke MENU saat dimuat.
    Pasar: Live Trade di atas Market Overview; Siklus Ekonomi pindah ke Pasar. Screener: urutan tetap + nama baru. Bandar Vol Hijau Konsisten pindah ke Broker Intelligence ("Bandar Volume"). */
@@ -2133,7 +2133,7 @@ function csMenuTata(){try{const G=n=>MENU.find(x=>x[0]===n),ps=G('Pasar'),sc=G('
  sc[1]=sc[1].map((x,i)=>[x,i]).sort((a,b)=>rank(a[0][0])-rank(b[0][0])||a[1]-b[1]).map(p=>p[0])}catch(e){}}
 const MENUX=()=>{csMenuTata();const adm=[];const pub=MENU.map(([g,l])=>[g,l.filter(x=>{if(HUBH.has(x[0]))return false;if(ADMP.has(x[0])){adm.push([x[0],x[1].replace(/ · admin$/,'')]);return false}return true})]).filter(([g,l])=>l.length||g==='Rencana & Evaluasi');if(!AG.admin||!adm.length)return pub;const ut=[],rs=[];for(const x of adm)(ADMU.includes(x[0])?ut:rs).push(x);ut.sort((a,b)=>ADMU.indexOf(a[0])-ADMU.indexOf(b[0]));return [...pub,['Admin',ut,rs]]};
 /* menu admin: 7 menu utama tampil langsung (urutan pemilik 18 Nov 2026), sisanya masuk folder Riset di dalam Admin */
-const ADMU=['vzip','auto','arsip','pmgu','admin','pelacak','visit'];
+const ADMU=['vzip','auto','arsip','pmgu','lku','admin','pelacak','visit'];
 /* ===== Bandarmologi: Top 5 Broker Accumulation + NBSA ===== */
 const BM={d:null,busy:false,tried:false,err:'',ix:{},ser:{},wk:null,all:{}};
 const BMP=[1,3,5,10,20];

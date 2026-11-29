@@ -1708,14 +1708,21 @@ const r5=n>5?(last/C[n-6]-1)*100:null,vm=V.slice(-21,-1).slice().sort((a,b)=>a-b
 const ord=[['SMA20',m20],['SMA100',m100],['SMA200',m200]].filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).join(' > ');
 const NAX=typeof window.naSahamX==='function',BL=NAX?BFD.slice().sort():bd,Bn=Math.min(20,BL.length),B=(NAX?igBsum(q,Bn,BL.at(-1),BL):bsum(Bn,bd.at(-1))[q])||{},bl=Object.entries(B).filter(([b,o])=>o.v>0).sort((a,b)=>b[1].h-a[1].h||b[1].v-a[1].v).slice(0,3),pers=bl[0]?Math.round(bl[0][1].h/Bn*100):null;
 const fn=(a,b)=>a==null?'—':a>b?'di atas':'di bawah';
+const hh=H[n-1],ll=L[n-1],pp=(hh+ll+last)/3,pv={p:pp,r1:2*pp-ll,s1:2*pp-hh,r2:pp+(hh-ll),s2:pp-(hh-ll)};
+const bj=Object.entries(B).filter(([b,o])=>o.v<0).sort((a,b)=>a[1].v-b[1].v).slice(0,3);
+let FU=null;try{FU=typeof igFund==='function'?await igFund(q):null}catch(e){}
+if(tk!==RQ.a||!box.isConnected)return;
+const fx=(l,v,d,u)=>v==null||!isFinite(v)?null:l+' '+N(v,d)+(u||''),fl=FU?[fx('PER',FU.per_x,1,'×'),fx('PBV',FU.pbv,2,'×'),fx('ROE',FU.roe,1,'%'),fx('DER',FU.der,2,'×'),fx('NPM',FU.npm,1,'%')].filter(Boolean):[];
 box.innerHTML=`<div class="card"><b>Analisa Chart otomatis · ${q}</b><div class="mu">Deskriptif dari data Daily sampai ${fd('20'+rows.at(-1)[0])}; bukan rekomendasi atau jaminan.</div>
 <ul style="padding-left:18px;font-size:14px;line-height:1.6;margin:8px 0">
 <li>Struktur 20 sesi: <b>${st}</b>.</li>
 <li>Close ${N(last)} ${fn(last,m20)} SMA20 (${m20?N(m20):'—'}), ${fn(last,m100)} SMA100 (${m100?N(m100):'—'}), ${fn(last,m200)} SMA200 (${m200?N(m200):'—'}). Urutan: ${ord||'—'}.</li>
 <li>Support 20 sesi sebelumnya ${N(sup)}, resistance ${N(res)}. ${last>res?'Close menembus resistance.':last<sup?'Close di bawah support.':'Close di dalam rentang.'}</li>
+<li>Pivot (sesi terakhir): P ${N(pv.p,1)} · R1 ${N(pv.r1,1)} · R2 ${N(pv.r2,1)} · S1 ${N(pv.s1,1)} · S2 ${N(pv.s2,1)}. Close ${last>=pv.p?'di atas':'di bawah'} pivot.</li>
 <li>RSI14 ${rsi?N(rsi,0):'—'}; return 5 sesi ${r5==null?'—':sg(r5)+'%'}.</li>
 <li>Volume terakhir ${N(rv,1)}× median 20 sesi sebelumnya.</li>
-<li>Broker (20 sesi, perkiraan dari top-4): ${bl.length?bl.map(([b,o])=>b+' net '+fj(o.v)+' ('+o.h+' sesi)').join('; ')+(pers>=80?'. Persistensi buyer utama ≥80% sesi.':''):'tidak ada net beli menonjol.'}</li></ul></div>`}
+<li>Broker (20 sesi, perkiraan dari top-4): ${bl.length?bl.map(([b,o])=>b+' net '+fj(o.v)+' ('+o.h+' sesi)').join('; ')+(pers>=80?'. Persistensi buyer utama ≥80% sesi.':''):'tidak ada net beli menonjol.'}${bj.length?' Net jual: '+bj.map(([b,o])=>b+' '+fj(o.v)).join('; ')+'.':''}</li>
+${fl.length?`<li>Fundamental (${esc(FU.sumber||'laporan')}): ${fl.join(' · ')}${fx('Laba',FU.li,0)?' · '+fx('Laba',FU.li,0)+' M':''}.</li>`:''}</ul></div>`}
 function achart(){const q=(S.cq||'BBCA').toUpperCase();setTimeout(()=>{const b=$('#ac');if(b)chA(q,b).catch(()=>{b.innerHTML='Data chart tidak bisa dimuat.'})},0);
 return `<div class="brand">ANALISIS EMITEN</div><h1>Analisa Chart</h1><input class="sel" id="qc" value="${q}" placeholder="Kode saham"><div id="ac" class="mu">Memuat…</div><div class="row"><button class="btn" data-go="chart">Lihat grafik</button><button class="btn" data-go="jejak" onclick="S.q='${q}'">Jejak broker</button></div>`}
 const rpm=v=>Math.abs(v)>=1000?'Rp '+N(Math.abs(v)/1000,2)+' M':'Rp '+N(Math.abs(v))+' jt';

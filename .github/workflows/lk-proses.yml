@@ -65,9 +65,11 @@ jobs:
           git commit -q -m "Laporan keuangan: perbarui fund.json dari file Excel BEI"
           git push -q -f origin lk/auto
           { echo "Dibuat otomatis dari file di apk-data/lk/. Merge ke apk-next = rilis OTA, jadi tunggu persetujuan pemilik."; echo; cat ../laporan.md; } > ../body.md
-          ADA=$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq 'length')
+          ADA=$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq 'length' 2>/dev/null || echo "?")
           if [ "$ADA" = "0" ]; then
-            gh api "repos/$R/pulls" -f title="Laporan keuangan: perbarui fund.json (otomatis)" -f head=lk/auto -f base=apk-next -F draft=true -F body=@../body.md --jq .html_url || echo "Gagal membuka PR (izin token?). Cabang lk/auto sudah didorong."
+            gh api "repos/$R/pulls" -f title="Laporan keuangan: perbarui fund.json (otomatis)" -f head=lk/auto -f base=apk-next -F draft=true -F body=@../body.md --jq .html_url || echo "PR belum bisa dibuka otomatis (token PRIVAT_TOKEN perlu izin Pull requests: read and write). Cabang lk/auto sudah didorong; buka PR dari cabang itu."
+          elif [ "$ADA" = "?" ]; then
+            echo "Cabang lk/auto sudah didorong. Token tidak boleh membaca/membuka PR (izin Pull requests belum ada); buka PR dari cabang lk/auto."
           else
-            gh api -X PATCH "repos/$R/pulls/$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq '.[0].number')" -F body=@../body.md >/dev/null && echo "PR lama diperbarui"
+            echo "PR terbuka sudah ada; isinya ikut diperbarui lewat cabang lk/auto."
           fi

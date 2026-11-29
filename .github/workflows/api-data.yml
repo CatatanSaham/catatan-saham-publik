@@ -44,6 +44,13 @@ jobs:
           sparse-checkout: |
             apk-data/harian
             apk-data/derived
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: m15-harian
+          path: m15
+          sparse-checkout: m15
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Ambil cabang api-data (buat baru bila belum ada)
@@ -55,6 +62,8 @@ jobs:
           fi
       - name: Bangun data API
         run: python main/tools/api/build_api.py --shards next/apk/www/shards --zips data/apk-data/harian --derived data/apk-data/derived --out out
+      - name: Bar 15 menit per saham (bulan tutup saja; bulan lama dilewati)
+        run: python main/tools/api/build_m15.py --zips m15/m15 --out out
       - name: Simpan ke api-data (hanya bila berubah)
         run: |
           cd out

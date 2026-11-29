@@ -1706,7 +1706,7 @@ let tr=[];for(let i=Math.max(1,n-60);i<n;i++)tr.push(Math.max(H[i]-L[i],Math.abs
 let rsi=null;{const s=Math.max(1,n-120);let g=0,l=0;for(let i=s;i<s+14;i++){const d=C[i]-C[i-1];d>0?g+=d:l-=d}g/=14;l/=14;for(let i=s+14;i<n;i++){const d=C[i]-C[i-1];g=(13*g+Math.max(d,0))/14;l=(13*l+Math.max(-d,0))/14}rsi=l===0?(g===0?50:100):100-100/(1+g/l)}
 const r5=n>5?(last/C[n-6]-1)*100:null,vm=V.slice(-21,-1).slice().sort((a,b)=>a-b)[10]||1,rv=V[n-1]/vm;
 const ord=[['SMA20',m20],['SMA100',m100],['SMA200',m200]].filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).join(' > ');
-const B=bsum(Math.min(20,bd.length),bd.at(-1))[q]||{},bl=Object.entries(B).filter(([b,o])=>o.v>0).sort((a,b)=>b[1].h-a[1].h||b[1].v-a[1].v).slice(0,3),pers=bl[0]?Math.round(bl[0][1].h/Math.min(20,bd.length)*100):null;
+const NAX=typeof window.naSahamX==='function',BL=NAX?BFD.slice().sort():bd,Bn=Math.min(20,BL.length),B=(NAX?igBsum(q,Bn,BL.at(-1),BL):bsum(Bn,bd.at(-1))[q])||{},bl=Object.entries(B).filter(([b,o])=>o.v>0).sort((a,b)=>b[1].h-a[1].h||b[1].v-a[1].v).slice(0,3),pers=bl[0]?Math.round(bl[0][1].h/Bn*100):null;
 const fn=(a,b)=>a==null?'—':a>b?'di atas':'di bawah';
 box.innerHTML=`<div class="card"><b>Analisa Chart otomatis · ${q}</b><div class="mu">Deskriptif dari data Daily sampai ${fd('20'+rows.at(-1)[0])}; bukan rekomendasi atau jaminan.</div>
 <ul style="padding-left:18px;font-size:14px;line-height:1.6;margin:8px 0">
@@ -1819,6 +1819,7 @@ async function igFund(q){try{const J=await fdLoad(),r=J.d[q];if(!r)return null;c
  return q3?{per:q3.per,roe:q3.roe,der:q3.der,pbv:q3.pbv,per_x:q3.perx,npm:q3.npm,eps:q3.eps,rev:q3.rev,li:q3.li,mu:q3.mu||'Rp',sumber:'Laporan keuangan '+(q3.per||'')}
  :{per:'Sep 2026 (BEI)',roe:f('roe'),der:f('der'),pbv:f('pbv'),per_x:f('per'),npm:f('npm'),eps:f('eps'),rev:f('sales'),li:f('laba'),mu:'Rp',sumber:'BEI Financial Data and Ratio ('+(f('tgl')||'')+')'}}catch(e){return null}}
 async function igSnap(q){
+try{if(window.NAHP)await window.NAHP}catch(e){}
 const out={q,checks:[],status:'GAGAL VALIDASI',ok:false,reasons:[],v:null,meta:null};
 const pass=(id,label,detail)=>out.checks.push({id,label,st:'ok',detail}),fail=(id,label,detail,cls)=>out.checks.push({id,label,st:'gagal',detail,cls}),info=(id,label,detail)=>out.checks.push({id,label,st:'info',detail});
 const fin=()=>{const f=out.checks.filter(c=>c.st==='gagal');out.status=f.length?IGPRI.find(p=>f.some(c=>c.cls===p))||'GAGAL VALIDASI':'SIAP';out.ok=out.status==='SIAP';out.reasons=f.map(c=>c.label+': '+c.detail);return out};
@@ -4086,7 +4087,7 @@ P.saham=function(){const q=hubSync();naDates();naBandar(q);return oHub()};
 /* 29 Nov 2026: Jejak Broker & Analisa Chart memakai data broker satu saham, tetapi tidak menunggu data itu dimuat dari server (contoh BULL:
    Jejak Broker kosong, Analisa Chart "tidak ada net beli menonjol"). Sekarang keduanya menunggu naSaham(kode) seperti halaman broker lain. */
 if(P.jejak){const oJejak=P.jejak;P.jejak=function(){if(!naDates()||!BFD.length)return wait('Jejak Broker','Memuat tanggal data broker…');const q=(S.q||'BBCA').toUpperCase().trim();if(!naSaham(q))return wait('Jejak Broker','Memuat broker '+esc(q)+'…');return naNote()+oJejak()}}
-{const oChA=chA;chA=async function(q,box){try{naDates();const K=String(q||'').toUpperCase();if(NA.busy.dates)await NA.busy.dates.catch(()=>{});if(!naSaham(K)&&NA.busy['t'+K])await NA.busy['t'+K].catch(()=>{})}catch(e){}return oChA(q,box)}}
+{const oChA=chA;chA=async function(q,box){try{if(window.NAHP)await window.NAHP.catch(()=>{});naDates();const K=String(q||'').toUpperCase();if(NA.busy.dates)await NA.busy.dates.catch(()=>{});if(!naSaham(K)&&NA.busy['t'+K])await NA.busy['t'+K].catch(()=>{})}catch(e){}return oChA(q,box)}}
 // Tab Bandarmologi di halaman Saham: tunggu broksum saham itu; jangan tampilkan "belum punya data" saat masih memuat/gagal.
 const oBdmStock=bdmStock;
 bdmStock=function(){const q=(S.bmq||S.hq||'BBCA').toUpperCase();if(!naBandar(q))return naNote()||'<div class="ld"><i></i>Memuat bandarmologi '+esc(q)+'…</div>';return oBdmStock()};
@@ -4142,6 +4143,8 @@ async function naHarian(){try{const j=await window.naPubJ('data/harian/daftar.js
  /* hari yang sudah terunduh tetap dipakai walau hari berikutnya gagal (berurutan, tanpa lubang) */
  if(gagal)naHdSt('gagal',new Error(n+' dari '+baru.length+' hari: '+String(gagal&&gagal.message||gagal)));else window.NAU='ok';
  if(n){udApply();render()}return !gagal}catch(e){naHdSt('gagal',e);return false}}
+/* 29 Nov 2026: simpan janjinya supaya Infografis & Analisa menunggu harga harian terbaru (kalau tidak, sesi terakhir bisa 2 Nov padahal data 27 Nov). */
+{const oHar=naHarian;naHarian=function(){return window.NAHP=oHar.apply(this,arguments)}}
 // Izin (pilihan A): tanpa kode. Admin bisa menutup semua / memblokir satu HP dari bot Telegram.
 // Hanya jawaban "ditolak" dari server yang mengunci; server tak terjangkau = aplikasi tetap terbuka.
 const IZ={k:'cs_izin'};

@@ -1934,7 +1934,7 @@ const PV=v.price.piv;let y4=12,b4='';b4+=tx(14,y4+14,'Pivot klasik dari High/Low
 b4+=tx(14,y4+16,'Risiko / Perhatian (dari aturan data)',{s:13,w:700,f:IGC.dn});y4+=22;(v.risk.length?v.risk.slice(0,4):['Tidak ada risiko otomatis yang terpicu; bukan berarti tanpa risiko.']).forEach(r=>{const t=pg(26,y4,r,CW-44,{s:12.5,max:3});b4+=tx(14,y4+13,'•',{s:13,f:IGC.dn})+t.s;y4+=t.h+4});
 const h4=y4+12,rowH2=Math.max(h3,h4)+44;
 /* panel 5 */
-let y5=12,b5='';b5+=tx(14,y5+14,'Potensi = jarak ke resistance · risiko = jarak ke support (dari close)',{s:12,f:IGC.mu,mw:CW-28});y5+=24;
+const pl=v.plan;let y5=12,b5='';b5+=tx(14,y5+14,'Potensi = jarak ke resistance · risiko = jarak ke support (dari close)',{s:12,f:IGC.mu,mw:CW-28});y5+=24;
 const jr=x=>x==null?null:(x/P.c-1)*100,sg2=x=>(x>=0?'+':'')+igN(x,1)+'%';
 [['Resistance 2 (20 sesi)',P.R2,IGC.dn],['Resistance 1 (10 sesi)',P.R1,IGC.dn],['Support 1 (10 sesi)',P.S1,IGC.up],['Support 2 (20 sesi)',P.S2,IGC.up]].forEach((r,k)=>{const yy=y5+k*28,d=jr(r[1]);b5+=rect(10,yy,CW-20,26,k%2?'#fff':'#f3f7ff',{r:3})+tx(18,yy+18,r[0],{s:13,f:IGC.mu,mw:190})+tx(CW/2+30,yy+18,igN(r[1]),{s:14,w:700,a:'end'})+tx(CW-18,yy+18,d==null?na:sg2(d),{s:13,w:700,a:'end',f:r[2]})});y5+=4*28+8;
 b5+=tx(14,y5+14,'Posisi harga terhadap rata-rata',{s:13,w:700,f:IGC.hd1});y5+=22;

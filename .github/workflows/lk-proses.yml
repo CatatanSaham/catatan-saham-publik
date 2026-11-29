@@ -78,16 +78,23 @@ jobs:
           R=CatatanSaham/catatan-saham-mtf
           cd next
           git config user.name "lk-robot"; git config user.email "lk-robot@users.noreply.github.com"
+          mkdir -p ../lama && for f in fund qk rasio trend; do git show HEAD:apk/www/shards/$f.json > ../lama/$f.json 2>/dev/null || true; done
+          if python3 tools/lk/aman.py --lama ../lama --baru apk/www/shards --laporan ../laporan.md | tee ../aman.txt | grep -q '^AMAN'; then echo "AMAN=1" >> $GITHUB_ENV; else echo "AMAN=0" >> $GITHUB_ENV; fi
           git checkout -q -b lk/auto
           git add apk/www/shards
           git commit -q -m "Laporan keuangan: perbarui fund.json dari file Excel BEI"
           git push -q -f origin lk/auto
-          { echo "Dibuat otomatis dari file di apk-data/lk/. Merge ke apk-next = rilis OTA, jadi tunggu persetujuan pemilik."; echo; cat ../laporan.md; } > ../body.md
+          { echo "Dibuat otomatis dari file di apk-data/lk/."; if [ "$AMAN" = "1" ]; then echo "Cek aman lolos: dirilis otomatis."; else echo "Merge ke apk-next = rilis OTA; tunggu persetujuan pemilik."; fi; cat ../aman.txt; echo; cat ../laporan.md; } > ../body.md
+          if [ "$AMAN" = "1" ]; then DRAFT=false; else DRAFT=true; fi
           ADA=$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq 'length' 2>/dev/null || echo "?")
           if ! printf "%s" "$ADA" | grep -Eq "^[1-9][0-9]*$" && [ "$ADA" != "?" ]; then
-            gh api "repos/$R/pulls" -f title="Laporan keuangan: perbarui fund.json (otomatis)" -f head=lk/auto -f base=apk-next -F draft=true -F body=@../body.md --jq .html_url || echo "PR belum bisa dibuka otomatis (token PRIVAT_TOKEN perlu izin Pull requests: read and write). Cabang lk/auto sudah didorong; buka PR dari cabang itu."
+            gh api "repos/$R/pulls" -f title="Laporan keuangan: perbarui fund.json (otomatis)" -f head=lk/auto -f base=apk-next -F draft=$DRAFT -F body=@../body.md --jq .number > ../pr.txt && cat ../pr.txt || echo "PR belum bisa dibuka otomatis (token PRIVAT_TOKEN perlu izin Pull requests: read and write). Cabang lk/auto sudah didorong; buka PR dari cabang itu."
           elif [ "$ADA" = "?" ]; then
             echo "Cabang lk/auto sudah didorong. Token tidak boleh membaca/membuka PR (izin Pull requests belum ada); buka PR dari cabang lk/auto."
           else
             echo "PR terbuka sudah ada; isinya ikut diperbarui lewat cabang lk/auto."
+          fi
+          if [ "$AMAN" = "1" ] && [ -s ../pr.txt ]; then
+            sleep 5
+            gh api -X PUT "repos/$R/pulls/$(cat ../pr.txt)/merge" -f merge_method=squash --jq .merged || echo "Rilis otomatis gagal digabung; PR menunggu persetujuan pemilik."
           fi

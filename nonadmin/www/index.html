@@ -1826,6 +1826,7 @@ const IGLBL={'SIAP':'SIAP — DATA TERVERIFIKASI','DATA BELUM LENGKAP':'DATA BEL
 /* 22 Nov 2026: Infografis dulu membaca broksum top-4 tertanam (BR, berhenti 29 Okt) dan fundamental "belum tersedia".
    Sekarang broksum dari data harian terbaru (BF/BFD, sama dengan halaman Broker) dan fundamental dari fund.json. */
 async function igBfPrep(q){const ds=BFD.slice(-20);
+ if(typeof window.naSahamLite==='function'){try{await window.naSahamLite(q);return}catch(e){}}
  if(typeof window.naSahamX==='function'){for(let i=0;i<48;i++){if(window.naSahamX(q))return;await new Promise(r=>setTimeout(r,250))}return}
  await Promise.all(ds.map(async d=>{if(BF[d]&&typeof BF[d]!=='string')return;try{const r=await fetch('shards/bf_'+d+'.json');if(r.ok)BF[d]=await r.json()}catch(e){}}))}
 /* top-4 beli dan top-4 jual (net lot) satu saham pada satu hari, dari broksum lengkap */
@@ -1862,7 +1863,7 @@ if(n<21)fail('his','Kelengkapan histori','Hanya '+n+' sesi; minimal 21 untuk sup
 /* 6 broker summary dataset (data harian terbaru) */
 const bdL=BFD.slice().sort(),end=bdL.at(-1),qEnd=igDay(q,end);
 if(!end||end!==mk)fail('bd','Broker Summary terbaru','Broksum berakhir '+(end?fd(end):'—')+', sesi pasar terakhir '+fd(mk),'DATA KEDALUWARSA');
-else if(!qEnd)fail('bd','Broker Summary terbaru','Tidak ada baris broker '+q+' pada '+fd(end)+' (belum termuat atau saham tidak diperdagangkan)','DATA BELUM LENGKAP');
+else if(!qEnd)fail('bd','Broker Summary terbaru','Tidak ada baris broker '+q+' pada '+fd(end)+' (belum termuat atau saham tidak diperdagangkan)'+(typeof NA!=='undefined'&&NA.err?' · galat pemuatan: '+NA.err:''),'DATA BELUM LENGKAP');
 else pass('bd','Broker Summary terbaru',fd(end)+' · '+qEnd.length+' broker top-4 beli/jual tercatat untuk '+q);
 /* 7 cakupan ticker pada broksum */
 const M5=igBsum(q,5,end,bdL);
@@ -4016,6 +4017,10 @@ function naSaham(K){K=(K||'').toUpperCase();if(!/^[A-Z0-9-]{2,12}$/.test(K))retu
    const row=[i];for(let k=0;k<a.length;k+=7){let x=bi[a[k]];if(x==null){x=bi[a[k]]=b.length;b.push(a[k])}row.push(x,Math.round(a[k+1]/1e6),Math.round(a[k+2]/1e6),a[k+3],a[k+4])}
    map[d]=row;dates.push(d)});
   JB.cache[K]={dates,b,map};NA.t[K]=1});return false}
+/* 29 Nov 2026: Infografis & Analisa hanya butuh 20 sesi terakhir; h=all (seluruh riwayat) bisa lambat/gagal di HP sehingga broker BULL "tidak ada baris". */
+function naSahamLite(K){K=(K||'').toUpperCase();if(!/^[A-Z0-9-]{2,12}$/.test(K)||NA.t[K])return Promise.resolve(true);
+ return naOnce('l'+K,async()=>{const j=await naGet('broker/'+encodeURIComponent(K)+'?h=20&rinci=1');j.dates.forEach((d,i)=>{const a=j.rinci[i];BF[d]=BF[d]&&typeof BF[d]!=='string'?BF[d]:{date:d,t:{}};BF[d].t[K]=a||[]})}).then(()=>true)}
+window.naSahamLite=naSahamLite;
 // Satu broker, h sesi → digabung ke BF (angka sama persis dengan broksum per saham).
 window.naSahamX=naSaham;
 function naBroker(B,h){const key=B+':'+h;if(NA.b[key])return true;
@@ -4104,7 +4109,7 @@ P.saham=function(){const q=hubSync();naDates();naBandar(q);return oHub()};
 /* 29 Nov 2026: Jejak Broker & Analisa Chart memakai data broker satu saham, tetapi tidak menunggu data itu dimuat dari server (contoh BULL:
    Jejak Broker kosong, Analisa Chart "tidak ada net beli menonjol"). Sekarang keduanya menunggu naSaham(kode) seperti halaman broker lain. */
 if(P.jejak){const oJejak=P.jejak;P.jejak=function(){if(!naDates()||!BFD.length)return wait('Jejak Broker','Memuat tanggal data broker…');const q=(S.q||'BBCA').toUpperCase().trim();if(!naSaham(q))return wait('Jejak Broker','Memuat broker '+esc(q)+'…');return naNote()+oJejak()}}
-{const oChA=chA;chA=async function(q,box){try{if(window.NAHP)await window.NAHP.catch(()=>{});naDates();const K=String(q||'').toUpperCase();if(NA.busy.dates)await NA.busy.dates.catch(()=>{});if(!naSaham(K)&&NA.busy['t'+K])await NA.busy['t'+K].catch(()=>{})}catch(e){}return oChA(q,box)}}
+{const oChA=chA;chA=async function(q,box){try{if(window.NAHP)await window.NAHP.catch(()=>{});naDates();const K=String(q||'').toUpperCase();if(NA.busy.dates)await NA.busy.dates.catch(()=>{});await naSahamLite(K).catch(()=>{})}catch(e){}return oChA(q,box)}}
 // Tab Bandarmologi di halaman Saham: tunggu broksum saham itu; jangan tampilkan "belum punya data" saat masih memuat/gagal.
 const oBdmStock=bdmStock;
 bdmStock=function(){const q=(S.bmq||S.hq||'BBCA').toUpperCase();if(!naBandar(q))return naNote()||'<div class="ld"><i></i>Memuat bandarmologi '+esc(q)+'…</div>';return oBdmStock()};

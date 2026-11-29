@@ -3962,7 +3962,10 @@ function applyTheme(t){document.documentElement.dataset.theme=t;const b=$('#th')
 let TH0=null;try{TH0=localStorage.getItem('cs-theme')}catch(e){}if(TH0!=='dark'&&TH0!=='light')TH0=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';applyTheme(TH0);
 $('#th').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(t);try{localStorage.setItem('cs-theme',t)}catch(e){}render()};
 {const r0=render;render=function(){r0.apply(this,arguments);try{vlTrack();vwPill();const m=$('#m');if(m&&VL.on&&!$('#vlnote'))m.insertAdjacentHTML('beforeend','<div id="vlnote" class="mu" style="font-size:11px;margin-top:14px">Kunjungan halaman dicatat untuk pemilik (akun claude.ai dan halaman yang dibuka).</div>')}catch(e){}};const t0=tkOpen;tkOpen=function(el,t){t0.apply(this,arguments);try{if(VL.on){const k='Saham '+t;VL.doc.pv[k]=(+VL.doc.pv[k]||0)+1;VL.doc.ev.push([new Date().toISOString(),k]);if(VL.doc.ev.length>60)VL.doc.ev=VL.doc.ev.slice(-60);VL.dirty=true;clearTimeout(VL.t);VL.t=setTimeout(vlFlush,8000)}}catch(e){}}}
-const h=(location.hash||'').slice(1);if(h&&(P[h]||MENU.some(g=>g[1].some(x=>x[0]===h))))S.p=h;render();
+const h=(location.hash||'').slice(1);if(h&&(P[h]||MENU.some(g=>g[1].some(x=>x[0]===h))))S.p=h;
+/* 29 Nov 2026: refresh membuka halaman terakhir (go() menulis #halaman). Halaman seperti #bbroker / #bdet memakai bagian Non Admin yang baru siap setelah baris ini, sehingga render pertama gagal dan layar kosong. Coba lagi setelah blok skrip selesai; bila tetap gagal, pulang ke Beranda. */
+{const csRe=()=>{try{render();return true}catch(e){return false}};if(!csRe()){const lagi=()=>{if(!csRe()){try{S.p='home';location.hash='';render()}catch(e){}}};if(document.readyState==='complete')setTimeout(lagi,0);else addEventListener('load',lagi)}}
+
 agInit().then(()=>{AG.chk=true;render();vlStart();vaStart()},()=>{AG.chk=true;render()});
 /* ===== Edisi Non Admin: data broker diminta per saham / per broker ke server (Worker /app/api), tidak tertanam ===== */
 /* Pengganti bagian admin yang dipakai udApply (file 13): Non Admin tidak punya unggahan/hitung ulang. */

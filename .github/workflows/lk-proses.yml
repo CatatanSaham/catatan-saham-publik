@@ -84,7 +84,7 @@ jobs:
           git push -q -f origin lk/auto
           { echo "Dibuat otomatis dari file di apk-data/lk/. Merge ke apk-next = rilis OTA, jadi tunggu persetujuan pemilik."; echo; cat ../laporan.md; } > ../body.md
           ADA=$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq 'length' 2>/dev/null || echo "?")
-          if [ "$ADA" = "0" ]; then
+          if ! printf "%s" "$ADA" | grep -Eq "^[1-9][0-9]*$" && [ "$ADA" != "?" ]; then
             gh api "repos/$R/pulls" -f title="Laporan keuangan: perbarui fund.json (otomatis)" -f head=lk/auto -f base=apk-next -F draft=true -F body=@../body.md --jq .html_url || echo "PR belum bisa dibuka otomatis (token PRIVAT_TOKEN perlu izin Pull requests: read and write). Cabang lk/auto sudah didorong; buka PR dari cabang itu."
           elif [ "$ADA" = "?" ]; then
             echo "Cabang lk/auto sudah didorong. Token tidak boleh membaca/membuka PR (izin Pull requests belum ada); buka PR dari cabang lk/auto."

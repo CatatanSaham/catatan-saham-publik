@@ -710,7 +710,7 @@ function tvxShape(d,P,pp,c){const{g,seg,lab,cs,fmt,col,PW,Hh,iOf,ts,extend}=c,n=
  case 'pitch':if(n>1){seg(pp[0],pp[1],cl,1,[4,4]);if(n>2){const m=[(pp[1][0]+pp[2][0])/2,(pp[1][1]+pp[2][1])/2];seg(pp[1],pp[2],cl,1,[4,4]);seg(pp[0],rayTo(pp[0],m),cl,1.8);const dx=m[0]-pp[0][0],dy=m[1]-pp[0][1];if(Math.abs(dx)>1e-6){const k=dy/dx,e1=[dx>0?PW():0,0];[pp[1],pp[2]].forEach(a=>seg(a,[e1[0],a[1]+k*(e1[0]-a[0])],cl,1.4));const x=e1[0];fill([pp[1],[x,pp[1][1]+k*(x-pp[1][0])],[x,pp[2][1]+k*(x-pp[2][0])],pp[2]],.08)}}}break;
  case 'fibch':if(n>1){seg(pp[0],pp[1],cl,1,[4,4]);if(n>2){const k=(P[1].p-P[0].p)/((iOf(P[1].t)-iOf(P[0].t))||1),pl=P[0].p+k*(iOf(P[2].t)-iOf(P[0].t)),dp=P[2].p-pl;TVXFIB.forEach(l=>{const a=[pp[0][0],cs.priceToCoordinate(P[0].p+dp*l)],b=[pp[1][0],cs.priceToCoordinate(P[1].p+dp*l)];if(a[1]==null||b[1]==null)return;const cc=l===.618||l===.5?col.f:l>1?col.r:cl,e=extend(a,b);seg(e[0],e[1],cc,1);lab(e[1][0]-2,e[1][1],(+l.toFixed(3))+'',cc,'r')})}}break;
  case 'fibfan':if(n>1){seg(pp[0],pp[1],cl,1,[4,4]);[.382,.5,.618,.786].forEach(l=>{const y=cs.priceToCoordinate(P[0].p+(P[1].p-P[0].p)*l);if(y==null)return;const b=[pp[1][0],y],e=rayTo(pp[0],b),cc=l===.618||l===.5?col.f:cl;seg(pp[0],e,cc,1);lab(e[0]-2,e[1],(+l.toFixed(3))+'',cc,'r')})}break;
- case 'fibtz':if(n>1){const i0=iOf(P[0].t),dd=iOf(P[1].t)-i0;seg(pp[0],pp[1],cl,1,[4,4]);if(Math.abs(dd)>.01)[0,1,2,3,5,8,13,21,34,55,89].forEach(f=>{const x=ts.logicalToCoordinate(i0+dd*f);if(x==null||x<0||x>PW())return;seg([x,0],[x,Hh()],f===0||f===1?cl:cl+'88',1);lab(x,Hh()-12,''+f,cl,'c')})}break;default:tvxShape3(d,P,pp,c)}}
+ case 'fibtz':if(n>1){const i0=iOf(P[0].t),dd=iOf(P[1].t)-i0;seg(pp[0],pp[1],cl,1,[4,4]);if(Math.abs(dd)>.01)[0,1,2,3,5,8,13,21,34,55,89].forEach(f=>{const x=tvLx(ts,i0+dd*f);if(x==null||x<0||x>PW())return;seg([x,0],[x,Hh()],f===0||f===1?cl:cl+'88',1);lab(x,Hh()-12,''+f,cl,'c')})}break;default:tvxShape3(d,P,pp,c)}}
 /* ===== Fase 3: alat gambar tambahan mengikuti kelompok menu TradingView (hanya bentuk & alur; tanpa aset/merek) ===== */
 Object.assign(TVXD,{infoline:['Garis info',2],angle:['Sudut tren',2],regr:['Tren regresi',2],flat:['Puncak/dasar datar',3],disj:['Kanal disjoin',4],schiff:['Schiff pitchfork',3],mschiff:['Schiff termodifikasi',3],pitchfan:['Pitchfan',3],
  fibcirc:['Fib lingkaran',2],fibspiral:['Fib spiral',2],fibarc:['Fib busur resisten',2],fibwedge:['Fib baji',3],fibtb:['Fib waktu berbasis tren',3],gannbox:['Kotak Gann',2],gannsq:['Persegi Gann',2],gannfan:['Kipas Gann',2],
@@ -738,7 +738,7 @@ function tvxShape3(d,P,pp,c){const{g,seg,lab,cs,fmt,col,PW,Hh,iOf,ts,extend,B,L,
  const line=(pts,w,dash,cc)=>{g.strokeStyle=cc||cl;g.lineWidth=w||1.6;g.setLineDash(dash||[]);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([])};
  const rayTo=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1];if(Math.abs(dx)<1e-6)return[b[0],dy>=0?Hh():0];const xe=dx>0?PW():0;return[xe,a[1]+dy/dx*(xe-a[0])]};
  const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
- const xi=i=>ts.logicalToCoordinate(i),yp=p=>cs.priceToCoordinate(p);
+ const xi=i=>tvLx(ts,i),yp=p=>cs.priceToCoordinate(p);
  const pf=(ap,a1,a2)=>{const m=[(a1[0]+a2[0])/2,(a1[1]+a2[1])/2];seg(a1,a2,cl,1,[4,4]);const e=rayTo(ap,m);seg(ap,e,cl,1.8);const dx=m[0]-ap[0],dy=m[1]-ap[1];if(Math.abs(dx)>1e-6){const k=dy/dx,x=dx>0?PW():0;seg(a1,[x,a1[1]+k*(x-a1[0])],cl,1.4);seg(a2,[x,a2[1]+k*(x-a2[0])],cl,1.4);fillP([a1,[x,a1[1]+k*(x-a1[0])],[x,a2[1]+k*(x-a2[0])],a2],.08)}};
  const motif=(lab0,dashed)=>{const lb=TVXLAB[d.k]||[];line(pp,d.w||1);(dashed||[]).forEach(([i,j])=>{if(pp[i]&&pp[j])seg(pp[i],pp[j],cl,1,[4,4])});pp.forEach((p,i)=>{if(!lb[i])return;const upp=i>0?P[i].p>=P[i-1].p:(P[1]?P[0].p>P[1].p:false);tvTxtLab(g,p[0],p[1]+(upp?-12:12),lb[i],cl)})};
  const tbox=(x,y,t,al,bg)=>{g.font='600 12px Nunito,system-ui,sans-serif';const w=g.measureText(t).width+14,h=24;let lx=al==='c'?x-w/2:al==='r'?x-w:x;lx=Math.max(2,Math.min(PW()-w-2,lx));const ly=y-h/2;g.fillStyle=bg||cl;g.globalAlpha=.94;g.beginPath();if(g.roundRect)g.roundRect(lx,ly,w,h,6);else g.rect(lx,ly,w,h);g.fill();g.globalAlpha=1;g.fillStyle='#fff';g.fillText(t,lx+7,y+4);return[lx,ly,w,h]};
@@ -1034,6 +1034,9 @@ async function lwDraw(q,r,tf){tf=tvTf(tf);S.lwrr=r;const box=$('#lwc'),hd=$('#lw
  const au=$('#lwauto'),la=$('#lwlast');if(au)au.onclick=()=>{Z.z=1;applyZ();try{ALL.forEach(c=>c.priceScale('right').applyOptions({autoScale:true}))}catch(e){}};if(la)la.onclick=()=>{S.lwvr=null;show()};
  tvAttach(q,tf,{ch,cs,box,B,T,intra,fmt,up,dn,ink,mute});if(RSX)try{tvSubAttach(q,'lwr',RSX)}catch(e){}window.TVXLEG=XLEG;
  nt.innerHTML=`${XLEG.length?'<b>Indikator tambahan:</b> '+esc(XLEG.join(' · '))+'<br>':''}${N(L)} candle ${TVL[tf]} · ${tvDT(B[0].t,intra)} – ${tvDT(B[L-1].t,intra)}.${intra?' Data 15 menit dari Yahoo Finance (tertunda, belum disesuaikan aksi korporasi).':''}${D0.fill?` ${N(D0.fill)} sesi tanpa harga pembukaan dari bursa: Open diisi close sebelumnya (candle abu-abu, tanda *).`:''}`}
+/* 29 Nov 2026: LWC 4.2 mengembalikan 0 untuk indeks logis pecahan (logicalToCoordinate), sehingga gambar yang titiknya jatuh di antara dua candle
+   (mis. fibo dari 1h dilihat di 4h) menempel di tepi kiri. Hitung sendiri lewat dua indeks bulat di sekelilingnya. */
+function tvLx(ts,i){if(i==null||!isFinite(i))return null;const a=Math.floor(i);if(a===i)return ts.logicalToCoordinate(i);const c0=ts.logicalToCoordinate(a),c1=ts.logicalToCoordinate(a+1);if(c0==null||c1==null)return null;return c0+(i-a)*(c1-c0)}
 /* --- lapisan gambar di atas chart --- */
 function tvAttach(q,tf,C){const {ch,cs,box,B,T,intra,fmt}=C,L=T.length,ts=ch.timeScale();
  const gaps=[];for(let i=Math.max(1,L-60);i<L;i++)gaps.push(T[i]-T[i-1]);gaps.sort((a,b)=>a-b);const bs=gaps.length?gaps[Math.floor(gaps.length/2)]:86400;
@@ -1047,7 +1050,7 @@ function tvAttach(q,tf,C){const {ch,cs,box,B,T,intra,fmt}=C,L=T.length,ts=ch.tim
  if(tf!=='D'){const kf=tf==='W'?d=>wkOf(d.slice(2).replace(/-/g,'')):tf==='M'?d=>d.slice(0,7):tf==='3M'?d=>d.slice(0,4)+'Q'+Math.floor((+d.slice(5,7)-1)/3):tf==='6M'?d=>d.slice(0,4)+'H'+(+d.slice(5,7)<=6?1:2):tf==='12M'?d=>d.slice(0,4):null;if(!kf)return false;const ds=u=>new Date(u*1000).toISOString().slice(0,10);
   if(kf(ds(b.t))===kf(ds(hari))){b.c=p;b.h=Math.max(b.h,p);b.l=Math.min(b.l,p);return ap(b)}if(!h.baru||wd===0||wd===6||b.t>hari)return false;const o=+h.open>0?+h.open:p,nb={t:hari,o,h:Math.max(o,p),l:Math.min(o,p),c:p,v:0,live:1};B.push(nb);return ap(nb)}
  if(b.t!==hari){const wd=new Date(hari*1000).getUTCDay();if(!h.baru||b.t>hari||wd===0||wd===6)return false;const o=+h.open>0?+h.open:p,nb={t:hari,o,h:Math.max(o,p,+h.high||0),l:Math.min(o,p,+h.low>0?+h.low:p),c:p,v:0,live:1};B.push(nb);cs.update({time:hari,value:p,open:nb.o,high:nb.h,low:nb.l,close:p});try{window.TVHD&&TVHD()}catch(e){}return true}b.c=p;b.h=Math.max(b.h,p);b.l=Math.min(b.l,p);cs.update({time:b.t,value:p,open:b.o,high:b.h,low:b.l,close:p});try{window.TVHD&&TVHD()}catch(e){}return true}catch(e){return false}};TVD.pts=[];TVD.cur=null;TVD.sel=null;
- const X=p=>ts.logicalToCoordinate(iOf(p.t)),Y=p=>cs.priceToCoordinate(p.p);
+ const X=p=>tvLx(ts,iOf(p.t)),Y=p=>cs.priceToCoordinate(p.p);
  const toPt=(x,y)=>{let lg=ts.coordinateToLogical(x),pr=cs.coordinateToPrice(y);if(lg==null||pr==null)return null;const o=tvOpt();if(o.magnet){const i=Math.round(lg);if(i>=0&&i<L){const b=B[i],c=[b.o,b.h,b.l,b.c];let best=c[0];c.forEach(v=>{if(Math.abs(v-pr)<Math.abs(best-pr))best=v});lg=i;pr=best}}return{t:tOfI(lg),p:pr}};
  let PRW=0,PRH=0;const W=()=>PRW||cv.width/(window.devicePixelRatio||1),Hh=()=>PRH||cv.height/(window.devicePixelRatio||1),PW=()=>{if(PRW)return PRW;try{return W()-ch.priceScale('right').width()}catch(e){return W()-58}};
  const col={a:'#2f6fd0',f:'#c98a1a',g:'#1f9d55',r:'#d64545'};
@@ -1380,7 +1383,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.da
 const TVSUBK=new Set(['trend','ray','ext','hline','hray']);
 function tvSubAttach(q,pn,X0){const {c,sr,el}=X0,st=TVD.st;if(!el||!st||!st.alive)return;const ts=c.timeScale(),iOf=st.iOf,tOfI=st.tOfI,col='#2f6fd0';
  let tmp=[],cur=null,down=null,drag=null,PRq=null,pw=0;
- const X=p=>ts.logicalToCoordinate(iOf(p.t)),Y=p=>sr.priceToCoordinate(p.p);
+ const X=p=>tvLx(ts,iOf(p.t)),Y=p=>sr.priceToCoordinate(p.p);
  const toPt=(x,y)=>{const lg=ts.coordinateToLogical(x),pr=sr.coordinateToPrice(y);return lg==null||pr==null?null:{t:tOfI(lg),p:pr}};
  const W=()=>{if(pw)return pw;try{return el.clientWidth-c.priceScale('right').width()}catch(e){return el.clientWidth-70}};
  const mine=()=>tvOpt().hide?[]:tvDraws(q).filter(d=>d.pn===pn);

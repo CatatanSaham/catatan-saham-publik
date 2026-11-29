@@ -42,7 +42,7 @@ jobs:
         run: |
           [ -n "$T" ] || { echo "::error::PUBLIK_TOKEN belum diisi"; exit 1; }
           git clone -q --depth 1 "https://x-access-token:${T}@github.com/CatatanSaham/catatan-saham-publik.git" pub
-          rm -rf pub/nonadmin && mkdir -p pub/nonadmin && cp -r na/www pub/nonadmin/www && cp na/versi.json pub/nonadmin/versi.json
+          rm -rf pub/nonadmin && mkdir -p pub/nonadmin && cp -r na/www pub/nonadmin/www && cp -r na/web pub/nonadmin/web && cp na/versi.json pub/nonadmin/versi.json
           rm -f pub/nonadmin/www/ota-base.json
           cd pub
           git config user.name "Terbit Catatan Saham"

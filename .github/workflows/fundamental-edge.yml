@@ -21,7 +21,7 @@ on:
       tahun:
         description: "2026 = jalan normal; 2025 = unduh pembanding tahun lalu (4 kuartal, ke folder fund25)"
         type: choice
-        options: ["2026", "2025"]
+        options: ["2026", "2025", "2024"]
         default: "2026"
       kode:
         description: "Batasi ke kode ini (pisah koma), kosong = semua. Untuk uji kecil, mis. BBCA,BBRI"
@@ -66,6 +66,7 @@ jobs:
         run: |
           EXTRA=""
           if [ "${{ github.event.inputs.tahun }}" = "2025" ]; then EXTRA="--tahun 2025 --limit 4 --target 4 --folder fund25"; fi
+          if [ "${{ github.event.inputs.tahun }}" = "2024" ]; then EXTRA="--tahun 2024 --limit 4 --target 4 --folder fund24"; fi
           python main/tools/fundamental/fundamental_edge.py --universe main/universe.json --out out $EXTRA --maks "${{ github.event.inputs.maks || '3000' }}" --cadangan "${{ github.event.inputs.cadangan || '500' }}" --kode "${{ github.event.inputs.kode || '' }}"
       - name: Susun q3_edge.json (format aplikasi)
         if: always() && (github.event_name == 'schedule' || github.event.inputs.mode == 'isi')

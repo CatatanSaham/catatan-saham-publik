@@ -1,0 +1,70 @@
+# Robot laporan keuangan (Excel BEI). DIPINDAH dari repo privat (menit Actions repo privat habis).
+# Membaca file apk-data/lk/**/*.xlsx (diunggah dari APK admin) di repo privat, memperbarui fund.json dengan tools/lk/lk.py (apk-next),
+# lalu mendorong cabang lk/auto dan membuka DRAFT PR ke apk-next. Tidak pernah merge sendiri (merge ke apk-next = rilis OTA).
+# Jangan cetak isi data mentah ke log (log repo ini publik); laporan hanya kode saham dan status.
+name: Proses Laporan Keuangan (Excel BEI)
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lk-proses
+  cancel-in-progress: false
+jobs:
+  proses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ada file LK baru?
+        id: cek
+        env:
+          GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
+        run: |
+          R=CatatanSaham/catatan-saham-mtf
+          N=$(gh api "repos/$R/contents/apk-data/lk?ref=apk-data" --jq 'length' 2>/dev/null || echo 0)
+          echo "Folder lk: $N periode"
+          echo "ada=$([ "$N" -gt 0 ] && echo 1 || echo 0)" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        if: steps.cek.outputs.ada == '1'
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: apk-next
+          path: next
+      - uses: actions/checkout@v4
+        if: steps.cek.outputs.ada == '1'
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: apk-data
+          path: data
+          sparse-checkout: apk-data/lk
+      - name: Baca laporan keuangan
+        if: steps.cek.outputs.ada == '1'
+        run: |
+          pip install -q openpyxl
+          python3 next/tools/lk/lk.py data/apk-data/lk --fund next/apk/www/shards/fund.json --shards next/apk/www/shards --laporan laporan.md
+          cat laporan.md >> $GITHUB_STEP_SUMMARY
+          cd next
+          if git diff --quiet -- apk/www/shards/fund.json; then echo "Tidak ada perubahan fund.json"; echo "BERUBAH=0" >> $GITHUB_ENV; else echo "BERUBAH=1" >> $GITHUB_ENV; fi
+      - name: Draft PR pembaruan fund.json
+        if: env.BERUBAH == '1'
+        env:
+          GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
+        run: |
+          R=CatatanSaham/catatan-saham-mtf
+          cd next
+          git config user.name "lk-robot"; git config user.email "lk-robot@users.noreply.github.com"
+          git checkout -q -b lk/auto
+          git add apk/www/shards/fund.json
+          git commit -q -m "Laporan keuangan: perbarui fund.json dari file Excel BEI"
+          git push -q -f origin lk/auto
+          { echo "Dibuat otomatis dari file di apk-data/lk/. Merge ke apk-next = rilis OTA, jadi tunggu persetujuan pemilik."; echo; cat ../laporan.md; } > ../body.md
+          ADA=$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq 'length')
+          if [ "$ADA" = "0" ]; then
+            gh api "repos/$R/pulls" -f title="Laporan keuangan: perbarui fund.json (otomatis)" -f head=lk/auto -f base=apk-next -F draft=true -F body=@../body.md --jq .html_url || echo "Gagal membuka PR (izin token?). Cabang lk/auto sudah didorong."
+          else
+            gh api -X PATCH "repos/$R/pulls/$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq '.[0].number')" -F body=@../body.md >/dev/null && echo "PR lama diperbarui"
+          fi

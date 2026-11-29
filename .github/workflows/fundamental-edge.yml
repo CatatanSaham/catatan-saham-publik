@@ -29,7 +29,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fundamental-edge
+  # 29 Nov 2026: putaran tahun 2024 boleh jalan paralel (tiap run punya grup sendiri); 2026/2025 tetap satu per satu.
+  group: ${{ github.event.inputs.tahun == '2024' && format('fundamental-edge-{0}', github.run_id) || 'fundamental-edge' }}
   cancel-in-progress: false
 jobs:
   ambil:
@@ -81,4 +82,8 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "Tidak ada perubahan."; exit 0; }
           git commit -q -m "fundamental-edge $(python -c "import json;d=json.load(open('status.json'));print(d['emiten'],'emiten, Q3:',d['punya_q3'])")"
-          git push -q origin HEAD:fundamental-edge
+          for i in 1 2 3 4 5 6; do
+            git push -q origin HEAD:fundamental-edge && break
+            git pull -q --rebase -X theirs origin fundamental-edge || { git rebase --abort 2>/dev/null; }
+            sleep $((RANDOM % 6 + 3))
+          done

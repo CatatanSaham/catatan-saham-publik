@@ -1,0 +1,52 @@
+name: Cek dan rakit Catatan Saham (Rust)
+
+# Kode ada di repo privat CatatanSaham/catatan-saham-rust. Build dijalankan di sini
+# karena Actions repo privat diblokir billing. Artefak TIDAK diunggah (repo ini publik).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch atau commit di catatan-saham-rust"
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-rust
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: ${{ inputs.ref }}
+          path: rust
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Format, lint, tes
+        working-directory: rust
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+      - uses: jetli/trunk-action@v0.5.0
+        with:
+          version: latest
+
+      - name: Rakit WASM (tanpa mengunggah artefak)
+        working-directory: rust
+        run: trunk build --release

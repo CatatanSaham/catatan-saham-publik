@@ -19,9 +19,7 @@ on:
         description: "Berhenti bila sisa kuota di header <= angka ini (sisakan untuk chat)"
         default: "500"
       tahun:
-        description: "2026 = jalan normal; 2025 = unduh pembanding tahun lalu (4 kuartal, ke folder fund25)"
-        type: choice
-        options: ["2026", "2025"]
+        description: "2026 = jalan normal; tahun lain (mis. 2025, 2024) = unduh 4 kuartal ke folder fundTT (mis. fund25, fund24)"
         default: "2026"
       kode:
         description: "Batasi ke kode ini (pisah koma), kosong = semua. Untuk uji kecil, mis. BBCA,BBRI"
@@ -65,7 +63,9 @@ jobs:
         if: github.event_name == 'schedule' || github.event.inputs.mode == 'isi'
         run: |
           EXTRA=""
-          if [ "${{ github.event.inputs.tahun }}" = "2025" ]; then EXTRA="--tahun 2025 --limit 4 --target 4 --folder fund25"; fi
+          T="${{ github.event.inputs.tahun }}"
+          case "$T" in 20[0-9][0-9]) ;; *) T=2026 ;; esac
+          if [ "$T" != "2026" ]; then EXTRA="--tahun $T --limit 4 --target 4 --folder fund${T:2:2}"; fi
           python main/tools/fundamental/fundamental_edge.py --universe main/universe.json --out out $EXTRA --maks "${{ github.event.inputs.maks || '3000' }}" --cadangan "${{ github.event.inputs.cadangan || '500' }}" --kode "${{ github.event.inputs.kode || '' }}"
       - name: Susun q3_edge.json (format aplikasi)
         if: always() && (github.event_name == 'schedule' || github.event.inputs.mode == 'isi')

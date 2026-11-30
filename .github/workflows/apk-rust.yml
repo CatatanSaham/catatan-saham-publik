@@ -79,5 +79,4 @@ jobs:
           gh release delete apk-rust --repo CatatanSaham/catatan-saham-mtf --yes --cleanup-tag || true
           gh release create apk-rust CatatanSahamRust.apk --repo CatatanSaham/catatan-saham-mtf \
             --title "Catatan Saham APK Rust (terbaru)" \
-            --notes "Build otomatis dari catatan-saham-rust. Pakai hanya untuk diri sendiri (versi admin)." \
-            --target "$(git -C ../.. rev-parse HEAD 2>/dev/null || echo main)"
+            --notes "Build otomatis dari catatan-saham-rust. Pakai hanya untuk diri sendiri (versi admin)."

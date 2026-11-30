@@ -56,6 +56,20 @@ jobs:
         with:
           tool: tauri-cli
 
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: apk-build
+          path: mtf
+          sparse-checkout: apk/signing
+          persist-credentials: false
+
+      - name: Pasang kunci tanda tangan yang sama dengan APK admin
+        run: |
+          test -f "$GITHUB_WORKSPACE/mtf/apk/signing/debug.keystore"
+          mkdir -p "$HOME/.android" && cp "$GITHUB_WORKSPACE/mtf/apk/signing/debug.keystore" "$HOME/.android/debug.keystore"
+
       - name: Rakit WASM ke dist
         working-directory: rust
         run: trunk build --release
@@ -63,6 +77,19 @@ jobs:
       - name: Buat proyek Android Tauri
         working-directory: rust/src-tauri
         run: cargo tauri android init
+
+      - name: Tanda tangan dengan kunci admin
+        working-directory: rust/src-tauri
+        run: |
+          python3 - "$GITHUB_WORKSPACE/mtf/apk/signing/debug.keystore" <<'PY'
+          import sys
+          ks = sys.argv[1]
+          p = "gen/android/app/build.gradle.kts"
+          t = open(p).read()
+          blk = 'android {\n    signingConfigs {\n        getByName("debug") {\n            storeFile = file("' + ks + '")\n            storePassword = "android"\n            keyAlias = "androiddebugkey"\n            keyPassword = "android"\n        }\n    }\n'
+          assert t.count('android {\n') == 1, "blok android tidak tepat satu"
+          open(p, "w").write(t.replace('android {\n', blk, 1))
+          PY
 
       - name: Rakit APK (debug, tanpa artefak)
         working-directory: rust/src-tauri

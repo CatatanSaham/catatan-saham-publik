@@ -35,6 +35,7 @@ now = {
     'dd': akhir('main', 'dd', DD),
     'harian': akhir('apk-data', 'apk-data/harian'),
     'kepemilikan': akhir('apk-data', 'apk-data/kepemilikan'),
+    'derived': akhir('apk-data', 'apk-data/derived'),
     'apk-next': akhir('apk-next'),
     'apk-build': akhir('apk-build'),
 }
@@ -59,6 +60,11 @@ else:
     if now['harian'] != old.get('harian'):
         picu += [('cleanbuy-telegram.yml', {'dari': 'zip'}), ('apk-telegram-data.yml', {}),
                  ('publish-foreign-bot-data.yml', {}), ('publik.yml', {}), ('derive.yml', {}), ('api-data.yml', {})]
+    # 30 Nov 2026: data bot Non Admin (apk-telegram-data.yml) memakai hasil hitung robot apk-data/derived/TANGGAL/cleanbuy.json. Saat data harian baru
+    # masuk, workflow itu dipicu bersamaan dengan derive.yml dan selesai LEBIH DULU, sehingga Clean Buy Non Admin tertinggal sehari. Picu lagi begitu
+    # hasil derive terbit. Tidak dipicu pada pencatatan pertama kunci 'derived' (old belum punya kuncinya) agar tidak ada run sia-sia.
+    if old.get('derived') and now['derived'] != old.get('derived') and not any(w == 'apk-telegram-data.yml' for w, _ in picu):
+        picu.append(('apk-telegram-data.yml', {}))
     if now['kepemilikan'] != old.get('kepemilikan') and not any(w == 'publik.yml' for w, _ in picu):
         picu.append(('publik.yml', {}))
     if now['apk-next'] != old.get('apk-next'):

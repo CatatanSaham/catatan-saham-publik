@@ -1,0 +1,83 @@
+name: APK Catatan Saham (Rust)
+
+# Kode ada di repo privat CatatanSaham/catatan-saham-rust. Build dijalankan di sini (Actions repo privat diblokir billing).
+# APK TIDAK diunggah sebagai artefak. Hasilnya dirilis ke repo PRIVAT CatatanSaham/catatan-saham-mtf, seperti apk.yml.
+# Jangan cetak data mentah ke log (log repo ini publik).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch atau commit di catatan-saham-rust"
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-rust
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: ${{ inputs.ref }}
+          path: rust
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r26d
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown,aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - uses: jetli/trunk-action@v0.5.0
+        with:
+          version: latest
+
+      - name: Pasang Tauri CLI
+        uses: taiki-e/install-action@v2
+        with:
+          tool: tauri-cli
+
+      - name: Rakit WASM ke dist
+        working-directory: rust
+        run: trunk build --release
+
+      - name: Buat proyek Android Tauri
+        working-directory: rust/src-tauri
+        run: cargo tauri android init
+
+      - name: Rakit APK (debug, tanpa artefak)
+        working-directory: rust/src-tauri
+        run: cargo tauri android build --apk --target aarch64
+
+      - name: Rilis ke repo privat
+        env:
+          GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
+        working-directory: rust/src-tauri
+        run: |
+          apk=$(find gen/android -name "*.apk" -path "*outputs/apk*" | head -1)
+          test -n "$apk"
+          cp "$apk" CatatanSahamRust.apk
+          gh release delete apk-rust --repo CatatanSaham/catatan-saham-mtf --yes --cleanup-tag || true
+          gh release create apk-rust CatatanSahamRust.apk --repo CatatanSaham/catatan-saham-mtf \
+            --title "Catatan Saham APK Rust (terbaru)" \
+            --notes "Build otomatis dari catatan-saham-rust. Pakai hanya untuk diri sendiri (versi admin)." \
+            --target "$(git -C ../.. rev-parse HEAD 2>/dev/null || echo main)"

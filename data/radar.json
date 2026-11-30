@@ -1,27 +1,135 @@
 {
- "upd": "2026-11-29 16:38 WIB",
- "baru": 1,
+ "upd": "2026-11-30 16:37 WIB",
+ "baru": 9,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
   "Katadata: 25",
   "CNBC Indonesia: 100",
-  "Kontan: 25",
+  "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
-  "Google Berita: gagal (HTTP Error 503: Service Unavailable)",
+  "Google Berita: 7",
+  "Google Berita: 4",
+  "Google Berita: 9",
+  "Google Berita: 9",
+  "Kontan (via Google): 57",
+  "Bisnis (via Google): 18",
+  "Kabar Bursa (via Google): 11",
+  "IDX Channel (via Google): 16",
+  "Google Berita: 8",
+  "Google Berita: 7",
+  "Google Berita: 23",
+  "Google Berita: 24",
+  "Google Berita: 14",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Tokyu Construction Resmi Akuisisi 25% Saham DGIK, Ini Dampaknnya",
+   "link": "https://stockwatch.id/tokyu-construction-resmi-akuisisi-25-saham-dgik-ini-dampaknnya/",
+   "src": "StockWatch",
+   "ts": 1796023286,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "DGIK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "Saham Ambles 73,79%, Bangun Kosambi (CBDK) Siapkan Dana Rp 150 Miliar untuk Buyback - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYkxYMkFycHl5QVNETUdpZjd6NFFBLTRhN1BoMUxfbGVKWF8xYXBLSXBnd1pUTUxlNDJrZ2lPQThDNkxSTkpmMDVubkszN2gzZFExVzFjZXNVdHl4RVl4ODdKbUNEMURFVkRGc1l4aDRMcFV0ZUM5MHZlQ0YzRW5nZGxET3U2VFpNUWsySE5JSWk2LWFDN2otbl93dndHX0NqRlExQlpxdTJiSnJNM09nM18yVUTSAawBQVVfeXFMT1h5dmtwM3hlVkoxaHVSMDZYeU9VSE43MnI3ZU5yUTRKNU9sOWw5dExfQVNBR2FUTVBycmZyOGZ2MTZrX24zd2habkE2VWZCUHNfb2Y2Qk1FRzVvUll2eWZNUkRtZjFkdFlJbUlWaWxRNVNqTEdteExpX01TVklQM29PMl9sdXBJNjVRbW1paHRSaGtNa1k2TmZ3ZGM1ajVWQkxNUmU1aHF2TElYWA?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796022984,
+   "cat": "Buyback / dividen",
+   "k": [
+    "CBDK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "BEI Kembali Suspensi Saham INRU akibat Laporan Keuangan Terlambat",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8xeWNOcTEwVm1JUTltdmZOR0l4cTBZU2N4V1VrMjViNklDUngyYWt0UmptRWNPWjU3X0QtOWtFSjFsZ3d3cjJoOGNMT0FEQWgwWktsSUl6OXREWW9PRHNGTWpTNXUyNF9mQ0psd1ZSVmpuTmUyTHZRWlcwUGs?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796011080,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "INRU"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "Saham CDIA Melonjak 30,32 Persen Usai Umumkan Buyback Rp1 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9vN2ZURDViVTgwdktrZTJOdjFoX21rTGUyVlZ3RGZRU3hRT2xxVmh1Nks5TjJDa0RxSkQ0V0twdmdWNXFRX3ZfalNET0RrajRxN253?oc=5",
+   "src": "شبكة تواصل الإخبارية",
+   "ts": 1796009332,
+   "cat": "Buyback / dividen",
+   "k": [
+    "CDIA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "Saham Terbang 720%, Dari Diakuisisi hingga Ada Dimas Beck",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPb2ViV2xBOEhiTWxxRTJwM1VKMDNURGlWNU5qOFZNbFI4WWZfTEsxVF9ldUpOUUlaaFA3dWpZWTUyYWZIaEJWV0JhTWNzTEVsSnBhTkt6bEh4QktiYml4YWxvWVpiX3EwaEtvYUtxcnVxRHE2R01aUEJRVDdoMVhidk9iZ3RUTktWZHFYNEdpVjVrNHM?oc=5",
+   "src": "investor.id",
+   "ts": 1796004571,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "WSKT Ajukan Buka Suspensi Setelah Restrukturisasi Tuntas",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOR1c2T2RudnhZSUphV0Z6Q2pRbWdGeWowTkM3NXRXOVEwRVZ1a3lnQUs4aTBpWTlIYjZQcWNXZk40UlU2WG9BUkdTNWJtUkR4M1luQ29pRkpZa3ZHSmRHWTNWMEtCSTI5WV9MSm1MdlZRWTRUSHVOTGMzUXlDN1ZOZXlXX3VUd2RTenRfWjlqcw?oc=5",
+   "src": "https://feedberry.com/",
+   "ts": 1795959540,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "WSKT"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "Rights Issue, Emiten KOTA Terbitkan 100 Miliar Saham",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQcEExS1pZNjU4M1U5UmwyU0JNSWdfQnhZb0JiUUQ0d3g0TEhiWTFlQ2Ntek1nR1c3RUFaMlA5WkRpZ09lY2MzTEQya0FPN2pPQXV1bTJOVkJ1VnozOVU3bVY1M2ZQOHVDZDFJSjZJb3I4SEd4UVJzSGVDNDBCQVV1RTEyc2dpTFNaZ1FPLWdoZmRVNzZCSjd2SV9qM07SAZIBQVVfeXFMTUdyS0F2SHhPQjdYSk1yME1sSjhkWWtuZVVBZ1VsWHdablpxcEZvLWpMQUpBYVRjczFOUU1pMjZNY01fU1h2YnQ5YTVGYmVuek44YlhWOUdNUXF6ZnZidHdGa1V6WWVUcUZ4RGMwNTNVQk1kM1dnVExaYTF3azVpMU51dGhaOHBkTDdaMW9XaU1qRFE?oc=5",
+   "src": "Liputan6.com",
+   "ts": 1795950049,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "KOTA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "OJK Belum Tahu Soal Rencana Delisting Saham SMBC Indonesia (BTPN): Siapa yang Bilang Itu? - Sinar Harapan",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZzcxVjJuazVFcF9OVUU5N0FzVk1LcnlqRGVwanFQUGVlaUNjMEI1a3BWLUxWQUZrRURGeWxDVERlS01kbVNSa3pBMDRrSnlmTUdZYmR5REdqcndqWE9EMVFBTWNubGFfbXdOWnlCdTdlUVU0S1NFbHU0QmhodW1BOUJpcWdyWXRyTTRZcTlidEUtN0h0c08zXzJVajRXVm9CNDBZWWluaXZUVVhHWXViUUdIeWpuNUVqa0NOZEExYlQ2R25DanBMd0NPRHVQZ9IB0wFBVV95cUxPOVB4TzVYV1JCQkJrYnZlXzRoTDZXRnZJbWFQVGhSYV94MFpFSnIyU3FtVkVxLWFQRElvMEtscHBadlExUDRnR2RIejZ4b2U5SkpPQlhUYlFvZjhiTHVpTERmQXFaWG80U0lSVVlNME9ZMlE3Wkk4aGZpcldpWDliWmhqZE40ejhUdmEwX2lfT1hYVWo2MldQd1o0RXNrbDBhelBZX0FTT2RuVWR2SFVkS3NzWGNSMUNuT0Y4VDdlWEcxcE1NMGZETHNqaHBMZGtoNVhB?oc=5",
+   "src": "Sinar Harapan",
+   "ts": 1795911213,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BTPN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
+  {
+   "t": "KPK Geledah Kantor Pusat Djarum Terkait Kasus Cukai, Bagaimana Fakta Isu Pengambilalihan Saham BCA? - SuaraGlobal.id",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQi0wTTRwWW52NG0wLW9GSXRMTk9vNFo4V1ZQNms3XzZjbjRiZldUNV9zVXdKbWE3VEhoa3hJanlvaDBoOTVQckZBQUF3eHFfZlJSY0tVR1NvQnllSEJkTWtJd3N0cnR1LWxQY2taSjR4RjJtM3A5WHBKbUI2b1BWUmNaSU1UM1diejZXMEd4dEg2NW55UFRoX3h3dHdYaG84aUlQUnlLWjhkX3U0Z2NST3d6VC1Jb3VnTXdqUGVfbENXZVN5bF85RjZPbE5lM0FJT3EwVlJWMNIB3AFBVV95cUxOZTNERXJvN3BYcXJqbER6V21sNGhNSTRUSHdYZm9sOGhfZ3lVWTFZYlE5UGlJZU5OOW9vZXItQ1NScl91bXdaQV9wbUJWS3B1bi1ENkZnT3daaE4wYUtkWW5TSDA2c3RUNnVKYXQ3STQwRjNTSjNVRTZpaC1JbHpsTWMzQmtBbjlOTE9sUmZMNzE0WlAyVGhsLWtTUlNiZmJvMDkxSF9KTUZxRWd4LTdGdFd1Q1FTVzV2anV0cHhZaE80T241UWxHaHR6aU50UXRzZEVPc1RMb3M2a0s4?oc=5",
+   "src": "SuaraGlobal.id",
+   "ts": 1795867811,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-11-30 16:37"
+  },
   {
    "t": "KPK Geruduk Kantor Pusat Djarum, Saham BCA Bakal Diambil Alih?",
    "link": "https://www.cnbcindonesia.com/market/20261127222118-17-789251/kpk-geruduk-kantor-pusat-djarum-saham-bca-bakal-diambil-alih",

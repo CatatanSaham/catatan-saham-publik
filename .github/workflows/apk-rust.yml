@@ -86,7 +86,7 @@ jobs:
           ks = sys.argv[1]
           p = "gen/android/app/build.gradle.kts"
           t = open(p).read()
-          blk = 'android {\n    signingConfigs {\n        getByName("debug") {\n            storeFile = file("' + ks + '")\n            storePassword = "android"\n            keyAlias = "androiddebugkey"\n            keyPassword = "android"\n        }\n    }\n    buildTypes {\n        getByName("release") {\n            signingConfig = signingConfigs.getByName("debug")\n        }\n    }\n'
+          blk = 'android {\n    signingConfigs {\n        getByName("debug") {\n            storeFile = file("' + ks + '")\n            storePassword = "android"\n            keyAlias = "androiddebugkey"\n            keyPassword = "android"\n        }\n    }\n    buildTypes {\n        getByName("debug") {\n        }\n        getByName("release") {\n            signingConfig = signingConfigs.getByName("debug")\n        }\n    }\n'
           assert t.count('android {\n') == 1, "blok android tidak tepat satu"
           open(p, "w").write(t.replace('android {\n', blk, 1))
           PY

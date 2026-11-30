@@ -86,14 +86,14 @@ jobs:
           ks = sys.argv[1]
           p = "gen/android/app/build.gradle.kts"
           t = open(p).read()
-          blk = 'android {\n    signingConfigs {\n        getByName("debug") {\n            storeFile = file("' + ks + '")\n            storePassword = "android"\n            keyAlias = "androiddebugkey"\n            keyPassword = "android"\n        }\n    }\n'
+          blk = 'android {\n    signingConfigs {\n        getByName("debug") {\n            storeFile = file("' + ks + '")\n            storePassword = "android"\n            keyAlias = "androiddebugkey"\n            keyPassword = "android"\n        }\n    }\n    buildTypes {\n        getByName("release") {\n            signingConfig = signingConfigs.getByName("debug")\n        }\n    }\n'
           assert t.count('android {\n') == 1, "blok android tidak tepat satu"
           open(p, "w").write(t.replace('android {\n', blk, 1))
           PY
 
-      - name: Rakit APK (debug, tanpa artefak)
+      - name: Rakit APK (release, dikecilkan, tanpa artefak)
         working-directory: rust/src-tauri
-        run: cargo tauri android build --apk --debug --target aarch64
+        run: cargo tauri android build --apk --target aarch64
 
       - name: Periksa APK (isi, minSdk, arsitektur)
         working-directory: rust/src-tauri
@@ -116,7 +116,7 @@ jobs:
           GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
         working-directory: rust/src-tauri
         run: |
-          apk=$(find gen/android -name "*.apk" -path "*outputs/apk*" | head -1)
+          apk=$(find gen/android -name "*.apk" -path "*outputs/apk*" | grep -i release | head -1)
           test -n "$apk"
           cp "$apk" CatatanSahamRust.apk
           gh release delete apk-rust --repo CatatanSaham/catatan-saham-rust --yes --cleanup-tag || true

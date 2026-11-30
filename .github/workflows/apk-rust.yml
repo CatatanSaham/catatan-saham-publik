@@ -1,7 +1,7 @@
 name: APK Catatan Saham (Rust)
 
 # Kode ada di repo privat CatatanSaham/catatan-saham-rust. Build dijalankan di sini (Actions repo privat diblokir billing).
-# APK TIDAK diunggah sebagai artefak. Hasilnya dirilis ke repo PRIVAT CatatanSaham/catatan-saham-mtf, seperti apk.yml.
+# APK TIDAK diunggah sebagai artefak. Hasilnya dirilis ke repo PRIVAT CatatanSaham/catatan-saham-rust, seperti apk.yml.
 # Jangan cetak data mentah ke log (log repo ini publik).
 
 on:
@@ -76,7 +76,7 @@ jobs:
           apk=$(find gen/android -name "*.apk" -path "*outputs/apk*" | head -1)
           test -n "$apk"
           cp "$apk" CatatanSahamRust.apk
-          gh release delete apk-rust --repo CatatanSaham/catatan-saham-mtf --yes --cleanup-tag || true
-          gh release create apk-rust CatatanSahamRust.apk --repo CatatanSaham/catatan-saham-mtf \
+          gh release delete apk-rust --repo CatatanSaham/catatan-saham-rust --yes --cleanup-tag || true
+          gh release create apk-rust CatatanSahamRust.apk --repo CatatanSaham/catatan-saham-rust \
             --title "Catatan Saham APK Rust (terbaru)" \
             --notes "Build otomatis dari catatan-saham-rust. Pakai hanya untuk diri sendiri (versi admin)."

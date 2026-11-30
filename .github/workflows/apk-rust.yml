@@ -68,6 +68,16 @@ jobs:
         working-directory: rust/src-tauri
         run: cargo tauri android build --apk --debug --target aarch64
 
+      - name: Periksa APK (tanda tangan, arsitektur, ukuran)
+        working-directory: rust/src-tauri
+        run: |
+          apk=$(find gen/android -name "*.apk" -path "*outputs/apk*" | head -1)
+          echo "APK: $apk"
+          ls -la "$apk"
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --verbose --print-certs "$apk" 2>&1 | head -20 || true
+          "$bt/aapt2" dump badging "$apk" 2>&1 | grep -E "package|sdkVersion|native-code" || true
+          unzip -l "$apk" | grep "\.so" | head -5 || true
       - name: Rilis ke repo privat
         env:
           GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}

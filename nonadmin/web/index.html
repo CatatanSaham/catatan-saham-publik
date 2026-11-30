@@ -5347,8 +5347,10 @@ function pevEmiten(hd,adm){
  const lv=(x.invalidasi||(x.level||[]).length)?`<div class="card"><div style="font-weight:800;letter-spacing:1px;margin-bottom:8px">| LEVEL KUNCI</div>${x.invalidasi?`<div style="display:flex;justify-content:space-between;align-items:center;border-left:4px solid #d64545;border-radius:10px;padding:12px 14px;background:rgba(214,69,69,.08);margin-bottom:6px"><b class="dn" style="letter-spacing:.8px">INVALIDASI</b><b style="font-size:20px">${esc(x.invalidasi)}</b></div>`:''}${(x.level||[]).map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;border-left:4px solid #d4a63a;border-radius:10px;padding:10px 14px;background:rgba(212,166,58,.08);margin-bottom:6px"><span>${esc(l.n)}</span><b style="font-size:17px">${esc(l.h)}</b></div>`).join('')}</div>`:'';
  const leng=x.lengkap?`<div class="card"><div style="font-weight:800;letter-spacing:1px;margin-bottom:8px">| ANALISA LENGKAP</div><div style="white-space:pre-wrap;line-height:1.7">${esc(x.lengkap)}</div></div>`:'';
  const evl=x.evaluasi?`<div class="card"><div style="font-weight:800;letter-spacing:1px;margin-bottom:8px">| EVALUASI</div><div style="white-space:pre-wrap;line-height:1.7">${esc(x.evaluasi)}</div></div>`:'';
+ /* 1 Des 2026: evaluasi otomatis dari Worker (x.ev): level analisa vs harga harian sesudah tanggal analisa */
+ const evw=x.ev&&x.ev.baris&&x.ev.baris.length?`<div class="card" style="border-left:4px solid ${x.ev.hasil==='target'?'#2e9e5b':x.ev.hasil==='invalidasi'?'#d64545':'#d4a63a'}"><div style="font-weight:800;letter-spacing:1px;margin-bottom:8px">| EVALUASI OTOMATIS</div><div style="white-space:pre-wrap;line-height:1.7">${x.ev.baris.map(esc).join('\n')}</div><div class="mu" style="font-size:12px;margin-top:8px">Dihitung dari harga harian sesudah tanggal analisa (Yahoo, bisa tertunda). Kena = high/low menyentuh level; invalidasi dinilai dari harga tutup.</div></div>`:'';
  const ops=adm?`<div style="display:flex;gap:8px;margin:4px 0 10px"><button class="btn" data-pev="ubah" data-id="${esc(x.id)}">Ubah</button><button class="btn" data-pev="hapus" data-id="${esc(x.id)}">Hapus</button></div>`:'';
- return hd+atas+kepala+ring+gb+lv+leng+evl+ops}
+ return hd+atas+kepala+ring+gb+lv+leng+evw+evl+ops}
 
 /* ---------- layar penuh + zoom ---------- */
 const PLB={el:null,im:null,list:[],i:0,s:1,x:0,y:0,t:{}};

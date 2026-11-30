@@ -5304,7 +5304,7 @@ window.pevTahan=()=>{if(PEV.paksa)return false;const a=document.activeElement;re
 try{const st=document.createElement('style');st.textContent='html.kbd #nv{display:none!important}';document.head.appendChild(st);document.addEventListener('focusin',e=>{const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='file'&&t.type!=='checkbox'&&t.type!=='radio')document.documentElement.classList.add('kbd')});document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))document.documentElement.classList.remove('kbd')},120)})}catch(e){}
 
 const pevBias=b=>b==='bullish'?['Bullish','up']:b==='bearish'?['Bearish','dn']:['Netral','mu'];
-const PEV_TF=['4H','1D','1W','1M'];
+const PEV_TF=['30m','1H','4H','1D','1W'];/* 30 Nov 2026 (pemilik): 1M dibuang, ditambah 30m dan 1H. Analisa lama ber-tf 1M tetap tampil (urut terakhir) dan masih bisa disimpan. */
 function pevTfUrut(a){const u=[];a.forEach(x=>{if(!u.includes(x.tf))u.push(x.tf)});return u.sort((p,q)=>{const i=PEV_TF.indexOf(p),j=PEV_TF.indexOf(q);return (i<0?99:i)-(j<0?99:j)})}
 const pevBln=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const pevTglPanjang=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t||'');return m?(+m[3])+' '+pevBln[+m[2]-1]+' '+m[1]:''};

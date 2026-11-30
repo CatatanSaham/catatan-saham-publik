@@ -70,6 +70,38 @@ jobs:
           test -f "$GITHUB_WORKSPACE/mtf/apk/signing/debug.keystore"
           mkdir -p "$HOME/.android" && cp "$GITHUB_WORKSPACE/mtf/apk/signing/debug.keystore" "$HOME/.android/debug.keystore"
 
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: apk-data
+          path: mtfdata
+          sparse-checkout: apk-data/harian
+          persist-credentials: false
+
+      - name: Susun data broker (bf.json) dari zip harian
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, zipfile
+          out = {}
+          for z in sorted(glob.glob(os.path.join(os.environ["GITHUB_WORKSPACE"], "mtfdata/apk-data/harian/*.zip"))):
+              tgl = os.path.basename(z)[:8]
+              if not re.fullmatch(r"2026\d{4}", tgl) or tgl < "20261102":
+                  continue
+              zf = zipfile.ZipFile(z)
+              nama = [n for n in zf.namelist() if n.endswith(".json")][0]
+              j = json.loads(zf.read(nama))
+              merged = {}
+              for k, v in j["daily_files"].items():
+                  if re.search(r"_bf[0-6]$", k):
+                      merged.update(json.loads(v["d"]))
+              if merged:
+                  out[tgl] = merged
+          os.makedirs("rust/data", exist_ok=True)
+          json.dump(out, open("rust/data/bf.json", "w"), separators=(",", ":"), ensure_ascii=False)
+          print("hari broker:", len(out), "| saham terakhir:", len(out[max(out)]) if out else 0)
+          PY
+
       - name: Rakit WASM ke dist
         working-directory: rust
         run: trunk build --release

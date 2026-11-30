@@ -18,7 +18,7 @@ on:
         description: "zip = dipanggil robot penjaga saat ZIP harian masuk"
         default: ""
       kirim_ulang:
-        description: "ya = abaikan marker sudah-terkirim sesi terbaru dan kirim lagi (uji ulang; pesan masuk ke grup sungguhan)"
+        description: "ya = abaikan marker sudah-terkirim sesi terbaru dan kirim lagi ke grup Catatan Saham saja (grup tamu tidak diulang; pesan masuk ke grup sungguhan)"
         default: ""
 permissions:
   contents: write
@@ -101,6 +101,7 @@ jobs:
           if [ -z "$zip" ]; then exit 0; fi
           session=$(basename "$zip" .zip)
           marker="bot-data/cleanbuy-delivery/$session.json"
+          marker_tamu="bot-data/cleanbuy-delivery/$session.tamu.json"
           # Setelah ZIP sesi berhasil diproses, marker sent menghentikan pengiriman ulang.
           if [ -e "data/$marker" ] && [ "${{ inputs.kirim_ulang }}" != "ya" ]; then
             cat "data/$marker"
@@ -121,6 +122,32 @@ jobs:
           fi
           node -e 'console.log("Sumber Clean Buy:", require(process.argv[1]).sumber)' "$RUNNER_TEMP/cleanbuy.json"
           node -e 'if (require(process.argv[1]).as_of !== process.argv[2]) process.exit(1)' "$RUNNER_TEMP/cleanbuy.json" "$session"
+          # 30 Nov 2026 (permintaan pemilik): kirim dua tahap, penanda terpisah.
+          # TAHAP 1: begitu broksum lengkap (Clean Buy sudah terhitung, di atas), kirim ke grup tamu Screening Broksum tanpa HAKA HAKI.
+          # TAHAP 2 (di bawah): setelah done detail lengkap, kirim ke grup Catatan Saham dengan HAKA HAKI.
+          # Sesi yang penanda utamanya sudah ada tidak sampai ke sini (grup tamu sudah menerima salinan lama). kirim_ulang=ya hanya mengulang tahap 2.
+          git -C data config user.name 'github-actions[bot]'
+          git -C data config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ "${{ inputs.kirim_ulang }}" != "ya" ]; then
+            if [ -e "data/$marker_tamu" ]; then
+              if grep -q '"pending"' "data/$marker_tamu"; then
+                echo "Status kirim grup tamu belum pasti. Periksa topik Screening Broksum sebelum membuka ulang pengiriman."
+                exit 1
+              fi
+            else
+              mkdir -p "data/$(dirname "$marker_tamu")"
+              printf '{"status":"pending","run_id":"%s"}\n' "$GITHUB_RUN_ID" > "data/$marker_tamu"
+              git -C data add "$marker_tamu"
+              git -C data commit -q -m "Reserve Clean Buy guest delivery for $session"
+              for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push -q origin HEAD:apk-data && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); done
+              ids_tamu=$(TUJUAN=tamu node bot/send-cleanbuy.cjs "$RUNNER_TEMP/cleanbuy.json")
+              printf '{"status":"sent","message_ids":%s}\n' "$ids_tamu" > "data/$marker_tamu"
+              git -C data add "$marker_tamu"
+              git -C data commit -q -m "Confirm Clean Buy guest delivery for $session"
+              for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push -q origin HEAD:apk-data && break; sleep $((i*3)); done
+              echo "Clean Buy $session sent to guest group (Screening Broksum), messages $ids_tamu"
+            fi
+          fi
           # Tahan dulu sampai unduhan running trade + done detail sesi ini SELESAI (status.json: saham_selesai >= saham_total),
           # baru dianalisa HAKA/HAKI (22 Nov 2026, permintaan pemilik). Belum selesai -> tunggu jadwal berikutnya;
           # lewat 23.30 WIB kirim dengan tanda "HAKA belum diperiksa" pada saham yang datanya tidak ada. Log hanya jumlah.
@@ -144,7 +171,7 @@ jobs:
           git -C data commit -m "Reserve Clean Buy delivery for $session"
           # APK sering mengirim beberapa berkas ke apk-data bersamaan; tanpa pull dulu push ditolak dan Clean Buy tidak terkirim.
           for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push origin HEAD:apk-data && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); done
-          message_ids=$(node bot/send-cleanbuy.cjs "$RUNNER_TEMP/cleanbuy.json" "$CEK")
+          message_ids=$(TUJUAN=utama node bot/send-cleanbuy.cjs "$RUNNER_TEMP/cleanbuy.json" "$CEK")
           printf '{"status":"sent","message_ids":%s}\n' "$message_ids" > "data/$marker"
           git -C data add "$marker"
           git -C data commit -m "Confirm Clean Buy delivery for $session"

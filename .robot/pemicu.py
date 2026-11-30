@@ -63,8 +63,11 @@ else:
     # 30 Nov 2026: data bot Non Admin (apk-telegram-data.yml) memakai hasil hitung robot apk-data/derived/TANGGAL/cleanbuy.json. Saat data harian baru
     # masuk, workflow itu dipicu bersamaan dengan derive.yml dan selesai LEBIH DULU, sehingga Clean Buy Non Admin tertinggal sehari. Picu lagi begitu
     # hasil derive terbit. Tidak dipicu pada pencatatan pertama kunci 'derived' (old belum punya kuncinya) agar tidak ada run sia-sia.
-    if old.get('derived') and now['derived'] != old.get('derived') and not any(w == 'apk-telegram-data.yml' for w, _ in picu):
-        picu.append(('apk-telegram-data.yml', {}))
+    # publik.yml menyalin data/cleanbuy (sumber Clean Buy Non Admin) dari apk-data/derived dan kena balapan yang sama (30 Nov 2026 pukul 20.08 vs derive 20.09).
+    if old.get('derived') and now['derived'] != old.get('derived'):
+        for w in ('apk-telegram-data.yml', 'publik.yml'):
+            if not any(x == w for x, _ in picu):
+                picu.append((w, {}))
     if now['kepemilikan'] != old.get('kepemilikan') and not any(w == 'publik.yml' for w, _ in picu):
         picu.append(('publik.yml', {}))
     if now['apk-next'] != old.get('apk-next'):

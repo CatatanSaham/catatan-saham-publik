@@ -1,6 +1,6 @@
 {
- "upd": "2026-11-30 16:37 WIB",
- "baru": 9,
+ "upd": "2026-12-01 16:37 WIB",
+ "baru": 14,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -9,23 +9,175 @@
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 7",
-  "Google Berita: 4",
-  "Google Berita: 9",
-  "Google Berita: 9",
-  "Kontan (via Google): 57",
-  "Bisnis (via Google): 18",
-  "Kabar Bursa (via Google): 11",
-  "IDX Channel (via Google): 16",
+  "Google Berita: 31",
+  "Google Berita: 2",
+  "Google Berita: 17",
+  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 92",
+  "Kabar Bursa (via Google): 7",
+  "IDX Channel (via Google): 14",
   "Google Berita: 8",
   "Google Berita: 7",
-  "Google Berita: 23",
-  "Google Berita: 24",
-  "Google Berita: 14",
+  "Google Berita: 46",
+  "Google Berita: 27",
+  "Google Berita: 26",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "CIMB Niaga (BNGA) Umumkan Dividen Interim Rp1,35 Triliun",
+   "link": "https://www.idxchannel.com/market-news/cimb-niaga-bnga-umumkan-dividen-interim-rp135-triliun",
+   "src": "IDX Channel",
+   "ts": 1796115180,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BNGA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "Pandu Sjahrir Mundur dari Danantara, Rosan Ambil Alih Kendali - KabarBursa.com",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSFJ2MUZkaEhFVzJkTVJxODVyRHFBS3JQRXBwUHRxSXZHSVRIdHpoVFU3d0lRRHhhUy1xMVR2WnR4UDZ6TFlpaWJrczNvNkZpeXhOaTJiczRjQmVaVXk2dWF1dTJ2UnBodXdVVmxVdXloT3N4TnZNQ1k5RkEtdWxYZEhJdDl2emFTTDg0YWJWLU9aZTgteVZJNw?oc=5",
+   "src": "KabarBursa.com",
+   "ts": 1796111040,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "SMBC Indonesia Bakal Delisting, Siapkan Tender Offer Rp4.500 per Saham! Apa Alasannya?",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE90YVdSWERhb3dDaGZHNmQ3TndrSjgzQi1VM283ME5YeGxYMnEwTGI1d0pJS25qYTRsNDd4bVE5UGFzTEZvWlhTV3hhRTNfdFllM1JoNmlCNlY1bmxQaVE?oc=5",
+   "src": "Marketing.co.id",
+   "ts": 1796109489,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "Pandu Sjahrir Tinggalkan Danantara, Rosan Roeslani Ambil Alih Pimpinan DIM - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTzRpQ2YyMGxaUFlxWXdsZDZ1OEU4Ni1tRDgxcjZTMzMyT3NOSjhOcTI3ZUE4a2VZUk1RYzczWkszS0t3Nm1CNzAzRjItaU95OW5HNUdadGhkZmxaNW5CS1NnNHJHbDJ2VTBCUWJVY09EelF1OFNvRjkxUlFPU1dVVFUxMGZuREFsREoyUnM3eHA5LXpNTlhtVlNnX0hQcGZ6cXBUZWNyR2dZR3hV0gGmAUFVX3lxTE5jSFA4ZXZhXzl0WDJGM3gxa1paWWRoenNnakoyQzB1b250SWNGNndOX1BUVmxtajY4SGk4aDlDZ0lfUHpXbHVaYUR3dzIxOVhBUHJYeUdVUUJvUVVHcnFBQnlWVjJadEM2R3Uta1ZhUkE5b2FoU0tJRGdiMURuY0k5UmhuT29MbVdoTFFOYzRFRWh5Tm1uOU1BWU91Wl9UclVpaEtyOWc?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796108267,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "Bank SMBC (BTPN) Tawarkan Tender Offer Rp 4.500 per Saham, Delisting Kian Dekat?",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWmJxby1QcWJWNmVnWGFwUXZfdjFEbVVTQWJjWlFISmVBTDN0dnZYN051eHVTOTRmaDhyUE14bXVVRXkxWjBpRHExSm85LU1uQUdtdzY0Qi16LXU3N3Y2SGhGZjFyLVpxeXUycWdhMjJNN2o1Z2RKcklWWExrdE5CejZ0bkY2NERvZmVSY2U3S2lIVTd3TnprNlJGVEtWS0RzTWhwQmFaQWluSlVNT1lGN0stZlVCS1NneWRYeWJ5UmFIQkNuSGh30gHMAUFVX3lxTE55a2hPalNNZVZRX0RRdnl5MnJvUjBTVERMQzFtaVhLUU1pN085MHplaXppTnZDWHIxRnJWLVJBU3NuWEFTQy1iMTRoZ25RcVFQN0lZaDA2anNILVBRdFRWVkhmXzNZN0p3cHRmZnVETkNiemVfV2owN0U1WGFCa3VqdmFHNXhjdDBYaVFkNnhVbWRtR3B6UEZIVU1FUXp3OHB3SEQwRWUySEoyQVZlU2hjaEdaV2p5Rk9UQ2Zmdi0zeVBCZHdaQmhMZkllVg?oc=5",
+   "src": "Katadata.co.id",
+   "ts": 1796103720,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "BTPN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "GMFI Bidik Free Float 12,5% Lewat Rights Issue, RUPSLB Digelar 8 Desember 2026 - Bisnis.com - Market",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRlpGeUptd2hSYkFlU2xNV3NhTkxZdmdPM1BjMzF6Si1kSDdDZU40ZzdxREo5M2NDTVhLNjRlQWZibDRvY2o5Z1poMmFOUFZkUUJNYmZLZEhMTUQ5VklwV0o0Wkg5OGlrZGlnVHhnVGF4ZktZN1hxS3JIazlOSko5UVNQR3BORTltTWFpU3Aya1AzOUxjYW43cmFhRjZ4Nlp6V0hXdVBUNE9naVItQ2czbWRMWG5oNTVpREVOUFRVTjd0SnpGZXc?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1796095790,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "GMFI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "SMBC Indonesia Mau Delisting, Tender Offer Rp4.500 per Saham",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObk52dUE2OVpobEprZ0JCYmV1NEc2S280Rk5Id1JBd2F2YlJUREM1THd2dU9yNExEMS1ZZTRqUWhkYXJxMDAxeXFlU1ZHZWVoQ3ZBSldjNE1pX2ZvNmE2aEZTamY2Nm9Ca3ZpNmtzZXluRzlpX3dNTDJkQ0R2NXhNNmxyZDFNbEZqWkRXd1pLN01zTmFwMzVGeVhMYW9vNml4cEHSAaIBQVVfeXFMTm5OdnVBNjlaaGxKa2dCQmJldTRHNktvNEZOSHdSQXdhdmJSVERDNUx3dnVPcjRMRDEtWWU0alFoZGFycTAwMXlxZVNWR2VlaEN2QUpXYzRNaV9mbzZhNmhGU2pmNjZvQmt2aTZrc2V5bkc5aV93TUwyZENEdjV4TTZscmQxTWxGalpEV3daSzdNc05hcDM1RnlYTGFvbzZpeHBB?oc=5",
+   "src": "Warta Ekonomi",
+   "ts": 1796095140,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "ADRO Bagikan Dividen Interim Rp6,43 Triliun Desember 2026",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA4S05pLU1hakZ6dFRITEtRS1J5S1ZMTHBXTFY0LUFLUjBhT1FYcmVhTUJrMkxBbE9GR00xb1kyRDNvMjZMSVJibnNnT3cwS3VzTWw1ZmoxQkpmTzdhN3lPc2c2cnN0UGJFaklz?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1796091828,
+   "cat": "Buyback / dividen",
+   "k": [
+    "ADRO"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "Bakal Delisting, SMBC Indonesia Siapkan Tender Offer Rp4.500 per Saham",
+   "link": "https://www.cnbcindonesia.com/market/20261201065927-17-789893/bakal-delisting-smbc-indonesia-siapkan-tender-offer-rp4500-per-saham",
+   "src": "CNBC Indonesia",
+   "ts": 1796088954,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "Rogoh Dana Rp 500 miliar, MTEL Eksekusi Buyback Saham - KONTAN",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOFJlVldWbmh0cmNPVm1jUDlONmdMNWJlZWlyMlNlS1NfalVSWmJvR3ZkU0IyLURZUU9ITXR3cGZzMW0ydFZJMEF1azQxbFdsQjBLUF9uZk4xZWk3SVJ2aGZ2TXEza2NWb0FGazlQTnVybFZkNml5REY0cDU3V0dFX2R0cFh1S2M0RFVFZUhiMA?oc=5",
+   "src": "KONTAN",
+   "ts": 1796085766,
+   "cat": "Buyback / dividen",
+   "k": [
+    "MTEL"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "Emiten Data Center Indointernet (EDGE) Delisting di BEI Mulai Hari Ini, Ada Apa?",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQN2g4Rk1QN3liSFU1WkdFVi1STldla19nejFIQXoxSGg5eTZpVjFiR3o4RU5Lc2N3dE5jSmI1ZEstMmdwWlBCQW95VWFTVFFEbkJsTGUwaFdCZ21PbmZleG54QmxxQks0MWlrYUZjMmljSGE1eTFDTTV6VzI4SWIxa21qYmM4NmZQc0plTVE2b3RBMGxkYW4yVktCbnZ4TFhBczI4ajZjQkdXbGpjaVNDRDZHRmh1YmxrVEpSRUJTc19TREJUVFNha9IBzgFBVV95cUxPOXl5OHdOcHVaOW5QbEQtSTQ5ZGZsdFpGVlNyZmpPT3ROWXh6MlpfbDVBUmllbnBtbWp1N2NsRkdsTzNYd2o1Y0FaTFZNUXJLZWJSYXA4WFNkS1JaSlBCNFdyalRjTHU5ZndUYTNibHpsN3o0Rl9jVVR4cjZ6WW9GUlhOODBrbU1HTnVReHRZUElJOWFXdFJiS0tqcENfV1FWWV9iYmM2cGxKa2tNWllLT3dLR1pnSlU0Nzk3OVg5WFpzUm5oMlVCbXVESWJ0Zw?oc=5",
+   "src": "Katadata.co.id",
+   "ts": 1796081520,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "EDGE"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "Seer luncurkan tender offer $40 juta untuk beli kembali saham Kelas A di harga $2,05-$2,35.",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdWJ0VmoxQWU2R3h5YVNIQUhrWEVKVE8xczVhTXc0Ul9lNUQzblYySlQ0cHdMYWZKa1NKRDhUZXI4cG5rVjB0YkM4MU9fRS1iTUEtLXVfa2oxNzFiSHN3WUdUZG5MM0Y3SnppZGxsb0t4VDJoTjBBamtiby1MdEJONUVrb3k?oc=5",
+   "src": "Pluang",
+   "ts": 1796043000,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "SMBC Indonesia Bidik Go Private, Siapkan Tender Offer Saham di Harga Rp 4.500",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTVo5bXJ5X2JPM0U3bUozTGhvY2owZm1JdWdZTjJPcWxLZ1MwZ051bGVJS3d5YTF4cldMTzBqZVpkUUdxc1MwZkZFczhHRWo2WGlRZWpzT3BSTk5heHhteTcxejZnNXdYRUloS0o4RjktcUNMVjJZTVoyUkY4bEk5cnJsOXotY3hnNXJJQUk2eTFzS0NhMFBmRXg1Si1nWWs0LVZWckNwb3c0RWhwZGxz0gGoAUFVX3lxTE5tbmp5YnF3Tml5OWlBRjlXcjRiZ1NlZFEwbmFPZlI4YXh2T0VETGFWWTRqbHk0cUw3WWZxZ1lOTjVCOXBEYXpNX185TGpuc0cwQlMwTWlya25MSjRCNl94NTFyMDRUYlFNV0JqVF96MTQzUDZ3ZmVCWDBNVXV5bTRESW9sR2RBbVpUS0poVUU1ZlV5bUlabHFtcHF0QUZ0RUREdXVBcl8wZQ?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796037585,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
+  {
+   "t": "SMBC Indonesia Bidik Go Private, Siapkan Tender Offer Saham di Harga Rp 4.500 - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTVo5bXJ5X2JPM0U3bUozTGhvY2owZm1JdWdZTjJPcWxLZ1MwZ051bGVJS3d5YTF4cldMTzBqZVpkUUdxc1MwZkZFczhHRWo2WGlRZWpzT3BSTk5heHhteTcxejZnNXdYRUloS0o4RjktcUNMVjJZTVoyUkY4bEk5cnJsOXotY3hnNXJJQUk2eTFzS0NhMFBmRXg1Si1nWWs0LVZWckNwb3c0RWhwZGxz0gGoAUFVX3lxTE5tbmp5YnF3Tml5OWlBRjlXcjRiZ1NlZFEwbmFPZlI4YXh2T0VETGFWWTRqbHk0cUw3WWZxZ1lOTjVCOXBEYXpNX185TGpuc0cwQlMwTWlya25MSjRCNl94NTFyMDRUYlFNV0JqVF96MTQzUDZ3ZmVCWDBNVXV5bTRESW9sR2RBbVpUS0poVUU1ZlV5bUlabHFtcHF0QUZ0RUREdXVBcl8wZQ?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796037585,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-01 16:37"
+  },
   {
    "t": "Tokyu Construction Resmi Akuisisi 25% Saham DGIK, Ini Dampaknnya",
    "link": "https://stockwatch.id/tokyu-construction-resmi-akuisisi-25-saham-dgik-ini-dampaknnya/",

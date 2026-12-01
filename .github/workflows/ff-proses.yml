@@ -65,6 +65,7 @@ jobs:
           git push -q -f origin ff/auto
           { echo "Dibuat otomatis dari berkas di apk-data/ff/ (menu admin Unggah Free Float)."; echo "Merge ke apk-next = rilis OTA; tunggu persetujuan pemilik."; echo; cat ../laporan.md; } > ../body.md
           ADA=$(gh api "repos/$R/pulls?state=open&head=CatatanSaham:ff/auto" --jq 'length' 2>/dev/null || echo "?")
+          printf "%s" "$ADA" | grep -Eq "^[0-9]+$" || ADA="?"   # galat izin (403) bukan angka: jangan dianggap "PR sudah ada"
           if [ "$ADA" = "0" ]; then
             gh api "repos/$R/pulls" -f title="Free float: perbarui ff.json (otomatis)" -f head=ff/auto -f base=apk-next -F draft=true -F body=@../body.md --jq .number || echo "PR belum bisa dibuka otomatis; cabang ff/auto sudah didorong, buka PR dari cabang itu."
           elif [ "$ADA" = "?" ]; then

@@ -1632,7 +1632,7 @@ async function prfLoad(){if(!PRF)PRF=await (await fetch('shards/profil.json')).j
 /*FREEFLOAT*/
 let FFJ=null;async function ffLoad(){if(!FFJ)FFJ=await (await fetch('shards/ff.json')).json();return FFJ}
 async function ffCard(k){let F;try{F=await ffLoad()}catch(e){return ''}const r=F.d&&F.d[k];if(!r)return '';
-const [pp,ob,st,bt,ff,jp,kap]=r,M=F.bulan,Bn={'03':'Mar','06':'Jun','07':'Jul','08':'Agu','09':'Sep'},lb=m=>Bn[m.slice(0,2)]||m;
+const [pp,ob,st,bt,ff,jp,kap]=r,M=F.bulan,Bn={'01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'Mei','06':'Jun','07':'Jul','08':'Agu','09':'Sep','10':'Okt','11':'Nov','12':'Des'},lb=m=>Bn[m.slice(0,2)]||m;
 let i=ff.length-1;while(i>0&&ff[i]==null)i--;const f=ff[i],j=jp[i];if(f==null)return '';
 const pc=v=>N(v*100,1)+'%',dm=d=>d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(0,4),req=ob||0.15;
 let msg,col='var(--up)';const s=String(st||'');
@@ -2162,7 +2162,7 @@ const fsdPilih=r=>r.nh>=-.02&&r.r20>-.20&&r.r5>-.10&&r.r1<.10&&r.vv<3,fsdBuang=r
 
 
 
-const ADMP=new Set(['fsd','mm','visit','smart','smb','amb','stealth','awal','dvg','dna','mdna','abot','aint','admin','mtfs','tunda','aud','vzip','pmgu','lku','rencana','riset','akc','pelacak']);
+const ADMP=new Set(['fsd','mm','visit','smart','smb','amb','stealth','awal','dvg','dna','mdna','abot','aint','admin','mtfs','tunda','aud','vzip','pmgu','lku','ffu','rencana','riset','akc','pelacak']);
 ADMP.delete('smart');ADMP.delete('awal');
 const HUBH=new Set(['chart','achart','ai','profil','agambar']);/* 29 Nov 2026: susunan menu (permintaan pemilik). Dipanggil tiap menu dibangun (MENUX); aman dipanggil berulang, karena fragmen lain menambah item ke MENU saat dimuat.
    Pasar: Live Trade di atas Market Overview; Siklus Ekonomi pindah ke Pasar. Screener: urutan tetap + nama baru. Bandar Vol Hijau Konsisten pindah ke Broker Intelligence ("Bandar Volume"). */
@@ -2176,7 +2176,7 @@ function csMenuTata(){try{const G=n=>MENU.find(x=>x[0]===n),ps=G('Pasar'),sc=G('
  sc[1]=sc[1].map((x,i)=>[x,i]).sort((a,b)=>rank(a[0][0])-rank(b[0][0])||a[1]-b[1]).map(p=>p[0])}catch(e){}}
 const MENUX=()=>{csMenuTata();const adm=[];const pub=MENU.map(([g,l])=>[g,l.filter(x=>{if(HUBH.has(x[0]))return false;if(ADMP.has(x[0])){adm.push([x[0],x[1].replace(/ · admin$/,'')]);return false}return true})]).filter(([g,l])=>l.length||g==='Rencana & Evaluasi');if(!AG.admin||!adm.length)return pub;const ut=[],rs=[];for(const x of adm)(ADMU.includes(x[0])?ut:rs).push(x);ut.sort((a,b)=>ADMU.indexOf(a[0])-ADMU.indexOf(b[0]));return [...pub,['Admin',ut,rs]]};
 /* menu admin: 7 menu utama tampil langsung (urutan pemilik 18 Nov 2026), sisanya masuk folder Riset di dalam Admin */
-const ADMU=['vzip','auto','arsip','pmgu','lku','admin','pelacak','visit'];
+const ADMU=['vzip','auto','arsip','pmgu','lku','ffu','admin','pelacak','visit'];
 /* ===== Bandarmologi: Top 5 Broker Accumulation + NBSA ===== */
 const BM={d:null,busy:false,tried:false,err:'',ix:{},ser:{},wk:null,all:{}};
 const BMP=[1,3,5,10,20];
@@ -3875,7 +3875,7 @@ function shChg(J,c,x){const F=typeof FFJ!=='undefined'?FFJ:null,r=F&&F.d&&F.d[c]
  let n=s.length-1;while(n>0&&s[n]==null)n--;const cur=s[n];let i=0;F.bulan.forEach((m,j)=>{if('2026'+m<=L&&s[j]>0)i=j});const at=s[i];
  if(!(cur>0&&at>0))return null;const q=cur/at;return q>=3||q<=1/3?{r:q,from:F.bulan[i],to:F.bulan[n]}:null}
 function catCard(J,c,x){const cat=J.cat&&J.cat[c],sc=cat?null:shChg(J,c,x);if(!cat&&!sc)return '';
- const mn=m=>({'0331':'Mar','0630':'Jun','0731':'Jul','0831':'Agu','0930':'Sep'}[m]||m);
+ const mn=m=>['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+String(m).slice(0,2)-1]||m;
  const A=sc?`<div style="font-size:13px;margin-top:4px">Jumlah saham tercatat berubah sekitar <b>${sc.r>=1?N(sc.r,sc.r>=10?0:1)+'× lipat':'1/'+N(1/sc.r,1)}</b> antara ${mn(sc.from)} dan ${mn(sc.to)} 2026 (perkiraan dari kapitalisasi pasar ÷ harga). Bisa karena rights issue, inbreng, atau pemecahan saham. Ekuitas di laporan belum tentu ikut berubah, jadi PBV, PER, EPS, dan nilai buku per saham belum bisa dipercaya sampai laporan berikutnya.</div>`:'';
  const B=cat?`<div style="font-size:13px;margin-top:6px;line-height:1.5">${esc(cat.t)}</div>${(cat.s||[]).length?`<div class="mu" style="font-size:11px;margin-top:4px">Sumber: ${cat.s.map(esc).join('; ')}</div>`:''}${cat.jp?`<div style="font-size:13px;margin-top:6px"><b>Jumlah pemegang saham</b> (di bawah 5%, laporan BAE): ${cat.jp.map(a=>a[0]+' '+N(a[1],0)).join(' → ')}</div>`:''}<div class="mu" style="font-size:11px">Dicatat ${esc(cat.tg||'')}</div>`:'';
  return `<div class="card" style="border-left:4px solid #b45309"><b>Catatan aksi korporasi</b>${A}${B}</div>`}

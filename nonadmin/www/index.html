@@ -3636,7 +3636,7 @@ function cari(){setTimeout(()=>{const e=$('#cq');if(e){e.onchange=ev=>cariGo(ev.
 const rc=cariRc(),sc=((MENU.find(g=>g[0]==='Screener')||[0,[]])[1]).filter(x=>AG.admin||!/ · admin$/.test(x[1]));
 return `<div class="brand">PENCARIAN</div><h1>Cari saham</h1><div class="mu">Ketik kode atau nama emiten, lalu ketuk namanya. Halaman Saham berisi ringkasan, broker, asing, data, fundamental, analisa, dan profil.</div><input class="sel" id="cq" placeholder="Kode atau nama saham, mis. BBCA" aria-label="Kode saham" autocapitalize="characters" autocomplete="off" style="font-size:18px">
 ${rc.length?'<h2>Terakhir dibuka</h2><div class="row">'+rc.map(c=>`<button class="btn" data-cs="${c}">${c}</button>`).join('')+'</div>':''}
-<h2>Screener</h2><div class="row">${sc.map(x=>`<button class="btn" data-go="${x[0]}">${x[1].replace(/ · admin$/,'')}</button>`).join('')}</div>`}
+<h2>Screener</h2><div class="g2" style="margin:10px 0;grid-auto-rows:1fr">${sc.map(x=>`<button class="btn" data-go="${x[0]}" style="min-height:66px;font-size:13px!important;line-height:1.25">${x[1].replace(/ · admin$/,'')}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cs]');if(b)cariGo(b.dataset.cs)});
 /*CHKSAHAM*/
 function chkResolve(v){v=String(v||'').trim().toUpperCase();if(!v)return null;if(NM[v])return v;if(/^[A-Z0-9]{3,6}$/.test(v)&&!Object.keys(NM).some(c=>(NM[c]||'').toUpperCase().includes(v)))return v;const h=Object.keys(NM).find(c=>c.startsWith(v))||Object.keys(NM).find(c=>(NM[c]||'').toUpperCase().includes(v));return h||v}

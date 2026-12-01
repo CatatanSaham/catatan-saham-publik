@@ -1,0 +1,1 @@
+{ "name": "uji-klik", "private": true, "type": "module", "dependencies": { "playwright": "^1" } }

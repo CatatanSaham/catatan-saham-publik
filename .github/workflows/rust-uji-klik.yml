@@ -1,0 +1,55 @@
+# Sapu klik halaman Chart (Rust): membangun aplikasi, membukanya di Chrome (ukuran HP), mengklik semua tombol,
+# lalu melaporkan tombol yang MATI / tak bisa diklik / galat. Kode ada di repo privat catatan-saham-rust.
+# Laporan hanya berisi nama tombol (tanpa data pasar). Artefak TIDAK diunggah (repo ini publik).
+name: Uji klik Chart (Rust)
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch atau commit di catatan-saham-rust"
+        required: false
+        default: main
+      maks:
+        description: "Maksimal klik"
+        required: false
+        default: "450"
+permissions:
+  contents: read
+jobs:
+  sapu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/uji-klik
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-rust
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: ${{ inputs.ref }}
+          path: rust
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - uses: jetli/trunk-action@v0.5.0
+        with:
+          version: latest
+      - name: Rakit WASM
+        working-directory: rust
+        run: trunk build --release
+      - name: Sajikan hasil build
+        run: |
+          (cd rust/dist && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          curl -sf http://localhost:8080/ >/dev/null && echo "server siap"
+      - name: Pasang Playwright
+        working-directory: tools/uji-klik
+        run: npm install --no-audit --no-fund
+      - name: Sapu klik
+        working-directory: tools/uji-klik
+        run: node sapu.mjs http://localhost:8080 "${{ inputs.maks }}"

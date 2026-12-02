@@ -1,31 +1,55 @@
 {
- "upd": "2026-12-02 14:14 WIB",
- "baru": 8,
+ "upd": "2026-12-02 16:37 WIB",
+ "baru": 2,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: 25",
+  "Katadata: gagal (The read operation timed out)",
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 46",
+  "Google Berita: 23",
   "Google Berita: 2",
-  "Google Berita: 13",
-  "Google Berita: 5",
-  "Kontan (via Google): 100",
-  "Bisnis (via Google): 74",
-  "Kabar Bursa (via Google): 2",
-  "IDX Channel (via Google): 12",
-  "Google Berita: 6",
-  "Google Berita: 21",
-  "Google Berita: 44",
-  "Google Berita: 51",
   "Google Berita: 18",
+  "Google Berita: 8",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 69",
+  "Kabar Bursa (via Google): 3",
+  "IDX Channel (via Google): 14",
+  "Google Berita: 6",
+  "Google Berita: 22",
+  "Google Berita: 36",
+  "Google Berita: 49",
+  "Google Berita: 24",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Anak Usaha OCBC NISP Batal Akuisisi 99,9% Saham Ekuator Investama",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMl9udy1ib2VNbllNRENGNmJTRVF2OVQwa3ZqMlQzOXV3emRKVU9vR244aUtiUkJRZVFkaGpqT3E4Y0JyczhJQS1BZ1VBUXdLb0lEVmI3VXhrRlpOMGRzajFRRDVxMW1WVFVkSy03RU82djQ1R1BoRUYxMlZVc0Jpc2tVSDl2V3RucjRJWDRUYlBBZkFMR2dtc0xnOA?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796200560,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "NISP"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-02 16:37"
+  },
+  {
+   "t": "FORU Alihkan Dana Rights Issue Rp555 Miliar ke Anak Usaha Tambang Borneo",
+   "link": "https://www.idxchannel.com/market-news/foru-alihkan-dana-rights-issue-rp555-miliar-ke-anak-usaha-tambang-borneo",
+   "src": "IDX Channel",
+   "ts": 1796198460,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "FORU"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-02 16:37"
+  },
   {
    "t": "OCBC Sekuritas Batalkan Akuisisi 99,99% Saham Ekuator Swarna Investama",
    "link": "https://stockwatch.id/ocbc-sekuritas-batalkan-akuisisi-9999-saham-ekuator-swarna-investama/",

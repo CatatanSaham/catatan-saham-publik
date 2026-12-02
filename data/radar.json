@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-01 16:37 WIB",
- "baru": 14,
+ "upd": "2026-12-02 14:14 WIB",
+ "baru": 8,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -9,23 +9,114 @@
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 31",
-  "Google Berita: 2",
-  "Google Berita: 17",
-  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
-  "Kontan (via Google): 100",
-  "Bisnis (via Google): 92",
-  "Kabar Bursa (via Google): 7",
-  "IDX Channel (via Google): 14",
-  "Google Berita: 8",
-  "Google Berita: 7",
   "Google Berita: 46",
-  "Google Berita: 27",
-  "Google Berita: 26",
+  "Google Berita: 2",
+  "Google Berita: 13",
+  "Google Berita: 5",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 74",
+  "Kabar Bursa (via Google): 2",
+  "IDX Channel (via Google): 12",
+  "Google Berita: 6",
+  "Google Berita: 21",
+  "Google Berita: 44",
+  "Google Berita: 51",
+  "Google Berita: 18",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "OCBC Sekuritas Batalkan Akuisisi 99,99% Saham Ekuator Swarna Investama",
+   "link": "https://stockwatch.id/ocbc-sekuritas-batalkan-akuisisi-9999-saham-ekuator-swarna-investama/",
+   "src": "StockWatch",
+   "ts": 1796186904,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "SMBC (BTPN) Mau Delisting, Nasib Investor Ritel jadi Sorotan",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdDlad3JaRDBxZWoxaU1QM2hrSm5TMlEwWWFWWEY5X21NRXRtcm9KblctUFB2T3JFTkxkNlE5UTVsdGRvXy1zYUQ0MkJ5bFZkQU1NNmdQSUdvMEdPSWRwY1JPWFNiYXZib0VLN3FhNWk5VnA2elJvX1lZVzN6dENYd0hkUXpSeTR5QzZlTld4TVo1N2lWaEdyOEd5QlhQUQ?oc=5",
+   "src": "Head Topics",
+   "ts": 1796183400,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BTPN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "Grup Barito Pacific Buyback Emiten TPIA hingga BREN, Total Rp2 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTlQxLW1JUnZHX2tFSVJhRWJ2UkowTFpDbzZ4QW56T1NTbHI0bmFaNEx0MDhwQVQzWFBhMEZOZkVSYWFWMkUxaGpPTHpiM2pFV3l1ODVOQlk0V0M5R0pvOTFiZFc3S0F6cXI0SThocHdVNTlTTXV5VzBZX2tqMmhiV2o1aXNmMzYzZ1ZDNEZrN2tnSEtCa04taEswSEtsbF80dUVWeFhqWGNwT3JNaGVGMlItdjAwQdIBtgFBVV95cUxPTlQxLW1JUnZHX2tFSVJhRWJ2UkowTFpDbzZ4QW56T1NTbHI0bmFaNEx0MDhwQVQzWFBhMEZOZkVSYWFWMkUxaGpPTHpiM2pFV3l1ODVOQlk0V0M5R0pvOTFiZFc3S0F6cXI0SThocHdVNTlTTXV5VzBZX2tqMmhiV2o1aXNmMzYzZ1ZDNEZrN2tnSEtCa04taEswSEtsbF80dUVWeFhqWGNwT3JNaGVGMlItdjAwQQ?oc=5",
+   "src": "Katadata.co.id",
+   "ts": 1796182140,
+   "cat": "Buyback / dividen",
+   "k": [
+    "TPIA",
+    "BREN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "OCBC Batalkan Rencana Akuisisi 99,99% Saham Ekuator Swarna Investama - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcl82ODdhMm90RFo3ams0LWJ2WUVzY0otbElIdWhPeGpFcFl1VFlTejNzM2U3OUxsZl9QdHBsbUdTUWp5aXBvMmlCblpGbkdQTm5BR1FWcm1rN2lJdW9IejdRQnNvUVBvSHI2MmxYdmNieU5DMG96dWhDcDZXTnRKUlhrcC1QQ2hjV0pHZGx5TWJMZTRiWHFKQi13bkhJVFI5WHlV?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796182078,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "Adhi Karya (ADHI) Digugat PKPU, Manajemen Buka Suara",
+   "link": "https://www.cnbcindonesia.com/market/20261202092422-17-790331/adhi-karya--adhi--digugat-pkpu-manajemen-buka-suara",
+   "src": "CNBC Indonesia",
+   "ts": 1796178367,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "ADHI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "Divestasi Bisnis Makanan Rp 20,5 Triliun, Saham UNVR Kembali Dilirik Pemburu Dividen",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZWNEbmF2OUZ4UWJuYy01MWZGRmQxZk12WmE2YU9MQ3VKbkR1ek1CNUlBNnAtcG02ajNoT1hjRUtCbmtJRHd4Z2N2UFRiRzk0SXh3ekJtcllhbkoxWE5DcjFHSEhkTTR1bkpfZXF4Ry1NbU92cG8xVkRfVGRsSlNRd1M1THNkdFN3OTJUZHV0THo0SkZKLTc0LTBoLUhmMC1aZzlFQVBsNFV5V1JJaDFIdlY1ZFI0VkdGTU95WU9yMVJlTnpiLUVlRWN1WmJlTnFJdlE?oc=5",
+   "src": "KONTAN",
+   "ts": 1796177257,
+   "cat": "Buyback / dividen",
+   "k": [
+    "UNVR"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "BTCS pangkas harga maksimum tender offer menjadi $0,15 setelah tinjauan SEC",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZlIycWk1OWVnbzVKcnJibFhBU1pBQWFKa1pJQ0NUTDlkWFZyVHFJTXJkQWh1ZEtzSDAxMjE0dzJxYlEyU0ZhaHppeEduRVVMMmRNOHZ2UG1lWktodnhOekhCYmtveU11OHMzMURvNklMWlZJUTI2R0E5Y2dUZUdHeUM1Y0VlYzVCNzFQZFg2SnFRQ0gtWkxNMUdFeXdiYlNnaWtVTGwzV0JPZzFGQ3NTd1JfZjlLdlhvU0ozWENUZ0k3WGFjREtfeQ?oc=5",
+   "src": "Investing.com Indonesia",
+   "ts": 1796133123,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "Kedatangan Pengendali Baru, Saham KETR Semakin Menarik untuk Dicermati",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0tRDhPQ1JQbnpJc3hNUDZyOU9RZjU1VUxlSG5wWC1ZY05INzVzd29vbXlwZ29aRk1MemhhVV9lNEtjTHdjM3Y4YmlYVQ?oc=5",
+   "src": "KONTAN",
+   "ts": 1796128543,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "KETR"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-02 14:14"
+  },
   {
    "t": "CIMB Niaga (BNGA) Umumkan Dividen Interim Rp1,35 Triliun",
    "link": "https://www.idxchannel.com/market-news/cimb-niaga-bnga-umumkan-dividen-interim-rp135-triliun",

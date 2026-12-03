@@ -1,31 +1,97 @@
 {
- "upd": "2026-12-02 16:37 WIB",
- "baru": 2,
+ "upd": "2026-12-03 16:37 WIB",
+ "baru": 8,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: gagal (The read operation timed out)",
+  "Katadata: 25",
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 23",
-  "Google Berita: 2",
-  "Google Berita: 18",
-  "Google Berita: 8",
+  "Google Berita: 25",
+  "Google Berita: 3",
+  "Google Berita: 15",
+  "Google Berita: 19",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 69",
-  "Kabar Bursa (via Google): 3",
-  "IDX Channel (via Google): 14",
-  "Google Berita: 6",
-  "Google Berita: 22",
-  "Google Berita: 36",
-  "Google Berita: 49",
-  "Google Berita: 24",
+  "Bisnis (via Google): 86",
+  "Kabar Bursa (via Google): 1",
+  "IDX Channel (via Google): 44",
+  "Google Berita: 4",
+  "Google Berita: 8",
+  "Google Berita: 41",
+  "Google Berita: 39",
+  "Google Berita: 16",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "OCBC Sekuritas Batal Akuisisi 99,99% Ekuator Swarna Investama",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR2Q3VmdISVJKQ0tKOHdpYUdBNVN0VmV6WG14bkpnbkZpbFFfZDl4ay1IaklQb2w3ZnNjN0p0RDN5dVlmQXdhbUh4MEFISWIzd3NmRVhnbExzNDc2QWtYcU00U0ZxdVAwUEprbEFYX2NkSVNJcDFUX29wamhWdjBDN1RTeGtqUTlEeDhDN0s3d2MzMU1GYk9ucGJIc0VRVG94VU0xbHQ2eFBwLUNtUDFB0gG0AUFVX3lxTFAxRll0QjdDcGkya2liRXZzUDdLMW9xeHpGV0RKSko0YUZUZEczZG9raUhuaHNNd2pWTUl6bkpZRXVQNjJYa2FxVmlrV2hrZTE1Z3pOZWRwTmZ0SmY4bFV6WW8wZExIMmtvNlpZN0Zxdzh0VkJ0OWp2R0E0aTM2aVI5THdPQ1BnbjVsTl91anB1a1lYak8xZTNQNEdybUxNSzhKdEpRM0VpSF81dFdYUVNBT0V6UQ?oc=5",
+   "src": "FORTUNE Indonesia",
+   "ts": 1796288965,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
+  },
+  {
+   "t": "Pandu Sjahrir Mundur, Rosan Ambil Alih Kendali Investasi Danantara",
+   "link": "https://katadata.co.id/finansial/korporasi/6b111ffe4555a/pandu-sjahrir-mundur-rosan-ambil-alih-kendali-investasi-danantara",
+   "src": "Katadata",
+   "ts": 1796284380,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
+  },
+  {
+   "t": "BEI Perpanjang Suspensi Saham WIKA, Ini Penyebabnya",
+   "link": "https://stockwatch.id/bei-perpanjang-suspensi-saham-wika-ini-penyebabnya-2/",
+   "src": "StockWatch",
+   "ts": 1796283795,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "WIKA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
+  },
+  {
+   "t": "22 Emiten Masih Buyback Saham Desember 2026, BBCA Siapkan Dana Rp 5 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbm9BYTJxS3AzdUZZOGM1VlVGQ1dvVjRZeE1SVHVYc2NHY0N1T3FUeGpyVmJKZk8tTFFRNGtmQ2RGRXZZUm9CcEkwUUFFOWhQc1Z5bmY3eEJkcXAtdXRxSmR1b1FtQkhMbGFGWWxwTXhTYzdkNFlvTlM0bm1KNWNuczBOZ21nblZVb0M5MTZhSUxLM29mb2tMaHNOT0dXYkpLZTBRc292U3BRNWh0WGhGbXgwY05zZldidTRDLVEwRFk3REE?oc=5",
+   "src": "Kompas.com",
+   "ts": 1796282460,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBCA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
+  },
+  {
+   "t": "Nusa Konstruksi (DGIK) Bidik Kontrak Baru Rp2,3 Triliun pada 2027 - IDX Channel",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObURCRGNlYS03WFEwYkp3YVhGTTRvX3dBX3JNN3l6QktGTE5TWmhXVXRZTkIwYUoybG9QM3FGaHdvVkI2azFMbFZNRHQzUllUQVQ4ek1xSUdfMkc0V1lwX28yRkZ6VDBGd2trNjJMX09Rak1Wc1lyVDdvVjE5M1cxdElZOS1pQVc3WGVVdDExRTZ6NFBnc0lkU25HSmhaTWhLRnNv0gGoAUFVX3lxTE9mQkhZNC1SaEctblJyUVYzeTVPRTJHOTJvV3gwNmlhWWlWVk55Q1o1SHBWR0FUV0JhM1czd0w3dmV3LWYxVlZzRmpaUDRscUo1dkJDSWJOanhSX2czVW9MTl9qc1M4UlNyTFl2SVRjd0w2M3dkczVuRlY1azRRMWNuMEJIalNhWVJoQVRYZnpFM0dsQmtQTHNKd2V1R2FzcklOWHNzY0E4NA?oc=5",
+   "src": "IDX Channel",
+   "ts": 1796248800,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "DGIK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
+  },
+  {
+   "t": "Nippon Paint Resmi Kuasai ICI Paints Indonesia, Ambil Alih Merek Dulux - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTWpMTUVyanNmSjMtdEw0VWg0amoyV2g3Y2VFZkQtRlZha2pJbU41NVp5MnRuSnB5YWZjS3JpUGZJZG5VUmZwbmc2VTVTdHBSSEVITi1zNzluTko4V1NkNVVSU09Wc1pyUTUxRDcySnd2c0s2RW5Ec2NZREVxMHBGVmFCRXpNZzNfOFJveWRtbjdzSERmT3JLWEpDRzRmVHJmYlR0LUMtVdIBoAFBVV95cUxOZ3BObThmOWxIUmxWUll2WnNObEVHS3hERGVzallHR21JNE5zSTFLY3RsTjlNenJSektRd0ZnTlBrWW84QXhubjRNQTdXQ0VpcGZXNURUeGdOeUl4TGhrMFAtNUFoR1BORkU3TzQxTW9NaGUwV21wMDk3UUdlSnNFMXBHeENPTThMdF9WOWRFSUhDdF9Qdnk3NVVjcjdnc2Nf?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796221522,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
+  },
   {
    "t": "Anak Usaha OCBC NISP Batal Akuisisi 99,9% Saham Ekuator Investama",
    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMl9udy1ib2VNbllNRENGNmJTRVF2OVQwa3ZqMlQzOXV3emRKVU9vR244aUtiUkJRZVFkaGpqT3E4Y0JyczhJQS1BZ1VBUXdLb0lEVmI3VXhrRlpOMGRzajFRRDVxMW1WVFVkSy03RU82djQ1R1BoRUYxMlZVc0Jpc2tVSDl2V3RucjRJWDRUYlBBZkFMR2dtc0xnOA?oc=5",
@@ -49,6 +115,18 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-02 16:37"
+  },
+  {
+   "t": "RUPS KOTA Restui Rights Issue Jumbo, Terbitkan 100 Miliar Saham Seri B",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOTdPY3BOVWFOdWF5MFhEQWZ0UnU1b3M4X0lvWG95UWhhZ3R4ZWlxMUxGNjFkaE5ENXdYWVZkVjg2M3ZvckFVUENfSFViYWlEeHQtQXBmUkY3R0VDZi1tTTBWUm9PZjg0eFVmR1RENWxQV1YyRFlDa3Y1VjNoa0xKa3kzY2hfRUNaQ0txWXZTMXhkZUxTRUdMLUUycHcwdw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796193900,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "KOTA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
   },
   {
    "t": "OCBC Sekuritas Batalkan Akuisisi 99,99% Saham Ekuator Swarna Investama",
@@ -84,6 +162,16 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-02 14:14"
+  },
+  {
+   "t": "OCBC Batalkan Rencana Akuisisi 99,99% Saham Ekuator Swarna Investama",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcl82ODdhMm90RFo3ams0LWJ2WUVzY0otbElIdWhPeGpFcFl1VFlTejNzM2U3OUxsZl9QdHBsbUdTUWp5aXBvMmlCblpGbkdQTm5BR1FWcm1rN2lJdW9IejdRQnNvUVBvSHI2MmxYdmNieU5DMG96dWhDcDZXTnRKUlhrcC1QQ2hjV0pHZGx5TWJMZTRiWHFKQi13bkhJVFI5WHlV?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796182078,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-03 16:37"
   },
   {
    "t": "OCBC Batalkan Rencana Akuisisi 99,99% Saham Ekuator Swarna Investama - kontan.co.id",
@@ -1986,15 +2074,6 @@
    "k": [
     "LAPD"
    ],
-   "found": "2026-11-04 15:36"
-  },
-  {
-   "t": "Worldline luncurkan tender offer beli kembali o...",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQX2VBRkRTOWk1b0stV1FZUVZNYXAxeC15am9OX1FOT0hZeVRrQUV6d3kyZ0dqcHJ0bUNhWEd2ZVlQZVVJUHF1Nko4ck1nVkJ5RnpTa1plTWRHNmxOOGFfQ0xoSXJjQllFdXNZUUJCVzA0b2JtQnlQb3NUcXZxeFg1TDUyZ3lqUVk4MTM0?oc=5",
-   "src": "Pluang",
-   "ts": 1793613600,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [],
    "found": "2026-11-04 15:36"
   }
  ]

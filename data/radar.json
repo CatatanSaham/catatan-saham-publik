@@ -1,31 +1,79 @@
 {
- "upd": "2026-12-03 16:37 WIB",
- "baru": 8,
+ "upd": "2026-12-04 18:13 WIB",
+ "baru": 5,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
   "Katadata: 25",
   "CNBC Indonesia: 100",
-  "Kontan: gagal (HTTP Error 403: Forbidden)",
+  "Kontan: 25",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 25",
-  "Google Berita: 3",
-  "Google Berita: 15",
-  "Google Berita: 19",
+  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
+  "Google Berita: 5",
+  "Google Berita: 14",
+  "Google Berita: 92",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 86",
+  "Bisnis (via Google): 50",
   "Kabar Bursa (via Google): 1",
-  "IDX Channel (via Google): 44",
-  "Google Berita: 4",
-  "Google Berita: 8",
-  "Google Berita: 41",
-  "Google Berita: 39",
-  "Google Berita: 16",
+  "IDX Channel (via Google): 50",
+  "Google Berita: 14",
+  "Google Berita: 9",
+  "Google Berita: 27",
+  "Google Berita: 44",
+  "Google Berita: 26",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Solusi Bangun Indonesia (SMCB) Usulkan Rencana Delisting dari BEI",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNjRxdTFFRjVaVzlrN2JkaHdIZEtFQ2o0WEh4X1RWQjg3RWJobU1SZnNTMTlYZ0YtX1ZVbFpyS2J2S2ZPcHUtbDNFS0s2bzUwQVlnTklmTUdmMDVpQkZFd192X0pKV1RQMTBqTWlyMmJUdTM0ekUwTXhPRVVUNzFOR2F6czc1eTVHU21qeWJiY1F2MmRKTFE4a0E4SU43T1plb3RVbHd4QmJfMEh6a1ZleU52VdIBuAFBVV95cUxPSjZsX1pEd1pfcVF6T1B6eWh4X0FnYUVUQmZwYm50VzZCRVR1SWwyVURwNkpGVlF4aGxqc2hacy1zNW43NlhBam9HOW1vU3hWeWYtNVhiOEJjT1hRVGNXZUQ5eWZxWjZBUzk4RTYzYXU4Y0NYdEw2M20xZDJCNUdlYjRzRUlqQVp5Y0Rxc09ieW1ERHlZUFRRTm1zbW53TTVhLXhJOEF3WVdsUTZEM0xUTThtOWZGcGhU?oc=5",
+   "src": "FORTUNE Indonesia",
+   "ts": 1796379636,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "SMCB"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-04 18:13"
+  },
+  {
+   "t": "BEI Suspensi Tiga Saham PPGL LIFE dan SAFE pada September 2026",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5mMlJPT1I1OVFGdm5kcFVNYkxSU0ZYeDVxdWJCVldHeGxrRFBKYWdXcjlIc1ptQzZEQW5KTFFaMEsyQWdFZ0tZNi1CVGhxcU92cGNPZTFySE52eDZwamxyRHVLUzRTM0RRaERRYnNwNHdBc2s?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796317320,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "PPGL",
+    "LIFE",
+    "SAFE"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-04 18:13"
+  },
+  {
+   "t": "TGRA, Penghuni Bursa dengan Nilai Ekuitas Rp0, Tak Ada Pendapatan dan Disuspensi",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaUR0NTVfd29DeDVZT1Vic01USERmRXozcDBNc1ZfeEt3V3hrcXUtN2FTTmM5dzJrbWlkR1RuanhrV2c5Z0NFWTliUzlMSm5JVjJnaGVGM1MxQ1dYald3a08wTTFuVHRpTERfNS1FS1o0cGIzX0FMQnJjbnlKUTJoeHBMd1RXRlRRNVRyMHNCTkJCRmQ5Vlo0ZVNMRTZuM1ZSYjBYclFhbXJSZG9u0gGrAUFVX3lxTE91d0VJa2FPVHdoRFFrU3ZfVVZvRnZxVFQ2TjlYdy1QcXVoRWJ2cVZ5S0RnMUp3c29ORjhRdUhSUndndHlvNk8zS2p6bUkzZjJvbThoNmkyT2t1aW8zamM5Q2I1WDhjbDNBNmJfUExWWDA3ckFnMjdMVkJDSGlmUnBEZWpJcDJnOFk0Y1dUR0ZVM0M1TkEtV05YelN5ekk1Vlg4ZHZBelFhd3o2RQ?oc=5",
+   "src": "Ibukotakini",
+   "ts": 1796306400,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "TGRA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-04 18:13"
+  },
+  {
+   "t": "Kejar Free Float 15%, OJK Siapkan Kemudahan Aturan Private Placement",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSzdaR0NpUDZvUnBxUTZ1el9FYTN6ZUJoZmtmaEs2UkFRVHl6VjVTM1FyTGUyNVVMWE84ai1sWXNjbGdTOXFpLVNnOU1YM0xMeWlJcnlLdGd5am9KVlJEbU4xVmhub3kzajYwa3V5aW5NTkRJYlNNMEFTTWVjU3NyU0ViaWZnMElIZTZZWmE3cXUyV2E2aVlUWnFB?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796289000,
+   "cat": "Private placement",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-04 18:13"
+  },
   {
    "t": "OCBC Sekuritas Batal Akuisisi 99,99% Ekuator Swarna Investama",
    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR2Q3VmdISVJKQ0tKOHdpYUdBNVN0VmV6WG14bkpnbkZpbFFfZDl4ay1IaklQb2w3ZnNjN0p0RDN5dVlmQXdhbUh4MEFISWIzd3NmRVhnbExzNDc2QWtYcU00U0ZxdVAwUEprbEFYX2NkSVNJcDFUX29wamhWdjBDN1RTeGtqUTlEeDhDN0s3d2MzMU1GYk9ucGJIc0VRVG94VU0xbHQ2eFBwLUNtUDFB0gG0AUFVX3lxTFAxRll0QjdDcGkya2liRXZzUDdLMW9xeHpGV0RKSko0YUZUZEczZG9raUhuaHNNd2pWTUl6bkpZRXVQNjJYa2FxVmlrV2hrZTE1Z3pOZWRwTmZ0SmY4bFV6WW8wZExIMmtvNlpZN0Zxdzh0VkJ0OWp2R0E0aTM2aVI5THdPQ1BnbjVsTl91anB1a1lYak8xZTNQNEdybUxNSzhKdEpRM0VpSF81dFdYUVNBT0V6UQ?oc=5",
@@ -69,6 +117,18 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-03 16:37"
+  },
+  {
+   "t": "Andry Hakim Kuasai 1,04 Persen Saham IDEA Saat Disuspensi BEI",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9GaUhGUWVHc0o5Z3pXUW94eGQ3NUw4V0VDOTRncUM1ZVRZYktGb0RzTWhDUDdiTk1yaXdHMjZsaWNhUUVyc2t6N21QZkREcTlGUzZxUnJYR1NPdUVqSmE1Y3JjYXo?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1796261965,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "IDEA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-04 18:13"
   },
   {
    "t": "Nusa Konstruksi (DGIK) Bidik Kontrak Baru Rp2,3 Triliun pada 2027 - IDX Channel",
@@ -2002,79 +2062,6 @@
    "cat": "Backdoor / akuisisi",
    "k": [],
    "found": "2026-11-04 20:08"
-  },
-  {
-   "t": "PKPK Gelar Stock Split 1:10 & Akuisisi Tahap Akhir DPAL Rp722,2 Miliar",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTkVCcERleXV4Y0Z1RVdHSkhDY1F0RWdfVXRZd1ZIWmlHQk9sMUxpWlp4N29qNTBlaTRpSnVrV2QyUEFWaWtyc3B2RWdsZnRPd3NCeC1HZ09SS29PTW9vbXpGTEx3UDNBYUdEc3F1T2NIN19zNFp2T1AtSml0T051NXR0ME5HS2VJYmY1QjJMZ2JiVExEREhVVjdR?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1793776740,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "PKPK"
-   ],
-   "found": "2026-11-04 15:36"
-  },
-  {
-   "t": "Tokyu Construction Siap Caplok 25 Persen Saham Nusa Konstruksi (DGIK)",
-   "link": "https://www.idxchannel.com/market-news/tokyu-construction-siap-caplok-25-persen-saham-nusa-konstruksi-dgik",
-   "src": "IDX Channel",
-   "ts": 1793773680,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "DGIK"
-   ],
-   "found": "2026-11-04 15:36"
-  },
-  {
-   "t": "Nawasena Nugra Investama Akuisisi 66,58 Persen Saham IDEA",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1MQl9hUXY3Z2FZU2lJUXFXdkdjX0RZUzJTZjlydXJhVm56ZzBSNk9FeVB3MWlKRWFCVGJDS3duNUNIZ2diVHNockJOb3ZpQlVtVTFRTmdNSVFHY1o0UG9Lc1BoaTZwQQ?oc=5",
-   "src": "CentralBatam",
-   "ts": 1793765365,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "IDEA"
-   ],
-   "found": "2026-11-04 15:36"
-  },
-  {
-   "t": "Kuasai 66,58 Persen Saham IDEA, Nawasena Gelar Tender Offer",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ2VUNVV1bU5ZaTZFNnplVlY3bDgyblFKWk5vQWxSWHBqQnk0c0VFeVlxZE41WGF1VTFBZXE5RUlneEZqUy1oNlgzWk1WSlBVWGNrZUNxR3BodDRuYUZ2ZUNHN2FXUXVRcFNQQ3hzZElGSFgxRzZXY3pEcGhGellyU0RvWlpDMFRrcUZNWFZrdDZWNU5iWTJrU2lWT2jSAaIBQVVfeXFMT1hwNVF6MENsMVR1R0JzdlFFMkg2eWVieXMtWlhPWTkxUlJySmkzT01fd0p6ZWJHbmVLakI4OS1HV1dWNlF6emlXS0tBaDdMZlAwcThBbDNGWWM2Si1RM1V6VHBVRHRtTWY4TThrSXAway15X0VkUmJyUi1iNm92UEVWdGNKV1NHekN5RldGVTF0VjZ1emNtQi0xMUZ4MVpQNWN3?oc=5",
-   "src": "IDX Channel",
-   "ts": 1793765160,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "IDEA"
-   ],
-   "found": "2026-11-04 15:36"
-  },
-  {
-   "t": "Investor Cermati Dampak Akuisisi terhadap Saham Emiten",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5NQzFUc1UxUzhVekJnblR5Sm5obGJlR040RGMtaHBpN2NZdHplbWFPajRtRmhHM1pDelJOeUNSNTZEY19ZQUZzVlhFSlFaNEYwaFVYOTY5TllBYzl0?oc=5",
-   "src": "ChatNews.id",
-   "ts": 1793759067,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-04 15:36"
-  },
-  {
-   "t": "Jababeka Akuisisi 51 Persen Saham Kawasan Industri Seafer",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1uMk1Ga0JNLTB5NVQ1QjVVSzN1RFZyVzdZdFBEb0F5QTUtRXB4UkprTXV3TEg5ZFF1dHpxejFHV2w1OUFDMm1QTHpYeGtfbDMxMWNIUHkxSlFGY0dXSFJocU1TSjJqUGlvUUdXN2F4SQ?oc=5",
-   "src": "Lensa Hukum",
-   "ts": 1793725800,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-04 17:41"
-  },
-  {
-   "t": "RUPS LAPD Tetapkan JSI Sinergi Mas jadi Pemegang Saham Pengendali",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQM21hMTNndzF5YVlGSlJ3cTNVaXJXOEJ5UkVVNVBrZGlNUjBJZHVTNVJ1WWU0bUNteGxmTUVEbkZBVzd4TlhuV21FVlVNVWVXZE93UzJwd1JobmgtdGhDaF90SFBvZHVHdjJoX1Y4aVhZcXpoNHRQbjdFQ1BqSGl0WGdsNEx6NUhqeURBMHAzSnNoWG5heEFiZQ?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1793712660,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "LAPD"
-   ],
-   "found": "2026-11-04 15:36"
   }
  ]
 }

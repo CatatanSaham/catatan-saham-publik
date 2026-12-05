@@ -3,6 +3,9 @@
 name: APK to Telegram data
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "30 14 * * 1-5"   # 21.30 WIB: setelah broksum robot dan api-data hari itu
+    - cron: "30 0 * * 2-6"    # 08.30 WIB: susulan bila malam sebelumnya belum lengkap
 concurrency:
   group: apk-bot-data
   cancel-in-progress: false
@@ -19,6 +22,14 @@ jobs:
           token: ${{ secrets.PRIVAT_TOKEN }}
           ref: apk-data
           persist-credentials: true
+      - name: Ambil api-data (broksum per saham dari robot) untuk hari tanpa pecahan broksum di ZIP
+        uses: actions/checkout@v6
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: api-data
+          path: api-data-t
+          persist-credentials: false
       - name: Get APK baseline from this private repository
         env:
           GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
@@ -312,7 +323,41 @@ jobs:
               return sessions
           
           
-          def daily_rows(path):
+          _cache = {}
+
+
+          def _bulan(api_dir, ticker, month):
+              key = (ticker, month)
+              if key not in _cache:
+                  f = api_dir / "t" / ticker / (month + ".json")
+                  _cache[key] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+              return _cache[key]
+
+
+          def api_sisi(api_dir, date):
+              """Top 5 beli/jual (lot) per saham dari broksum robot (api-data t/KODE/YYYYMM.json); None bila tanggal belum ada."""
+              if api_dir is None or not (api_dir / "t").is_dir():
+                  return None
+              sides, net, ada = {}, {}, False
+              for tdir in sorted((api_dir / "t").iterdir()):
+                  data = _bulan(api_dir, tdir.name, date[:6])
+                  if not data or date not in data["dates"]:
+                      continue
+                  day = data["d"][data["dates"].index(date)]
+                  if not day:
+                      continue
+                  ada = True
+                  nets = []
+                  for j in range(0, len(day) - 6, 7):
+                      nets.append(day[j + 3] - day[j + 4])  # lot beli - lot jual
+                  pos = sum(sorted((x for x in nets if x > 0), reverse=True)[:5])
+                  neg = sum(sorted(x for x in nets if x < 0)[:5])
+                  sides[tdir.name] = f"{pos},{-neg}"
+                  net[tdir.name] = pos + neg
+              return (sides, net) if ada else None
+
+
+          def daily_rows(path, api_dir=None):
               date = path.stem
               with ZipFile(path) as archive:
                   payload = json.loads(archive.read(date + ".json"))
@@ -322,16 +367,23 @@ jobs:
               broker = payload["broker_days"]
               summary = daily.get(date + "_rs")
               metadata = broker.get(date + "_m")
-              if not summary or not metadata or not metadata.get("chunks"):
-                  return None
-              chunks = [broker.get(f"{date}_{i}") for i in range(metadata["chunks"])]
-              if any(chunk is None for chunk in chunks):
+              if not summary:
                   return None
               net = {}
               sides = {}
-              for chunk in chunks:
-                  net.update(chunk["l"])
-                  sides.update(chunk.get("bs", {}))
+              if metadata and metadata.get("chunks"):
+                  chunks = [broker.get(f"{date}_{i}") for i in range(metadata["chunks"])]
+                  if any(chunk is None for chunk in chunks):
+                      return None
+                  for chunk in chunks:
+                      net.update(chunk["l"])
+                      sides.update(chunk.get("bs", {}))
+              else:
+                  # 6 Des 2026: sejak 1 Des broksum tidak lagi diunggah lewat ZIP APK (datang dari robot ke api-data)
+                  hasil = api_sisi(api_dir, date)
+                  if hasil is None:
+                      return None
+                  sides, net = hasil
               headers = summary["cols"]
               indexes = [headers.index(column) for column in
                          ("Kode Saham", "Nilai", "Volume", "Foreign Buy", "Foreign Sell")]
@@ -346,10 +398,10 @@ jobs:
               return rows
           
           
-          def build(apk, daily_paths):
+          def build(apk, daily_paths, api_dir=None):
               sessions = seed_history(apk)
               for path in sorted(daily_paths):
-                  rows = daily_rows(path)
+                  rows = daily_rows(path, api_dir)
                   if rows is not None:
                       sessions[path.stem] = rows
               return {"sessions": dict(sorted(sessions.items()))}
@@ -360,8 +412,9 @@ jobs:
               parser.add_argument("apk", type=Path)
               parser.add_argument("daily_directory", type=Path)
               parser.add_argument("output", type=Path)
+              parser.add_argument("--api-data", type=Path, default=None)
               args = parser.parse_args()
-              history = build(args.apk, args.daily_directory.glob("????????.zip"))
+              history = build(args.apk, args.daily_directory.glob("????????.zip"), args.api_data)
               args.output.parent.mkdir(parents=True, exist_ok=True)
               temporary = args.output.with_suffix(".tmp")
               temporary.write_text(json.dumps(history, separators=(",", ":")), encoding="utf-8")
@@ -371,7 +424,7 @@ jobs:
           if __name__ == "__main__":
               main()
           BANDARMOLOGI_PY
-          python3 /tmp/build_bandarmologi.py /tmp/bot-apk/CatatanSaham.apk apk-data/harian bot-data/bandarmologi.json
+          python3 /tmp/build_bandarmologi.py /tmp/bot-apk/CatatanSaham.apk apk-data/harian bot-data/bandarmologi.json --api-data api-data-t
       - name: Publish bot data in this private branch
         run: |
           git config user.name 'github-actions[bot]'

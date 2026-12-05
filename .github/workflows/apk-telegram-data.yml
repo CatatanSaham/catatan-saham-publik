@@ -3,8 +3,11 @@
 name: APK to Telegram data
 on:
   workflow_dispatch:
+  workflow_run:   # begitu api-data selesai dibangun (broksum robot siap), bandarmologi langsung ikut
+    workflows: ["Data API Non Admin (cabang api-data)"]
+    types: [completed]
   schedule:
-    - cron: "30 14 * * 1-5"   # 21.30 WIB: setelah broksum robot dan api-data hari itu
+    - cron: "30 14 * * 1-5"   # 21.30 WIB: cadangan
     - cron: "30 0 * * 2-6"    # 08.30 WIB: susulan bila malam sebelumnya belum lengkap
 concurrency:
   group: apk-bot-data
@@ -13,6 +16,7 @@ permissions:
   contents: write
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

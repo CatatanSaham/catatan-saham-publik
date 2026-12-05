@@ -848,7 +848,12 @@ async function m15Load(q){if(!M15.idx){try{M15.idx=await (await fetch('shards/m1
  let A=[];const f=M15.idx.idx[q];if(f){if(!M15.sh[f])M15.sh[f]=await (await fetch('shards/'+f)).json();A=(M15.sh[f][q]||[]).slice()}
  const have=new Set(M15.idx.dates),loc=await m15Local();
  for(const dt of Object.keys(loc).sort()){if(have.has(dt))continue;const doc=loc[dt];let o=doc._p;if(!o){try{o=doc._p=JSON.parse(doc.d||'{}')}catch(e){o=doc._p={}}}const L=o[q];if(!L)continue;const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;for(const b of L){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}
- A.sort((a,b)=>a[0]-b[0]);const R=[];for(const x of A){if(R.length&&R[R.length-1][0]===x[0])R[R.length-1]=x;else R.push(x)}return R.map(m15Bersih)}
+ A.sort((a,b)=>a[0]-b[0]);const R=[];for(const x of A){if(R.length&&R[R.length-1][0]===x[0])R[R.length-1]=x;else R.push(x)}return m15Adj(q,R.map(m15Bersih))}
+/* 6 Des 2026: data harian sudah disesuaikan aksi korporasi (CH.ev = [tanggal, faktor ×N]), data menit belum: FORU 4h masih menyentuh Rp 5.000 padahal harian ≈ Rp 250.
+   Harga sebelum tanggal kejadian dibagi faktor, volume dikali faktor (sama dengan perlakuan harian). Tanggal bar = jam dinding WIB yang disimpan sebagai UTC. */
+async function m15Adj(q,R){if(!R||!R.length)return R;try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=j.ev}}catch(e){return R}
+ const E=((CH.ev&&CH.ev[q])||[]).map(e=>[String(e[0]),+e[1]]).filter(e=>e[1]>0&&e[1]!==1);if(!E.length)return R;
+ return R.map(x=>{const dt=new Date(x[0]*6e4).toISOString().slice(0,10);let f=1;for(const e of E)if(dt<e[0])f*=e[1];return f===1?x:[x[0],x[1]/f,x[2]/f,x[3]/f,x[4]/f,(+x[5]||0)*f]})}
 /* 20 Nov 2026: data IDX Edge memuat transaksi pasar negosiasi (BBCA High 6.775/Low 5.272). Ekor dibuang bila harga di luar fraksi BEI atau volume tak bulat per lot dengan ekor > 3%. */
 const m15Fr=p=>p<200?1:p<500?2:p<2000?5:p<5000?10:25,m15Gr=p=>{const q=p/m15Fr(p);return Math.abs(q-Math.round(q))<1e-6};
 function m15Bersih(x){const o=+x[1],c=+x[4],v=+x[5]||0;let h=+x[2],l=+x[3];if(!(o>0&&c>0))return x;const hi=Math.max(o,c),lo=Math.min(o,c),g=v%100!==0;if(h>hi&&(!m15Gr(h)||h>hi*1.4||(g&&h>hi*1.03)))h=hi;if(l<lo&&l>0&&(!m15Gr(l)||l<lo*.6||(g&&l<lo*.97)))l=lo; /* 1 Des 2026 (APIC non admin): ekor >40% di atas / >40% di bawah badan satu bar 15 menit mustahil di pasar reguler (batas ARA/ARB), jadi pasti transaksi nego */return[x[0],o,h,l,c,v]}
@@ -873,7 +878,7 @@ async function tvBarsSpec(q,tf){let res;try{res=await tvSpecGet(q,tvIntra(tf)?'1
  let B=[];T.forEach((ts,i)=>{const c=Q.close[i];if(c==null)return;const d=new Date((ts+25200)*1e3).toISOString().slice(0,10);if(B.length&&B[B.length-1].d===d)B.pop();B.push({d,o:r2(Q.open[i]||c),h:r2(Q.high[i]||c),l:r2(Q.low[i]||c),c:r2(c),v:Q.volume[i]||0,miss:false})});
  if(tf==='W')B=tvAggDay(B,d=>wkOf(d.slice(2).replace(/-/g,'')));else if(tf==='M')B=tvAggDay(B,d=>d.slice(0,7));else if(tf==='3M')B=tvAggDay(B,d=>d.slice(0,4)+'Q'+Math.floor((+d.slice(5,7)-1)/3));else if(tf==='6M')B=tvAggDay(B,d=>d.slice(0,4)+'H'+(+d.slice(5,7)<=6?1:2));else if(tf==='12M')B=tvAggDay(B,d=>d.slice(0,4));
  return{B:B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,miss:false})),fill:0,intra:false}}
-async function tvBars(q,tf){if(tvIsSpec(q))return tvBarsSpec(String(q).toUpperCase(),tf);if(tvIntra(tf)){if(tf==='1'||tf==='5'){/* 23 Nov 2026: data 1 menit dari robot (cabang m15-harian), khusus APK admin */const R=typeof window.m1Load==='function'?await window.m1Load(q):[];return{B:tvAggIntra(R,+tf),fill:0,intra:true}}const R=await(typeof window.m15LoadI==='function'?window.m15LoadI:m15Load)(q);return{B:tvAggIntra(R,+tf),fill:0,intra:true}}
+async function tvBars(q,tf){if(tvIsSpec(q))return tvBarsSpec(String(q).toUpperCase(),tf);if(tvIntra(tf)){if(tf==='1'||tf==='5'){/* 23 Nov 2026: data 1 menit dari robot (cabang m15-harian), khusus APK admin */const R=await m15Adj(q,typeof window.m1Load==='function'?await window.m1Load(q):[]);return{B:tvAggIntra(R,+tf),fill:0,intra:true}}const R=await(typeof window.m15LoadI==='function'?window.m15LoadI:m15Load)(q);return{B:tvAggIntra(R,+tf),fill:0,intra:true}}
  let rows=await chLoad(q);if(!rows)return null;await opiSiap();if(OPI.d)rows=rows.map(x=>{const o=OPI.d['20'+x[0]]&&OPI.d['20'+x[0]][q];if(!(o>0)||o===x[1])return x;const h=Math.max(x[2]||0,o),l=x[3]>0?Math.min(x[3],o):x[3];return [x[0],o,h,l,...x.slice(4)]})/* Open koreksi robot juga menimpa Open BEI yang salah (hari janggal, mis. 16 Okt) */;const p=lwPrep(rows,'Daily');let B=p.B;
  if(tf==='W')B=tvAggDay(B,d=>wkOf(d.slice(2).replace(/-/g,'')));else if(tf==='M')B=tvAggDay(B,d=>d.slice(0,7));else if(tf==='3M')B=tvAggDay(B,d=>d.slice(0,4)+'Q'+Math.floor((+d.slice(5,7)-1)/3));else if(tf==='6M')B=tvAggDay(B,d=>d.slice(0,4)+'H'+(+d.slice(5,7)<=6?1:2));else if(tf==='12M')B=tvAggDay(B,d=>d.slice(0,4));
  return{B:B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,miss:b.miss})),fill:p.fill,intra:false}}
@@ -3485,7 +3490,13 @@ if(!c)c=String(S.q||S.bmq||S.cq||'BBCA').toUpperCase().trim()||'BBCA';
 S.hq=c;for(const k of HV){S[k]=c;H[k]=c}return c}
 const hubStrip=h=>String(h).replace(/^\s*<div class="brand">[^<]*<\/div>\s*<h1[^>]*>[^<]*<\/h1>/,'');
 function hubSer(c){const o=[];for(const d of dates){const x=D.days[d];if(!x)continue;const i=x.t.indexOf(c);if(i>=0)o.push({d,c:x.c[i],p:x.p[i],v:x.v[i],a:x.a[i]})}return o}
-function q3Live(J,c){const q=J.q3&&J.q3[c];if(!q)return q;const p=htpPx(c);if(!p||!(p.c>0)||!(q.bv>0))return q;
+/* 6 Des 2026: stock split / aksi korporasi membuat harga sekarang tak sebanding dengan nilai buku dan riwayat harga di pita
+   (mis. harga Rp 560, nilai buku Rp 12.763, PBV 0,04× vs pita 0,99-1,33×). Bila harga jauh di luar pita, tandai tidak andal (ok=0, sp=1). */
+function pbSplit(q){if(!q||!q.pb||q.pb.sp||!(q.pb.now>0)||!(q.pb.k>0)||!(q.pb.a>0))return q;const b=q.pb;
+if(!(b.now<b.k/4||b.now>b.a*4))return q;
+return Object.assign({},q,{pb:Object.assign({},b,{ok:0,sp:1,why:['harga sekarang (PBV '+N(b.now,2)+'×) jauh di luar pita historisnya ('+N(b.k,2)+'–'+N(b.a,2)+'×); kemungkinan stock split atau aksi korporasi lain sehingga harga dan nilai buku tidak sebanding']})})}
+function q3Live(J,c){return pbSplit(q3Live0(J,c))}
+function q3Live0(J,c){const q=J.q3&&J.q3[c];if(!q)return q;const p=htpPx(c);if(!p||!(p.c>0)||!(q.bv>0))return q;
 const m=String(q.pxd||'').match(/^(\d\d)\/(\d\d)\/(\d{4})$/),qd=m?m[3]+m[2]+m[1]:'';if(qd&&p.d<=qd)return q;
 const px=p.c,o=Object.assign({},q,{px,pxd:fd(p.d),pbv:px/q.bv,perx:q.eps>0?px/q.eps:q.perx});
 if(q.pb){const b=q.pb;o.pb=Object.assign({},b,{px,now:+(px/q.bv).toFixed(2),up:(b.fa/px-1)*100,mid:(b.fm/px-1)*100,dn:(b.fk/px-1)*100})}return o}
@@ -3906,7 +3917,9 @@ function mmCard(J,c,x){const q=q3Live(J,c),m=fdMed(J,x)||{},bank=x.sektor==='Keu
 
 /*PBAND*/
 function pbCard(J,c){const q=q3Live(J,c);if(!q||!q.pb)return q?'<div class="card" style="border-left:4px solid #b45309"><b>Valuasi pita PBV</b><div class="mu" style="font-size:13px;margin-top:4px">Belum bisa dihitung (ekuitas negatif, data nilai buku tidak lengkap, atau riwayat harga kurang dari 150 hari).</div></div>':'';
- const p=q.pb,R=v=>'Rp '+N(v,0),pc=v=>`<b class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${N(v,1)}%</b>`;
+ const p=q.pb;
+ if(p.sp)return `<div class="card" style="border-left:4px solid #d0293f"><b>Valuasi pita PBV</b><div class="note" style="font-size:13px;border-left-color:#d0293f;margin-top:8px"><b>⚠ Pita PBV tidak relevan untuk saham ini sekarang.</b> Harga sekarang Rp ${N(p.px,0)} memberi PBV ${N(p.now,2)}×, jauh di luar pita historis (${N(p.k,2)}–${N(p.a,2)}×). Biasanya ini tanda stock split atau aksi korporasi lain: harga lama dan nilai buku per saham belum satu basis. Harga wajar dari pita tidak ditampilkan. Pakai laporan berikutnya setelah nilai buku disesuaikan, dan cek kartu Catatan aksi korporasi.</div></div>`;
+ const R=v=>'Rp '+N(v,0),pc=v=>`<b class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${N(v,1)}%</b>`;
  const pos=p.now<p.k*0.8?['di bawah seluruh pita (lebih murah dari biasanya)','#15803d']:p.now<p.k?['di bawah batas konservatif','#15803d']:p.now<=p.m?['antara konservatif dan moderat','#0369a1']:p.now<=p.a?['antara moderat dan agresif','#b45309']:['di atas batas agresif (lebih mahal dari biasanya)','#d0293f'];
  const row=(n,pbv,f,u)=>`<tr><td>${n}</td><td style="text-align:right">${N(pbv,2)}×</td><td style="text-align:right">${R(f)}</td><td style="text-align:right">${pc(u)}</td></tr>`;
  const W=[];if(p.now<p.k*0.8)W.push('Harga jauh di bawah pitanya. Bisa berarti murah, tetapi bisa juga pasar sedang menghukum saham ini karena alasan yang belum tampak di laporan (laba turun, utang, kasus). Cocokkan dengan kartu DuPont dan Screening awal di atas, dan cek aksi korporasi (stock split, right issue) yang bisa membuat harga lama tidak sebanding.');

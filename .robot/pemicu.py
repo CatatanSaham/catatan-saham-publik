@@ -38,6 +38,10 @@ now = {
     'derived': akhir('apk-data', 'apk-data/derived'),
     'apk-next': akhir('apk-next'),
     'apk-build': akhir('apk-build'),
+    # 6 Des 2026: unggahan laporan keuangan dan free float (menu admin) tidak punya pemicu; lk-proses/ff-proses hanya jalan dari jadwal GitHub,
+    # yang jaraknya bisa 6-9 jam (PALM Q3 diunggah 13.28 WIB belum diproses sampai 13.46). Kini dipicu Penjaga (tiap 5 menit) saat folder-nya berubah.
+    'lk': akhir('apk-data', 'apk-data/lk'),
+    'ff': akhir('apk-data', 'apk-data/ff'),
 }
 try:
     old = json.load(open(ST))
@@ -70,6 +74,11 @@ else:
                 picu.append((w, {}))
     if now['kepemilikan'] != old.get('kepemilikan') and not any(w == 'publik.yml' for w, _ in picu):
         picu.append(('publik.yml', {}))
+    # Tidak dipicu pada pencatatan pertama kunci (old belum punya kuncinya), agar tidak ada run sia-sia.
+    if old.get('lk') and now['lk'] != old.get('lk'):
+        picu.append(('lk-proses.yml', {}))
+    if old.get('ff') and now['ff'] != old.get('ff'):
+        picu.append(('ff-proses.yml', {}))
     if now['apk-next'] != old.get('apk-next'):
         picu.append(('apk-nonadmin.yml', {}))
     if now['apk-build'] != old.get('apk-build') and old.get('apk-build'):

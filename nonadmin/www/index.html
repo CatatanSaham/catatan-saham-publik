@@ -4644,9 +4644,14 @@ async function ambil(kode,f0,f1,k){return AP[k]=(async()=>{try{const r=await fet
   if(!r.ok||!j||!j.ok)throw new Error(r.status===429?'Batas permintaan tercapai. '+((j&&j.error)||'Coba lagi nanti.'):(j&&j.error)||'Server data tidak bisa dihubungi.');HS[k]=j;if(j.tersedia&&j.tersedia[1]){const lama=TSD;TSD=j.tersedia;if(!lama||lama[1]!==TSD[1])setTimeout(segar,0)}}
  catch(e){HS[k]={err:e.message||String(e)};setTimeout(()=>{if(HS[k]&&HS[k].err)delete HS[k]},3e4)}
  segar()})()}
-function tabel(judul,kelas,L,n,sisiBeli){const rows=L.map(([b,bv,sv,bl,sl])=>{const net=bv-sv,lot=sisiBeli?bl:sl,avg=lot?(sisiBeli?bv:sv)/(lot*100):0;
-  return `<tr><td><b>${esc(b)}</b></td><td class="${kelas}">${rp(sisiBeli?net:-net)}</td><td>${nf(lot)}</td><td>${nf(avg)}</td></tr>`}).join('');
- return `<div class="card"><b class="${kelas}">${judul}</b><div class="mu" style="font-size:12px">${n} broker${n>L.length?' · '+L.length+' teratas':''}</div><table style="width:100%;font-size:13px"><tr style="text-align:left"><th>Broker</th><th>Net</th><th>Lot ${sisiBeli?'beli':'jual'}</th><th>AVG</th></tr>${rows||'<tr><td colspan="4" class="mu">Tidak ada.</td></tr>'}</table></div>`}
+/* 6 Des 2026: saklar Net / Bruto. Net = selisih beli dan jual broker itu (nilai, lot, AVG dari selisih); Bruto = hanya satu sisi (lot dan nilai sisi beli atau jual saja, AVG harga sisi itu).
+   Daftar broker sama (15 teratas menurut net); yang berubah hanya angkanya. */
+function tabel(judul,kelas,L,n,sisiBeli,mode){const net$=mode!=='bruto';const rows=L.map(([b,bv,sv,bl,sl])=>{let nilai,lot,avg;
+  if(net$){const nn=bv-sv;nilai=sisiBeli?nn:-nn;lot=Math.abs(bl-sl);avg=lot?Math.abs(nn)/(lot*100):0}
+  else{lot=sisiBeli?bl:sl;nilai=sisiBeli?bv:sv;avg=lot?nilai/(lot*100):0}
+  return `<tr><td><b>${esc(b)}</b></td><td class="${kelas}">${rp(net$?nilai:(sisiBeli?nilai:-nilai))}</td><td>${nf(lot)}</td><td>${nf(avg)}</td></tr>`}).join('');
+ const h1=net$?'Net':sisiBeli?'Beli (bruto)':'Jual (bruto)',h2=net$?'Lot net':sisiBeli?'Lot beli':'Lot jual';
+ return `<div class="card"><b class="${kelas}">${judul}</b><div class="mu" style="font-size:12px">${n} broker${n>L.length?' · '+L.length+' teratas':''}${net$?'':' · angka bruto: hanya sisi '+(sisiBeli?'beli':'jual')+', belum dikurangi sisi lawan'}</div><table style="width:100%;font-size:13px"><tr style="text-align:left"><th>Broker</th><th>${h1}</th><th>${h2}</th><th>AVG</th></tr>${rows||'<tr><td colspan="4" class="mu">Tidak ada.</td></tr>'}</table></div>`}
 /* untuk Tanya AI: 5 hari bursa terakhir (dari daftar tanggal aplikasi) */
 const rentang5=()=>{try{const ds=dates.slice(-5);return[ds[0],ds.at(-1)]}catch(e){return null}};
 window.asingSiap=function(kode){const r=rentang5();if(!r||typeof CSW==='undefined')return Promise.resolve();const k=kode+'|'+r[0]+'|'+r[1];if(!HS[k]){HS[k]={muat:1};return ambil(kode,r[0],r[1],k)}return AP[k]||Promise.resolve()};
@@ -4676,7 +4681,7 @@ window.asingBlk=function(kode,p0,p1){
  if(!ds.length)return kar('<div class="mu" style="font-size:12px">Data asing per broker baru ada sejak '+(j.tersedia?tgl(j.tersedia[0]):'29 Jun 2026')+' dan ada hari yang bolong; tidak ada tanggal yang cocok dengan rentang ini.</div>');
  if(!j.netBeli.length&&!j.netJual.length)return kar('<div class="mu" style="font-size:12px">Tidak ada transaksi asing '+esc(kode)+' pada periode ini.</div>');
  const net=j.beli-j.jual;
- return `<div class="card" style="margin:12px 0"><b style="font-size:17px">Asing per Broker · ${esc(kode)}</b>${pil}<div class="mu" style="font-size:12px">${ds.length} hari data broker (${tgl(ds[0])} – ${tgl(ds.at(-1))})${j.terpotong?'; dibatasi '+ds.length+' hari terakhir (server lama)':''}. Beli asing ${rp(j.beli)} · jual asing ${rp(j.jual)}. Hanya transaksi nasabah asing, per broker; bukan rekomendasi.</div><div class="${net>=0?'up':'dn'}" style="font-size:20px;font-weight:800;margin-top:6px">Net asing ${net>=0?'+':''}${rp(net)}</div></div>${tabel('NET BELI ASING','up',j.netBeli,j.nb,true)}${tabel('NET JUAL ASING','dn',j.netJual,j.ns,false)}`};
+ return `<div class="card" style="margin:12px 0"><b style="font-size:17px">Asing per Broker · ${esc(kode)}</b>${pil}<div class="mu" style="font-size:12px">${ds.length} hari data broker (${tgl(ds[0])} – ${tgl(ds.at(-1))})${j.terpotong?'; dibatasi '+ds.length+' hari terakhir (server lama)':''}. Beli asing ${rp(j.beli)} · jual asing ${rp(j.jual)}. Hanya transaksi nasabah asing, per broker; bukan rekomendasi.</div><div class="${net>=0?'up':'dn'}" style="font-size:20px;font-weight:800;margin-top:6px">Net asing ${net>=0?'+':''}${rp(net)}</div></div>${chips([['net','Net'],['bruto','Bruto']],S.asnb==='bruto'?'bruto':'net','asnb')}${tabel('NET BELI ASING','up',j.netBeli,j.nb,true,S.asnb)}${tabel('NET JUAL ASING','dn',j.netJual,j.ns,false,S.asnb)}`};
 })();
 </script>
 <script>

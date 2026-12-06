@@ -4812,7 +4812,7 @@ try{P.insider=insider;const g=MENU.find(x=>x[0]==='Berita & Katalis');if(g)g[1].
 let QK=null,QKL=null,RS=null,RSL=null,TR=null,TRL=null;
 const muat=()=>QKL||(QKL=fetch('shards/qk.json').then(r=>r.json()).then(j=>{QK=j}).catch(()=>{QK={d:{}}}));
 const fm=v=>{const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1000?(a/1000).toLocaleString('id-ID',{maximumFractionDigits:2})+' T':a.toLocaleString('id-ID',{maximumFractionDigits:a>=100?0:1})+' M')};
-function bar(judul,v,lab,pisah,fmt,lebar){const F=fmt||fm;
+function bar(judul,v,lab,pisah,fmt,lebar,yo){const F=fmt||fm;
  const n=v.length,W=lebar||340,H=170,top=24,bot=30,ada=v.filter(x=>x!=null),mx=Math.max(0,...ada),mn=Math.min(0,...ada),rg=(mx-mn)||1,y=x=>top+(mx-x)/rg*(H-top-bot),slot=W/n,bw=Math.min(52,slot*.72);
  let g=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
  if(pisah>0&&pisah<n)g+=`<line x1="${slot*pisah}" x2="${slot*pisah}" y1="4" y2="${H-bot+4}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
@@ -4823,7 +4823,7 @@ function bar(judul,v,lab,pisah,fmt,lebar){const F=fmt||fm;
   g+=`<text x="${cx}" y="${H-16}" text-anchor="middle" font-size="10" fill="var(--mute)">${lab[i][0]}</text><text x="${cx}" y="${H-5}" text-anchor="middle" font-size="9" fill="var(--mute)">${lab[i][1]}</text>`});
  const pr=(a,b)=>a==null||b==null||a===0?null:(a<0&&b<0?null:(b-a)/Math.abs(a)*100);
  const t=p=>p==null?'—':`<span class="${p>=0?'up':'dn'}">${p>=0?'+':''}${p.toLocaleString('id-ID',{maximumFractionDigits:1})}%</span>`;
- const yoy=pisah?[0,1,2].map(i=>`Q${i+1} ${t(pr(v[i],v[pisah+i]))}`).join(' · '):'';
+ const yoy=pisah?[0,1,2].map(i=>`Q${i+1} ${t(pr(v[(yo||0)+i],v[pisah+i]))}`).join(' · '):'';
  const qoq=`Q2 vs Q1 ${t(pr(v[pisah],v[pisah+1]))} · Q3 vs Q2 ${t(pr(v[pisah+1],v[pisah+2]))}`;
  return `<div style="margin-top:8px"><b>${judul}</b><svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="${judul} per kuartal">${g}</svg><div class="mu" style="font-size:12px">2026: ${qoq}${yoy?'<br>Dibanding kuartal sama 2025: '+yoy:''}</div></div>`}
 function isi(id,c){const el=document.getElementById(id);if(!el)return;const r=QK&&QK.d&&QK.d[c],r5=QK&&QK.d25&&QK.d25[c];
@@ -4831,11 +4831,17 @@ function isi(id,c){const el=document.getElementById(id);if(!el)return;const r=QK
  if(!r&&!r5&&X){/* lapor semester saja / data terakhir 2024: periode apa adanya, tidak dipaksa jadi kuartal (permintaan pemilik 17 Nov 2026) */
   const lab=X.map(p=>[p[0],p[1]]),gb=(j,judul)=>X.some(p=>p[j]!=null)?bar(judul,X.map(p=>p[j]),lab,0).replace(/<div class="mu"[^>]*>.*?<\/div><\/div>$/,'</div>'):'';
   el.innerHTML=`<div class="card"><b>Per periode laporan</b><div class="mu" style="font-size:12px">Emiten ini tidak melaporkan tiap kuartal, jadi ditampilkan sesuai periode laporannya: S1 = Januari–Juni, S2 = Juli–Desember (tahunan − 6 bulan), Q = kuartal. Rp miliar (M) / triliun (T); "—" = tidak ada atau tidak bermakna.</div>${gb(2,'Pendapatan')}${gb(3,'Laba bersih (pemilik induk)')}</div>`;return}
- if(!r&&!r5){el.innerHTML=`<div class="card"><b>Per kuartal</b><div class="mu" style="font-size:12px">Belum ada data per kuartal untuk ${esc(c)} (tidak tersedia, atau jumlah kuartal tidak cocok dengan laporan 9 bulan/tahunan sehingga tidak ditampilkan).</div></div>`;return}
- const L5=[['Q1','2025'],['Q2','2025'],['Q3','2025'],['Q4','2025']],L6=[['Q1','2026'],['Q2','2026'],['Q3','2026']];
- const seri=k=>{const a=r5&&r5[k],b=r&&r[k];if(!a&&!b)return null;return{v:[...(a||[null,null,null,null]),...(b||[null,null,null])],lab:[...L5,...L6]}};
- const P=seri(0),Lb=seri(1);
- el.innerHTML=`<div class="card"><b>Per kuartal 2025–2026</b><div class="mu" style="font-size:12px">Pendapatan dan laba tiap kuartal (bukan kumulatif), Rp miliar (M) / triliun (T). Batang pudar = 2025. Angka hanya tampil bila jumlah kuartalnya cocok dengan laporan 9 bulan/tahunan; "—" = tidak lolos atau tidak ada.</div>${P?bar('Pendapatan',P.v,P.lab,4):''}${Lb?bar('Laba bersih (pemilik induk)',Lb.v,Lb.lab,4):''}</div>`}
+ const t22=T22&&T22.d&&T22.d[c],pre=t22&&(t22.rev||t22.li)?t22:null;
+ if(!r&&!r5&&!pre){el.innerHTML=`<div class="card"><b>Per kuartal</b><div class="mu" style="font-size:12px">Belum ada data per kuartal untuk ${esc(c)} (tidak tersedia, atau jumlah kuartal tidak cocok dengan laporan 9 bulan/tahunan sehingga tidak ditampilkan).</div></div>`;return}
+ const L5=[['Q1','2025'],['Q2','2025'],['Q3','2025'],['Q4','2025']],L6=[['Q1','2026'],['Q2','2026'],['Q3','2026']],L22=pre?T22.q.map(x=>x.split(' ')):[],n22=L22.length;
+ /* 6 Des 2026: satu deret 2022–2026 (dulu dua kartu terpisah, Pendapatan dan Laba muncul dua kali) */
+ const seri=(k,k22)=>{const a=r5&&r5[k],b=r&&r[k],h=pre&&pre[k22];if(!a&&!b&&!(h&&h.some(x=>x!=null)))return null;return{v:[...(pre?(h||L22.map(()=>null)):[]),...(a||[null,null,null,null]),...(b||[null,null,null])],lab:[...L22,...L5,...L6]}};
+ const P=seri(0,'rev'),Lb=seri(1,'li'),lbr=n22?(n22+7)*46:0;
+ const grafik=(judul,S)=>{if(!S)return['',''];const n=S.v.length,h=bar(judul,S.v,S.lab,n-3,lbr?undefined:undefined,lbr||undefined,n-7);const m=h.match(/<div class="mu"[^>]*>(.*?)<\/div><\/div>$/);return[h.replace(/<div class="mu"[^>]*>.*?<\/div><\/div>$/,'</div>'),m?m[1]:'']};
+ const [gp,sp]=grafik('Pendapatan',P),[gl,sl]=grafik('Laba bersih (pemilik induk)',Lb);
+ const ring=t=>t?`<div class="mu" style="font-size:12px;margin-top:2px">${t}</div>`:'';
+ const body=lbr?`<div class="sx"><div style="min-width:${lbr}px">${gp}${gl}</div></div>${P?'<b style="font-size:13px">Pendapatan</b>'+ring(sp):''}${Lb?'<b style="font-size:13px;display:block;margin-top:6px">Laba bersih</b>'+ring(sl):''}`:`${P?bar('Pendapatan',P.v,P.lab,4):''}${Lb?bar('Laba bersih (pemilik induk)',Lb.v,Lb.lab,4):''}`;
+ el.innerHTML=`<div class="card"><b>Pendapatan dan laba per kuartal ${pre?'2022–2026':'2025–2026'}</b><div class="mu" style="font-size:12px">Tiap kuartal (bukan kumulatif), Rp miliar (M) / triliun (T).${pre?' Geser ke kiri untuk melihat tahun-tahun sebelumnya; batang pudar = sebelum 2026.':' Batang pudar = 2025.'} Angka 2025–2026 hanya tampil bila jumlah kuartalnya cocok dengan laporan 9 bulan/tahunan; "—" = tidak lolos atau tidak ada.</div>${body}</div>`}
 const muatR=()=>RSL||(RSL=fetch('shards/rasio.json').then(r=>r.json()).then(j=>{RS=j}).catch(()=>{RS={d:{}}}));
 let T22=null,T22L=null;
 const muatT22=()=>T22L||(T22L=fetch('shards/trend22.json').then(r=>r.json()).then(j=>{T22=j}).catch(()=>{T22={d:{}}}));
@@ -4857,12 +4863,12 @@ function trendKartu(c){const t=TR&&TR.d&&TR.d[c];if(!t)return'';
 /* Riwayat per kuartal 2022-2024 (6 Des 2026): shards/trend22.json dibuat tools/lk/build_trend_panjang.py dari IDX Edge. Pelengkap tren 2025-2026 di atas. */
 function riwayatKartu(c){const t=T22&&T22.d&&T22.d[c];if(!t)return'';
  const lab=T22.q.map(x=>x.split(' ')),S=(v,d=1)=>v==null?'—':v.toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d}),fe=v=>v.toLocaleString('id-ID',{maximumFractionDigits:Math.abs(v)>=100?0:1});
- const gb=(k,judul,f)=>t[k]&&t[k].some(x=>x!=null)?`<div class="sx"><div style="min-width:700px">${bar(judul,t[k],lab,0,f,700).replace(/<div class="mu"[^>]*>.*?<\/div><\/div>$/,'</div>')}</div></div>`:'';
+ const gb=(k,judul,f)=>t[k]&&t[k].some(x=>x!=null)?bar(judul,t[k],lab,0,f,700).replace(/<div class="mu"[^>]*>.*?<\/div><\/div>$/,'</div>'):'';
  const R=[['npm','NPM',1],['roe','ROE (×4)',1],['der','DER',2]].filter(r=>t[r[0]]&&t[r[0]].some(x=>x!=null));
- const tb=R.length?`<div class="sx" style="margin-top:10px"><b>Rasio per kuartal</b><table style="border-collapse:collapse;font-size:11px;margin-top:4px;min-width:700px"><tr><th style="text-align:left;background:none"></th>${lab.map(l=>`<th style="font-weight:600;color:var(--mute);padding:2px 6px;background:none">${l[0]}<br>${l[1]}</th>`).join('')}</tr>${R.map(r=>`<tr style="border-top:1px solid var(--line)"><td style="padding:5px 6px 5px 0"><b>${r[1]}</b></td>${t[r[0]].map(x=>`<td style="text-align:center;padding:5px 6px">${S(x,r[2])}</td>`).join('')}</tr>`).join('')}</table></div>`:'';
- const h=gb('eps','EPS per kuartal (Rp/saham)',fe)+gb('rev','Pendapatan')+gb('li','Laba bersih (pemilik induk)')+tb;
+ const tb=R.length?`<div style="margin-top:10px"><b>Rasio per kuartal</b><table style="border-collapse:collapse;font-size:11px;margin-top:4px;min-width:700px"><tr><th style="text-align:left;background:none"></th>${lab.map(l=>`<th style="font-weight:600;color:var(--mute);padding:2px 6px;background:none">${l[0]}<br>${l[1]}</th>`).join('')}</tr>${R.map(r=>`<tr style="border-top:1px solid var(--line)"><td style="padding:5px 6px 5px 0"><b>${r[1]}</b></td>${t[r[0]].map(x=>`<td style="text-align:center;padding:5px 6px">${S(x,r[2])}</td>`).join('')}</tr>`).join('')}</table></div>`:'';
+ const h0=gb('eps','EPS per kuartal (Rp/saham)',fe)+tb,h=h0?`<div class="sx"><div style="min-width:700px">${h0}</div></div>`:'';
  if(!h)return'';
- return `<div class="card"><b>Riwayat per kuartal 2022–2024</b><div class="mu" style="font-size:12px">Tiap kuartal (bukan kumulatif) dari IDX Edge. Geser ke kanan/kiri untuk melihat semuanya. Rp miliar (M) / triliun (T). EPS sesuai laporan kuartal itu sendiri, belum disesuaikan pemecahan saham sesudahnya. ROE = laba kuartal × 4 ÷ ekuitas induk akhir kuartal. "—" = tidak ada atau tidak lolos pengecekan. Catatan analisis, bukan rekomendasi.</div>${h}</div>`}
+ return `<div class="card"><b>Riwayat EPS dan rasio 2022–2024</b><div class="mu" style="font-size:12px">Tiap kuartal (bukan kumulatif) dari IDX Edge; pendapatan dan laba 2022–2024 ada di kartu atas. Geser ke kiri untuk kuartal sebelumnya. Rp miliar (M) / triliun (T). EPS sesuai laporan kuartal itu sendiri, belum disesuaikan pemecahan saham sesudahnya. ROE = laba kuartal × 4 ÷ ekuitas induk akhir kuartal. "—" = tidak ada atau tidak lolos pengecekan. Catatan analisis, bukan rekomendasi.</div>${h}</div>`}
 /* Rasio tambahan (17 Nov 2026): dihitung tools/fundamental/build_rasio.py dari laporan keuangan; harga dari kartu Q3 (harga terbaru). */
 function rasioKartu(c,q){const r=RS&&RS.d&&RS.d[c];if(!r)return'';const px=q&&q.px>0?q.px:null,x=(v,d=2)=>v==null?'—':v.toLocaleString('id-ID',{maximumFractionDigits:d});
  const per=px&&r.eps_ttm>0?px/r.eps_ttm:null,psr=px&&r.sps_ttm>0?px/r.sps_ttm:null,yl=px&&r.dps>=0&&r.dps!=null?r.dps/px*100:null;
@@ -4880,7 +4886,7 @@ window.qkSiap=()=>muat();
 window.qkTeks=function(c){const a=QK&&QK.d25&&QK.d25[c],b=QK&&QK.d&&QK.d[c],X=QK&&QK.x&&QK.x[c];if(!a&&!b&&X)return '=== Per periode laporan '+c+' (tidak lapor tiap kuartal) ===\nPendapatan: '+X.map(p=>p[0]+' '+p[1]+' '+(p[2]==null?'—':fm(p[2]))).join(', ')+'\nLaba: '+X.map(p=>p[0]+' '+p[1]+' '+(p[3]==null?'—':fm(p[3]))).join(', ')+'\n';if(!a&&!b)return QK?'=== Per kuartal '+c+' ===\nTidak ditampilkan (data kuartal tidak ada atau tidak cocok dengan laporan 9 bulan/tahunan).\n':'';
  const f=(L,lab)=>L?L.map((v,i)=>lab[i]+' '+(v==null?'—':fm(v))).join(', '):'—',L5=['Q1 2025','Q2 2025','Q3 2025','Q4 2025'],L6=['Q1 2026','Q2 2026','Q3 2026'];
  return '=== Per kuartal '+c+' (tiap kuartal, bukan kumulatif; M = miliar, T = triliun; "—" = tidak lolos pengecekan) ===\nPendapatan: '+f(a&&a[0],L5)+'; '+f(b&&b[0],L6)+'\nLaba bersih pemilik induk: '+f(a&&a[1],L5)+'; '+f(b&&b[1],L6)+'\n'};
-window.fdKw=function(c,q){const id='fdkw'+Math.random().toString(36).slice(2,8),id2=id+'r',go=()=>{isi(id,c);const e=document.getElementById(id2);if(e)e.innerHTML=trendKartu(c)+riwayatKartu(c)+rasioKartu(c,q)};Promise.all([QK?0:muat(),RS?0:muatR(),TR?0:muatT(),T22?0:muatT22()]).then(()=>setTimeout(go,0));return `<div id="${id}"></div><div id="${id2}"></div>`};
+window.fdKw=function(c,q){const id='fdkw'+Math.random().toString(36).slice(2,8),id2=id+'r',go=()=>{isi(id,c);const e=document.getElementById(id2);if(e)e.innerHTML=trendKartu(c)+riwayatKartu(c)+rasioKartu(c,q);document.querySelectorAll('#'+id+' .sx,#'+id2+' .sx').forEach(x=>{x.scrollLeft=x.scrollWidth})};Promise.all([QK?0:muat(),RS?0:muatR(),TR?0:muatT(),T22?0:muatT22()]).then(()=>setTimeout(go,0));return `<div id="${id}"></div><div id="${id2}"></div>`};
 })();
 </script>
 <script>

@@ -1,31 +1,143 @@
 {
- "upd": "2026-12-04 18:13 WIB",
- "baru": 5,
+ "upd": "2026-12-06 16:37 WIB",
+ "baru": 9,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
   "Katadata: 25",
   "CNBC Indonesia: 100",
-  "Kontan: 25",
+  "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
-  "Google Berita: 5",
-  "Google Berita: 14",
-  "Google Berita: 92",
-  "Kontan (via Google): 100",
-  "Bisnis (via Google): 50",
-  "Kabar Bursa (via Google): 1",
-  "IDX Channel (via Google): 50",
-  "Google Berita: 14",
   "Google Berita: 9",
-  "Google Berita: 27",
-  "Google Berita: 44",
+  "Google Berita: 1",
+  "Google Berita: 8",
+  "Google Berita: 53",
+  "Kontan (via Google): 45",
+  "Bisnis (via Google): 22",
+  "Kabar Bursa (via Google): 2",
+  "IDX Channel (via Google): 6",
+  "Google Berita: 7",
+  "Google Berita: 9",
+  "Google Berita: 29",
   "Google Berita: 26",
+  "Google Berita: 10",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "UNVR Bagikan Dividen Rp2,27 Triliun dan Lepas Bisnis Foods",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5FREdZVDc0TVlkSVNTOUE4NUdNc0d6a2wzb2x6bmV4UmVEd0VBVV9HeTg3TVVnTkZHdkxheGhLRXpPQ1hNaDE5dnJLTENDOFRDdm1QVlN6T1hhazNMTGo0YXVMbkc3dzRRUHdlSFJmVzZydWd6UkE?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796541140,
+   "cat": "Buyback / dividen",
+   "k": [
+    "UNVR"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "Wijaya Karya (WIKA) Kantongi Nilai Kontrak Baru Rp 15,6 Triliun per November 2026",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONHFneTJEWE9yN2dVMTROTXdUQUM1b2otYnA4S09HaU9FcVVyNEl6ak9KeVZBMGRlVHpoV2U1c25SR0tTd0lrd1VHLTBCbWlRZW9pTnpKcHpjbmE2X056dnV6MXlzSk5XS1QyeVNidF94WWJNNW05T3N4TVBRc3d5Y0c4TkJfaG96ekdYS1VFTEZiNU9BOVM1cFlndWxFVjJ5UnJlWk1uT1ZDQllKeWlCUWtxdU_SAawBQVVfeXFMUHVVWnI1Y1VJc2R4RlVvczktMTctUWJGNkU4a0YtbGN3QkdiLWs1UVhaNjRISjV0VzB3dUlubDFBSFd4dm1QUFhQV2JIeFA5RnZtbFhUelJDUWV2Ml9LYkUwTmVFVDkxcVZRZkp6QncyWGVtOW5FNWFSQ0xHWEFISWc2dEFxQXQ4UWN2NU5udUJaTEVhRUVzRjNLdFNaQkVPVGJpSkY2UGJuazYwTA?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796530515,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "WIKA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "BEI Cabut Suspensi, Saham BIKE Kembali Diperdagangkan 7 Desember 2026",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSk96OGNBWWdYdW5uUnpIT3ZwZWRGRFVNazdsQlZEOWFQck41QmpGeFRwdXVBYURRWHoxUnJONG5acUxvX2ZiNXAyOFdCdFZTWlpHb3lNeGZUUFBSMEE3VnlkNkNjQUtyUmgxblF6OUdiOW9FSVNIYllpTkVVOW5sRVNMWkZsN3ZwX1dWZ3Q1SHhGWDdHUVE?oc=5",
+   "src": "StockWatch.id",
+   "ts": 1796492696,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BIKE"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "BEI Suspensi Empat Saham NICK ASLI LIFE dan TRUK",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5COFNNaUE0UTZSTkZZUHEtMjQ3MXhIWU1MdlNoOHh2eklpZndQU3VfR05taEZLdVo5RDNVWW1LV1M0X2V3RmRpbUU0SFcxUkxpamlHV29Dem5PVlZuUm5mWkVRWWprU25PSjFOMy1TbHc?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796490360,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "NICK",
+    "ASLI",
+    "LIFE",
+    "TRUK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "BUVA Siapkan Rights Issue Rp1,54 Triliun untuk Ekspansi",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5rQWZvWEpXUXQwZFp1VWgzaFJYSGd5dFJtUlo1WldHZC1XLUlyaW0tWnRrYWhXZlpOWXZ5ellWU09adktocFVydkcyTmlXMTJQTlZ5RHpNUkYwTC1pelY3d2t1QWtPdkE?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796490300,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "BUVA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "Anak Usaha SMGR, Solusi Bangun (SMCB) Susul EDGE hingga BTPN Go Private - Bisnis.com - Market",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUXpKVlowblFXYnRNSVprQ2R0ZEk5azUxVHd5S21CZlU5eFo1LXlDWXZQS3NqOW9FWm5MRFJSM2JHZ0RyYXo2a2RxQ1FHUzJmUjAwUDlSR1RxbWRCTnc1VWwzb1g4UFI0dk1rOFVDcVdtcmlUX2x6UWhfekQ5U2dSY0Q3Nk1kNlpHUDNlaVZHZTVnQVp4RElqUTVQOTgyUEdQeE1GNkJFdFdxU3FWUjBwbUpieXJvMXp4ZFE?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1796444317,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "SMGR",
+    "SMCB",
+    "EDGE",
+    "BTPN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "Haji Isam Pegang 20% Saham, Akuisisi Besar di Depan Mata",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMk45S09PT0pGMzhCd0lwUUdsR0g1VV9tSlBZcl9rdldCbFZrbUppMWxRUEVwWHZlM1V5aXltN3g1VjZzNjdEdE1qWFljcTBDYW9vWkpLcV9IRml5NnAtbmI5UjdUVlRTUTY1enlORVN3Rjhrc0JMWmhlcHZZOUtNRHNoTFIzbVJ5SFo5YlRpNjZ2QQ?oc=5",
+   "src": "investor.id",
+   "ts": 1796441040,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "BSI Siapkan Rights Issue 6,8 Miliar Saham pada 2027, Free Float BRIS Ditargetkan Tembus 20,8 Persen",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWE5aR2pHS1dKckdpNW9SYnMxWmE0SzNJME9CbzRuVEhKS2V1WXEzVWJ5N1hfVWg2eUI1Ty1SYTBFbGRORThfLXItenFWSmU4eDRiREtlS005QVJHZWVQM1FyVUlrbHF1M3Q1cmJRbEdJV3lDTDJrN0FUT2ctdTdDSVIwSQ?oc=5",
+   "src": "Pilar.ID",
+   "ts": 1796438113,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "BRIS"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "BTPN Siapkan Go Private dengan Tender Offer Rp4.500 per Saham, RUPSLB Dijadwalkan Januari 2027 - Hallo Indonesia",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTUNWU1pJckZEX08wTjhvbVpxa1lvNmdMYjhuUGFESm9DNGhMWEFld2VZVVVsOXJxZUNPdC1WRVMyZGN3RHp6V3k3eHNEcDFMM0s4Nll6QmlRSm9ScnVERWFIeG92RkoxT2o1S3JDZEhveFJaaW5ObDJ3V2w5VERibnIyWlYtdEdWWGVJdFdnRVhFdkE0dnpRZ05JY2JCaVlPT2JiWjd6Rmx1cGVHWFFQY3FEUVdHUUNTWGRKQkhBSXV0TDhHR2x1RmRyaEtxbXpTSFdUMnh6a9IB3AFBVV95cUxOUlJGQVhzSFRhVUVINFh5TlplcWVsbFlHalpSTDNVaUozRWZ2cmNvc0tNR1pBVEdjbVdoMW9vd0o2d2l5MTBLeFZEMl9KTVhuN2FsYmVFaEoyRGpNcEpEUHdOeTMzaWNESHBnbVNUOUtJNjUweG9yVVkzQm9qaVltcWt1X25uNVZyS250QU1wQ0kzUXJEa3hWekFhNlVoQTBSSDB2c0lIMXMzUmxwUU8wOFd6Y2piekxHeU1Iakw4RTludXVLUU1FUnBteDV6bDc5YVM0bGJnYTRvMFRU?oc=5",
+   "src": "Hallo Indonesia",
+   "ts": 1796424008,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "BTPN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-06 16:37"
+  },
   {
    "t": "Solusi Bangun Indonesia (SMCB) Usulkan Rencana Delisting dari BEI",
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNjRxdTFFRjVaVzlrN2JkaHdIZEtFQ2o0WEh4X1RWQjg3RWJobU1SZnNTMTlYZ0YtX1ZVbFpyS2J2S2ZPcHUtbDNFS0s2bzUwQVlnTklmTUdmMDVpQkZFd192X0pKV1RQMTBqTWlyMmJUdTM0ekUwTXhPRVVUNzFOR2F6czc1eTVHU21qeWJiY1F2MmRKTFE4a0E4SU43T1plb3RVbHd4QmJfMEh6a1ZleU52VdIBuAFBVV95cUxPSjZsX1pEd1pfcVF6T1B6eWh4X0FnYUVUQmZwYm50VzZCRVR1SWwyVURwNkpGVlF4aGxqc2hacy1zNW43NlhBam9HOW1vU3hWeWYtNVhiOEJjT1hRVGNXZUQ5eWZxWjZBUzk4RTYzYXU4Y0NYdEw2M20xZDJCNUdlYjRzRUlqQVp5Y0Rxc09ieW1ERHlZUFRRTm1zbW53TTVhLXhJOEF3WVdsUTZEM0xUTThtOWZGcGhU?oc=5",
@@ -1976,92 +2088,6 @@
     "SBAT"
    ],
    "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Visionary Capital Gelar Tender Wajib Saham TGUK Rp56 per Saham, Simak Jadwalnya",
-   "link": "https://stockwatch.id/visionary-capital-gelar-tender-wajib-saham-tguk-rp56-per-saham-simak-jadwalnya/",
-   "src": "StockWatch",
-   "ts": 1793955699,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "TGUK"
-   ],
-   "found": "2026-11-06 17:36"
-  },
-  {
-   "t": "Pemegang Saham Pengendali Tempo (TMPO) Kurangi Kepemilikan 128,48 Juta Saham",
-   "link": "https://investasi.kontan.co.id/news/pemegang-saham-pengendali-tempo-tmpo-kurangi-kepemilikan-12848-juta-saham",
-   "src": "Kontan",
-   "ts": 1793954077,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "TMPO"
-   ],
-   "found": "2026-11-06 17:36"
-  },
-  {
-   "t": "DOOH Caplok INET, Nilai Transaksi Capai Rp2 Triliun",
-   "link": "https://www.cnbcindonesia.com/market/20261106130335-17-782965/dooh-caplok-inet-nilai-transaksi-capai-rp2-triliun",
-   "src": "CNBC Indonesia",
-   "ts": 1793951735,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "DOOH",
-    "INET"
-   ],
-   "found": "2026-11-06 17:36"
-  },
-  {
-   "t": "Leyand International (LAPD) Gelar Rights Issue, Inbreng 87,5% Saham Jasa Tambang",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOeVdiY1I4WjVXTG1MWUZmaHpvUGtvZjEwWHNjQXFjcno0VzhxNW5RaUtqMVowakZBSHVIWFF4VkYtcHNIRk5YSlBBQ3ZNTnNzTkFmNWV3RV9QUmdYRUNHbUd2NkdHNGN0a0l3X3NGTXRoekRKSVlndFpTay1Hc2V0U2UtWHR2S1QwTHA1WDJCVG9PeGZxR0RJak1Damp2aE1fYVk4Uy03U3dqZlpXbV9mQtIBqAFBVV95cUxQMThCTlFiSTY1cm0xb0tnRnRUY0lqZk5NS05lcE83UkxaNkpnQVRPTWNvX0xqRy16NFl4aXl4eFV4MEpsUHVudGFtOTJEcURmVWgyWE1DS3A2SWs4a3VQZ2NLN3h6bVRXTnhDbTVNWGc3UjFtNllxeXNaNHY1ZFk4UDhpOGdCTVR2c1VQcVhDZU5SREotN0NoZm1DSS1aNEEwb1RmZFpZeHY?oc=5",
-   "src": "kontan.co.id",
-   "ts": 1793867551,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "LAPD"
-   ],
-   "found": "2026-11-05 17:34"
-  },
-  {
-   "t": "Besok Penentuan! ULTJ Minta Restu Caplok Frisian Flag Rp14,57 T",
-   "link": "https://www.cnbcindonesia.com/market/20261105133506-17-782625/besok-penentuan-ultj-minta-restu-caplok-frisian-flag-rp1457-t",
-   "src": "CNBC Indonesia",
-   "ts": 1793861228,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "ULTJ"
-   ],
-   "found": "2026-11-05 17:34"
-  },
-  {
-   "t": "Garuda Indonesia (GIAA) Siapkan Rights Issue III, Inbreng 65,77% Saham GMFI",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZmZyU2c1Ym96Q1ZCQ1pleXJuc2MxckdGYU1peXdEQ1ViNlE5RVpfZU9YdENGMGloRG8xZEFjbXVGUGwwMFJlYkx1RDNPel94SkNacjdpWlpHb2tEMl9FcmlRTzJVY0JqSzJuZDJxd0pGbGhSZm1pZU8zSEZHSHczMHFSZDdqMTNwLXZ6WTVDLUdiQ09leGFuVm9adkJGeXBCejgwZF9HYVNiQdIBogFBVV95cUxOQ1JlcE9WTFhORldVSlJnTFAtTGtEd1ZyVVpJazUtaE80bDRDNWV0UVJzR0lRbjdoNFROVWxEUFhpbk8tSjdSdERZV3ZLeHEwR0VCRHYwUzJ4VGJ6VlliNlVab3RnVTNfcHFtVDhELXpHVGVUaF9XUDJ4dHhXTFEtcElwMXRIVWl5WURncHJrVzI2UHBvOGxucnZjbl9PRVMwZ3c?oc=5",
-   "src": "kontan.co.id",
-   "ts": 1793860049,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "GIAA",
-    "GMFI"
-   ],
-   "found": "2026-11-05 17:34"
-  },
-  {
-   "t": "Ultrajaya Siapkan Rights Issue 7,88 Miliar Saham untuk Akuisisi FFI",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE52d0t5NG94dnk5QmlkRWJFTVJfXzRWM0tzTVROT0pCUERMbnZPYW1PeEFZbHFGR0RMa21tYWdGRHhSb2JJT1lzNzZpc1IyUHQtTHozb1BlQzVNenluZW10UmxDdUpUWG1BTHJweg?oc=5",
-   "src": "Lensa Hukum",
-   "ts": 1793849370,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-05 17:34"
-  },
-  {
-   "t": "Pertamina Akuisisi 3 Aset Lapangan Migas di Cekungan Berkine Aljazair",
-   "link": "https://katadata.co.id/berita/energi/6aeb277a23c3a/pertamina-akuisisi-3-aset-lapangan-migas-di-cekungan-berkine-aljazair",
-   "src": "Katadata",
-   "ts": 1793795940,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-04 20:08"
   }
  ]
 }

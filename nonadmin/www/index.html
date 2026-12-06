@@ -5727,6 +5727,67 @@ try{const oGo=go;go=function(p){if(p!=='chart')CST.blok=false;return oGo.apply(t
 })();
 </script>
 <script>
+/* ===== Kalkulator Trading (publik, Admin & Non Admin) =====
+   Empat tab: Jual-Beli (SL/TP, % dan Rp, risk:reward, peluang menang impas, untung/rugi berjalan),
+   Average (harga rata-rata beberapa kali beli), Right Issue (TERP, nilai HMETD, skenario tebus/jual/diamkan, dilusi),
+   Split (stock split / reverse split). Murni hitungan dari angka yang diketik; tidak memakai data pasar; bukan rekomendasi.
+   Format angka: titik = pemisah ribuan (1.250), koma = desimal (0,15); "0.15" dan "2.5" juga dibaca desimal. */
+const KLC={
+ jb:[['modal','Modal / dana (Rp)','100000000'],['entry','Harga beli','256'],['lot','Jumlah lot (1 lot = 100 lembar)','100'],['sl','Stop loss (SL)','230'],['tp','Target (TP)','300'],['now','Harga sekarang (opsional, untuk untung/rugi berjalan)',''],['pw','Perkiraan peluang menang % (opsional)',''],['risk','Risiko maks per transaksi, % modal (untuk saran lot)','1'],['feeB','Biaya beli %','0,15'],['feeS','Biaya jual % (termasuk pajak)','0,25']],
+ avg:[['p1','Harga beli ke-1','1000'],['l1','Lot ke-1','10'],['p2','Harga beli ke-2','900'],['l2','Lot ke-2','20'],['p3','Harga beli ke-3 (opsional)',''],['l3','Lot ke-3 (opsional)',''],['now','Harga sekarang (opsional)','']],
+ ri:[['sh','Jumlah saham dimiliki (lembar)','10000'],['cum','Harga cum date','5000'],['old','Rasio: Old','4'],['nw','Rasio: New','1'],['ex','Harga tebus (exercise)','3000'],['tot','Total saham beredar sebelum right issue (opsional, untuk % dilusi)','']],
+ ss:[['sh','Jumlah saham dimiliki (lembar)','10000'],['pr','Harga sebelum','5000'],['old','Rasio: Old','1'],['nw','Rasio: New','5']]
+};
+const KLS={jb:{},avg:{},ri:{},ss:{}};
+function klv(t,k){const v=KLS[t][k];if(v!==undefined)return v;const d=KLC[t].find(x=>x[0]===k);return d?d[2]:''}
+function klp(s){s=String(s==null?'':s).trim();if(!s)return NaN;if(/^\d+\.\d{1,2}$/.test(s))return parseFloat(s);s=s.replace(/\s/g,'').replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):NaN}
+function klTick(p){return p<200?1:p<500?2:p<2000?5:p<5000?10:25}
+const klR=v=>(v<0?'−':'')+'Rp '+N(Math.abs(Math.round(v)));
+const klPc=(v,d=2)=>(v>0?'+':v<0?'−':'')+N(Math.abs(v),d)+'%';
+const klCl=v=>v>0?'up':v<0?'dn':'';
+function klRows(a){return tbl(['Hasil','Nilai'],a.map(x=>`<tr><td>${x[0]}</td><td class="${x[2]||''}">${x[1]}</td></tr>`))}
+function klJb(){const g=k=>klp(klv('jb',k)),modal=g('modal'),e=g('entry'),lot=g('lot'),sl=g('sl'),tp=g('tp'),now=g('now'),pw=g('pw'),rk=g('risk'),fB=(isNaN(g('feeB'))?0:g('feeB'))/100,fS=(isNaN(g('feeS'))?0:g('feeS'))/100;
+if(!(e>0)||!(lot>0)||!(sl>0)||!(modal>0))return '<div class="mu">Isi modal, harga beli, lot, dan SL.</div>';
+if(sl>=e)return '<b class="dn">SL harus lebih rendah dari harga beli (posisi beli).</b>';
+const sh=lot*100,cost=sh*e*(1+fB),beS=e*(1+fB)/(1-fS),perLot=(cost-100*sl*(1-fS)*lot)/lot;
+const lossRp=cost-sh*sl*(1-fS),lossPct=lossRp/cost*100,slPx=(sl/e-1)*100;
+const warn=[['Harga beli',e],['SL',sl],['TP',tp]].filter(x=>x[1]>0&&x[1]%klTick(x[1])).map(x=>x[0]+' '+N(x[1])+' (fraksi '+klTick(x[1])+')');
+let o=`<div class="mu">Beli ${N(lot)} lot (${N(sh)} lembar) di ${N(e)}</div><div style="font-size:24px;font-weight:700;margin:4px 0">${klR(cost)}</div><div class="mu">Nilai beli + biaya · ${klPc(cost/modal*100,1).replace('+','')} dari modal · sisa kas ${klR(modal-cost)}${cost>modal?' <b class="dn">(melebihi modal)</b>':''}</div>`;
+o+='<b style="display:block;margin-top:10px">Jika kena SL</b>'+klRows([['Harga SL dari harga beli',klPc(slPx),'dn'],['Rugi bersih (sesudah biaya)',klR(-lossRp),'dn'],['Rugi dari uang yang dipakai',klPc(-lossPct),'dn'],['Rugi dari modal',klPc(-lossRp/modal*100),'dn'],['Modal menjadi',klR(modal-lossRp)]]);
+let rr=null,gain=0;
+if(tp>0){if(tp<=e)o+='<b class="dn" style="display:block;margin-top:10px">TP harus di atas harga beli.</b>';else{gain=sh*tp*(1-fS)-cost;rr=gain/lossRp;
+o+='<b style="display:block;margin-top:10px">Jika kena TP</b>'+klRows([['Harga TP dari harga beli',klPc((tp/e-1)*100),'up'],['Untung bersih (sesudah biaya)',klR(gain),'up'],['Untung dari uang yang dipakai',klPc(gain/cost*100),'up'],['Untung dari modal',klPc(gain/modal*100),'up'],['Modal menjadi',klR(modal+gain)]]);
+o+='<b style="display:block;margin-top:10px">Risk : Reward</b>'+klRows([['Risk : Reward','1 : '+N(rr,2)],['Peluang menang impas',N(100/(1+rr),1)+'%']].concat(pw>0&&pw<100?[['Rata-rata/transaksi (peluang '+N(pw)+'%)',klR(pw/100*gain-(1-pw/100)*lossRp)+' ('+klPc((pw/100*gain-(1-pw/100)*lossRp)/modal*100)+' modal)',klCl(pw/100*gain-(1-pw/100)*lossRp)]]:[]))}}
+o+='<b style="display:block;margin-top:10px">Lainnya</b>'+klRows([['Harga impas (menutup biaya)',N(Math.ceil(beS))],['Rugi per lot jika SL kena',klR(perLot)]].concat(rk>0?[['Saran lot agar rugi ≤ '+N(rk,1)+'% modal',N(Math.max(0,Math.min(Math.floor(modal*rk/100/perLot),Math.floor(modal/(100*e*(1+fB))))))+' lot']]:[]));
+if(now>0){const pl=sh*now*(1-fS)-cost;o+='<b style="display:block;margin-top:10px">Posisi berjalan di '+N(now)+'</b>'+klRows([['Harga dari harga beli',klPc((now/e-1)*100),klCl(now-e)],['Untung/rugi bersih',klR(pl),klCl(pl)],['Dari uang yang dipakai',klPc(pl/cost*100),klCl(pl)],['Dari modal',klPc(pl/modal*100),klCl(pl)],['Dalam kelipatan risiko (R)',(pl>=0?'+':'−')+N(Math.abs(pl/lossRp),2)+' R',klCl(pl)]].concat(tp>e?[['Jarak ke TP',klPc((tp/now-1)*100)]]:[]).concat([['Jarak ke SL',klPc((sl/now-1)*100)]]))}
+if(warn.length)o+='<div class="note" style="margin-top:8px">Bukan kelipatan fraksi harga BEI: '+warn.join(', ')+'. Order bisa ditolak.</div>';
+return o}
+function klAvg(){const g=k=>klp(klv('avg',k)),L=[];[1,2,3].forEach(i=>{const p=g('p'+i),l=g('l'+i);if(p>0&&l>0)L.push([p,l])});if(!L.length)return '<div class="mu">Isi minimal satu pembelian.</div>';
+const tl=L.reduce((s,x)=>s+x[1],0),tc=L.reduce((s,x)=>s+x[0]*x[1]*100,0),av=tc/(tl*100),now=g('now');
+let o=`<div class="mu">Harga rata-rata</div><div style="font-size:26px;font-weight:700;margin:4px 0">${N(av,1)}</div>`+klRows([['Total lot',N(tl)+' lot ('+N(tl*100)+' lembar)'],['Total modal masuk',klR(tc)],['Harga rata-rata',N(av,2)],['Harga yang perlu dicapai untuk impas (tanpa biaya)',N(av,2)]]);
+if(now>0){const pl=tl*100*now-tc;o+='<b style="display:block;margin-top:10px">Di harga '+N(now)+'</b>'+klRows([['Dari harga rata-rata',klPc((now/av-1)*100),klCl(now-av)],['Untung/rugi (tanpa biaya)',klR(pl),klCl(pl)],['Nilai posisi',klR(tl*100*now)]])}
+if(L.length>1)o+='<div class="note" style="margin-top:8px">Setiap tambahan beli di harga lebih rendah menurunkan rata-rata, tetapi menambah uang yang berisiko. Jangan menambah tanpa batas rugi yang jelas.</div>';return o}
+function klRi(){const g=k=>klp(klv('ri',k)),sh=g('sh'),cum=g('cum'),old=g('old'),nw=g('nw'),ex=g('ex'),tot=g('tot');
+if(!(sh>0)||!(cum>0)||!(old>0)||!(nw>0)||!(ex>=0))return '<div class="mu">Isi jumlah saham, harga cum date, rasio Old:New, dan harga tebus.</div>';
+const rights=Math.floor(sh*nw/old),terp=(old*cum+nw*ex)/(old+nw),vr=Math.max(0,terp-ex),before=sh*cum,dn=(terp/cum-1)*100;
+const A=(sh+rights)*terp,pay=rights*ex,s1=A-before-pay,s2=sh*terp+rights*vr-before,s3=sh*terp-before;
+let o=`<div class="mu">Harga teoretis sesudah right issue (TERP)</div><div style="font-size:26px;font-weight:700;margin:4px 0">${N(terp,2)} <span class="${klCl(dn)}" style="font-size:16px">${klPc(dn)}</span></div>`+klRows([['HMETD yang diterima',N(rights)+' hak'+(sh*nw/old!==rights?' (pecahan dibuang)':'')],['Nilai teoretis 1 HMETD',N(vr,2)],['Dana yang dibutuhkan jika ditebus semua',klR(pay)],['Saham setelah menebus',N(sh+rights)+' lembar']]);
+o+='<b style="display:block;margin-top:10px">Skenario (harga teoretis, sebelum biaya)</b>'+tbl(['Skenario','Nilai akhir','Selisih vs sebelum'],[['Tebus semua',klR(A),`<span class="${klCl(s1)}">${klR(s1)}</span> (sesudah kas keluar ${klR(pay)})`],['Jual HMETD',klR(sh*terp+rights*vr),`<span class="${klCl(s2)}">${klR(s2)} · ${klPc(s2/before*100)}</span>`],['Diamkan (HMETD hangus)',klR(sh*terp),`<span class="${klCl(s3)}">${klR(s3)} · ${klPc(s3/before*100)}</span>`]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`));
+if(tot>0){const dil=nw/(old+nw)*100;o+=klRows([['Porsi kepemilikan sebelum',N(sh/tot*100,4)+'%'],['Porsi jika tidak menebus (semua HMETD pemegang lain ditebus)',N(sh/(tot*(1+nw/old))*100,4)+'%'],['Dilusi porsi kepemilikan jika tidak ikut',klPc(-dil),'dn'],['Total saham beredar sesudah',N(tot*(1+nw/old))]])}
+o+='<div class="note" style="margin-top:8px">Pasar tidak selalu mengikuti harga teoretis; harga ex-date dipengaruhi minat dan kondisi pasar. Biaya transaksi dan pajak belum dihitung. Untuk skenario tebus, hasil teoretis nol karena tambahan modal sebanding dengan tambahan saham.</div>';return o}
+function klSs(){const g=k=>klp(klv('ss',k)),sh=g('sh'),pr=g('pr'),old=g('old'),nw=g('nw');
+if(!(sh>0)||!(pr>0)||!(old>0)||!(nw>0))return '<div class="mu">Isi jumlah saham, harga sebelum, dan rasio Old:New.</div>';
+const f=sh*nw/old,ns=Math.floor(f),frac=f-ns,np=pr*old/nw,kind=nw>old?'Stock split':nw<old?'Reverse split':'Tidak ada perubahan';
+let o=`<div class="mu">${kind} ${N(old)} : ${N(nw)}</div><div style="font-size:26px;font-weight:700;margin:4px 0">${N(np,2)} <span class="mu" style="font-size:14px">harga teoretis</span></div>`+klRows([['Saham sebelum → sesudah',N(sh)+' → '+N(ns)+' lembar'],['Lot sesudah',N(ns/100,2)+' lot'],['Harga sebelum → sesudah',N(pr)+' → '+N(np,2)],['Nilai sebelum',klR(sh*pr)],['Nilai sesudah',klR(ns*np)+(frac>0?' + pecahan '+N(frac,4)+' lembar':'')],['Perubahan harga teoretis',klPc((np/pr-1)*100)]]);
+o+='<div class="note" style="margin-top:8px">Nilai kepemilikan tidak berubah oleh split murni. Harga pasar dibulatkan ke fraksi harga BEI. Pada reverse split, pecahan lembar biasanya dibulatkan atau diganti uang tunai menurut ketentuan emiten.</div>';return o}
+function klHasil(t){try{return t==='avg'?klAvg():t==='ri'?klRi():t==='ss'?klSs():klJb()}catch(e){return '<div class="mu">Angka belum bisa dihitung.</div>'}}
+function kalk(){const t=KLC[S.kt]?S.kt:'jb',inp=KLC[t].map(([k,l])=>`<label class="mu" style="font-size:12px;display:block;margin-top:8px">${l}<input class="sel" inputmode="decimal" data-kc="${k}" value="${esc(klv(t,k))}"></label>`).join('');
+setTimeout(()=>{document.querySelectorAll('[data-kc]').forEach(i=>i.oninput=e=>{KLS[t][e.target.dataset.kc]=e.target.value;const r=document.getElementById('kres');if(r)r.innerHTML=klHasil(t)})},0);
+const ttl={jb:'Jual-Beli: SL, TP, risk:reward',avg:'Average: harga rata-rata',ri:'Right Issue',ss:'Stock Split & Reverse Split'}[t];
+return `<div class="brand">ALAT BANTU</div><h1>Kalkulator Trading</h1><div class="mu">Hitung dari angka yang kamu ketik. Hasil berubah langsung saat mengetik. Alat hitung, bukan rekomendasi.</div>`+chips([['jb','Jual-Beli'],['avg','Average'],['ri','Right Issue'],['ss','Split']],t,'kt')+`<div class="card"><b>${ttl}</b>${inp}</div><div class="card" id="kres">${klHasil(t)}</div>`+(t==='jb'?'<details class="det"><summary>Cara hitung</summary><div class="note">Biaya beli dan jual ditambahkan ke hitungan (default 0,15% dan 0,25%; ubah sesuai sekuritasmu). Risk:Reward = untung bersih di TP ÷ rugi bersih di SL. Peluang menang minimal = 1 ÷ (1 + R:R): di bawah angka itu, pola ini rugi dalam jangka panjang walau kadang menang. Saran lot = modal × risiko% ÷ rugi per lot, dibatasi agar tidak melebihi modal. Untuk menghitung peluang menang sinyalmu sendiri, catat tiap transaksi di jurnal (template Excel).</div></details>':'');}
+try{P.kalk=kalk;const g=MENU.find(x=>x[0]==='Analisis Emiten');if(g)g[1].push(['kalk','Kalkulator Trading'])}catch(e){}
+</script>
+<script>
 /* ===== APK Non Admin: pembaruan otomatis (OTA) dari repo PUBLIK catatan-saham-publik (tanpa kunci GitHub) ===== */
 (function(){
 if(!window.Capacitor)return;

@@ -34,6 +34,14 @@ jobs:
           ref: api-data
           path: api-data-t
           persist-credentials: false
+      - name: Ambil repo publik (tujuan data/aksi.json)
+        uses: actions/checkout@v6
+        with:
+          repository: CatatanSaham/catatan-saham-publik
+          token: ${{ github.token }}
+          ref: main
+          path: pub-t
+          persist-credentials: true
       - name: Get APK baseline from this private repository
         env:
           GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
@@ -429,6 +437,48 @@ jobs:
               main()
           BANDARMOLOGI_PY
           python3 /tmp/build_bandarmologi.py /tmp/bot-apk/CatatanSaham.apk apk-data/harian bot-data/bandarmologi.json --api-data api-data-t
+      - name: Deteksi aksi korporasi dari harga acuan BEI (movers.json)
+        run: |
+          cat > /tmp/deteksi_aksi.py <<'PYTHON'
+          #!/usr/bin/env python3
+          """Harga acuan BEI hari ini ("Sebelumnya") berbeda dari penutupan hari sebelumnya = harga disesuaikan
+          (split, reverse split, right issue, bonus). Faktor = penutupan kemarin / acuan hari ini, sama dengan penanda xN di chart.
+          Keluaran: bot-data/aksi.json dan pub-t/data/aksi.json (hanya kode, tanggal, faktor; tidak ada data mentah)."""
+          import json, sys, datetime
+          S = json.load(open("bot-data/movers.json"))["sessions"]
+          ds = sorted(S)
+          ev = {}
+          for i in range(1, len(ds)):
+              a, b = S[ds[i - 1]], S[ds[i]]
+              for k, v in b.items():
+                  p = a.get(k)
+                  try:
+                      c0, ref = float(p[0]), float(v[1])
+                  except Exception:
+                      continue
+                  if not (c0 > 0 and ref > 0):
+                      continue
+                  f = c0 / ref
+                  if abs(f - 1) < 0.02:
+                      continue
+                  d = ds[i]
+                  ev.setdefault(k, []).append([d[:4] + "-" + d[4:6] + "-" + d[6:], round(f, 3)])
+          out = {"as_of": ds[-1] if ds else None, "dari": ds[0] if ds else None, "ev": ev}
+          for path in ("bot-data/aksi.json", "pub-t/data/aksi.json"):
+              json.dump(out, open(path, "w"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+          print("aksi korporasi terdeteksi:", sum(len(x) for x in ev.values()), "pada", len(ev), "saham; sesi", len(ds))
+          PYTHON
+          mkdir -p pub-t/data
+          python3 /tmp/deteksi_aksi.py
+      - name: Publikasikan data/aksi.json di repo publik
+        run: |
+          cd pub-t
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/aksi.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update aksi korporasi (deteksi harga acuan BEI)'
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); done
       - name: Publish bot data in this private branch
         run: |
           git config user.name 'github-actions[bot]'

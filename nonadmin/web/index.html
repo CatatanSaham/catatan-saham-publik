@@ -5142,7 +5142,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(d.ltap){const ada=!!ltFilterObj();LT.f.codes=v('ltc').toUpperCase();LT.f.lot=v('ltlot');LT.f.val=v('ltval');LT.f.jumbo=v('ltj')||'1000';ltSave();LT.rek={};LT.since=Date.now();
   if(!ltFilterObj()){if(ada){LT.stop='';ltClose().then(()=>{LT.tutup=0;ltJaga()})}}else if(LT.on)ltKirimFilter();else try{tvToast('Filter tersimpan, diterapkan saat tersambung.')}catch(e){}ltPaint(true);return}
  if(d.ltrs){LT.f=Object.assign(LT.f,{a:'all',codes:'',lot:'',val:''});ltSave();LT.rek={};LT.stop='';ltClose().then(()=>{LT.tutup=0;render()});return}});
-try{P.ltrade=ltrade;const g=MENU.find(x=>x[0]==='Pasar');if(g)g[1].splice(1,0,['ltrade',window.CS_NONADMIN?'Live Trade':'Live Trade'])}catch(e){}
+/* 6 Des 2026: Live Trade dihapus dari edisi Non Admin (permintaan pemilik); halaman tetap ada di edisi admin */
+try{if(!window.CS_NONADMIN){P.ltrade=ltrade;const g=MENU.find(x=>x[0]==='Pasar');if(g)g[1].splice(1,0,['ltrade','Live Trade'])}}catch(e){}
 </script>
 <script type="text/x-cs">
 /* ===== Day Trade (khusus admin, tab di dalam Live Trade): papan gerak, masuk (ORB), rencana (stop/target) =====

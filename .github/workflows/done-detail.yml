@@ -40,7 +40,7 @@ jobs:
       # 24 Nov 2026: data done detail dipindah ke repo privat sendiri (cabang main) supaya repo utama tidak membengkak.
       REPO_DD: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-dd.git
       # 7 Des 2026: data asing per broker dipindah ke repo privat sendiri (cabang main).
-      REPO_ASING: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-asing.git
+      REPO_ASING: https://x-access-token:${{ secrets.API_TOKEN }}@github.com/CatatanSaham/catatan-saham-asing.git
     steps:
       - uses: actions/checkout@v4
         with: {path: main, repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: main, sparse-checkout: tools/donedetail}

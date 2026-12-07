@@ -55,10 +55,10 @@ jobs:
         with: {python-version: "3.12"}
       - name: Ambil cabang api-data (buat baru bila belum ada)
         run: |
-          if git ls-remote --exit-code "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git" main >/dev/null; then
-            git clone -q --depth 1 --branch main "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git" out
+          if git ls-remote --exit-code "https://x-access-token:${{ secrets.API_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git" main >/dev/null; then
+            git clone -q --depth 1 --branch main "https://x-access-token:${{ secrets.API_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git" out
           else
-            mkdir out && cd out && git init -q -b main && git remote add origin "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git"
+            mkdir out && cd out && git init -q -b main && git remote add origin "https://x-access-token:${{ secrets.API_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git"
           fi
       - name: Bangun data API
         run: python main/tools/api/build_api.py --shards next/apk/www/shards --zips data/apk-data/harian --derived data/apk-data/derived --out out

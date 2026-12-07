@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: CatatanSaham/catatan-saham-api
-          token: ${{ secrets.PRIVAT_TOKEN }}
+          token: ${{ secrets.API_TOKEN }}
           ref: main
           path: api-data-t
           persist-credentials: false

@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-06 16:37 WIB",
- "baru": 9,
+ "upd": "2026-12-07 16:37 WIB",
+ "baru": 10,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -9,23 +9,107 @@
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 9",
-  "Google Berita: 1",
-  "Google Berita: 8",
-  "Google Berita: 53",
-  "Kontan (via Google): 45",
-  "Bisnis (via Google): 22",
-  "Kabar Bursa (via Google): 2",
-  "IDX Channel (via Google): 6",
   "Google Berita: 7",
-  "Google Berita: 9",
-  "Google Berita: 29",
-  "Google Berita: 26",
-  "Google Berita: 10",
+  "Google Berita: 2",
+  "Google Berita: 7",
+  "Google Berita: 31",
+  "Kontan (via Google): 57",
+  "Bisnis (via Google): 32",
+  "Kabar Bursa (via Google): 0",
+  "IDX Channel (via Google): 39",
+  "Google Berita: 6",
+  "Google Berita: 7",
+  "Google Berita: 41",
+  "Google Berita: 22",
+  "Google Berita: 16",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Samator Indo Gas (AGII) Akuisisi 39,9% Saham Samabayu Mandala, Kini Kuasai 99,81%",
+   "link": "https://stockwatch.id/samator-indo-gas-agii-akuisisi-399-saham-samabayu-mandala-kini-kuasai-9981/",
+   "src": "StockWatch",
+   "ts": 1796635120,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "AGII"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
+  {
+   "t": "BEI Buka Suspensi Saham BAJA, KING dan KPIG, Begini Pergerakannya",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWEtJaHJ3SmFqbi1YTUdlaWhodHJQdWNCSTJnX25LTWNyZlNHOGRNTnF0dE9Ta0xDYU1kY2c3TExOOHhIM0s4Mm1ibWI1cTVtal84WWRGdF9ZMUlUWURGc2R0Y2RuamFwSjc1RTQ1MmJSUVBUMjVoN2JvSWp0c3VXb2dWUXRhUlFBS0FueVhFV1cwNzlTU3ppVlpFTVBlSG1O0gGYAUFVX3lxTE91TmRXVm83TFJjbHZZUHg4VGJCSVFtTG9hVC1PNVFLUHhJUC1aTzE2RnFuQllBSjJ1QlVjWlV5OGRUTVBEWjAwRVFaOXNCMHJzXzY3d0QzcnVaUndLaHpDV2toY2ZkZTZxTnVCa0FSbVdUd1Fyd3pkVGRTTDBpRURmOFBOd0szRVhrSzJxLXZldVdrbDFNWml6?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796629992,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BAJA",
+    "KING",
+    "KPIG"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
+  {
+   "t": "BEI Cabut Suspensi Saham Tiga Emiten Termasuk KPIG",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBxSnNxSW1nYWJ1SmIyN1k4TXlmMm9qTmxfQ0FoRjNnUHhTWV9vNTJHcmZDQTgtTm1oYktuc0NwUENwdHlDNlZINlg4RTFUOGNxaHVWcWhseWVla1ptMmptQXFsWTAyYWs?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1796626589,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "KPIG"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
+  {
+   "t": "26 Emiten Siapkan Dana Buyback Rp24,89 Triliun, BBCA Terbesar",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPdnA1bmRmdGlxWUJER21rdTRWc2xIUXJkNzV4aXlWZk5ZdzlXelQ4TjRxZ0F2S1NoRHk0WkdOTGJDNlJTM3dFU3B3TUhES0FDOTY3aGdkQU5DanUwRFFEcmU2UjZoQnlPUG12cGZPZzhsa0F1YjZWeDd1TEJCQ0lOTTZhMXh1ck0?oc=5",
+   "src": "gadget.qoo10.co.id",
+   "ts": 1796623352,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBCA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
+  {
+   "t": "Dividen Interim AADI Rp9,15 Triliun Segera Cair, Pemegang Saham Terima Rp1.176 per Lembar",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORUJRVXNsNEo5ZXNQQk02cXNXeThxWTI3SGk5RXpNUnp5VENGX0FDUHh2NFc4bm1RRW42NEhnaGRkUDVmVkc5LVRuaXYtUi1MWk5MbFRGRV81a0M3R2Y3NmdNN3pJS3BHTjlSQjZMTGtFQzNWNklOU05xQ3BmbnlWaTdIZHJVVkxUd18zQTlOb0dlMENUTUFaS3RsUzhpR1dYM3Z0RFpQTjgxNHNjc1BaeXU5TnoxRXp6Mnc?oc=5",
+   "src": "Progres.id",
+   "ts": 1796621127,
+   "cat": "Buyback / dividen",
+   "k": [
+    "AADI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
+  {
+   "t": "Mau Terbitkan Obligasi Baru, KB Bank (BBKP) Hentikan Penawaran Obligasi Rp962,49 Miliar - Bisnis.com",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUHlyY1NTZ2lnZDdCMHZTZTllOTg5eGEwZFU3X3lGdHRUa2diQUo0YjNBejJOeVpsMl81cGM1ZXJ1empBRFU3VkVhUDlwWVlIOUE1X29FcHB4VW43NkhjOElYazA1TXJHX0NZVUM2THhRaDBpZlVYTVZwOHN1dGNhNzB5UGxMTW1TblpKcE9IaWJYck5EVmpHbThHY2F1RlYwUF9OR3ZRT19yRTJPOXY0Z3J2dXEzZTVyb0R3cW1XZEtXMFg0UUxDYkF1TVJNbVJULWg4?oc=5",
+   "src": "Bisnis.com",
+   "ts": 1796615181,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "BBKP"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
+  {
+   "t": "Prabowo Bakal Ambil Alih Tambang Ilegal, Kampus dan Diaspora Disiapkan Ikut Kelola - Kontan TV",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1jcThFWjVQTVp3V3N4dW0xQzhubjRBN1NaSnZwUjVMeXd0c3o5d3U1eUs0QWNzZnFxeGRuVlBtaklxeXIwVDBkNDB5NTk0QmZZbUtNOHRrVzNSaEQwYmRxRWxwamFQVjBFUGFoUGZB?oc=5",
+   "src": "Kontan TV",
+   "ts": 1796611627,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
   {
    "t": "UNVR Bagikan Dividen Rp2,27 Triliun dan Lepas Bisnis Foods",
    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5FREdZVDc0TVlkSVNTOUE4NUdNc0d6a2wzb2x6bmV4UmVEd0VBVV9HeTg3TVVnTkZHdkxheGhLRXpPQ1hNaDE5dnJLTENDOFRDdm1QVlN6T1hhazNMTGo0YXVMbkc3dzRRUHdlSFJmVzZydWd6UkE?oc=5",
@@ -49,6 +133,18 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "IGAR Siapkan Go Private dan Delisting dari BEI",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE53dzFaS3k4Q1phRkIydmRndDMwa3paRHVzQlZoVlY4Ul96aXB5bC1femhPX3hRVDh4a1J5Uk5oZmJwbVZOeEotTHowYUZTVjhtMFZMWFpWdEtnOWJKR2w4TFBuYw?oc=5",
+   "src": "Limapagi",
+   "ts": 1796515372,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "IGAR"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
   },
   {
    "t": "BEI Cabut Suspensi, Saham BIKE Kembali Diperdagangkan 7 Desember 2026",
@@ -88,6 +184,28 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-06 16:37"
+  },
+  {
+   "t": "BBRI Bakal Gelar Buyback, Siapkan Dana Rp500 Miliar",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTjF6bEZuRG1wUlhuRkduaVhFUFYzdU1oNi1pUHRUeVdQX2ZfSzlZOEJWNUVudXJUZjhOVTBpRHczbEtidU5pNG9xS0VEeFVZam9GTGVobkRvd2c0Rnd1eGM1NWxJczg2NUxCRGJyS3U2c0EtSFkwWmlha0xuVVZPV0kxMEV3dl9KY0E?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796488516,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBRI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
+  },
+  {
+   "t": "Grup Djarum Akuisisi Supermarket Rp2,81 Triliun, Kini Bidik Empat Bisnis Baru",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxON2xXQnFjc3EwajJpMEdNV0NVUTFyaUVPekRRT2Vzdm95MVcwZ2l6MVVjaEFIaUdUZTdreERLSXhSMWtoa1ZxRlRxVHdDYy1UWnVSOThMeElaWURkYmw3U0Y1NTBGWnB0ZFd6OGV2Q0RvMmsyeUY4UTdISmJ3NWV3OVNGLVBZRHF4QVdBRklzSGs2N2dTellUN0EtV1k?oc=5",
+   "src": "Bewara",
+   "ts": 1796479405,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-07 16:37"
   },
   {
    "t": "Anak Usaha SMGR, Solusi Bangun (SMCB) Susul EDGE hingga BTPN Go Private - Bisnis.com - Market",

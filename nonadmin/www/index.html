@@ -5578,7 +5578,7 @@ try{P.obrolan=obrolan;const g=MENU.find(x=>x[0]==='Komunitas');if(g)g[1].unshift
 <script>
 /* ===== Screener Divergen MTF (19 Nov 2026). Aturan lengkap ada di catatan proyek pemilik (tidak ditulis di aplikasi atas permintaan pemilik).
    Data: harian dari shard chart (+ unggahan), 15m dari data 15 menit di HP (m15Load). Dihitung di HP, tanpa server. */
-const DVM={win:700,winD:250,winW:60,baru:80,baruD:10,rsiMax:45,zona:[1.2,2],tol:2,liq:1e9};
+const DVM={win:700,winD:250,winW:60,baru:80,baruD:40,rsiMax:45,zona:[1.2,2],tol:2.1,liq:1e9};
 const DVTF=[['15','15m','cepat · rawan gagal'],['30','30m','cepat · rawan gagal'],['60','1h','sedang'],['120','2h','sedang'],['240','4h','lebih jelas'],['D','1D','jelas'],['W','1W','paling jelas · lambat']];
 const DVST={valid:['Candle hijau','color:var(--up)'],tunggu:['Tunggu candle hijau','color:var(--gold,#c98a1a)'],dekat:['Baru jebol','color:var(--mute)'],tp:['Target 0,5 kena (bukan divergen lagi)','color:var(--mute)'],lanjut:['Daily sudah tuntas (fase lanjut)','color:var(--mute)'],abc:['Lewat fase divergen (jebol resist)','color:var(--mute)']};
 const DVOS=[['RSI','RSI 14'],['MACD','MACD']];

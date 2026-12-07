@@ -3581,14 +3581,16 @@ let FDLV=null;
 function fdLive(J){const n=dates.length,l=n?dates[n-1]:'',key=n+'|'+l;if(FDLV&&FDLV.J===J&&FDLV.key===key)return FDLV;
 const px={};dates.slice(-8).forEach(d=>{const x=D.days[d];if(!x)return;x.t.forEach((t,i)=>{if(x.c[i]>0)px[t]={d,c:x.c[i]}})});
 Object.keys(FDM).forEach(k=>{if(k.slice(0,2)!=='__')delete FDM[k]});return FDLV={J,key,px}}
+function fdPerL(J,k,r){const p=fdLive(J).px[k],e=r[J.f.indexOf('eps')];return p&&e>0?p.c/e:r[J.f.indexOf('per')]}
 function fdPbvL(J,k,r){const p=fdLive(J).px[k],bv=r[J.f.indexOf('bv')];return p&&bv>0?p.c/bv:r[J.f.indexOf('pbv')]}
 function fdMed(J,x){if(!x)return{};fdLive(J);const F=J.f,si=F.indexOf('sektor'),ui=F.indexOf('subind');
  const mdv=v=>{v=v.filter(a=>a!=null&&isFinite(a)).sort((a,b)=>a-b);if(!v.length)return null;const h=v.length>>1;return v.length%2?v[h]:(v[h-1]+v[h])/2};
  const pbvs=E=>mdv(E.map(([k,r])=>fdPbvL(J,k,r)).filter(a=>a>0));
- if(x.sektor!=='Keuangan'||!x.subind){const key='S|'+x.sektor;if(FDM[key])return FDM[key];const base=J.med[x.sektor]||{},E=Object.entries(J.d).filter(([k,r])=>r[si]===x.sektor),m=E.length>=5?pbvs(E):null;return FDM[key]=Object.assign({lab:'sektor'},base,m!=null?{pbv:m}:{})}
+ const pers=E=>mdv(E.map(([k,r])=>fdPerL(J,k,r)).filter(a=>a>0));
+ if(x.sektor!=='Keuangan'||!x.subind){const key='S|'+x.sektor;if(FDM[key])return FDM[key];const base=J.med[x.sektor]||{},E=Object.entries(J.d).filter(([k,r])=>r[si]===x.sektor),m=E.length>=5?pbvs(E):null,mp=E.length>=5?pers(E):null;return FDM[key]=Object.assign({lab:'sektor'},base,m!=null?{pbv:m}:{},mp!=null?{per:mp}:{})}
  const key=x.subind;if(FDM[key])return FDM[key];const E=Object.entries(J.d).filter(([k,r])=>r[si]==='Keuangan'&&r[ui]===key);if(E.length<5)return FDM[key]=fdMed(J,Object.assign({},x,{subind:''}));
  const md=(f,pos)=>{const i=F.indexOf(f);return mdv(E.map(([k,r])=>r[i]).filter(v=>v!=null&&isFinite(v)&&(!pos||v>0)))};
- return FDM[key]={pbv:pbvs(E),per:md('per',1),roe:md('roe'),der:md('der'),npm:md('npm'),n:E.length,lab:key==='Banks'?'bank':key}}
+ return FDM[key]={pbv:pbvs(E),per:pers(E),roe:md('roe'),der:md('der'),npm:md('npm'),n:E.length,lab:key==='Banks'?'bank':key}}
 function fdJust(J,x){const q=J.q3&&J.q3[x.k],roe=x.roe;if(!(roe>0))return null;let rr=1;if(q&&q.li0>0){const dv=q.s&&q.s.div!=null?q.s.div:0;rr=Math.max(0,1-Math.min(1.5,dv/(q.li0*4/3)))}const g=Math.max(0,Math.min(DUPG,roe*rr,DUPK-2));return Math.min(6,Math.max(0.3,(roe-g)/(DUPK-g)))}
 function fdBkMed(J){if(FDM.__bk)return FDM.__bk;const L=Object.values(J.q3||{}).map(q=>q.bk).filter(Boolean),md=f=>{const v=L.map(b=>b[f]).filter(v=>v!=null&&isFinite(v)).sort((a,b)=>a-b);if(!v.length)return null;const h=v.length>>1;return v.length%2?v[h]:(v[h-1]+v[h])/2};return FDM.__bk={nim:md('nim'),casa:md('casa'),ldr:md('ldr'),cov:md('cov'),n:L.length}}
 const fdRow=(J,k)=>{const a=J.d[k];if(!a)return null;const o={k};J.f.forEach((f,i)=>o[f]=a[i]);const p=fdLive(J).px[k];if(p&&o.bv>0){const b=J.bpx&&J.bpx[k];o.pbv=p.c/o.bv;if(o.per>0&&b){const po=o.per;o.per=po*p.c/b;if(o.eps>=5&&Math.abs(b/po/o.eps-1)>.15){o.per=p.c/o.eps;o.perx=1}}o.lpx=p.c;o.lpd=p.d}if(aksBaru(k).length){o.pbv=null;o.per=null;o.aks=1}o.lolos=o.aks||fdWhy(o,J).length?0:1;return o};

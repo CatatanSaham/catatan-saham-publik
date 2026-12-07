@@ -41,6 +41,7 @@ jobs:
     env:
       IDX_EDGE_KEY: ${{ secrets.IDX_EDGE_KEY }}
       REPO_PRIVAT: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-mtf.git
+      REPO_ASING: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-asing.git
     steps:
       - uses: actions/checkout@v4
         with: {path: main, repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: main, sparse-checkout: "tools/backfill\ntools/asing"}
@@ -68,12 +69,12 @@ jobs:
           sparse-checkout: apk/www/shards
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: Ambil cabang broksum-asing (buat baru bila belum ada)
+      - name: Ambil data asing (repo catatan-saham-asing) (buat baru bila belum ada)
         run: |
-          if git ls-remote --exit-code "$REPO_PRIVAT" broksum-asing >/dev/null; then
-            git clone -q --depth 1 --branch broksum-asing "$REPO_PRIVAT" out
+          if git ls-remote --exit-code "$REPO_ASING" main >/dev/null; then
+            git clone -q --depth 1 --branch main "$REPO_ASING" out
           else
-            mkdir out && cd out && git init -q -b broksum-asing && git remote add origin "$REPO_PRIVAT"
+            mkdir out && cd out && git init -q -b main && git remote add origin "$REPO_ASING"
           fi
       - name: Uji awal (1 panggilan, acuan BBCA 16 Nov)
         if: github.event_name == 'workflow_dispatch'
@@ -87,7 +88,7 @@ jobs:
       - name: Susun berkas per saham (rentang tanggal tanpa batas di aplikasi)
         if: always() && (github.event_name == 'workflow_run' || github.event.inputs.mode != 'selftest')
         run: python main/tools/asing/per_saham.py out
-      - name: Simpan ke broksum-asing (hanya bila berubah)
+      - name: Simpan ke repo catatan-saham-asing (hanya bila berubah)
         if: always() && (github.event_name == 'workflow_run' || github.event.inputs.mode != 'selftest')
         run: |
           cd out
@@ -96,4 +97,4 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "Tidak ada perubahan."; exit 0; }
           git commit -q -m "broksum-asing $(python -c "import json;d=json.load(open('status.json'));print(d['hari_selesai'],'/',d['hari_bursa_total'],'hari')")"
-          git push -q origin HEAD:broksum-asing
+          git push -q origin HEAD:main

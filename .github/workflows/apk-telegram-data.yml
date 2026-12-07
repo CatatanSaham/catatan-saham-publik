@@ -29,9 +29,9 @@ jobs:
       - name: Ambil api-data (broksum per saham dari robot) untuk hari tanpa pecahan broksum di ZIP
         uses: actions/checkout@v6
         with:
-          repository: CatatanSaham/catatan-saham-mtf
+          repository: CatatanSaham/catatan-saham-api
           token: ${{ secrets.PRIVAT_TOKEN }}
-          ref: api-data
+          ref: main
           path: api-data-t
           persist-credentials: false
       - name: Ambil repo publik (tujuan data/aksi.json)

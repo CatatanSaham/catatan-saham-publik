@@ -1,5 +1,5 @@
 # DIPINDAH dari repo privat CatatanSaham/catatan-saham-mtf (api-data.yml) karena menit Actions repo privat terbatas.
-# Kode & data tetap di repo privat; diambil saat jalan memakai secret PRIVAT_TOKEN. Jangan cetak data mentah ke log (log repo ini publik).
+# Data api-data kini di repo privat CatatanSaham/catatan-saham-api (cabang main; pindah 7 Des 2026). Kode & data tetap di repo privat; diambil saat jalan memakai secret PRIVAT_TOKEN. Jangan cetak data mentah ke log (log repo ini publik).
 name: Data API Non Admin (cabang api-data)
 # Membuat berkas kecil per saham / per broker untuk Worker /app/api/* (APK & web Non Admin).
 # Sumber: shard bf_* (apk-next) + ZIP harian tervalidasi (apk-data/harian). Tidak mengubah rumus.
@@ -55,10 +55,10 @@ jobs:
         with: {python-version: "3.12"}
       - name: Ambil cabang api-data (buat baru bila belum ada)
         run: |
-          if git ls-remote --exit-code "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-mtf.git" api-data >/dev/null; then
-            git clone -q --depth 1 --branch api-data "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-mtf.git" out
+          if git ls-remote --exit-code "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git" main >/dev/null; then
+            git clone -q --depth 1 --branch main "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git" out
           else
-            mkdir out && cd out && git init -q -b api-data && git remote add origin "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-mtf.git"
+            mkdir out && cd out && git init -q -b main && git remote add origin "https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git"
           fi
       - name: Bangun data API
         run: python main/tools/api/build_api.py --shards next/apk/www/shards --zips data/apk-data/harian --derived data/apk-data/derived --out out
@@ -72,17 +72,17 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "Tidak ada perubahan."; exit 0; }
           git commit -q -m "api-data $(python -c "import json;print(json.load(open('meta.json'))['as_of'])")"
-          git push -q origin HEAD:api-data
+          git push -q origin HEAD:main
       - name: Ringkas riwayat api-data (tiap putaran robot, atau manual)
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.ringkas) || github.event_name == 'schedule' }}
         run: |
           # Data api-data hanya olahan yang bisa dibuat ulang; Worker membaca versi terbaru. Riwayat panjang hanya menggemukkan repo.
           cd out
-          git fetch -q --depth 1 origin api-data 2>/dev/null || true
+          git fetch -q --depth 1 origin main 2>/dev/null || true
           git config user.name "Data API Otomatis"
           git config user.email "noreply@github.com"
           git checkout -q --orphan ringkas
           git add -A
           git commit -q -m "api-data diringkas $(date -u +%Y%m%d)"
-          git push -q -f origin ringkas:api-data
+          git push -q -f origin ringkas:main
           echo "Riwayat api-data diringkas jadi 1 commit."

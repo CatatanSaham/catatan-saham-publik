@@ -5582,7 +5582,7 @@ const DVM={win:700,winD:250,winW:60,baru:80,baruD:40,rsiMax:45,zona:[1.2,2],tol:
 const DVTF=[['15','15m','cepat · rawan gagal'],['30','30m','cepat · rawan gagal'],['60','1h','sedang'],['120','2h','sedang'],['240','4h','lebih jelas'],['D','1D','jelas'],['W','1W','paling jelas · lambat']];
 const DVST={valid:['Candle hijau','color:var(--up)'],tunggu:['Tunggu candle hijau','color:var(--gold,#c98a1a)'],dekat:['Baru jebol','color:var(--mute)'],tp:['Target 0,5 kena (bukan divergen lagi)','color:var(--mute)'],lanjut:['Daily sudah tuntas (fase lanjut)','color:var(--mute)'],abc:['Lewat fase divergen (jebol resist)','color:var(--mute)']};
 const DVOS=[['RSI','RSI 14'],['MACD','MACD']];
-const DV={fase:'',p:0,tot:0,hasil:null,err:'',tf:'semua',st:'semua',os:'semua',bt:0,liq:true};
+const DV={fase:'',p:0,tot:0,hasil:null,err:'',tf:'semua',st:'semua',os:'semua',bt:0,liq:true,mode:'div',atf:'semua',ast:'aktif',hst:'aktif'};
 /* fraksi harga BEI */
 const dvTick=p=>p<200?1:p<500?2:p<2000?5:p<5000?10:25;
 function dvEma(a,n){const o=new Array(a.length).fill(null),k=2/(n+1);let e=null;for(let i=0;i<a.length;i++){const v=a[i];if(v==null)continue;e=e==null?v:v*k+e*(1-k);if(i>=n-1)o[i]=e}return o}
@@ -5606,6 +5606,25 @@ function dvStruktur(B,O,n,os,win,baru){const a0=Math.max(1,n-(win||DVM.win));let
  return{a,i1,ih,i2,j,io2,L1,L2,Hm,r,age,oa:O[a],o2}}
 /* BO = lower high terakhir sebelum L2 (pantulan kecil terdekat, pivot 2 candle); bila tidak ada, high candle sebelum L2 */
 
+/* Pola ABC naik (7 Des 2026, tahap 2). Urutan menurut pemilik: divergen -> target 0,5 kena -> A = high pantulan sesudah L2 -> B = koreksi (minimal 0,5 dari L2-A, L2 tidak jebol) -> BO = PENUTUPAN di atas A -> target C = B + k x (A-L2), k 1/1,2/1,4/1,6/2. Sumbu yang menusuk A tanpa penutupan memperpanjang A. */
+const ABC_K=[1,1.272,1.414,1.618,2];
+function abcDari(B,x,pk){const n=B.length,L2=x.L2,i2=x.i2,t05=L2+.5*(x.Hm-L2),inc=B[i2].c-L2>=.5*(B[i2].h-L2),m0=inc?i2:i2+1;let mx=-Infinity;for(let i=m0;i<n;i++)if(B[i].h>mx)mx=B[i].h;if(mx<t05)return null;
+ let iA=m0,tetap=false,iPull=-1;for(let i=i2+1;i<n;i++){if(B[i].h>B[iA].h)iA=i;const rg=B[iA].h-L2;if(i>iA&&B[iA].h>=t05&&rg>0&&B[i].l<=B[iA].h-.5*rg){tetap=true;iPull=i;break}}
+ if(!tetap)return null;let iB=iPull,iBO=-1;for(let i=iA+1;i<n;i++){if(B[i].c>B[iA].h){iBO=i;break}if(B[i].h>B[iA].h){iA=i;iB=i}if(B[i].l<B[iB].l)iB=i}
+ const A=B[iA].h,Bp=B[iB].l,ret=(A-Bp)/(A-L2);if(Bp<=L2)return null;const rg=A-L2,ch=ABC_K.map(k=>Math.round((Bp+k*rg)*100)/100);let kn=0;
+ if(iBO>=0){let m2=-Infinity;for(let i=iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=ch.filter(v=>m2>=v).length}
+ return{ix:{i2,iA,iB,iBO},st:iBO<0?'koreksi':kn>=ch.length?'selesai':'bo',os:pk,L1:x.L1,Hm:x.Hm,L2,A,B:Bp,ret,dalam:ret>.786,bB:iBO>=0&&B[n-1].c<Bp,ch,kn,c:B[n-1].c,sl:L2-dvTick(L2),tL2:B[i2].t,tA:B[iA].t,tB:B[iB].t,tBO:iBO>=0?B[iBO].t:null}}
+/* Hidden bullish (tahap 3, gelombang 4 -> 5): sesudah BO ABC, R = puncak gelombang 3, S = support pivot (low pullback, lebih tinggi dari B), P2 = pivot low sesudah S dengan low lebih tinggi tetapi osilator lebih rendah. S tidak boleh jebol. Target = S + k x (R - S). */
+function hbDari(B,O,r){const n=B.length,ix=r.ix;if(!ix||ix.iBO<0)return null;const Bp=r.B;
+ let iR=ix.iBO,iPull=-1;for(let i=ix.iBO;i<n;i++){if(B[i].h>B[iR].h)iR=i;const R0=B[iR].h;if(i>iR&&B[i].l<=R0-.382*(R0-Bp)){iPull=i;break}}
+ if(iPull<0)return null;const R=B[iR].h;let iS=iPull,iBrk=-1;for(let i=iR+1;i<n;i++){if(B[i].c>R){iBrk=i;break}if(B[i].l<B[iS].l)iS=i}
+ const S=B[iS].l;if(S<=Bp)return null;const wo=a=>{let m=null;for(let i=Math.max(0,a-1);i<=Math.min(n-1,a+1);i++)if(O[i]!=null&&(m==null||O[i]<m))m=O[i];return m},oS=wo(iS);if(oS==null)return null;
+ let iP=-1,oP=null;const akhir=iBrk>=0?iBrk:n-1;for(let i=iS+1;i<akhir;i++){if(!(B[i].l>S)||!(B[i].l<=B[i-1].l)||!(B[i+1]?B[i].l<B[i+1].l:true))continue;const o=wo(i);if(o!=null&&o<oS){iP=i;oP=o}}
+ if(iP<0)return null;let patah=false;if(iBrk>=0)for(let i=iBrk;i<n;i++)if(B[i].l<S){patah=true;break}
+ const rg=R-S,t=ABC_K.map(k=>Math.round((S+k*rg)*100)/100);let kn=0;if(iBrk>=0&&!patah){let m2=-Infinity;for(let i=iBrk;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=t.filter(v=>m2>=v).length}
+ return{st:patah?'gagal':iBrk<0?'pantau':kn>=t.length?'selesai':'jalan',R,S,oS,oP,t,kn,sl:S-dvTick(S)}}
+function abcAnalisa(B,win){const n=B.length;if(n<50)return null;const O=dvOsc(B);
+ for(const baru of [80,160,320,win||DVM.win])for(const[os]of DVOS){const y=dvStruktur(B,O[os],n,os,win||DVM.win,baru);if(y){const r=abcDari(B,y,os);if(r){r.hb=hbDari(B,O[os],r);delete r.ix;return r}}}return null}
 function dvAnalisa(B,os0,win,baru){const n=B.length;if(n<50)return null;const O=dvOsc(B),hasil={};
  for(const[os]of DVOS){const x=dvStruktur(B,O[os],n,os,win,baru);if(x)hasil[os]=x}
  const urut=os0&&os0!=='semua'?[os0]:['RSI','MACD'],pk=urut.find(k=>hasil[k]);if(!pk)return null;const x=hasil[pk];
@@ -5639,21 +5658,21 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.
  try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}
   const fs=[...new Set(Object.values(CH.idx))].sort(),rows=[],harian={};DV.tot=fs.length+1;
   let bm=null;try{bm=typeof xdBm==='function'?await xdBm():null}catch(e){}
-  const PL=dvPList(),PH={},LJT={};const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)})};
+  const PL=dvPList(),PH={},LJT={},ABCR=[];const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)})};
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
    for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}
     const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisa(h.D,null,DVM.winD,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
-    for(const[tf,B]of[['D',h.D],['W',h.W]]){const x=dvAnalisa(B,null,tf==='W'?DVM.winW:DVM.winD,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
+    for(const[tf,B]of[['D',h.D],['W',h.W]]){if(tf==='D'){const ax=abcAnalisa(B,DVM.winD);if(ax)ABCR.push({q:t,tf,...ax})}const x=dvAnalisa(B,null,tf==='W'?DVM.winW:DVM.winD,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    sh=null;DV.p++;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}
   /* intraday dari data 15 menit di HP */
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));
   for(let k=0;k<kode.length;k++){const t=kode[k];let R=[];try{R=await m15Load(t)}catch(e){}
-   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
+   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B),ax=abcAnalisa(B,DVM.win);if(ax)ABCR.push({q:t,tf,...ax});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    if(k%40===0){DV.ket='15 menit: '+k+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,false)});
   const PN=PL.map((p,i)=>PH[i]||{...p,ket:'tidak terbaca di pindai ini'});dvPSet(PN);
   const asof=Object.values(harian).reduce((m,h)=>h.d>m?h.d:m,'');
-  DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,at:Date.now(),bm:!!bm};DV.fase='ok';
+  ABCR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0});DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,abc:ABCR,at:Date.now(),bm:!!bm};DV.fase='ok';
   try{localStorage.setItem('cs_dvg4',JSON.stringify(DV.hasil))}catch(e){}}
  catch(e){DV.err=e.message||String(e);DV.fase=''}
  if(S.p==='dvmtf')render()}
@@ -5667,6 +5686,28 @@ function dvBukaR(r){if(!r)return;const q=r.q,D=tvDraws(q);
  try{const P=tvLS('cs_pane',{}),k=r.os==='RSI'?'lwr':r.os==='MACD'?'lwm':null;if(k&&!(P[k]>=.18)){P[k]=.22;tvSS('cs_pane',P)}}catch(e){} /* panel osilator setup selalu cukup tinggi */
  S.cq=q;S.cn=null;S.cei=null;S.ctf=r.tf;S.cmode='pro';S.rsi=true;if(r.os==='MACD')S.macd=true;const span=(r.t2-r.t1)*1.35+86400*3,dd=86400,ops=/^\d+$/.test(r.tf)?[['1d',dd],['5d',7*dd],['1M',31*dd],['3M',92*dd]]:[['1M',31*dd],['3M',92*dd],['6M',183*dd],['1Y',366*dd]];S.cr=(ops.find(x=>x[1]>=span)||['Semua'])[0];S.lwvr=null;S.p='chart';render()}
 function dvTfL(tf){return(DVTF.find(x=>x[0]===tf)||[0,tf])[1]}
+const ABCST={koreksi:['Koreksi, menunggu BO','color:var(--gold,#c98a1a)'],bo:['BO: ABC berjalan','color:var(--up)'],selesai:['Selesai (fibo 2 kena)','color:var(--mute)']};
+function abcHtml(h,chip,f,fr){const R=(h.abc||[]).filter(r=>!DV.liq||r.nil>=DVM.liq),T=DV.atf==='semua'?R:R.filter(r=>r.tf===DV.atf),cnt=s=>T.filter(r=>r.st===s).length;
+ let L=DV.ast==='aktif'?T.filter(r=>r.st!=='selesai'&&!r.bB):T.filter(r=>r.st===DV.ast);const ord={bo:0,koreksi:1,selesai:2},tfo=Object.fromEntries(DVTF.map((x,i)=>[x[0],i]));L.sort((a,b)=>ord[a.st]-ord[b.st]||tfo[b.tf]-tfo[a.tf]||a.ret-b.ret);
+ const kontrol=`<div class="card"><div class="tvsec" style="margin-top:0">TIME FRAME</div><div class="row" style="flex-wrap:wrap">${chip('atf','semua','Semua')}${DVTF.filter(x=>x[0]!=='W').map(x=>chip('atf',x[0],x[1])).join('')}</div>
+<div class="tvsec">STATUS</div><div class="row" style="flex-wrap:wrap">${chip('ast','aktif','Aktif')}${Object.entries(ABCST).map(([k,v])=>chip('ast',k,v[0]+' ('+cnt(k)+')')).join('')}</div>
+<div class="row"><button class="btn${DV.liq?' on':''}" data-dvliq="1">${DV.liq?'✓ ':''}Hanya saham likuid (nilai rata-rata ≥ Rp1 M/hari)</button></div></div>`;
+ const daftar=L.length?L.slice(0,150).map(r=>{const s=ABCST[r.st]||['',''];return `<div class="card dvr"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span><b style="font-size:16px">${esc(r.q)}</b> <span style="display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;font-weight:700">${dvTfL(r.tf)}</span></span><b style="white-space:nowrap;${s[1]}">${s[0]}</b></div>
+<div style="font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums">Low ${f(r.L2)} → A ${f(r.A)} → B ${f(r.B)} · koreksi ${fr(r.ret)}${r.dalam?' <small class="mu">(dalam, lebih dari 0,786)</small>':''}</div>
+<div class="mu" style="font-size:12.5px;font-variant-numeric:tabular-nums">Harga ${f(r.c)} · BO = penutupan di atas A ${f(r.A)}${r.bB?' · sudah di bawah B':''}</div>
+<div style="font-size:12.5px;font-variant-numeric:tabular-nums"><span class="dn">SL ${f(r.sl)}</span> · <span class="up">C ${r.ch.map((v,j)=>j<r.kn?'<s>'+f(v)+'</s>':f(v)).join(' / ')}</span></div></div>`}).join('')+(L.length>150?`<div class="mu" style="font-size:12px">Menampilkan 150 dari ${N(L.length)}. Pilih time frame atau status untuk menyaring.</div>`:''):`<div class="note">Tidak ada setup dengan saringan ini. Pindai ulang bila baru memperbarui aplikasi.</div>`;
+ return kontrol+`<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} setup ABC naik · C = B + k × (A − low), k = 1 / 1,2 / 1,4 / 1,6 / 2.</div>`+daftar+`<details class="det"><summary>Cara hitung</summary><div class="note">Sesudah divergen kena target 0,5: A = high pantulan sesudah low. B = koreksi minimal 0,5 dari low sampai A, low tidak boleh jebol. BO = penutupan di atas A (sumbu yang hanya menusuk memperpanjang A). Target C = B + k × (A − low). Hasil screener bukan rekomendasi.</div></details>`}
+const HBST={pantau:['Terbentuk, menunggu tembus R','color:var(--gold,#c98a1a)'],jalan:['Berjalan (di atas R)','color:var(--up)'],selesai:['Selesai (fibo 2 kena)','color:var(--mute)'],gagal:['Support pivot jebol (gagal)','color:var(--dn)']};
+function hbHtml(h,chip,f){const R=(h.abc||[]).filter(r=>r.hb&&(!DV.liq||r.nil>=DVM.liq)),T=DV.atf==='semua'?R:R.filter(r=>r.tf===DV.atf),cnt=s=>T.filter(r=>r.hb.st===s).length;
+ let L=DV.hst==='aktif'?T.filter(r=>r.hb.st==='pantau'||r.hb.st==='jalan'):T.filter(r=>r.hb.st===DV.hst);const ord={jalan:0,pantau:1,selesai:2,gagal:3},tfo=Object.fromEntries(DVTF.map((x,i)=>[x[0],i]));L.sort((a,b)=>ord[a.hb.st]-ord[b.hb.st]||tfo[b.tf]-tfo[a.tf]);
+ const kontrol=`<div class="card"><div class="tvsec" style="margin-top:0">TIME FRAME</div><div class="row" style="flex-wrap:wrap">${chip('atf','semua','Semua')}${DVTF.filter(x=>x[0]!=='W').map(x=>chip('atf',x[0],x[1])).join('')}</div>
+<div class="tvsec">STATUS</div><div class="row" style="flex-wrap:wrap">${chip('hst','aktif','Aktif')}${Object.entries(HBST).map(([k,v])=>chip('hst',k,v[0]+' ('+cnt(k)+')')).join('')}</div>
+<div class="row"><button class="btn${DV.liq?' on':''}" data-dvliq="1">${DV.liq?'✓ ':''}Hanya saham likuid (nilai rata-rata ≥ Rp1 M/hari)</button></div></div>`;
+ const daftar=L.length?L.slice(0,150).map(r=>{const b=r.hb,s=HBST[b.st];return `<div class="card dvr"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span><b style="font-size:16px">${esc(r.q)}</b> <span style="display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;font-weight:700">${dvTfL(r.tf)}</span></span><b style="white-space:nowrap;${s[1]}">${s[0]}</b></div>
+<div style="font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums">Resist R ${f(b.R)} · support pivot S ${f(b.S)} · ${esc(r.os)} ${String((+b.oS).toFixed(1)).replace('.',',')} → <b>${String((+b.oP).toFixed(1)).replace('.',',')}</b></div>
+<div class="mu" style="font-size:12.5px;font-variant-numeric:tabular-nums">Harga ${f(r.c)} · ABC naik: low ${f(r.L2)} → A ${f(r.A)} → B ${f(r.B)}</div>
+<div style="font-size:12.5px;font-variant-numeric:tabular-nums"><span class="dn">SL ${f(b.sl)}</span> · <span class="up">Target ${b.t.map((v,j)=>j<b.kn?'<s>'+f(v)+'</s>':f(v)).join(' / ')}</span></div></div>`}).join('')+(L.length>150?`<div class="mu" style="font-size:12px">Menampilkan 150 dari ${N(L.length)}.</div>`:''):`<div class="note">Tidak ada setup dengan saringan ini. Pindai ulang bila baru memperbarui aplikasi.</div>`;
+ return kontrol+`<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} setup hidden bullish · harga higher low, osilator lower low; target = S + k × (R − S), k = 1 / 1,272 / 1,414 / 1,618 / 2.</div>`+daftar+`<details class="det"><summary>Cara hitung</summary><div class="note">Dicari sesudah ABC naik BO. R = puncak gelombang 3, S = support pivot (low pullback, lebih tinggi dari B). Hidden bullish = ada pivot low berikutnya dengan harga lebih tinggi dari S tetapi osilator lebih rendah dari di S. S tidak boleh jebol; bila jebol hidden bullish gagal. Hasil screener bukan rekomendasi.</div></details>`}
 function dvmtf(){if(!DV.hasil&&DV.fase!=='load'){try{const c=JSON.parse(localStorage.getItem('cs_dvg4')||'null');if(c&&c.rows)DV.hasil=c}catch(e){}}
  const h=DV.hasil,f=v=>v>=1e3?N(Math.round(v)):N(v,v<10?2:0),fr=v=>String((+v).toFixed(2)).replace('.',',');
  const chip=(k,v,l)=>`<button class="btn${DV[k]===v?' on':''}" data-dvk="${k}" data-dvv="${v}">${l}</button>`;
@@ -5674,7 +5715,10 @@ function dvmtf(){if(!DV.hasil&&DV.fase!=='load'){try{const c=JSON.parse(localSto
 <div class="row" style="margin-top:8px"><button class="btn on" data-dvgo="1"${DV.fase==='load'?' disabled':''}>${DV.fase==='load'?'Memindai…':h?'Pindai ulang':'Pindai semua saham'}</button></div>
 ${DV.fase==='load'?`<div class="mu" style="font-size:12px">Data harian ${Math.min(DV.p,DV.tot)}/${DV.tot}${DV.ket?' · '+esc(DV.ket):''}</div>`:''}${DV.err?`<div class="note">Gagal memindai: ${esc(DV.err)}</div>`:''}
 ${h?`<div class="mu" style="font-size:12px;margin-top:4px">Data harian s.d. ${esc(h.asof)} · ${N(h.saham)} saham · data 15 menit ada untuk ${N(h.ada15)} saham · dipindai ${new Date(h.at+7*36e5).toISOString().slice(11,16)} WIB</div>`:''}</div>`;
+ const modeBar=`<div class="card"><div class="row">${chip('mode','div','Divergen')}${chip('mode','abc','ABC naik')}${chip('mode','hb','Hidden bullish')}</div></div>`;
  if(!h)return kepala+`<div class="note">Ketuk <b>Pindai semua saham</b>. Butuh beberapa detik sampai sekitar satu menit tergantung HP.</div>`;
+ if(DV.mode==='abc')return kepala+modeBar+abcHtml(h,chip,f,fr);
+ if(DV.mode==='hb')return kepala+modeBar+hbHtml(h,chip,f);
  let L=h.rows.map((r,i)=>({...r,i}));if(DV.liq)L=L.filter(r=>r.nil>=DVM.liq);if(DV.tf!=='semua')L=L.filter(r=>r.tf===DV.tf);L=DV.st!=='semua'?L.filter(r=>r.st===DV.st):L.filter(r=>r.st!=='tp'&&r.st!=='abc'&&r.st!=='lanjut');if(DV.os!=='semua')L=L.filter(r=>(r.osAll||[r.os]).includes(DV.os));const btN=[0,0,0,0];L.forEach(r=>btN[r.bt||1]++);if(DV.bt)L=L.filter(r=>(r.bt||1)===+DV.bt);
  const ord={bo:0,valid:1,tunggu:2,dekat:3,tp:4},tfo=Object.fromEntries(DVTF.map((x,i)=>[x[0],i]));L.sort((a,b)=>(b.bt||1)-(a.bt||1)||ord[a.st]-ord[b.st]||tfo[b.tf]-tfo[a.tf]||a.age-b.age);
  const hit=s=>h.rows.filter(r=>(!DV.liq||r.nil>=DVM.liq)&&(DV.tf==='semua'||r.tf===DV.tf)&&(DV.os==='semua'||(r.osAll||[r.os]).includes(DV.os))&&r.st===s).length;
@@ -5694,7 +5738,7 @@ ${DV.tf!=='semua'?`<div class="mu" style="font-size:12px">${dvTfL(DV.tf)}: ${esc
 <div style="font-size:12.5px;font-variant-numeric:tabular-nums"><span class="dn">SL ${f(r.sl)}</span> · <span class="up">TP ${r.tp.map((v,j)=>j<(r.tpN||0)?'<s>'+f(v)+'</s>':f(v)).join(' / ')}</span>${r.tpN?` <b class="mu">· TP${r.tpN} kena (high ${f(r.mx)}, +${String(((r.mx/r.L2-1)*100).toFixed(1)).replace('.',',')}% dari low)</b>`:''} · Bandar 5 sesi${r.akd?' s.d. '+dvTg(r.akd):''} ${r.ak==null?'<span class="mu">-</span>':`<b style="color:${r.ak>0?'var(--up)':'var(--dn)'}">${r.ak>0?'+':''}${N(r.ak)} lot</b>`}</div></div>
 <div class="row" style="margin-top:6px"><button class="btn" data-dval="${r.i}">🔔 Alert BO ${f(r.bo)}</button><button class="btn${pk.has(dvPKey(r))?' on':''}" data-dvpin="${r.i}">${pk.has(dvPKey(r))?'📌 Dipantau':'📌 Pantau'}</button></div></div>`}).join('')+(L.length>150?`<div class="mu" style="font-size:12px">Menampilkan 150 dari ${N(L.length)}. Pilih time frame, osilator, atau status untuk menyaring.</div>`:'')
  :`<div class="note">Tidak ada setup dengan saringan ini.</div>`;
- return kepala+pantauHtml+kontrol+`<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} setup · ketuk untuk membuka Chart Pro dengan level, target, dan garis osilator tergambar otomatis.</div>`+daftar+
+ return kepala+modeBar+pantauHtml+kontrol+`<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} setup · ketuk untuk membuka Chart Pro dengan level, target, dan garis osilator tergambar otomatis.</div>`+daftar+
  `<details class="det"><summary>Cara hitung &amp; batasan</summary><div class="note">Per time frame: low baru = low terendah kaki turun terakhir, maksimal ${DVM.baru} candle lalu. Acuan = osilator terdalam di kaki turun itu (RSI 14 atau MACD). Support = low terendah sebelum pantulan besar. Divergen = harga jebol support sementara osilator tidak lebih dalam; bila osilator lebih dalam, acuan pindah (V-V-V). Breakout = tembus 1 tick di atas pantulan kecil terakhir sebelum low. SL = 1 fraksi di bawah low baru; TP dihitung dari pantulan besar ke low baru. Bandar 5 sesi = Bandar Volume harian (net lot 5 broker beli terbesar + net lot 5 broker jual terbesar) dijumlah 5 sesi bursa sampai tanggal yang tertulis (tanggal breakout/sinyal, bukan hari ini). 15m–4h dari data 15 menit di HP. Time frame kecil cepat tetapi rawan gagal; time frame besar lebih jelas tetapi lambat. Bukan rekomendasi.</div></details>`}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-dvgo],[data-dvk],[data-dvliq],[data-dvi],[data-dval],[data-dvbt],[data-dvpin],[data-dvpo],[data-dvpx]');if(!t)return;const d=t.dataset;
  if(d.dvbt!=null){DV.bt=+d.dvbt;render();return}

@@ -5580,7 +5580,7 @@ try{P.obrolan=obrolan;const g=MENU.find(x=>x[0]==='Komunitas');if(g)g[1].unshift
    Data: harian dari shard chart (+ unggahan), 15m dari data 15 menit di HP (m15Load). Dihitung di HP, tanpa server. */
 const DVM={win:700,winD:250,winW:60,baru:80,baruD:10,rsiMax:45,zona:[1.2,2],tol:2,liq:1e9};
 const DVTF=[['15','15m','cepat · rawan gagal'],['30','30m','cepat · rawan gagal'],['60','1h','sedang'],['120','2h','sedang'],['240','4h','lebih jelas'],['D','1D','jelas'],['W','1W','paling jelas · lambat']];
-const DVST={bo:['Breakout','color:var(--up)'],valid:['Candle hijau','color:var(--up)'],tunggu:['Tunggu candle hijau','color:var(--gold,#c98a1a)'],dekat:['Baru jebol','color:var(--mute)'],selesai:['Selesai (sudah jauh)','color:var(--mute)'],tp:['TP habis (selesai)','color:var(--mute)']};
+const DVST={valid:['Candle hijau','color:var(--up)'],tunggu:['Tunggu candle hijau','color:var(--gold,#c98a1a)'],dekat:['Baru jebol','color:var(--mute)'],tp:['Target 0,5 kena (bukan divergen lagi)','color:var(--mute)'],lanjut:['Daily sudah tuntas (fase lanjut)','color:var(--mute)'],abc:['Lewat fase divergen (jebol resist)','color:var(--mute)']};
 const DVOS=[['RSI','RSI 14'],['MACD','MACD']];
 const DV={fase:'',p:0,tot:0,hasil:null,err:'',tf:'semua',st:'semua',os:'semua',bt:0,liq:true};
 /* fraksi harga BEI */
@@ -5614,7 +5614,7 @@ function dvAnalisa(B,os0,win,baru){const n=B.length;if(n<50)return null;const O=
  let tembus=false,hijau=false;for(let i=x.i2+1;i<n;i++)if(B[i].h>bo){tembus=true;break}for(let i=x.i2;i<n;i++)if(B[i].c>B[i].o){hijau=true;break}
  const L2=x.L2,Hm=x.Hm,tp=[.5,.618,.786].map(v=>L2+v*(Hm-L2));let mx=-Infinity;for(let i=x.i2+1;i<n;i++)if(B[i].h>mx)mx=B[i].h;const tpN=tp.filter(v=>mx>=v).length;
  /* 19 Nov 2026: TP terjauh sudah tersentuh (atau harga lewat puncak pantulan) = setup selesai, tidak dihitung peluang baru */
- const jauh=B[n-1].c>Hm+0.5*(Hm-L2);const st=(tembus&&jauh)?'selesai':tembus?'bo':tpN>=3?'tp':x.r<DVM.zona[0]?'dekat':hijau?'valid':'tunggu';
+ const st=tembus?'abc':tpN>=1?'tp':x.r<DVM.zona[0]?'dekat':hijau?'valid':'tunggu';
  return{st,os:pk,osAll:Object.keys(hasil),r:x.r,L1:x.L1,Hm,L2,ra:x.oa,rs2:x.o2,c:B[n-1].c,bo,sl:L2-dvTick(L2),
   tp,tpN,mx:isFinite(mx)?mx:null,age:x.age,at:B[n-1].t,ta:B[x.a].t,t1:B[x.i1].t,th:B[x.ih].t,t2:B[x.i2].t,r2t:B[x.io2].t}}
 /* ===== Bintang (19 Nov 2026, permintaan pemilik): ⭐ divergen · ⭐⭐ + akumulasi (Bandar Volume 5 sesi > 0) · ⭐⭐⭐ + breakout.
@@ -5639,10 +5639,10 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.
  try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}
   const fs=[...new Set(Object.values(CH.idx))].sort(),rows=[],harian={};DV.tot=fs.length+1;
   let bm=null;try{bm=typeof xdBm==='function'?await xdBm():null}catch(e){}
-  const PL=dvPList(),PH={};const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)})};
+  const PL=dvPList(),PH={},LJT={};const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)})};
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
    for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}
-    const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};
+    const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisa(h.D,null,DVM.winD,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
     for(const[tf,B]of[['D',h.D],['W',h.W]]){const x=dvAnalisa(B,null,tf==='W'?DVM.winW:DVM.winD,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    sh=null;DV.p++;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}
   /* intraday dari data 15 menit di HP */
@@ -5650,7 +5650,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.
   for(let k=0;k<kode.length;k++){const t=kode[k];let R=[];try{R=await m15Load(t)}catch(e){}
    if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    if(k%40===0){DV.ket='15 menit: '+k+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
-  DV.p=DV.tot;rows.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,r.st==='bo')});
+  DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,false)});
   const PN=PL.map((p,i)=>PH[i]||{...p,ket:'tidak terbaca di pindai ini'});dvPSet(PN);
   const asof=Object.values(harian).reduce((m,h)=>h.d>m?h.d:m,'');
   DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,at:Date.now(),bm:!!bm};DV.fase='ok';
@@ -5675,7 +5675,7 @@ function dvmtf(){if(!DV.hasil&&DV.fase!=='load'){try{const c=JSON.parse(localSto
 ${DV.fase==='load'?`<div class="mu" style="font-size:12px">Data harian ${Math.min(DV.p,DV.tot)}/${DV.tot}${DV.ket?' · '+esc(DV.ket):''}</div>`:''}${DV.err?`<div class="note">Gagal memindai: ${esc(DV.err)}</div>`:''}
 ${h?`<div class="mu" style="font-size:12px;margin-top:4px">Data harian s.d. ${esc(h.asof)} · ${N(h.saham)} saham · data 15 menit ada untuk ${N(h.ada15)} saham · dipindai ${new Date(h.at+7*36e5).toISOString().slice(11,16)} WIB</div>`:''}</div>`;
  if(!h)return kepala+`<div class="note">Ketuk <b>Pindai semua saham</b>. Butuh beberapa detik sampai sekitar satu menit tergantung HP.</div>`;
- let L=h.rows.map((r,i)=>({...r,i}));if(DV.liq)L=L.filter(r=>r.nil>=DVM.liq);if(DV.tf!=='semua')L=L.filter(r=>r.tf===DV.tf);L=DV.st!=='semua'?L.filter(r=>r.st===DV.st):L.filter(r=>r.st!=='tp'&&r.st!=='selesai');if(DV.os!=='semua')L=L.filter(r=>(r.osAll||[r.os]).includes(DV.os));const btN=[0,0,0,0];L.forEach(r=>btN[r.bt||1]++);if(DV.bt)L=L.filter(r=>(r.bt||1)===+DV.bt);
+ let L=h.rows.map((r,i)=>({...r,i}));if(DV.liq)L=L.filter(r=>r.nil>=DVM.liq);if(DV.tf!=='semua')L=L.filter(r=>r.tf===DV.tf);L=DV.st!=='semua'?L.filter(r=>r.st===DV.st):L.filter(r=>r.st!=='tp'&&r.st!=='abc'&&r.st!=='lanjut');if(DV.os!=='semua')L=L.filter(r=>(r.osAll||[r.os]).includes(DV.os));const btN=[0,0,0,0];L.forEach(r=>btN[r.bt||1]++);if(DV.bt)L=L.filter(r=>(r.bt||1)===+DV.bt);
  const ord={bo:0,valid:1,tunggu:2,dekat:3,tp:4},tfo=Object.fromEntries(DVTF.map((x,i)=>[x[0],i]));L.sort((a,b)=>(b.bt||1)-(a.bt||1)||ord[a.st]-ord[b.st]||tfo[b.tf]-tfo[a.tf]||a.age-b.age);
  const hit=s=>h.rows.filter(r=>(!DV.liq||r.nil>=DVM.liq)&&(DV.tf==='semua'||r.tf===DV.tf)&&(DV.os==='semua'||(r.osAll||[r.os]).includes(DV.os))&&r.st===s).length;
  const kontrol=`<div class="card"><div class="tvsec">TIME FRAME</div><div class="row" style="flex-wrap:wrap">${chip('tf','semua','Semua')}${DVTF.map(x=>chip('tf',x[0],x[1])).join('')}</div>
@@ -5692,7 +5692,7 @@ ${DV.tf!=='semua'?`<div class="mu" style="font-size:12px">${dvTfL(DV.tf)}: ${esc
 <div style="font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums">Jebol support ${f(r.L1)} → low ${f(r.L2)} · ${esc(r.os)} ${fr(r.ra)} → <b>${fr(r.rs2)}</b>${lain.length?' <small class="mu">(juga '+esc(lain.join(', '))+')</small>':''}</div>
 <div class="mu" style="font-size:12.5px;font-variant-numeric:tabular-nums">Harga ${f(r.c)} · H ${f(r.Hm)} · BO ${f(r.bo)} · low ${r.age?r.age+' candle lalu':'candle terakhir'}</div>
 <div style="font-size:12.5px;font-variant-numeric:tabular-nums"><span class="dn">SL ${f(r.sl)}</span> · <span class="up">TP ${r.tp.map((v,j)=>j<(r.tpN||0)?'<s>'+f(v)+'</s>':f(v)).join(' / ')}</span>${r.tpN?` <b class="mu">· TP${r.tpN} kena (high ${f(r.mx)}, +${String(((r.mx/r.L2-1)*100).toFixed(1)).replace('.',',')}% dari low)</b>`:''} · Bandar 5 sesi${r.akd?' s.d. '+dvTg(r.akd):''} ${r.ak==null?'<span class="mu">-</span>':`<b style="color:${r.ak>0?'var(--up)':'var(--dn)'}">${r.ak>0?'+':''}${N(r.ak)} lot</b>`}</div></div>
-<div class="row" style="margin-top:6px">${r.st!=='bo'?`<button class="btn" data-dval="${r.i}">🔔 Alert BO ${f(r.bo)}</button>`:''}<button class="btn${pk.has(dvPKey(r))?' on':''}" data-dvpin="${r.i}">${pk.has(dvPKey(r))?'📌 Dipantau':'📌 Pantau'}</button></div></div>`}).join('')+(L.length>150?`<div class="mu" style="font-size:12px">Menampilkan 150 dari ${N(L.length)}. Pilih time frame, osilator, atau status untuk menyaring.</div>`:'')
+<div class="row" style="margin-top:6px"><button class="btn" data-dval="${r.i}">🔔 Alert BO ${f(r.bo)}</button><button class="btn${pk.has(dvPKey(r))?' on':''}" data-dvpin="${r.i}">${pk.has(dvPKey(r))?'📌 Dipantau':'📌 Pantau'}</button></div></div>`}).join('')+(L.length>150?`<div class="mu" style="font-size:12px">Menampilkan 150 dari ${N(L.length)}. Pilih time frame, osilator, atau status untuk menyaring.</div>`:'')
  :`<div class="note">Tidak ada setup dengan saringan ini.</div>`;
  return kepala+pantauHtml+kontrol+`<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} setup · ketuk untuk membuka Chart Pro dengan level, target, dan garis osilator tergambar otomatis.</div>`+daftar+
  `<details class="det"><summary>Cara hitung &amp; batasan</summary><div class="note">Per time frame: low baru = low terendah kaki turun terakhir, maksimal ${DVM.baru} candle lalu. Acuan = osilator terdalam di kaki turun itu (RSI 14 atau MACD). Support = low terendah sebelum pantulan besar. Divergen = harga jebol support sementara osilator tidak lebih dalam; bila osilator lebih dalam, acuan pindah (V-V-V). Breakout = tembus 1 tick di atas pantulan kecil terakhir sebelum low. SL = 1 fraksi di bawah low baru; TP dihitung dari pantulan besar ke low baru. Bandar 5 sesi = Bandar Volume harian (net lot 5 broker beli terbesar + net lot 5 broker jual terbesar) dijumlah 5 sesi bursa sampai tanggal yang tertulis (tanggal breakout/sinyal, bukan hari ini). 15m–4h dari data 15 menit di HP. Time frame kecil cepat tetapi rawan gagal; time frame besar lebih jelas tetapi lambat. Bukan rekomendasi.</div></details>`}

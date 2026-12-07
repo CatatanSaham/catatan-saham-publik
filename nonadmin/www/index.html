@@ -5615,14 +5615,15 @@ function abcDari(B,x,pk){const n=B.length,L2=x.L2,i2=x.i2,t05=L2+.5*(x.Hm-L2),in
  if(iBO>=0){let m2=-Infinity;for(let i=iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=ch.filter(v=>m2>=v).length}
  return{ix:{i2,iA,iB,iBO},st:iBO<0?'koreksi':kn>=ch.length?'selesai':'bo',os:pk,L1:x.L1,Hm:x.Hm,L2,A,B:Bp,ret,dalam:ret>.786,bB:iBO>=0&&B[n-1].c<Bp,ch,kn,c:B[n-1].c,sl:L2-dvTick(L2),tL2:B[i2].t,tA:B[iA].t,tB:B[iB].t,tBO:iBO>=0?B[iBO].t:null}}
 /* Hidden bullish (tahap 3, gelombang 4 -> 5): sesudah BO ABC, R = puncak gelombang 3, S = support pivot (low pullback, lebih tinggi dari B), P2 = pivot low sesudah S dengan low lebih tinggi tetapi osilator lebih rendah. S tidak boleh jebol. Target = S + k x (R - S). */
-function hbDari(B,O,r){const n=B.length,ix=r.ix;if(!ix||ix.iBO<0)return null;const Bp=r.B;
- let iR=ix.iBO,iPull=-1;for(let i=ix.iBO;i<n;i++){if(B[i].h>B[iR].h)iR=i;const R0=B[iR].h;if(i>iR&&B[i].l<=R0-.382*(R0-Bp)){iPull=i;break}}
- if(iPull<0)return null;const R=B[iR].h;let iS=iPull,iBrk=-1;for(let i=iR+1;i<n;i++){if(B[i].c>R){iBrk=i;break}if(B[i].l<B[iS].l)iS=i}
- const S=B[iS].l;if(S<=Bp)return null;const wo=a=>{let m=null;for(let i=Math.max(0,a-1);i<=Math.min(n-1,a+1);i++)if(O[i]!=null&&(m==null||O[i]<m))m=O[i];return m},oS=wo(iS);if(oS==null)return null;
+function hbDari(B,O,r){const n=B.length,ix=r.ix;if(!ix)return null;const Bp=r.B,kor=ix.iBO<0;let iR,iS,iBrk=-1;
+ if(kor){iR=ix.iA;iS=ix.iB}/* fase koreksi (belum BO): R = A, S = B */
+ else{let iPull=-1;iR=ix.iBO;for(let i=ix.iBO;i<n;i++){if(B[i].h>B[iR].h)iR=i;const R0=B[iR].h;if(i>iR&&B[i].l<=R0-.382*(R0-Bp)){iPull=i;break}}
+  if(iPull<0)return null;iS=iPull;for(let i=iR+1;i<n;i++){if(B[i].c>B[iR].h){iBrk=i;break}if(B[i].l<B[iS].l)iS=i}}
+ const R=B[iR].h,S=B[iS].l;if(!kor&&S<=Bp)return null;const wo=a=>{let m=null;for(let i=Math.max(0,a-1);i<=Math.min(n-1,a+1);i++)if(O[i]!=null&&(m==null||O[i]<m))m=O[i];return m},oS=wo(iS);if(oS==null)return null;
  let iP=-1,oP=null;const akhir=iBrk>=0?iBrk:n-1;for(let i=iS+1;i<akhir;i++){if(!(B[i].l>S)||!(B[i].l<=B[i-1].l)||!(B[i+1]?B[i].l<B[i+1].l:true))continue;const o=wo(i);if(o!=null&&o<oS){iP=i;oP=o}}
  if(iP<0)return null;let patah=false;if(iBrk>=0)for(let i=iBrk;i<n;i++)if(B[i].l<S){patah=true;break}
  const rg=R-S,t=ABC_K.map(k=>Math.round((S+k*rg)*100)/100);let kn=0;if(iBrk>=0&&!patah){let m2=-Infinity;for(let i=iBrk;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=t.filter(v=>m2>=v).length}
- return{st:patah?'gagal':iBrk<0?'pantau':kn>=t.length?'selesai':'jalan',R,S,oS,oP,t,kn,sl:S-dvTick(S)}}
+ return{st:patah?'gagal':iBrk<0?'pantau':kn>=t.length?'selesai':'jalan',fase:kor?'koreksi':'bo',R,S,oS,oP,t,kn,sl:S-dvTick(S)}}
 function abcAnalisa(B,win){const n=B.length;if(n<50)return null;const O=dvOsc(B);
  for(const baru of [80,160,320,win||DVM.win])for(const[os]of DVOS){const y=dvStruktur(B,O[os],n,os,win||DVM.win,baru);if(y){const r=abcDari(B,y,os);if(r){r.hb=hbDari(B,O[os],r);delete r.ix;return r}}}return null}
 function dvAnalisa(B,os0,win,baru){const n=B.length;if(n<50)return null;const O=dvOsc(B),hasil={};
@@ -5704,7 +5705,7 @@ function hbHtml(h,chip,f){const R=(h.abc||[]).filter(r=>r.hb&&(!DV.liq||r.nil>=D
 <div class="tvsec">STATUS</div><div class="row" style="flex-wrap:wrap">${chip('hst','aktif','Aktif')}${Object.entries(HBST).map(([k,v])=>chip('hst',k,v[0]+' ('+cnt(k)+')')).join('')}</div>
 <div class="row"><button class="btn${DV.liq?' on':''}" data-dvliq="1">${DV.liq?'✓ ':''}Hanya saham likuid (nilai rata-rata ≥ Rp1 M/hari)</button></div></div>`;
  const daftar=L.length?L.slice(0,150).map(r=>{const b=r.hb,s=HBST[b.st];return `<div class="card dvr"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span><b style="font-size:16px">${esc(r.q)}</b> <span style="display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;font-weight:700">${dvTfL(r.tf)}</span></span><b style="white-space:nowrap;${s[1]}">${s[0]}</b></div>
-<div style="font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums">Resist R ${f(b.R)} · support pivot S ${f(b.S)} · ${esc(r.os)} ${String((+b.oS).toFixed(1)).replace('.',',')} → <b>${String((+b.oP).toFixed(1)).replace('.',',')}</b></div>
+<div style="font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums">${b.fase==='koreksi'?'Fase koreksi (belum BO) · ':''}Resist R ${f(b.R)} · support pivot S ${f(b.S)} · ${esc(r.os)} ${String((+b.oS).toFixed(1)).replace('.',',')} → <b>${String((+b.oP).toFixed(1)).replace('.',',')}</b></div>
 <div class="mu" style="font-size:12.5px;font-variant-numeric:tabular-nums">Harga ${f(r.c)} · ABC naik: low ${f(r.L2)} → A ${f(r.A)} → B ${f(r.B)}</div>
 <div style="font-size:12.5px;font-variant-numeric:tabular-nums"><span class="dn">SL ${f(b.sl)}</span> · <span class="up">Target ${b.t.map((v,j)=>j<b.kn?'<s>'+f(v)+'</s>':f(v)).join(' / ')}</span></div></div>`}).join('')+(L.length>150?`<div class="mu" style="font-size:12px">Menampilkan 150 dari ${N(L.length)}.</div>`:''):`<div class="note">Tidak ada setup dengan saringan ini. Pindai ulang bila baru memperbarui aplikasi.</div>`;
  return kontrol+`<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} setup hidden bullish · harga higher low, osilator lower low; target = S + k × (R − S), k = 1 / 1,272 / 1,414 / 1,618 / 2.</div>`+daftar+`<details class="det"><summary>Cara hitung</summary><div class="note">Dicari sesudah ABC naik BO. R = puncak gelombang 3, S = support pivot (low pullback, lebih tinggi dari B). Hidden bullish = ada pivot low berikutnya dengan harga lebih tinggi dari S tetapi osilator lebih rendah dari di S. S tidak boleh jebol; bila jebol hidden bullish gagal. Hasil screener bukan rekomendasi.</div></details>`}

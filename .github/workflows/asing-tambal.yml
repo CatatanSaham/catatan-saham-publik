@@ -31,6 +31,7 @@ jobs:
     env:
       IDX_EDGE_KEY: ${{ secrets.IDX_EDGE_KEY }}
       REPO_PRIVAT: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-mtf.git
+      REPO_ASING: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-asing.git
     steps:
       - uses: actions/checkout@v4
         with: {path: main, repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: main, sparse-checkout: "tools/backfill\ntools/asing"}
@@ -42,8 +43,8 @@ jobs:
         with: {repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: apk-next, path: next, sparse-checkout: apk/www/shards}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: Ambil cabang broksum-asing
-        run: git clone -q --depth 1 --branch broksum-asing "$REPO_PRIVAT" out
+      - name: Ambil data asing (repo catatan-saham-asing)
+        run: git clone -q --depth 1 --branch main "$REPO_ASING" out
       - name: Isi mundur asing per broker (tanggal terbaru dulu, mundur)
         run: |
           MULAI=$(TZ=Asia/Jakarta date -d "yesterday" +%Y-%m-%d)
@@ -51,7 +52,7 @@ jobs:
       - name: Susun berkas per saham (rentang tanggal tanpa batas di aplikasi)
         if: always()
         run: python main/tools/asing/per_saham.py out
-      - name: Simpan ke broksum-asing (hanya bila berubah)
+      - name: Simpan ke repo catatan-saham-asing (hanya bila berubah)
         if: always()
         run: |
           cd out
@@ -60,4 +61,4 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "Tidak ada perubahan."; exit 0; }
           git commit -q -m "broksum-asing tambal $(python -c "import json;d=json.load(open('status.json'));print(d['hari_selesai'],'/',d['hari_bursa_total'],'hari')")"
-          for i in 1 2 3 4 5; do git push -q origin HEAD:broksum-asing && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); git pull -q --rebase origin broksum-asing || true; done
+          for i in 1 2 3 4 5; do git push -q origin HEAD:main && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); git pull -q --rebase origin main || true; done

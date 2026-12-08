@@ -64,6 +64,46 @@ jobs:
         run: python main/tools/api/build_api.py --shards next/apk/www/shards --zips data/apk-data/harian --derived data/apk-data/derived --out out
       - name: Bar 15 menit per saham (bulan tutup saja; bulan lama dilewati)
         run: python main/tools/api/build_m15.py --zips m15/m15 --out out
+      - name: Data 15 menit publik (cabang m15-data, bulan tutup saja, hanya bila berubah)
+        # 8 Des 2026: Non Admin mengambil data 15 menit langsung dari raw.githubusercontent.com/<repo>/m15-data/KODE.json
+        # (tanpa Worker, tanpa batas 40/menit & 400/hari). Satu berkas per saham, isi = bulan yang sudah tutup, format sama dengan /app/api/m15.
+        # Berkas hanya berubah sebulan sekali. Hari-hari terbaru diisi aplikasi dari Yahoo. Cabang ini hanya berisi data 15 menit.
+        run: |
+          set -e
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$URL" m15-data >/dev/null; then
+            git clone -q --depth 1 --branch m15-data "$URL" pub15
+          else
+            mkdir pub15 && cd pub15 && git init -q -b m15-data && git remote add origin "$URL" && cd ..
+          fi
+          python3 - <<'PY'
+          import json, os
+          src, dst = "out/m", "pub15"
+          idx = json.load(open(src + "/_index.json")); bl = sorted(b for b in idx.get("bulan", []) if len(b) == 6 and b.isdigit())
+          if not bl: raise SystemExit("Tidak ada bulan tutup.")
+          ada = []; ubah = 0
+          for kode in sorted(os.listdir(src)):
+              d = os.path.join(src, kode)
+              if len(kode) != 4 or not os.path.isdir(d): continue
+              bagian = []
+              for b in bl:
+                  f = os.path.join(d, b + ".json")
+                  if os.path.exists(f): bagian.append(open(f, encoding="utf-8").read())
+              if not bagian: continue
+              teks = '{"ok":true,"kode":%s,"bulan_terakhir":"%s","m":[%s]}' % (json.dumps(kode), bl[-1], ",".join(bagian))
+              out = os.path.join(dst, kode + ".json"); lama = open(out, encoding="utf-8").read() if os.path.exists(out) else None
+              if lama != teks: open(out, "w", encoding="utf-8").write(teks); ubah += 1
+              ada.append(kode)
+          open(os.path.join(dst, "_index.json"), "w").write(json.dumps({"bulan_terakhir": bl[-1], "saham": ada}, separators=(",", ":")))
+          print(len(ada), "saham,", ubah, "berkas berubah")
+          PY
+          cd pub15
+          git config user.name "Data API Otomatis"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Data 15 menit publik: tidak ada perubahan."; exit 0; }
+          git commit -q -m "m15-data $(python3 -c "import json;print(json.load(open('_index.json'))['bulan_terakhir'])")"
+          git push -q origin HEAD:m15-data
       - name: Simpan ke api-data (hanya bila berubah)
         run: |
           cd out

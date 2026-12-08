@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-07 16:37 WIB",
- "baru": 10,
+ "upd": "2026-12-08 16:37 WIB",
+ "baru": 9,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -9,23 +9,125 @@
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 7",
-  "Google Berita: 2",
-  "Google Berita: 7",
-  "Google Berita: 31",
-  "Kontan (via Google): 57",
-  "Bisnis (via Google): 32",
-  "Kabar Bursa (via Google): 0",
-  "IDX Channel (via Google): 39",
+  "Google Berita: 8",
   "Google Berita: 6",
-  "Google Berita: 7",
-  "Google Berita: 41",
   "Google Berita: 22",
-  "Google Berita: 16",
+  "Google Berita: 72",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 43",
+  "Kabar Bursa (via Google): 11",
+  "IDX Channel (via Google): 71",
+  "Google Berita: 18",
+  "Google Berita: 14",
+  "Google Berita: 49",
+  "Google Berita: 43",
+  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Saham DEWA Tembus Rp284 Usai Raih Kontrak Rp4,2 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vTmNxcFNkeFJKeHpMWWpUWWxLRjdsUm1YdDRPRkk0LUxpRkM5dXRVTks4TEtZVUdEbkJpUWdxTVZGZkY4MWNQZ2M1dTd4cDdUQ2hGT0RrRjRFQVFu?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1796711381,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "DEWA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "Garuda Maintenance (GMFI) Raih Restu Rights Issue, Terbitkan 22 Miliar Saham",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRnptV2hidDRUZ00ybUFXSzVrNDhHNVl4N2xVQjBRSjRRbVMwUndNd0xWY043U19oRjhyQnc5VC04S2VUWlhvX3ZQTnk0Q2REdW9SbWlRY2ZLS0lER0RWYm9YUGxXRGJKcU9PQWltODNCdkJJTjdJNmJzN1JZRFFBX3VtU3MtUHlCaFhFVkhHMlczYjl0alJna3Y1Z3ExcWFjem1aVXhtM2o3Z0JJTnfSAaYBQVVfeXFMUFlmMjJ0YmNCR3VPWXpuMUx0clk1SVUyd2RmNmlfekphNUNyNkxOa0ZIeUJrdXJDbkttOC1qV1hNSVVMcVVWaU5PNFNJTTZudGxuTjdFQ3M2a1VYcFl2OUtTdEprV2sxU28wS0JsX1pPdGl6SmF3bF8yaUlQTVBjUng2VHQ2YkxBcGxGLUR5MHV2cVFyMlZWejJzSHhhQWRWWExzQkEyUQ?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796708294,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "GMFI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "MOYA Akuisisi 40% Saham Air Batam Hulu dan Hilir Senilai Rp63,5 Miliar, Ini Tujuannya",
+   "link": "https://stockwatch.id/moya-akuisisi-40-saham-air-batam-hulu-dan-hilir-senilai-rp635-miliar-ini-tujuannya/",
+   "src": "StockWatch",
+   "ts": 1796708024,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "Resmi! Konsorsium Jeff Bezos Caplok 38% Saham Liverpool FC",
+   "link": "https://www.cnbcindonesia.com/market/20261208112851-17-791922/resmi-konsorsium-jeff-bezos-caplok-38-saham-liverpool-fc",
+   "src": "CNBC Indonesia",
+   "ts": 1796705152,
+   "cat": "Backdoor / akuisisi",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "VIVA Siapkan Private Placement Rp 1,72 Triliun untuk Lunasi Utang",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTjZfMWtLSEhQdEltZEY3V0JSRnd4Z1JyY09UMDVMWUktMm9lRDl2RVhzUlpwVnJKZ2xrc3ZWSkpUYmNUMDdLQ3VZYWtVdGx5RDdUcUFLTmVfREd6Z1c1WWgyazBoXzlYWkRjaGlLMXpxVUZ6clgyTDNpOFhlUlhIWTlzanRvc05ybi16SUZxWQ?oc=5",
+   "src": "SuaraGarut.ID",
+   "ts": 1796703820,
+   "cat": "Private placement",
+   "k": [
+    "VIVA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "Besok, Grup Bakrie (VIVA) Izin Investor Konversi Utang Rp1,72 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQT0I3d0FDNzl6Y2V1MGVtM0FIVXlJcnhZWktPY3pQZVhheUNaMEJYWWtaOWNTS2RpemdMVF96NGRsUEpneHh3WDJoY2hGSVZmbF9iNG11SlBMS3RFTUJuZkRHeXBqaXNfWS1MdXFoLUNucnFRVi1sZHVmQm55YnA5VU1fdm9rbXYzNmFsZnYxVmFaNGhWT3RJUQ?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796686140,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "VIVA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "VCG Ambil Alih 56,84 Persen Saham TGUK",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1nUFZQazZpdUFISXFrVnI0a2dxY2M3Q1E0SERjaGFreGVHXzFmQ1hzZXRTVnR5QXlvOFpMNG1oVkRZVnR1WFZMWF9OeEhObk1scE5jUGJnMzJfUW1BU1lqVndoNjZqeVc3YzEyNWlRTzhwQjNUZjZmUQ?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796664000,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "TGUK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "Saham TRUE Melonjak 34,78 Persen Usai Suspensi Dicabut BEI",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1mNnNieWJfTWY0Nl9XVE5iTnhTM3l4MVRLN25FMEhDeWwteTN4aDBIdGdCWGF6OEtqejhhWDJldmQ1dnhNUVU0NW1yblhUNEpTYzNQWnRCUWF4Vkd0bi1JLU1YOW1ZT3hySGxLS2pTX3piZERLRjVN?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796663400,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "TRUE"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "Jepang mengambil alih Thien Long, dan Bapak Co Gia Tho tetap tinggal selama 3 tahun lagi.",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNVloSFk5ZFBKR19PRlliQ2VEUTA2M3cwY0RlZFF3bms4NTlxUjNrOFpqSllsYWh2RldYUExydF9ybGlyTVlwYjJJNmUtVEF2N3BXc1ZfYnIzcDNTekgxXzk0LWNtQTkxY2c4alRtUGtTd3AxZldCTjZaNmxXaXJRbFlhbUZBSEhDb1ZvWUQ4RHNMekk?oc=5",
+   "src": "Vietnam.vn",
+   "ts": 1796649604,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-08 16:37"
+  },
   {
    "t": "Samator Indo Gas (AGII) Akuisisi 39,9% Saham Samabayu Mandala, Kini Kuasai 99,81%",
    "link": "https://stockwatch.id/samator-indo-gas-agii-akuisisi-399-saham-samabayu-mandala-kini-kuasai-9981/",
@@ -2182,28 +2284,6 @@
    "cat": "Backdoor / akuisisi",
    "k": [
     "EKAD"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Pengendali Baru TGUK Gelar Tender Wajib Rp56 Per Lembar, Cek Jadwalnya",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWV9LMUJlZV9Oc014VVVZcEpRWGc1dzZFdjF2R0Z0SW8wSVlnSHp6dkRrNWF3MHM5S1FUZ3dYLTJ5QnZkbEVrTjRraGJSYkhLS1M5c0NEOXBwYWdsTGQ1YVVLQXhBaW5LUUZfMEN4TVBfUWhqa0p6ejNLSm5LUDBmZGxTbHRFR2RSdldsN0ZmMklWdjhxVlVtblVoX0VpaXV5azk5R2JrVGlOaXJf?oc=5",
-   "src": "Industry.co.id",
-   "ts": 1794130500,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "TGUK"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Investor Tawarkan Pengambilalihan 51,52 Persen Saham SBAT",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xMzh3ZERpQVJMRDY4OFFBRWZnbDhtSWk1V0pEQ3F6NlBDaFVhbHlya1IzclkxX0daOS1scE1ucmtWdlJ4b2Vyb2tPQ3U2NWpEMi1xNUxJbFRqZE1jNjFpM0l0YW9kUVo0NXBn?oc=5",
-   "src": "Limapagi",
-   "ts": 1794114502,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "SBAT"
    ],
    "found": "2026-11-09 17:25"
   }

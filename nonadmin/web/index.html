@@ -4485,8 +4485,10 @@ async function ambilPub(f){try{const r=await fetch(PUB15+f);if(!r.ok)return null
 const dbp=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('cs-m15pub',1);r.onupgradeneeded=()=>r.result.createObjectStore('z');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
 const idbGet=async k=>{try{const d=await dbp();return await new Promise(ok=>{const q=d.transaction('z').objectStore('z').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}};
 const idbPut=async(k,v)=>{try{const d=await dbp();await new Promise(ok=>{const t=d.transaction('z','readwrite');t.objectStore('z').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}};
+/* Naikkan REVM15 (r2, r3, ...) tiap bulan tutup dibangun ulang di server (build_m15 --ulang), supaya cache lokal di HP diganti. 8 Des 2026: r2 = tambal 25-27 Nov. */
+const REVM15='r2';
 let TAGP=null;
-function tagPub(){return TAGP||(TAGP=(async()=>{try{const r=await fetch(PUB15+'_index.json?t='+Math.floor(Date.now()/6e5));if(!r.ok)return'';const j=await r.json();return String(j&&j.bulan_terakhir||'')}catch(e){return''}})())}
+function tagPub(){return TAGP||(TAGP=(async()=>{try{const r=await fetch(PUB15+'_index.json?t='+Math.floor(Date.now()/6e5));if(!r.ok)return'';const j=await r.json();return j&&j.bulan_terakhir?String(j.bulan_terakhir)+'|'+REVM15:''}catch(e){return''}})())}
 async function ambilTutup(q){
  const e=encodeURIComponent(q),tag=await tagPub(),c=await idbGet(q);
  if(c&&c.j&&(!tag||c.tag===tag)){try{return urai(JSON.parse(c.j))}catch(x){}}

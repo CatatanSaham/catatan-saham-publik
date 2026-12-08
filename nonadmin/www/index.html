@@ -5636,6 +5636,26 @@ function dvStruktur(B,O,n,os,win,baru){const a0=Math.max(1,n-(win||DVM.win));let
  let o2=null,io2=j;for(let i=j;i<n;i++)if(O[i]!=null&&(o2==null||O[i]<o2)){o2=O[i];io2=i}if(o2==null||o2<=O[a])return null;
  const r=(Hm-L2)/(Hm-L1);if(r>DVM.tol)return null;
  return{a,i1,ih,i2,j,io2,L1,L2,Hm,r,age,oa:O[a],o2}}
+/* 8 Des 2026 (pemilik: screener yang sama memberi hasil beda di Admin dan Non Admin): Non Admin membaca 15 menit dari server (repo publik, cabang m15-data),
+   Admin dari data di HP (paket bawaan + unduhan Yahoo/iTick) yang bisa berlubang. Kini pindai di Admin juga memakai data server itu: bulan tutup (KODE.json,
+   disimpan di IndexedDB cs-m15pub, sama dengan Non Admin) + bulan berjalan (KODE_b.json); data HP hanya dipakai untuk hari SESUDAH data server.
+   Di Non Admin m15Load sudah begitu, jadi dipanggil apa adanya. Bila data server tidak ada/gagal → data HP seperti sebelumnya. */
+const DV_PUB='https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik/m15-data/',DV_REVM15='r2';
+function dvUrai(j){const A=[];for(const bl of j.m||[])for(const dt in bl.d||{}){const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;for(const b of bl.d[dt]){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}return A}
+const dvDb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('cs-m15pub',1);r.onupgradeneeded=()=>r.result.createObjectStore('z');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const dvGet=async k=>{try{const d=await dvDb();return await new Promise(ok=>{const q=d.transaction('z').objectStore('z').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}};
+const dvPut=async(k,v)=>{try{const d=await dvDb();await new Promise(ok=>{const t=d.transaction('z','readwrite');t.objectStore('z').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}};
+let DV_TAG=null;
+const dvTag=()=>DV_TAG||(DV_TAG=(async()=>{try{const r=await fetch(DV_PUB+'_index.json?t='+Math.floor(Date.now()/6e5));if(!r.ok)return'';const j=await r.json();return j&&j.bulan_terakhir?String(j.bulan_terakhir)+'|'+DV_REVM15:''}catch(e){return''}})());
+async function dvPubTutup(q){const tag=await dvTag(),c=await dvGet(q);if(c&&c.j&&(!tag||c.tag===tag)){try{return dvUrai(JSON.parse(c.j))}catch(x){}}
+ try{const r=await fetch(DV_PUB+q+'.json');if(!r.ok)return null;const t=await r.text(),j=JSON.parse(t);if(!(j&&j.ok))return null;if(tag)dvPut(q,{tag,j:t});return dvUrai(j)}catch(x){return null}}
+async function dvPubBerjalan(q){try{const r=await fetch(DV_PUB+q+'_b.json');if(!r.ok)return null;const j=await r.json();return j&&j.ok?dvUrai(j):null}catch(e){return null}}
+async function dvM15(q){if(window.CS_NONADMIN)return m15Load(q);
+ const[T,B]=await Promise.all([dvPubTutup(q),dvPubBerjalan(q)]);
+ if(!T||!T.length)return m15Load(q);
+ const S=B&&B.length?T.concat(B):T;S.sort((a,b)=>a[0]-b[0]);
+ const hr=m=>Math.floor(m/1440),akhir=hr(S[S.length-1][0]);let L=[];try{L=await m15Load(q)}catch(e){}
+ return S.concat(L.filter(x=>hr(x[0])>akhir))}
 /* BO = lower high terakhir sebelum L2 (pantulan kecil terdekat, pivot 2 candle); bila tidak ada, high candle sebelum L2 */
 
 /* Pola ABC naik (7 Des 2026, tahap 2). Urutan menurut pemilik: divergen -> target 0,5 kena -> A = high pantulan sesudah L2 -> B = koreksi (minimal 0,5 dari L2-A, L2 tidak jebol) -> BO = PENUTUPAN di atas A -> target C = B + k x (A-L2), k 1/1,2/1,4/1,6/2. Sumbu yang menusuk A tanpa penutupan memperpanjang A. */
@@ -5712,7 +5732,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.
   /* intraday dari data 15 menit di HP */
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));
   /* 8 Des 2026: data 15 menit dimuat 6 saham sekaligus (Non Admin: tiap saham = permintaan ke server + Yahoo, sebelumnya satu per satu ±1,5 detik) lalu dianalisis berurutan */
-  const PAR=6;for(let k0=0;k0<kode.length;k0+=PAR){const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map(t=>m15Load(t).catch(()=>[])));
+  const PAR=6;for(let k0=0;k0<kode.length;k0+=PAR){const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map(t=>dvM15(t).catch(()=>[])));
    for(let g=0;g<grp.length;g++){const t=grp[g],R=RS[g];
    if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B),ax=abcAnalisa(B,DVM.win);if(ax)ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    }

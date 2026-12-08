@@ -4345,7 +4345,7 @@ naDates();if(NA.busy.dates)NA.busy.dates.then(()=>{if(!['bdet','bbroker','bdm','
 if(['bdet','bbroker','bdm','saham'].includes(S.p))render();
 
 /* ---- HAKA HAKI (22 Nov 2026): ringkasan running trade dari server, papan reguler. Non Admin tidak membaca data mentah. ---- */
-const HKC={};
+const HKC={};const UR_PUB='https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik/ur-data/ur/';
 const hkDay=x=>({hkb:x.brHaka||[],hib:x.brHaki||[],crb:x.bidDari||[],dr:x.offerDari||[]}),hkMg=a=>{const m={};for(const l of a)for(const[b,v]of l||[])m[b]=(m[b]||0)+v;return Object.entries(m).sort((p,q)=>q[1]-p[1])},hkTot=B=>({hkb:hkMg(B.map(x=>x.brHaka)),hib:hkMg(B.map(x=>x.brHaki)),crb:hkMg(B.map(x=>x.bidDari)),dr:hkMg(B.map(x=>x.offerDari))});
 /* Edisi Non Admin tidak memuat 18r-running-trade.js, jadi fungsi peringatan HAKA disalin di sini. */
 /* 29 Nov 2026 (permintaan pemilik): Net HAKA besar bisa menyesatkan (penyambar juga bisa jual di offer, bukan HAKI; kasus CYBR net HAKA Rp 60 M tetapi BV +688 lot).
@@ -4372,10 +4372,16 @@ function hkBs(q){const key='bs/'+q;
  let j=HKC[key],hd='<h2 style="margin-top:18px">Untung rugi broker &amp; transaksi besar</h2>'+'';
  if(!j||!j.tanggal||!j.tanggal.length)return hd+'<div class="card mu">Belum ada ringkasan transaksi besar untuk '+esc(q)+'.</div>';
  /* 25 Nov 2026: periode bebas. Tombol cepat 5/10/20 yang berakhir di hari terbaru memakai angka tepat semua broker (ring); rentang lain dihitung dari 25 broker teratas per hari (bisa sedikit lebih kecil). */
- const TA=j.tanggal,sm=/^\d{8}$/.test(S.hkt||'')&&TA.includes(S.hkt)?S.hkt:TA.at(-1),ie=TA.indexOf(sm),pp=S.hkp!==undefined&&S.hkp!==''&&HKP.some(x=>x[0]===String(S.hkp))?+S.hkp:null,dr=/^\d{8}$/.test(S.hkf||'')&&TA.includes(S.hkf)&&S.hkf<=sm?S.hkf:null;
- const nn=pp===null?(dr?TA.filter(x=>x>=dr&&x<=sm).length:20):(pp===0?TA.length:pp),T=TA.slice(Math.max(0,ie-nn+1),ie+1),n=T.length,RG=ie===TA.length-1?(j.ring&&j.ring[String(n)]):null,ag=new Map(),bg=[];let cl=0;
- hd=hd+hkCtl(TA,T.at(-1),T[0],n,'hkd')+(RG||n<2?'':'<div class="mu" style="font-size:12px;margin-bottom:6px">Periode ini dihitung dari 25 broker teratas tiap hari, jadi bisa sedikit lebih kecil dari angka tepat (5/10/20 hari sampai terbaru).</div>');
- for(const d of T){const x=j.d[d];if(!x)continue;cl=x.c;for(const r of x.br||[]){let a=ag.get(r[0]);if(!a)ag.set(r[0],a=[0,0,0,0]);a[0]+=r[1];a[1]+=r[2];a[2]+=r[3];a[3]+=r[4]}for(const t of x.big||[])bg.push([d].concat(t))}
+ /* 8 Des 2026: periode panjang sampai 2 Jan 2026 dari berkas robot ur-data (broksum harian, semua broker; cabang publik, bukan server). Gagal unduh = 40 hari dari server seperti sebelumnya. */
+ const ukey='ur/'+q;if(!(ukey in HKC)){naOnce('hk'+ukey,async()=>{try{const r=await fetch(UR_PUB+q+'.json');HKC[ukey]=r.ok?await r.json():null}catch(e){HKC[ukey]=null}});return muat('Memuat untung rugi '+q+'…')}
+ const U=HKC[ukey]&&HKC[ukey].d&&HKC[ukey].d.length&&Array.isArray(HKC[ukey].r)?HKC[ukey]:null;let UD=null;
+ if(U){UD={};const by=new Map();for(const[k,b,bl,brp,sl]of U.r){let x=by.get(k);if(!x)by.set(k,x=[]);x.push([b,bl,brp/100,sl,0])}
+  by.forEach((rows,k)=>{let lb=0,rp=0;for(const r of rows){lb+=r[1];rp+=r[2]}UD[U.d[k]]={br:rows,c:lb>0?rp/lb:0}})}
+ const xd=d=>{const sv=j.d[d];if(!UD)return sv;const u=UD[d];return u?{c:(sv&&sv.c)||u.c,br:u.br,big:(sv&&sv.big)||[]}:sv};
+ const TA=UD?U.d:j.tanggal,sm=/^\d{8}$/.test(S.hkt||'')&&TA.includes(S.hkt)?S.hkt:TA.at(-1),ie=TA.indexOf(sm),pp=S.hkp!==undefined&&S.hkp!==''&&HKP.some(x=>x[0]===String(S.hkp))?+S.hkp:null,dr=/^\d{8}$/.test(S.hkf||'')&&TA.includes(S.hkf)&&S.hkf<=sm?S.hkf:null;
+ const nn=pp===null?(dr?TA.filter(x=>x>=dr&&x<=sm).length:20):(pp===0?TA.length:pp),T=TA.slice(Math.max(0,ie-nn+1),ie+1),n=T.length,RG=!UD&&ie===TA.length-1?(j.ring&&j.ring[String(n)]):null,ag=new Map(),bg=[];let cl=0;
+ hd=hd+hkCtl(TA,T.at(-1),T[0],n,'hkd')+(RG||n<2||UD?'':'<div class="mu" style="font-size:12px;margin-bottom:6px">Periode ini dihitung dari 25 broker teratas tiap hari, jadi bisa sedikit lebih kecil dari angka tepat (5/10/20 hari sampai terbaru).</div>');
+ for(const d of T){const x=xd(d);if(!x)continue;cl=x.c;for(const r of x.br||[]){let a=ag.get(r[0]);if(!a)ag.set(r[0],a=[0,0,0,0]);a[0]+=r[1];a[1]+=r[2];a[2]+=r[3];a[3]+=r[4]}for(const t of x.big||[])bg.push([d].concat(t))}
  if(RG)cl=RG.c;
  const R=[];for(const [b,a] of ag){const net=a[0]-a[2];if(net<=0||a[0]<=0)continue;const av=a[1]/a[0];R.push({b,net,av,pct:(cl/av-1)*100,rp:net*100*(cl-av)})}
  const NJ=[];for(const[b,a] of ag){const n=a[2]-a[0];if(n>0)NJ.push(n)}

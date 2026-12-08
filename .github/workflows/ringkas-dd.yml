@@ -1,0 +1,42 @@
+# BARU (8 Des 2026): hitung ulang rk/ (HAKA HAKI, nego, Bandar Volume intraday + frekuensi per bar) dari dd/ yang sudah ada, tanpa mengambil data baru
+# (tanpa kuota). Dipakai sekali untuk mengisi frekuensi per bar 15 menit pada tanggal lama setelah ringkas_dd.py ditambah freq/lot.
+# Kode: repo privat catatan-saham-mtf tools/donedetail/ringkas_dd.py. Log publik: hanya jumlah.
+name: Ringkas ulang running trade
+on:
+  workflow_dispatch:
+    inputs:
+      ulang:
+        description: "ulang = hitung ulang SEMUA tanggal; tidak = hanya tanggal yang belum ada"
+        type: choice
+        options: ["ulang", "tidak"]
+        default: "ulang"
+permissions:
+  contents: read
+concurrency:
+  group: done-detail
+  cancel-in-progress: false
+jobs:
+  ringkas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      REPO_DD: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-dd.git
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: main, repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: main, sparse-checkout: tools/donedetail}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Ambil cabang done-detail
+        run: git clone -q --depth 1 --branch main "$REPO_DD" out
+      - name: Ringkas
+        run: python main/tools/donedetail/ringkas_dd.py --out out ${{ github.event.inputs.ulang == 'ulang' && '--ulang' || '' }}
+      - name: Simpan ke done-detail (hanya bila berubah)
+        if: always()
+        run: |
+          cd out
+          git config user.name "Running Trade"
+          git config user.email "noreply@github.com"
+          git add -A rk
+          git diff --cached --quiet && { echo "Tidak ada perubahan."; exit 0; }
+          git commit -q -m "rk ringkas ulang $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:main && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); git pull -q --rebase origin main || true; done

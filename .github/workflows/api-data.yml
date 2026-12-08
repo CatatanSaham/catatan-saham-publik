@@ -160,6 +160,28 @@ jobs:
           git add -A
           git commit -q -m "fq-data $(date -u +%Y-%m-%d)"
           git push -q -f origin ringkas:fq-data
+      - name: Untung rugi broker sejak 2 Jan (cabang ur-data, hanya bila berubah)
+        # 8 Des 2026: berkas per saham ur/KODE.json (semua broker, semua papan) dari broksum harian: robot harian + isi mundur + shard aplikasi.
+        # Dibaca aplikasi (Admin dan Non Admin) langsung dari raw.githubusercontent.com/<repo>/ur-data/ur/KODE.json. Satu commit per putaran.
+        run: |
+          set -e
+          python main/tools/api/build_ur.py --sumber bh/harian bfm/bf next/apk/www/shards --out urout
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$URL" refs/heads/ur-data >/dev/null; then
+            git clone -q --depth 1 --branch ur-data "$URL" pubur
+          else
+            mkdir pubur && cd pubur && git init -q -b ur-data && git remote add origin "$URL" && cd ..
+          fi
+          rm -rf pubur/ur && cp -r urout/ur pubur/ur
+          cd pubur
+          git config user.name "Data API Otomatis"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet && { echo "ur-data: tidak ada perubahan."; exit 0; }
+          git checkout -q --orphan ringkas
+          git add -A
+          git commit -q -m "ur-data $(date -u +%Y-%m-%d)"
+          git push -q -f origin ringkas:ur-data
       - name: Simpan ke api-data (hanya bila berubah)
         run: |
           cd out

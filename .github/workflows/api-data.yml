@@ -16,6 +16,10 @@ on:
         description: "Ringkas riwayat api-data jadi satu commit (tidak bisa dibatalkan)"
         type: boolean
         default: false
+      ulang:
+        description: "Bangun ulang bulan tutup tertentu untuk data 15 menit (YYYYMM, pisah spasi), mis. 202611. Kosong = tidak ada"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -62,8 +66,13 @@ jobs:
           fi
       - name: Bangun data API
         run: python main/tools/api/build_api.py --shards next/apk/www/shards --zips data/apk-data/harian --derived data/apk-data/derived --out out
-      - name: Bar 15 menit per saham (bulan tutup saja; bulan lama dilewati)
-        run: python main/tools/api/build_m15.py --zips m15/m15 --out out
+      - name: Bar 15 menit per saham (bulan tutup saja; bulan lama dilewati kecuali diminta lewat input ulang)
+        env:
+          ULANG: ${{ github.event_name == 'workflow_dispatch' && inputs.ulang || '' }}
+        run: |
+          EXTRA=""
+          if [ -n "$ULANG" ]; then EXTRA="--ulang $ULANG"; fi
+          python main/tools/api/build_m15.py --zips m15/m15 --out out $EXTRA
       - name: Data 15 menit publik (cabang m15-data, bulan tutup saja, hanya bila berubah)
         # 8 Des 2026: Non Admin mengambil data 15 menit langsung dari raw.githubusercontent.com/<repo>/m15-data/KODE.json
         # (tanpa Worker, tanpa batas 40/menit & 400/hari). Satu berkas per saham, isi = bulan yang sudah tutup, format sama dengan /app/api/m15.

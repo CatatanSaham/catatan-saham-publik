@@ -4474,8 +4474,12 @@ const PUB15='https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik
 function urai(j){const A=[];for(const bl of j.m||[])for(const dt in bl.d||{}){const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;
   for(const b of bl.d[dt]){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}
  return A}
+async function ambilPub(f){try{const r=await fetch(PUB15+f);if(!r.ok)return null;const j=await r.json();return j&&j.ok?urai(j):null}catch(e){return null}}
 async function dariPublik(q){
- try{const r=await fetch(PUB15+encodeURIComponent(q)+'.json');if(!r.ok)return null;const j=await r.json();return j&&j.ok?urai(j):null}catch(e){return null}}
+ /* bulan tutup (KODE.json) + bulan berjalan (KODE_b.json, diperbarui robot tiap putaran); tanpa bulan tutup → jatuh ke Worker */
+ const e=encodeURIComponent(q),[T,B]=await Promise.all([ambilPub(e+'.json'),ambilPub(e+'_b.json')]);
+ if(!T||!T.length)return null;
+ return B&&B.length?T.concat(B):T}
 async function dariServer(q){
  const P=await dariPublik(q);if(P&&P.length)return P;
  const r=await fetch(CSW+'/app/api/m15/'+encodeURIComponent(q),{headers:{'X-CS-Device':csDev()}});let j=null;try{j=await r.json()}catch(e){}

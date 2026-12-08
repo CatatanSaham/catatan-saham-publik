@@ -857,7 +857,7 @@ const tvTbv=()=>({l:0,b:0,t:S.tvsrch?1:0}); /* 30 Nov 2026: baris alat gambar & 
 const M15={idx:null,sh:{},loc:null};
 async function m15Local(){if(M15.loc)return M15.loc;M15.loc={};try{const db=typeof AG!=='undefined'&&AG.db;if(!db)return M15.loc;const s=await db.collection('m15').get();for(const x of s.docs){if(/^\d{8}$/.test(x.id))M15.loc[x.id]=x.data()}}catch(e){}return M15.loc}
 async function m15Load(q){if(!M15.idx){try{M15.idx=await (await fetch('shards/m15idx.json')).json()}catch(e){M15.idx={dates:[],idx:{}}}}
- let A=[];const f=M15.idx.idx[q];if(f){if(!M15.sh[f])M15.sh[f]=await (await fetch('shards/'+f)).json();A=(M15.sh[f][q]||[]).slice()}
+ let A=[];const f=M15.idx.idx[q];if(f){if(!M15.sh[f]){M15.shp=M15.shp||{};const pr=M15.shp[f]||(M15.shp[f]=fetch('shards/'+f).then(r=>r.json()));try{M15.sh[f]=await pr}catch(e){delete M15.shp[f];throw e}}A=(M15.sh[f][q]||[]).slice()}
  const have=new Set(M15.idx.dates),loc=await m15Local();
  for(const dt of Object.keys(loc).sort()){if(have.has(dt))continue;const doc=loc[dt];let o=doc._p;if(!o){try{o=doc._p=JSON.parse(doc.d||'{}')}catch(e){o=doc._p={}}}const L=o[q];if(!L)continue;const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;for(const b of L){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}
  A.sort((a,b)=>a[0]-b[0]);const R=[];for(const x of A){if(R.length&&R[R.length-1][0]===x[0])R[R.length-1]=x;else R.push(x)}return m15Adj(q,R.map(m15Bersih))}
@@ -4468,13 +4468,20 @@ const MEM={},ERR={},oLoad=m15Load;
 window.m15Why=q=>ERR[q]?' '+ERR[q]:'';
 const hari=m=>Math.floor(m/1440);
 // Server: {m:[{bulan,d:{YYYYMMDD:[[hhmm,o,h,l,c,vol],...]}}]} -> baris [menit WIB, O, H, L, C, vol]
+/* 8 Des 2026: data 15 menit bulan tutup diambil LANGSUNG dari repo publik (cabang m15-data, dibuat robot api-data), tanpa Worker:
+   tidak memakai batas 40/menit dan 400/hari. Bila berkas tidak ada / gagal → jatuh ke Worker seperti sebelumnya. */
+const PUB15='https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik/m15-data/';
+function urai(j){const A=[];for(const bl of j.m||[])for(const dt in bl.d||{}){const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;
+  for(const b of bl.d[dt]){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}
+ return A}
+async function dariPublik(q){
+ try{const r=await fetch(PUB15+encodeURIComponent(q)+'.json');if(!r.ok)return null;const j=await r.json();return j&&j.ok?urai(j):null}catch(e){return null}}
 async function dariServer(q){
+ const P=await dariPublik(q);if(P&&P.length)return P;
  const r=await fetch(CSW+'/app/api/m15/'+encodeURIComponent(q),{headers:{'X-CS-Device':csDev()}});let j=null;try{j=await r.json()}catch(e){}
  if(r.status===404)return[];
  if(!r.ok||!j||!j.ok)throw new Error(r.status===429?'Batas permintaan tercapai. Coba lagi nanti.':(j&&j.error)||'Server data tidak bisa dihubungi.');
- const A=[];for(const bl of j.m||[])for(const dt in bl.d||{}){const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;
-  for(const b of bl.d[dt]){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}
- return A}
+ return urai(j)}
 async function dariYahoo(q){
  const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;
  if(!(H&&H.get))throw new Error('Data 15 menit terbaru hanya bisa dimuat di aplikasi Android, bukan di versi web.');
@@ -4494,9 +4501,10 @@ m15Load=async function(q){
  const job=(async()=>{
   if(!navigator.onLine){ERR[q]='Tidak ada internet.';return[]}
   const gal=[];
-  let S=[],Y=[];
-  try{S=await dariServer(q)}catch(e){gal.push((e&&e.message)||String(e))}
-  try{Y=await dariYahoo(q)}catch(e){gal.push((e&&e.message)||String(e))}
+  let S=[],Y=[],eS=null,eY=null;
+  /* 8 Des 2026: server dan Yahoo diminta bersamaan (sebelumnya berurutan) */
+  await Promise.all([dariServer(q).then(x=>{S=x},e=>{eS=(e&&e.message)||String(e)}),dariYahoo(q).then(x=>{Y=x},e=>{eY=(e&&e.message)||String(e)})]);
+  if(eS)gal.push(eS);if(eY)gal.push(eY);
   S.sort((a,b)=>a[0]-b[0]);Y.sort((a,b)=>a[0]-b[0]);
   const akhir=S.length?hari(S[S.length-1][0]):-1;
   const A=S.concat(Y.filter(x=>hari(x[0])>akhir));
@@ -5680,9 +5688,12 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.
    sh=null;DV.p++;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}
   /* intraday dari data 15 menit di HP */
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));
-  for(let k=0;k<kode.length;k++){const t=kode[k];let R=[];try{R=await m15Load(t)}catch(e){}
+  /* 8 Des 2026: data 15 menit dimuat 6 saham sekaligus (Non Admin: tiap saham = permintaan ke server + Yahoo, sebelumnya satu per satu ±1,5 detik) lalu dianalisis berurutan */
+  const PAR=6;for(let k0=0;k0<kode.length;k0+=PAR){const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map(t=>m15Load(t).catch(()=>[])));
+   for(let g=0;g<grp.length;g++){const t=grp[g],R=RS[g];
    if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B),ax=abcAnalisa(B,DVM.win);if(ax)ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
-   if(k%40===0){DV.ket='15 menit: '+k+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
+   }
+   if((k0/PAR)%7===0){DV.ket='15 menit: '+Math.min(k0+PAR,kode.length)+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,false)});
   const PN=PL.map((p,i)=>PH[i]||{...p,ket:'tidak terbaca di pindai ini'});dvPSet(PN);
   const asof=Object.values(harian).reduce((m,h)=>h.d>m?h.d:m,'');

@@ -5679,6 +5679,23 @@ function abcDari(B,x,pk){const n=B.length,L2=x.L2,i2=x.i2,t05=L2+.5*(x.Hm-L2),in
  const A=B[iA].h,Bp=B[iB].l,ret=(A-Bp)/(A-L2);if(Bp<=L2)return null;const rg=A-L2,ch=ABC_K.map(k=>Math.round((Bp+k*rg)*100)/100);let kn=0;
  if(iBO>=0){let m2=-Infinity;for(let i=iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=ch.filter(v=>m2>=v).length}
  return{ix:{i2,iA,iB,iBO},st:iBO<0?'koreksi':kn>=ch.length?'selesai':'bo',os:pk,L1:x.L1,Hm:x.Hm,L2,A,B:Bp,ret,dalam:ret>.786,bB:iBO>=0&&B[n-1].c<Bp,ch,kn,c:B[n-1].c,sl:L2-dvTick(L2),tL2:B[i2].t,tA:B[iA].t,tB:B[iB].t,tBO:iBO>=0?B[iBO].t:null}}
+/* 8 Des 2026 (pemilik): ABC naik tanpa syarat divergen. 0 = swing low, B = swing low sesudahnya (di atas 0, boleh nyaris sama), A = high tertinggi di antara keduanya, koreksi B 0,3 s.d. 1,0 dari 0-A. Target C = B + k x (A - 0), k sampai 3,618. Untuk satu A dan BO yang sama dipilih B terdalam. Diuji ke contoh pemilik: PICO 1h, KOCI 1h/4h, IDEA 4h, FUTR 1h, AGAR 1W, GIAA 1D. */
+const ABC_K7=[1,1.272,1.414,1.618,2,2.618,3.618],HB_K=[1,1.272,1.414,1.618,2,2.618,3,3.618];
+function abcPv(B,i,k,hi){for(let j=Math.max(0,i-k);j<=Math.min(B.length-1,i+k);j++){if(j===i)continue;if(hi?B[j].h>B[i].h:B[j].l<B[i].l)return false}return true}
+function abcBebas(B,kp){const n=B.length,a0=Math.max(kp,n-600),res=new Map();
+ for(let i0=a0;i0<n-kp;i0++){if(!abcPv(B,i0,kp,false))continue;const L0=B[i0].l;let A=-Infinity,iA=-1;
+  for(let i=i0+1;i<n;i++){if(B[i].l<=L0)break;if(B[i].h>A){A=B[i].h;iA=i}
+   if(i-iA>=kp&&A>=L0*1.15&&abcPv(B,i,kp,false)){const ret=(A-B[i].l)/(A-L0);if(ret<.3||ret>1)continue;let iBO=-1,rusak=false;
+    for(let j=i+1;j<n;j++){if(B[j].l<=L0){rusak=true;break}if(iBO<0&&B[j].c>A)iBO=j;if(iBO<0&&B[j].l<B[i].l)break}
+    if(rusak)continue;const key=iA+'|'+iBO,o=res.get(key);if(!o||B[i].l<B[o.iB].l||(B[i].l===B[o.iB].l&&L0<o.L0))res.set(key,{i0,iA,iB:i,iBO,L0,A,ret})}}}
+ return[...res.values()]}
+function abcBanyak(B,win,kp){const n=B.length;if(n<50)return[];let O;try{O=dvOsc(B)}catch(e){O=null}
+ const L=abcBebas(B,kp||3).sort((a,b)=>b.iB-a.iB||b.iA-a.iA).slice(0,6),c=B[n-1].c,out=[];
+ for(const x of L){const{i0,iA,iB,iBO,L0,A,ret}=x,Bp=B[iB].l,rg=A-L0,ch=ABC_K7.map(k=>Math.round((Bp+k*rg)*100)/100);let kn=0;
+  if(iBO>=0){let m2=-Infinity;for(let i=iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=ch.filter(v=>m2>=v).length}
+  const r={ix:{i2:i0,iA,iB,iBO},st:iBO<0?'koreksi':kn>=ch.length?'selesai':'bo',os:'RSI',L1:L0,Hm:A,L2:L0,A,B:Bp,ret,dalam:ret>.786,bB:iBO>=0&&c<Bp,ch,kn,c,sl:L0-dvTick(L0),tL2:B[i0].t,tA:B[iA].t,tB:B[iB].t,tBO:iBO>=0?B[iBO].t:null};
+  r.hb=O&&O.RSI?hbDari(B,O.RSI,r):null;delete r.ix;out.push(r)}
+ if(!out.length){const a=abcAnalisa(B,win);if(a)out.push(a)}return out}
 /* Hidden bullish (tahap 3, gelombang 4 -> 5): sesudah BO ABC, R = puncak gelombang 3, S = support pivot (low pullback, lebih tinggi dari B), P2 = pivot low sesudah S dengan low lebih tinggi tetapi osilator lebih rendah. S tidak boleh jebol. Target = S + k x (R - S). */
 /* 8 Des 2026 (pemilik: DKHH sudah naik ke fibo 1,6 lalu berbalik turun, mungkin tidak sampai fibo 2): selesai juga bila minimal 3 target (sampai fibo 1,414) sudah kena dan penutupan terakhir kembali di bawah R (target 1 = R sendiri, jadi turun di bawah R setelah target 1-2 hanya retest). Bila harga naik lagi di atas R, status kembali Berjalan karena dihitung ulang tiap pindai (hidden bullish saja; ABC naik tidak diubah). */
 function hbDari(B,O,r){const n=B.length,ix=r.ix;if(!ix)return null;const Bp=r.B,kor=ix.iBO<0;let iR,iS,iBrk=-1;
@@ -5688,7 +5705,7 @@ function hbDari(B,O,r){const n=B.length,ix=r.ix;if(!ix)return null;const Bp=r.B,
  const R=B[iR].h,S=B[iS].l;if(!kor&&S<=Bp)return null;const wo=a=>{let m=null;for(let i=Math.max(0,a-1);i<=Math.min(n-1,a+1);i++)if(O[i]!=null&&(m==null||O[i]<m))m=O[i];return m},oS=wo(iS);if(oS==null)return null;
  let iP=-1,oP=null;const akhir=iBrk>=0?iBrk:n-1;for(let i=iS+1;i<akhir;i++){if(!(B[i].l>S)||!(B[i].l<=B[i-1].l)||!(B[i+1]?B[i].l<B[i+1].l:true))continue;const o=wo(i);if(o!=null&&o<oS){iP=i;oP=o}}
  if(iP<0)return null;let patah=false;if(iBrk>=0)for(let i=iBrk;i<n;i++)if(B[i].l<S){patah=true;break}
- const rg=R-S,t=ABC_K.map(k=>Math.round((S+k*rg)*100)/100);let kn=0;if(iBrk>=0&&!patah){let m2=-Infinity;for(let i=iBrk;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=t.filter(v=>m2>=v).length}
+ const rg=R-S,t=HB_K.map(k=>Math.round((S+k*rg)*100)/100);let kn=0;if(iBrk>=0&&!patah){let m2=-Infinity;for(let i=iBrk;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=t.filter(v=>m2>=v).length}
  return{st:patah?'gagal':iBrk<0?'pantau':(kn>=t.length||(kn>=3&&B[n-1].c<R))?'selesai':'jalan',fase:kor?'koreksi':'bo',R,S,oS,oP,t,kn,sl:S-dvTick(S)}}
 /* ABC turun (tahap 4): pola naik gagal. 0 = R = high tertinggi di jendela (didahului kenaikan >= 25%), A = low pertama sesudah R (S = support; terkunci bila ada penutupan rebound >= 0,382 x (R - low A)), B = lower high, jebol = PENUTUPAN di bawah S, C = low sesudah jebol. Area pantulan = S - (k - 1) x (R - S), k 1,272 / 1,414 / 1,618 / 2. */
 const ABT_K=[1.272,1.414,1.618,2];
@@ -5741,14 +5758,14 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
    for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}
     const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisa(h.D,null,DVM.winD,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
-    for(const[tf,B]of[['D',h.D],['W',h.W]]){if(tf==='D'){const ax=abcAnalisa(B,DVM.winD);if(ax)ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.winD);if(az)ABTR.push({q:t,tf,...az})}const x=dvAnalisa(B,null,tf==='W'?DVM.winW:DVM.winD,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
+    for(const[tf,B]of[['D',h.D],['W',h.W]]){for(const ax of abcBanyak(B,DVM.winD,tf==='W'?2:3))ABCR.push({q:t,tf,...ax});if(tf==='D'){const az=abcTurunAnalisa(B,DVM.winD);if(az)ABTR.push({q:t,tf,...az})}const x=dvAnalisa(B,null,tf==='W'?DVM.winW:DVM.winD,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    sh=null;DV.p++;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}
   /* intraday dari data 15 menit di HP */
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));
   /* 8 Des 2026: data 15 menit dimuat 6 saham sekaligus (Non Admin: tiap saham = permintaan ke server + Yahoo, sebelumnya satu per satu ±1,5 detik) lalu dianalisis berurutan */
   const PAR=6;for(let k0=0;k0<kode.length;k0+=PAR){const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map(t=>dvM15(t).catch(()=>[])));
    for(let g=0;g<grp.length;g++){const t=grp[g],R=RS[g];
-   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B),ax=abcAnalisa(B,DVM.win);if(ax)ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
+   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);for(const ax of abcBanyak(B,DVM.win,4))ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    }
    if((k0/PAR)%7===0){DV.ket='15 menit: '+Math.min(k0+PAR,kode.length)+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,false)});
@@ -5772,7 +5789,7 @@ function dvBukaS(a){const[j,i]=String(a).split(':'),h=DV.hasil||{},r=((j==='turu
  DV.sy=scrollY;if(S.p!=='chart')S.hist.push(S.p);/* Kembali dari chart pulang ke tab screener ini */
  S.cq=r.q;S.cn=null;S.cei=null;S.ctf=r.tf;S.cmode='pro';S.rsi=true;S.cr=/^\d+$/.test(r.tf)?(+r.tf<=60?'1M':'3M'):'1Y';S.lwvr=null;S.p='chart';render()}
 function dvTfL(tf){return(DVTF.find(x=>x[0]===tf)||[0,tf])[1]}
-const ABCST={koreksi:['Koreksi, menunggu BO','color:var(--gold,#c98a1a)','Koreksi'],bo:['BO: ABC berjalan','color:var(--up)','BO'],selesai:['Selesai (fibo 2 kena)','color:var(--mute)','Selesai']};
+const ABCST={koreksi:['Koreksi, menunggu BO','color:var(--gold,#c98a1a)','Koreksi'],bo:['BO: ABC berjalan','color:var(--up)','BO'],selesai:['Selesai (fibo 3,618 kena)','color:var(--mute)','Selesai']};
 function abcHtml(h,chip,f,fr){const R=(h.abc||[]).filter(r=>(!DV.liq||r.nil>=DVM.liq)&&(!DV.acc||r.ak>0)),T=DV.atf==='semua'?R:R.filter(r=>r.tf===DV.atf),cnt=s=>T.filter(r=>r.st===s).length;
  let L=DV.ast==='aktif'?T.filter(r=>r.st!=='selesai'&&!r.bB):T.filter(r=>r.st===DV.ast);const ord={bo:0,koreksi:1,selesai:2},tfo=Object.fromEntries(DVTF.map((x,i)=>[x[0],i]));L.sort((a,b)=>ord[a.st]-ord[b.st]||tfo[b.tf]-tfo[a.tf]||a.ret-b.ret);
  const kontrol=`<div class="card"><div class="tvsec" style="margin-top:0">TIME FRAME</div><div class="row" style="flex-wrap:wrap">${chip('atf','semua','Semua')}${DVTF.filter(x=>x[0]!=='W').map(x=>chip('atf',x[0],x[1])).join('')}</div>
@@ -5783,7 +5800,7 @@ function abcHtml(h,chip,f,fr){const R=(h.abc||[]).filter(r=>(!DV.liq||r.nil>=DVM
 <div class="mu" style="font-size:12.5px;font-variant-numeric:tabular-nums">Harga ${f(r.c)} · BO = penutupan di atas A ${f(r.A)}${r.bB?' · sudah di bawah B':''}</div>
 <div style="font-size:12.5px;font-variant-numeric:tabular-nums"><span class="dn">SL ${f(r.sl)}</span> · <span class="up">C ${r.ch.map((v,j)=>j<r.kn?'<s>'+f(v)+'</s>':f(v)).join(' / ')}</span></div></div>`}).join('')+(L.length>150?`<div class="mu" style="font-size:12px">Menampilkan 150 dari ${N(L.length)}. Pilih time frame atau status untuk menyaring.</div>`:''):`<div class="note">Tidak ada setup dengan saringan ini. Pindai ulang bila baru memperbarui aplikasi.</div>`;
  return kontrol+`<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} setup ABC naik · ketuk kartu untuk membuka chart · C = B + k × (A − low), k = 1 / 1,2 / 1,4 / 1,6 / 2.</div>`+daftar+`<details class="det"><summary>Cara hitung</summary><div class="note">Sesudah divergen kena target 0,5: A = high pantulan sesudah low. B = koreksi minimal 0,5 dari low sampai A, low tidak boleh jebol. BO = penutupan di atas A (sumbu yang hanya menusuk memperpanjang A). Target C = B + k × (A − low). Hasil screener bukan rekomendasi.</div></details>`}
-const HBST={pantau:['Terbentuk, menunggu tembus R','color:var(--gold,#c98a1a)','Terbentuk'],jalan:['Berjalan (di atas R)','color:var(--up)','Berjalan'],selesai:['Selesai (fibo 2 kena, atau 3 target kena lalu harga berbalik di bawah R)','color:var(--mute)','Selesai'],gagal:['Support pivot jebol (gagal)','color:var(--dn)','Gagal']};
+const HBST={pantau:['Terbentuk, menunggu tembus R','color:var(--gold,#c98a1a)','Terbentuk'],jalan:['Berjalan (di atas R)','color:var(--up)','Berjalan'],selesai:['Selesai (fibo 3,618 kena, atau 3 target kena lalu harga berbalik di bawah R)','color:var(--mute)','Selesai'],gagal:['Support pivot jebol (gagal)','color:var(--dn)','Gagal']};
 const ABTST={jebol:['Support jebol, belum di area pantulan','color:var(--dn)','Jebol'],area:['Di area pantulan (fibo 1,272–2)','color:var(--gold,#c98a1a)','Area pantulan'],selesai:['Selesai (fibo 2 kena)','color:var(--mute)','Selesai'],pulih:['Kembali di atas support','color:var(--up)','Pulih']};
 function turunHtml(h,chip,f){const R=(h.turun||[]).filter(r=>(!DV.liq||r.nil>=DVM.liq)&&(!DV.acc||r.ak>0)),T=DV.atf==='semua'?R:R.filter(r=>r.tf===DV.atf),cnt=s=>T.filter(r=>r.st===s).length;
  let L=DV.tst==='aktif'?T.filter(r=>r.st==='jebol'||r.st==='area'):T.filter(r=>r.st===DV.tst);const ord={area:0,jebol:1,selesai:2,pulih:3},tfo=Object.fromEntries(DVTF.map((x,i)=>[x[0],i]));L.sort((a,b)=>ord[a.st]-ord[b.st]||tfo[b.tf]-tfo[a.tf]);

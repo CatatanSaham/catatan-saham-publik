@@ -5698,10 +5698,14 @@ function abcBanyak(B,win,kp){const n=B.length;if(n<50)return[];let O;try{O=dvOsc
  if(!out.length){const a=abcAnalisa(B,win);if(a)out.push(a)}return out}
 /* Hidden bullish (tahap 3, gelombang 4 -> 5): sesudah BO ABC, R = puncak gelombang 3, S = support pivot (low pullback, lebih tinggi dari B), P2 = pivot low sesudah S dengan low lebih tinggi tetapi osilator lebih rendah. S tidak boleh jebol. Target = S + k x (R - S). */
 /* 8 Des 2026 (pemilik: DKHH sudah naik ke fibo 1,6 lalu berbalik turun, mungkin tidak sampai fibo 2): selesai juga bila minimal 3 target (sampai fibo 1,414) sudah kena dan penutupan terakhir kembali di bawah R (target 1 = R sendiri, jadi turun di bawah R setelah target 1-2 hanya retest). Bila harga naik lagi di atas R, status kembali Berjalan karena dihitung ulang tiap pindai (hidden bullish saja; ABC naik tidak diubah). */
-function hbDari(B,O,r){const n=B.length,ix=r.ix;if(!ix)return null;const Bp=r.B,kor=ix.iBO<0;let iR,iS,iBrk=-1;
- if(kor){iR=ix.iA;iS=ix.iB}/* fase koreksi (belum BO): R = A, S = B */
- else{let iPull=-1;iR=ix.iBO;for(let i=ix.iBO;i<n;i++){if(B[i].h>B[iR].h)iR=i;const R0=B[iR].h;if(i>iR&&B[i].l<=R0-.382*(R0-Bp)){iPull=i;break}}
-  if(iPull<0)return null;iS=iPull;for(let i=iR+1;i<n;i++){if(B[i].c>B[iR].h){iBrk=i;break}if(B[i].l<B[iS].l)iS=i}}
+/* 8 Des 2026 (OKAS 1h, pemilik): puncak gelombang 3 bukan puncak kecil pertama sesudah BO. Dicoba beberapa puncak berurutan (tiap puncak dengan koreksi minimal 0,2 dari B ke puncak, puncak minimal target 1 ABC), dipakai yang gelombang 4-nya terbesar (R − S) di antara yang membentuk hidden bullish. */
+function hbDari(B,O,r){const n=B.length,ix=r.ix;if(!ix)return null;const Bp=r.B,kor=ix.iBO<0;
+ if(kor){return hbHitung(B,O,r,true,ix.iA,ix.iB,-1)}/* fase koreksi (belum BO): R = A, S = B */
+ const C=[];let iR=ix.iBO;for(let i=ix.iBO;i<n;i++){if(B[i].h>B[iR].h)iR=i;const R0=B[iR].h;if(i>iR&&R0>=(r.ch&&r.ch[0]||0)&&B[i].l<=R0-.2*(R0-Bp)){C.push([iR,i]);iR=i}}
+ let best=null;for(let k=C.length-1;k>=0;k--){const[a,iPull]=C[k];let iS=iPull,iBrk=-1;for(let i=a+1;i<n;i++){if(B[i].c>B[a].h){iBrk=i;break}if(B[i].l<B[iS].l)iS=i}
+  const h=hbHitung(B,O,r,false,a,iS,iBrk);if(h&&(!best||h.R-h.S>best.R-best.S))best=h}/* yang terbesar (gelombang 4 terdalam) */
+ return best}
+function hbHitung(B,O,r,kor,iR,iS,iBrk){const n=B.length,Bp=r.B;
  const R=B[iR].h,S=B[iS].l;if(!kor&&S<=Bp)return null;const wo=a=>{let m=null;for(let i=Math.max(0,a-1);i<=Math.min(n-1,a+1);i++)if(O[i]!=null&&(m==null||O[i]<m))m=O[i];return m},oS=wo(iS);if(oS==null)return null;
  let iP=-1,oP=null;const akhir=iBrk>=0?iBrk:n-1;for(let i=iS+1;i<akhir;i++){if(!(B[i].l>S)||!(B[i].l<=B[i-1].l)||!(B[i+1]?B[i].l<B[i+1].l:true))continue;const o=wo(i);if(o!=null&&o<oS){iP=i;oP=o}}
  if(iP<0)return null;let patah=false;if(iBrk>=0)for(let i=iBrk;i<n;i++)if(B[i].l<S){patah=true;break}

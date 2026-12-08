@@ -2999,7 +2999,7 @@ document.addEventListener('click',async e=>{if(!e.target||e.target.id!=='pluj')r
 /* Tombol ⟳ di samping tema: cek & pasang pembaruan sekarang */
 async function csUpdNow(){const b=$('#upd');if(b&&b.dataset.busy)return;if(b){b.dataset.busy=1;b.classList.add('spin')}
  try{if(typeof window.csOta!=='function'){vaToast('Memuat ulang…');setTimeout(()=>location.reload(),600);return}
-  vaToast('Memeriksa pembaruan…');await window.csOta(true);const OTA=window.csOtaSt();if(OTA.ready){vaToast('Pembaruan terpasang. Membuka ulang…');setTimeout(()=>location.reload(),1200)}else vaToast(OTA.msg||'Sudah versi terbaru.')}
+  vaToast('Memeriksa pembaruan…');await window.csOta(true);const OTA=window.csOtaSt();if(OTA.ready){vaToast('Pembaruan terpasang. Membuka ulang…');setTimeout(()=>location.reload(),1200)}else{vaToast(OTA.msg||'Sudah versi terbaru.');if(typeof window.naMuatUlang==='function'){const ok=await window.naMuatUlang();if(ok)vaToast('Data server diperbarui.')}}}
  catch(e){vaToast('Gagal memperbarui: '+(e&&e.message||e))}finally{if(b){delete b.dataset.busy;b.classList.remove('spin')}}}
 document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#upd'))csUpdNow()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tadel]');if(!b||!AG.admin)return;const v=b.dataset.tadel,k=v==='all'?'all':+v;if(TA.cf!==k){TA.cf=k;return render()}TA.cf=null;let hs=[];try{hs=JSON.parse(lsG('cs_tanya','[]'))}catch(x){}if(k==='all')hs=[];else hs.splice(k,1);lsS('cs_tanya',JSON.stringify(hs));render()});
@@ -4143,6 +4143,12 @@ function naDates(){if(NA.dates)return true;naOnce('dates',async()=>{const j=awai
  /* 29 Nov 2026: broker yang ada di data server tapi belum ada di daftar tetap (mis. broker baru AN) ikut muncul di pilihan broker */
  (j.daftar_broker||[]).forEach(b=>{if(/^[A-Z0-9]{2}$/.test(b)&&VZMED[b]==null)VZMED[b]=0});
  BFD.length=0;NA.dates.forEach(d=>{BFD.push(d);BFN[d]=89;BR[d]??={};if(!bd.includes(d))bd.push(d)});bd.sort()});return false}
+/* 8 Des 2026: tombol ⟳ juga memuat ulang tanggal data server (dulu hanya saat aplikasi dibuka, jadi status broksum "tertinggal" sampai aplikasi ditutup-buka).
+   Bila tanggal terbaru berubah: simpanan per saham (broker, HAKA HAKI) dikosongkan supaya diminta ulang. Mengembalikan true bila ada data baru. */
+window.naMuatUlang=async function(){try{const r=await fetch(API+'daftar/status',{headers:{'X-CS-Device':csDev()},cache:'no-store'});const j=await r.json();
+ if(!j||!Array.isArray(j.tanggal)||!j.tanggal.length)return false;const baru=j.tanggal.at(-1),lama=NA.dates&&NA.dates.at(-1);if(baru===lama)return false;
+ NA.dates=j.tanggal;NA.t={};NA.b={};NA.bm={};NA.br={};NA.ba={};NA.busy={};NA.busy.dates=Promise.resolve();for(const k in HKC)delete HKC[k];
+ BFD.length=0;NA.dates.forEach(d=>{BFD.push(d);BFN[d]=89;BR[d]??={};if(!bd.includes(d))bd.push(d)});bd.sort();naRe();return true}catch(e){return false}};
 // Semua broker di satu saham, seluruh sesi → BF[d].t[K] (format broksum asli) + rincian Jejak Broker (JB).
 function naSaham(K){K=(K||'').toUpperCase();if(!/^[A-Z0-9-]{2,12}$/.test(K))return true;if(NA.t[K])return true;
  naOnce('t'+K,async()=>{const j=await naGet('broker/'+encodeURIComponent(K)+'?h=all&rinci=1');const bi={},b=[],map={},dates=[];

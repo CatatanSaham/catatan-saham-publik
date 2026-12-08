@@ -5650,6 +5650,10 @@ const dvTag=()=>DV_TAG||(DV_TAG=(async()=>{try{const r=await fetch(DV_PUB+'_inde
 async function dvPubTutup(q){const tag=await dvTag(),c=await dvGet(q);if(c&&c.j&&(!tag||c.tag===tag)){try{return dvUrai(JSON.parse(c.j))}catch(x){}}
  try{const r=await fetch(DV_PUB+q+'.json');if(!r.ok)return null;const t=await r.text(),j=JSON.parse(t);if(!(j&&j.ok))return null;if(tag)dvPut(q,{tag,j:t});return dvUrai(j)}catch(x){return null}}
 async function dvPubBerjalan(q){try{const r=await fetch(DV_PUB+q+'_b.json');if(!r.ok)return null;const j=await r.json();return j&&j.ok?dvUrai(j):null}catch(e){return null}}
+/* 8 Des 2026 (pemilik: Accum ACES ada di Non Admin, tidak di Admin; angka server benar, Admin menyusun bm.json bawaan s.d. 2 Nov + hari-hari dari HP): pindai di Admin memakai data Bandar Volume seluruh pasar dari server (pasar/bm, bentuk sama dengan bm.json) seperti Non Admin. Gagal -> data di HP seperti sebelumnya. */
+async function dvBm(){if(window.CS_NONADMIN||typeof CSW==='undefined'||typeof csDev!=='function')return typeof xdBm==='function'?await xdBm():null;
+ try{const r=await fetch(CSW+'/app/api/pasar/bm',{headers:{'X-CS-Device':csDev()}});const j=await r.json();if(r.ok&&j&&j.ok&&j.d&&j.d.dates&&j.d.dates.length&&j.d.t)return{dates:j.d.dates,t:j.d.t}}catch(e){}
+ return typeof xdBm==='function'?await xdBm():null}
 async function dvM15(q){if(window.CS_NONADMIN)return m15Load(q);
  const[T,B]=await Promise.all([dvPubTutup(q),dvPubBerjalan(q)]);
  if(!T||!T.length)return m15Load(q);
@@ -5723,7 +5727,7 @@ function dvHarian(rows){const p=lwPrep(rows,'Daily'),B=p.B.map(b=>({t:Date.UTC(+
 async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.p=0;DV.hasil=null;if(S.p==='dvmtf')render();
  try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}
   const fs=[...new Set(Object.values(CH.idx))].sort(),rows=[],harian={};DV.tot=fs.length+1;
-  let bm=null;try{bm=typeof xdBm==='function'?await xdBm():null}catch(e){}
+  let bm=null;try{bm=await dvBm()}catch(e){}
   const PL=dvPList(),PH={},LJT={},ABCR=[],ABTR=[];const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)})};
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
    for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}

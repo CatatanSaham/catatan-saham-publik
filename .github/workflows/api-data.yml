@@ -165,7 +165,7 @@ jobs:
         # Dibaca aplikasi (Admin dan Non Admin) langsung dari raw.githubusercontent.com/<repo>/ur-data/ur/KODE.json. Satu commit per putaran.
         run: |
           set -e
-          python main/tools/api/build_ur.py --sumber bh/harian bfm/bf next/apk/www/shards --out urout
+          python main/tools/api/build_ur.py --sumber bh/harian bfm/bf next/apk/www/shards --zips data/apk-data/harian --out urout
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           if git ls-remote --exit-code --heads "$URL" refs/heads/ur-data >/dev/null; then
             git clone -q --depth 1 --branch ur-data "$URL" pubur

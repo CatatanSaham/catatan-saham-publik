@@ -62,6 +62,10 @@ if not old:
     print('Penjaga pertama kali: hanya mencatat keadaan, tidak memicu.')
 else:
     if now['harian'] != old.get('harian'):
+        # 8 Des 2026: ZIP harga diunggah SESUDAH robot broksum selesai (19.18 vs 18.42 WIB) dan jadwal cadangan GitHub tidak jalan,
+        # sehingga paket 8 Des tanpa broksum dan server tertinggal sehari. Lengkapi dipicu juga dari sini. Aman diulang: ZIP yang sudah
+        # berisi broksum tidak diubah (tanpa commit), jadi tidak ada putaran tak berujung.
+        picu.append(('lengkapi-zip-broksum.yml', {}))
         picu += [('cleanbuy-telegram.yml', {'dari': 'zip'}), ('apk-telegram-data.yml', {}),
                  ('publish-foreign-bot-data.yml', {}), ('publik.yml', {}), ('derive.yml', {}), ('api-data.yml', {})]
     # 30 Nov 2026: data bot Non Admin (apk-telegram-data.yml) memakai hasil hitung robot apk-data/derived/TANGGAL/cleanbuy.json. Saat data harian baru

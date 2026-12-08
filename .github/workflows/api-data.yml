@@ -55,6 +55,13 @@ jobs:
           ref: m15-harian
           path: m15
           sparse-checkout: m15
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: broksum-harian
+          path: bh
+          sparse-checkout: harian
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Ambil cabang api-data (buat baru bila belum ada)
@@ -124,6 +131,28 @@ jobs:
           git add -A
           git commit -q -m "m15-data $(python3 -c "import json;j=json.load(open('_index.json'));print(j['bulan_terakhir'],j['as_of'])")"
           git push -q -f origin ringkas:m15-data
+      - name: Tambahan Freq Analyzer (cabang fq-data, hanya bila berubah)
+        # 8 Des 2026: aplikasi (Admin dan Non Admin) membaca raw.githubusercontent.com/<repo>/fq-data/fq_tambah.json lalu menyambungkannya
+        # ke shards/fq.json bawaan. Isi = tanggal sesudah akhir fq.json di apk-next (dari broksum-harian). Satu commit per putaran.
+        run: |
+          set -e
+          python main/tools/api/build_fq.py --base next/apk/www/shards/fq.json --harian bh/harian --out fqout
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$URL" fq-data >/dev/null; then
+            git clone -q --depth 1 --branch fq-data "$URL" pubfq
+          else
+            mkdir pubfq && cd pubfq && git init -q -b fq-data && git remote add origin "$URL" && cd ..
+          fi
+          cp fqout/fq_tambah.json pubfq/fq_tambah.json
+          cd pubfq
+          git config user.name "Data API Otomatis"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet && { echo "fq-data: tidak ada perubahan."; exit 0; }
+          git checkout -q --orphan ringkas
+          git add -A
+          git commit -q -m "fq-data $(date -u +%Y-%m-%d)"
+          git push -q -f origin ringkas:fq-data
       - name: Simpan ke api-data (hanya bila berubah)
         run: |
           cd out

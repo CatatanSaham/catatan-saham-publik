@@ -4253,6 +4253,11 @@ window.naPubJ=async(p,ref)=>{try{const r=await fetch(PUBR+'contents/'+p+'?ref='+
  throw new Error(String(e&&e.message||e).replace(/\s+/g,' ').slice(0,40)+' (raw)')}};
 /* Ambil satu berkas data/ (mis. 'harian/20261120.json'): raw.githubusercontent.com dulu (tanpa batas), bila gagal lewat API GitHub (jalur lain, bisa terbuka walau raw terblokir
    di jaringan tertentu). Diulang 2 putaran. Galat menyebut sumbernya supaya kelihatan di kepala halaman. */
+/* 8 Des 2026: berkas harian lama disimpan di HP (IndexedDB cs-harian) → tiap aplikasi dibuka hanya hari baru yang diunduh. Dua hari terakhir selalu diunduh ulang (bisa dikoreksi robot). */
+const naDb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('cs-harian',1);r.onupgradeneeded=()=>r.result.createObjectStore('z');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const naIGet=async k=>{try{const d=await naDb();return await new Promise(ok=>{const q=d.transaction('z').objectStore('z').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}};
+const naIPut=async(k,v)=>{try{const d=await naDb();await new Promise(ok=>{const t=d.transaction('z','readwrite');t.objectStore('z').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}};
+async function naCache(k,pakai,fn){if(pakai){const c=await naIGet(k);if(c)return c}const r=await fn();if(pakai)naIPut(k,r);return r}
 async function naFetchJ(path,tries){const u=[PUB+path,PUBR+'contents/data/'+path+'?ref='+encodeURIComponent(window.naRef||'main'),CSW+'/app/pub/data/'+path],nm=['raw','api','server'];let err=null;
  for(let t=0;t<(tries||2);t++){for(let i=0;i<3;i++){try{const r=await fetch(u[i],i===1?{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'}:undefined);if(r.ok)return await r.json();err=new Error('HTTP '+r.status+' ('+nm[i]+')')}catch(e){err=new Error(String(e&&e.message||e).replace(/\s+/g,' ').slice(0,40)+' ('+nm[i]+')')}}
   if(t+1<(tries||2))await new Promise(r=>setTimeout(r,800*(t+1)))}
@@ -4275,15 +4280,15 @@ window.CSRB={get:()=>NRB.rb,tok:()=>true,busy:()=>NRB.busy,err:()=>NRB.err,load:
 /* Status pembaruan data harian di kepala halaman: kelihatan saat sedang memuat atau gagal (web/HP yang jaringannya bermasalah). */
 function naHdSt(st,e){window.NAU=st;window.NAUe=e?String(e&&e.message||e).replace(/\s+/g,' ').slice(0,60):'';const el=document.querySelector('#hd small');if(st==='ok'&&el&&/[⚠⟳]/.test(el.textContent)&&typeof render==='function')setTimeout(render,0);if(el&&st!=='ok')el.textContent=st==='muat'?'⟳ memperbarui data… ⌄':'⚠ gagal memperbarui'+(window.NAUe?' ('+window.NAUe+')':'')+' · ketuk ⟳ ⌄'}
 async function naHarian(){try{const j=await window.naPubJ('data/harian/daftar.json',window.naRef),last=dates.at(-1);
- const baru=(j.tanggal||[]).filter(d=>d>last).slice(-30);
+ const baru=(j.tanggal||[]).filter(d=>d>last).slice(-120);/* 8 Des 2026: 30 → 120 hari (jika >30 hari sejak berkas chart 2 Nov, hari tertua terbuang dan chart bolong) */
  /* Clean Buy bisa terbit beberapa menit SETELAH harga (robot hitung jalan belakangan): susulkan untuk 15 sesi terakhir yang belum punya (22 Nov 2026: dari 5; paket harian 9-10 Nov terbit tanpa Clean Buy, hasilnya baru ada kemudian). */
  let susul=false;for(const d of (j.tanggal||[]).slice(-15)){if(baru.includes(d)||UDS.saved[d+'_cb1']||!UDS.saved[d+'_rs'])continue;
   try{const r=await fetch(PUB+'cleanbuy/'+d+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;const cb=await r.json(),rs=UDS.saved[d+'_rs'],ci=rs.cols.indexOf('Penutupan'),cl={};JSON.parse(rs.rows).forEach(x=>cl[String(x[0]).trim()]=x[ci]);
    for(const k of ['cb1','cb2','cb3','acc','b10'])if(cb[k]&&cb[k].kode){UDS.saved[d+'_'+k]={date:d,key:k,rows:JSON.stringify(cb[k].kode.map(t=>[t,cl[t]||0])),uploadedAt:'publik'};susul=true}}catch(e){}}
  if(!baru.length){naHdSt('ok');if(susul){udApply();render()}return true}
  naHdSt('muat');let gagal=null,n=0;
- for(const d of baru){try{const h=await naFetchJ('harian/'+d+'.json');for(const id in h.daily_files)UDS.saved[id]=h.daily_files[id];n++;
-  try{const cb=await naFetchJ('cleanbuy/'+d+'.json',1),rs=h.daily_files[d+'_rs'],ci=rs.cols.indexOf('Penutupan'),cl={};JSON.parse(rs.rows).forEach(x=>cl[String(x[0]).trim()]=x[ci]);
+ for(const d of baru){try{const lama=!(j.tanggal||[]).slice(-2).includes(d),h=await naCache('h'+d,lama,()=>naFetchJ('harian/'+d+'.json'));for(const id in h.daily_files)UDS.saved[id]=h.daily_files[id];n++;
+  try{const cb=await naCache('c'+d,lama,()=>naFetchJ('cleanbuy/'+d+'.json',1)),rs=h.daily_files[d+'_rs'],ci=rs.cols.indexOf('Penutupan'),cl={};JSON.parse(rs.rows).forEach(x=>cl[String(x[0]).trim()]=x[ci]);
    for(const k of ['cb1','cb2','cb3','acc','b10'])if(cb[k]&&cb[k].kode)UDS.saved[d+'_'+k]={date:d,key:k,rows:JSON.stringify(cb[k].kode.map(t=>[t,cl[t]||0])),uploadedAt:'publik'}}catch(e){}}
   catch(e){gagal=e;break}}
  /* hari yang sudah terunduh tetap dipakai walau hari berikutnya gagal (berurutan, tanpa lubang) */

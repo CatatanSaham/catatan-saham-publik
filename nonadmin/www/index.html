@@ -4475,9 +4475,21 @@ function urai(j){const A=[];for(const bl of j.m||[])for(const dt in bl.d||{}){co
   for(const b of bl.d[dt]){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}
  return A}
 async function ambilPub(f){try{const r=await fetch(PUB15+f);if(!r.ok)return null;const j=await r.json();return j&&j.ok?urai(j):null}catch(e){return null}}
+/* 8 Des 2026: berkas bulan tutup (KODE.json) disimpan di penyimpanan lokal (IndexedDB cs-m15pub), jadi tidak diunduh ulang tiap aplikasi dibuka.
+   Kunci kesegaran = bulan_terakhir di _index.json (berubah sebulan sekali). Bulan berjalan (KODE_b.json, ±4 KB) selalu diunduh ulang. */
+const dbp=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('cs-m15pub',1);r.onupgradeneeded=()=>r.result.createObjectStore('z');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const idbGet=async k=>{try{const d=await dbp();return await new Promise(ok=>{const q=d.transaction('z').objectStore('z').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}};
+const idbPut=async(k,v)=>{try{const d=await dbp();await new Promise(ok=>{const t=d.transaction('z','readwrite');t.objectStore('z').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}};
+let TAGP=null;
+function tagPub(){return TAGP||(TAGP=(async()=>{try{const r=await fetch(PUB15+'_index.json?t='+Math.floor(Date.now()/6e5));if(!r.ok)return'';const j=await r.json();return String(j&&j.bulan_terakhir||'')}catch(e){return''}})())}
+async function ambilTutup(q){
+ const e=encodeURIComponent(q),tag=await tagPub(),c=await idbGet(q);
+ if(c&&c.j&&(!tag||c.tag===tag)){try{return urai(JSON.parse(c.j))}catch(x){}}
+ try{const r=await fetch(PUB15+e+'.json');if(!r.ok)return null;const t=await r.text(),j=JSON.parse(t);if(!(j&&j.ok))return null;
+  if(tag)idbPut(q,{tag,j:t});return urai(j)}catch(x){return null}}
 async function dariPublik(q){
- /* bulan tutup (KODE.json) + bulan berjalan (KODE_b.json, diperbarui robot tiap putaran); tanpa bulan tutup → jatuh ke Worker */
- const e=encodeURIComponent(q),[T,B]=await Promise.all([ambilPub(e+'.json'),ambilPub(e+'_b.json')]);
+ /* bulan tutup (KODE.json, disimpan lokal) + bulan berjalan (KODE_b.json, diperbarui robot tiap putaran); tanpa bulan tutup → jatuh ke Worker */
+ const e=encodeURIComponent(q),[T,B]=await Promise.all([ambilTutup(q),ambilPub(e+'_b.json')]);
  if(!T||!T.length)return null;
  return B&&B.length?T.concat(B):T}
 async function dariServer(q){

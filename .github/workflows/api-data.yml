@@ -138,7 +138,7 @@ jobs:
           set -e
           python main/tools/api/build_fq.py --base next/apk/www/shards/fq.json --harian bh/harian --out fqout
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git ls-remote --exit-code --heads "$URL" fq-data >/dev/null; then
+          if git ls-remote --exit-code --heads "$URL" refs/heads/fq-data >/dev/null; then
             git clone -q --depth 1 --branch fq-data "$URL" pubfq
           else
             mkdir pubfq && cd pubfq && git init -q -b fq-data && git remote add origin "$URL" && cd ..

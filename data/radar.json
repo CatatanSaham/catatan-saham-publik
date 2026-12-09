@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-08 16:37 WIB",
- "baru": 9,
+ "upd": "2026-12-09 16:37 WIB",
+ "baru": 14,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -9,23 +9,147 @@
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 8",
-  "Google Berita: 6",
-  "Google Berita: 22",
-  "Google Berita: 72",
+  "Google Berita: 10",
+  "Google Berita: 4",
+  "Google Berita: 20",
+  "Google Berita: 34",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 43",
-  "Kabar Bursa (via Google): 11",
-  "IDX Channel (via Google): 71",
-  "Google Berita: 18",
+  "Bisnis (via Google): 56",
+  "Kabar Bursa (via Google): 10",
+  "IDX Channel (via Google): 73",
   "Google Berita: 14",
-  "Google Berita: 49",
-  "Google Berita: 43",
-  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
+  "Google Berita: 17",
+  "Google Berita: 52",
+  "Google Berita: 48",
+  "Google Berita: 31",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Minta Restu Go Private dan Delisting, SMCB Gelar RUPSLB Januari 2027",
+   "link": "https://www.idxchannel.com/market-news/minta-restu-go-private-dan-delisting-smcb-gelar-rupslb-januari-2027",
+   "src": "IDX Channel",
+   "ts": 1796804700,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "SMCB"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Gandeng JCHX, Merdeka (MDKA) Gelontorkan Rp6,6 Triliun untuk Proyek Tembaga Tujuh Bukit",
+   "link": "https://www.idxchannel.com/market-news/gandeng-jchx-merdeka-mdka-gelontorkan-rp66-triliun-untuk-proyek-tembaga-tujuh-bukit",
+   "src": "IDX Channel",
+   "ts": 1796802300,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "MDKA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Bank Ina Siapkan Private Placement Rp750 Miliar Meski Free Float Menyusut",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9JNTlOMUo3aF9kTkZmRnA1Z2RUWDN4QUtSX1d6dDVvVTZQSVRoZUNwX2VEUm9LdGlLS19LSExOc2xCemJaQzVUOTI5akd4NzVleWx2T0VwSVNiNWlOdWVhdmZIVlAyelVTczl3TkxLRVBJbjFUZXcxNQ?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796797202,
+   "cat": "Private placement",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Saham TRUK Anjlok ke ARB Usai BEI Cabut Suspensi",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5md240R3ZIMV9XUndqRTdKX0t0SG41ZV9zVmdoQTJGV0R3MVNVTjU3bV9XN3U4UzZ6bkdReHlZS0RCYTF0S1JCNlZsbVk5cUo4dmFheXdtWXU?oc=5",
+   "src": "Limapagi",
+   "ts": 1796796767,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "TRUK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Pertamina Berpeluang Ambil Alih Blok Cepu, Ini Tantangan yang Menanti - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQLVRLNnA5anpha1NJUEozWXJpalFnZzU1YzlMTFJHUjQtMVk1TkhvWkpfbmtyMlNOWEJ1MFFCVk1va2gwTncycEJxaFlSdkhZOHVVV1Fha0ZnUmlhdDMzQVo0YkZxbkVDOHFLV1lvVEpEMFZIQzBsNm9oaGtkNmNrNmwweXQ3MWFCdGJKd2JIVm9rRFVpMmJEUXpRNDVkNGNiRWRaZ2JR0gGfAUFVX3lxTFBqSjRzUTZVZW5RMS1qUlhnR3R3dHdtVllHOW1jdDBIR0YyZ3c5a3VoWC1yMHBJOFJsczduSkNrcG1ETDhRaDFuOFNUdFRVdFptSjh6OWt1R2J6R1JGcHFIZUhIbUxwMGhiQjRFSDVYb0RTSVpacmJLdVpLdmkzekJROHlZY256OGtkaEFKR1RWV3BOSUFFWlJCQkp5QWVaMA?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796790440,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "LAPD Mau Rights Issue dan Inbreng Saham, Minta Restu RUPSLB",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVDhuUy1VSjcyZ1NlU09iVmFqLWVucERzaTYxQUZUbzVuY3g5YmRxdnEyb3U3ZHlpRXdfMFJQOWxFVDE5UUkyTnFQWHp6VS1RRGZnUE5ORUN3NTR0RkU2SlNabEVpZVMzbXhnWGdoVDQ4ZkY1YjQ3R1BueDNMenlHMUNYNVdfc0xvSXJyMnh0dw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796787220,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "LAPD"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Bank Ina Siapkan Private Placement Rp750 Miliar",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5RQjA0X0NReHo5RWlPUERRdVo2UVJvYmpBaG9hdlAwTkliZkVKdWNmOU5tdnJ4YjB4ampnNWh3UWJtMGk1QzB3eUtnUWZsUFNHNV9vak1MTUpuRFlJRWF5UXFwOXFzY2lj?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1796784572,
+   "cat": "Private placement",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Bank Ina Siapkan Private Placement Rp 750 Miliar",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNa1lhVjk5M3pneEk0VDBHaTZhYy1QenQ5aktGZUgyYXVMNFk2VWJMRUJ0NTBjS1Ntb25CQlJVLXN4V3g4a0ZUYllDZnBOdkg0c1N1RzhRWXFMLS0yNXV4dmVLbHlseFJ3UGNmZkZfRWp6cW0tMW1xYmlLcEJoR3hwR28wZ3g3RVE?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796784551,
+   "cat": "Private placement",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Tokyu Construction Akuisisi 25% Saham Nusa Konstruksi (DGIK) - Bisnis.com",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTGVGNVU5SXdKV19kTFp5MEpNWXd2US12T1YzYlVqbFhwUDRVX19DVHF2cG5aMFd6ZGxzdWo0ZElUS0lPYlRPVTFaWXdKMkNYN3NIS2hGTXRwV01mZDV1RDhELVlkSGJDLWEwVDFUZ0VRX1dSU0NwQzB6X3FueTdKbXVhZmwyUGVhODJTS3lhajJMZ1FGamhwbE5YWC1ackFpMW9jMzBHVFozdGVFREE?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1796780754,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "DGIK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Darma Henwa Raih Kontrak Tambang PTBA Rp4,19 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTGQ0RDBzS2hvaENPTENQUU1XT1FqVHpOQzlpRV9ITnFNRjUyYi1pellabjZjaml5am1jZUs5VlgtV0hZeHlzRDdvNUsyeVJPVFA1ZEphUjdjajhtVDB6RlNGQXFPQ3ZiRVFSTXRibFUtbW9tLUQ0VVFEeFZ0NWhiU0hlWjZmNDhGUkFF?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796776924,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "PTBA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "BEI Lanjutkan Suspensi Saham WIKA",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZalNyWld4anVJSkpKZG5lQU9pak1fZnJ1ZHVSdmdpZThfOFNOTVByV1NLanBISnFYUVAxdTBtQ1d0X2ZNTTkxR1hKb05DcjI1dFhydG1mdzh5SHczUE0tTjU1TzVCMkpNSTZHRy1paVEzaWRpOG0xejg5V05HbnM?oc=5",
+   "src": "TopBusiness.id",
+   "ts": 1796721480,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "WIKA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
   {
    "t": "Saham DEWA Tembus Rp284 Usai Raih Kontrak Rp4,2 Triliun",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vTmNxcFNkeFJKeHpMWWpUWWxLRjdsUm1YdDRPRkk0LUxpRkM5dXRVTks4TEtZVUdEbkJpUWdxTVZGZkY4MWNQZ2M1dTd4cDdUQ2hGT0RrRjRFQVFu?oc=5",
@@ -61,6 +185,19 @@
    "found": "2026-12-08 16:37"
   },
   {
+   "t": "WIKA Gedung (WEGE) Optimistis Raih Nilai Kontrak Baru Rp 2,8 triliun di Akhir 2026",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdlJXeGJXNThDZ215N19VZFlzZll3S3UzSkoxMUphZlQ4VVg5eGtzU3VxY21VeXkzaHViZWtQZU5LMzh2S2p3QzA5czM1RWRWR1pVdTMwYi04WEFjM3oxQi14a1FRVzZGYnRGYWg1YTV0eXZCWEpnbUYzLVROeDlaQ1BIcXEwaXJUQV9mUXpvUzBZc1dTLWVRazRhOE11d0hyTmNsYS1xaFJrQWhrQVV0V3dRZ25od9IBrgFBVV95cUxOZlBlV01BRE9ZMlhGelp6X2xMS21wS2lBcFMtWDlDVkxOMEpPSE95Y0FlUTRvdUpKaDlsTHVSWFdseFVWSHdWQU9NYTZyUG5ucUQxUGo5Mm9FTWtsNVI5Y2FYanZodXNUZG9pSlA2TVpXa24zcnNYS1Z1ZmxJMHRhX24wRW1lVVhqUkt3dHJRM2k2eUtPaW8ySXNpZEQ5NWpudWlRcUhxYlZKcTFvMUE?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796706361,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "WIKA",
+    "WEGE"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
+  },
+  {
    "t": "Resmi! Konsorsium Jeff Bezos Caplok 38% Saham Liverpool FC",
    "link": "https://www.cnbcindonesia.com/market/20261208112851-17-791922/resmi-konsorsium-jeff-bezos-caplok-38-saham-liverpool-fc",
    "src": "CNBC Indonesia",
@@ -81,6 +218,16 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "Negara Ambil Alih Lahan Riau Andalan Pulp and Paper, Siapa yang Menjamin Nasib Ribuan Pekerja? - Kontan TV",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9pbXFTMTMyQkJNSmJrMEF3NnlSZHlhdEFaVjhISGdsYmRnY1JBeXprM1lhMkg4MklpS2F6ZnNrT1ItVDYyVVJTcmJNNURmOEJEeUpB?oc=5",
+   "src": "Kontan TV",
+   "ts": 1796689124,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
   },
   {
    "t": "Besok, Grup Bakrie (VIVA) Izin Investor Konversi Utang Rp1,72 Triliun",
@@ -117,6 +264,16 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-08 16:37"
+  },
+  {
+   "t": "CMS Energy Corporation (CMS) Launches Cash Tender Offer for 3.45% Notes Due 2027",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPczlDNDJZRDQ3VTlBYmZiQzFFTEJWSVljYTF1ZzJtUllLbloyREwzMWlJZEtCQVRFaVd3bV8zdTRsY0lmQzRtY09WckZSMms5Z015NzFvNG1Ia0s2c1Z5ZUFGWENWNGxMMExqbzF3YjlWRkVvWVNLampZRThMVnRHb3Y4a093U29uOHJKSHo3UHl2clNVMDJsTExUTENuRXU1U3kxWEl6NWZDeEJDOEExeGVmYTJfeEthSTNPdFZKaTA2clhJSVZ1U0t1cHdsWGFDUjZtRg?oc=5",
+   "src": "TradingView",
+   "ts": 1796656260,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-09 16:37"
   },
   {
    "t": "Jepang mengambil alih Thien Long, dan Bapak Co Gia Tho tetap tinggal selama 3 tahun lagi.",
@@ -2171,119 +2328,6 @@
    "k": [
     "GIAA",
     "GMFI"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Low Tuck Kwong Buka Alasan Haji Isam Dipilih untuk Akuisisi Saham BYAN Rp26,1 Triliun - Suara Merdeka Pekalongan",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPOVUzcWJEOVhIMEV3NmlGaWJTUHAwQmlBYXhNX1RBNlZEUDNOa2JxYURMV3Mwd3Vfa3lmWktYUWdSU0FXUW5PUVFsZ2l4S1lNT2trTEljelU1TndCTTMtZlRSOWNoQjhLUG5pUXFIczBXM0hodkJpU0hmRUFRcDNPb3A4b1BYVVl2cXQ4aERMcGtHdGlUbURsd25qMlNGOGgtQzFmYjVvUHRtVnFheW5mRHQ2bTZNcjc0dzFxampRYXNSWWwyT3hHMkhka3Qtc05lVmV4RUlsa9IB3AFBVV95cUxObHZVUDFUZ2lHR19vMC01MndBUllwT0lHVGZUQlNjeWo0aFkzR2IySjYtTmNFVElvQWt6aFFyN3ZTbHVFZVNpR0d1TEZ1SWMwYWluQW1RcmphdjFFU3JrYnFwZ0FCZFhJZ1Q5Zk9UckNlRzF6bzRxajI0ektLVFFydWxZTF9sc2JqWnR5dGVlZkxrb2N5eVVyVTd1WDhfWGtPOVhKVk5Zdl9qcGlKcl9EVFFmN1ZIZDJqYkY0QTZsZk42ME9iT1E2TjFadjNWeGpscDdVbUNRRTNHWGpE?oc=5",
-   "src": "Suara Merdeka Pekalongan",
-   "ts": 1794214717,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "BYAN"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Saham Hochtief turun setelah ACS mengesampingkan penawaran tender",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPWkJaTFZIb21SdjRPRk9LNHczandxME01N1p2V212OW8yZGxVQ0JNSjhxdXFZaE9hQjgwbHlWUlQ0M2hncVZpMFZfLU9HRlY4dHVKdldXRVY5alVrcWs5dlBwOWk0bndWMXhvYTRPNkIyZkRfeUV4TndKZmU2NFg0SXd6bUZBdlI4aWt6ZzJNZU1tbFZHclhEZENNQUlCMEpQV194Qm85elNqdUwwZDdHRnl6WnZPQXdfZjljZzl4blNOWTI0?oc=5",
-   "src": "Investing.com Indonesia",
-   "ts": 1794212892,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "AKRA Ambil Alih Seluruh Saham SPBU BP-AKR, Begini Jejak Bisnis BP di Indonesia",
-   "link": "https://www.idxchannel.com/market-news/akra-ambil-alih-seluruh-saham-spbu-bp-akr-begini-jejak-bisnis-bp-di-indonesia",
-   "src": "IDX Channel",
-   "ts": 1794211920,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "AKRA"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Komisaris ULTJ Resign di Tengah Proses Akuisisi Frisian Flag",
-   "link": "https://www.cnbcindonesia.com/market/20261109113221-17-783487/komisaris-ultj-resign-di-tengah-proses-akuisisi-frisian-flag",
-   "src": "CNBC Indonesia",
-   "ts": 1794204653,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "ULTJ"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "BP Cabut dari Bisnis SPBU di RI, Sahamnya Dicaplok AKR (AKRA)",
-   "link": "https://www.cnbcindonesia.com/market/20261109094257-17-783433/bp-cabut-dari-bisnis-spbu-di-ri-sahamnya-dicaplok-akr--akra-",
-   "src": "CNBC Indonesia",
-   "ts": 1794195347,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "AKRA"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Entitas Rukun Raharja (RAJA) Caplok 90% Saham Perusahaan Kapal LNG",
-   "link": "https://www.cnbcindonesia.com/market/20261109085118-17-783413/entitas-rukun-raharja--raja--caplok-90-saham-perusahaan-kapal-lng",
-   "src": "CNBC Indonesia",
-   "ts": 1794193538,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "RAJA"
-   ],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "OJK Tegaskan Saham Boleh Jadi Agunan Akuisisi",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ldUlpYjJ4TDlvVGZINm5DQWxfbk1vMzhtS1RlbVFxZWhnSHN0UVhPc1Y3dnZyQUFnelB1dTQyZ21WMFVWZU5KRjFIREc2RUotTktQQnp3LWk?oc=5",
-   "src": "cwibc.co.id",
-   "ts": 1794191698,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Emiten Hapsoro Caplok 90 Persen Saham Kapalindo, Simak Tujuannya",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNR3EwOG45d3BwLTJOY0ZiWmROcHZLNk9rbWVmQlFDZHdCVjBSWDJnb19RN210WFdlQ21NNkxwRWc0cktJemRSYndTT2Z3Nm1xdE53ZzV1WTdEYlYtNnJvQU1TcGdVRDRyUWxHN0tuRExYcU5FNThPVmhqN2ZtSTg4SEVJRG9rRXhpQVNOMGVaWkx6NDhucW1HbUpqbw?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1794180600,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Akuisisi Terbaru Emiten Hapsoro",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5oUl9EbXV2dUIxWEp2QlFpOXhRMXh1TDB5Nm1wM1dwNHhyc1o4U0JOMHpkZkx0bHBkb182bHVhZVFTVlRlQUtJdGVhTjZoSGFMVFB1SWFmbkllckdfY2hxcVlCaFlkZ0NHVGJxV1J2c0g0bms?oc=5",
-   "src": "investor.id",
-   "ts": 1794178653,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-09 17:25"
-  },
-  {
-   "t": "Ruby Mining Tunda Pengambilalihan Saham KDTN Tanpa Batas Waktu",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9nMHpick9OMEJOM24xZVFtYVVRWEhqSnpmNTNpVmFtMzFsZjJlRV9JUlYwQlBZWE1LRXJTdmJlQzhBRFA3emREbDBQWXNvM2RxemhGWFlVNkRSazRobkgtcTUxc09vQTA?oc=5",
-   "src": "Lensa Hukum",
-   "ts": 1794159540,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "KDTN"
-   ],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Youyi Group Akuisisi 51% Saham EKAD, Saham Langsung ARA",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxON1NOR0hsblBWNUZGblNRckk4Qm5UX0xldERUaElqVXhfcnA4UWltelJMa3VfQlpfWnhhZko0anI0VU1XVDU0dkN3UV8yaGFTR3k2OE9YUWN0cnZvVVhsaE5CdUJBd1Zka0FqOENRdDhGWjF2akhCRldVazQ4RENsZ2JzNWhtOGVDc3VEN0hyU2hmM0x0R0EwdDM5YzNxbjA0djNRTDBR?oc=5",
-   "src": "https://cetro.or.id/",
-   "ts": 1794131670,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "EKAD"
    ],
    "found": "2026-11-09 17:25"
   }

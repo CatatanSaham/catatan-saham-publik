@@ -4553,9 +4553,11 @@ async function ambilTutup(q){
  if(c&&c.j&&(!tag||c.tag===tag)){try{return urai(JSON.parse(c.j))}catch(x){}}
  try{const r=await fetch(PUB15+e+'.json');if(!r.ok)return null;const t=await r.text(),j=JSON.parse(t);if(!(j&&j.ok))return null;
   if(tag)idbPut(q,{tag,j:t});return urai(j)}catch(x){return null}}
+/* 10 Des 2026: selama pindai Screener Divergen MTF, bulan berjalan diambil dari satu berkas gabungan (window.dvBS); di luar pindai tetap per saham. */
+async function ambilBerjalan(q,e){if(window.DV_BS_ON&&window.dvBS){const G=await window.dvBS();if(G&&G.s&&G.s[q])return urai({m:G.s[q]})}return ambilPub(e+'_b.json')}
 async function dariPublik(q){
  /* bulan tutup (KODE.json, disimpan lokal) + bulan berjalan (KODE_b.json, diperbarui robot tiap putaran); tanpa bulan tutup → jatuh ke Worker */
- const e=encodeURIComponent(q),[T,B]=await Promise.all([ambilTutup(q),ambilPub(e+'_b.json')]);
+ const e=encodeURIComponent(q),[T,B]=await Promise.all([ambilTutup(q),ambilBerjalan(q,e)]);
  if(!T||!T.length)return null;
  return B&&B.length?T.concat(B):T}
 async function dariServer(q){
@@ -5711,7 +5713,11 @@ let DV_TAG=null;
 const dvTag=()=>DV_TAG||(DV_TAG=(async()=>{try{const r=await fetch(DV_PUB+'_index.json?t='+Math.floor(Date.now()/6e5));if(!r.ok)return'';const j=await r.json();return j&&j.bulan_terakhir?String(j.bulan_terakhir)+'|'+DV_REVM15:''}catch(e){return''}})());
 async function dvPubTutup(q){const tag=await dvTag(),c=await dvGet(q);if(c&&c.j&&(!tag||c.tag===tag)){try{return dvUrai(JSON.parse(c.j))}catch(x){}}
  try{const r=await fetch(DV_PUB+q+'.json');if(!r.ok)return null;const t=await r.text(),j=JSON.parse(t);if(!(j&&j.ok))return null;if(tag)dvPut(q,{tag,j:t});return dvUrai(j)}catch(x){return null}}
-async function dvPubBerjalan(q){try{const r=await fetch(DV_PUB+q+'_b.json');if(!r.ok)return null;const j=await r.json();return j&&j.ok?dvUrai(j):null}catch(e){return null}}
+/* 10 Des 2026: data bulan berjalan semua saham digabung robot jadi SATU berkas (_b_semua.json, ±4 MB) supaya pindai tidak minta 600+ berkas kecil satu per satu (tiap permintaan GitHub rata-rata 4 dtk di HP pemilik). Dipakai hanya selama pindai (DV_BS_ON); gagal/tidak ada -> cara lama per saham. */
+let DV_BS=null;
+const dvBS=()=>DV_BS||(DV_BS=(async()=>{try{const r=await fetch(DV_PUB+'_b_semua.json?t='+Math.floor(Date.now()/3e5));if(!r.ok)return null;const j=await r.json();return j&&j.ok&&j.s?j:null}catch(e){return null}})());
+window.dvBS=dvBS;
+async function dvPubBerjalan(q){if(window.DV_BS_ON){const G=await dvBS();if(G&&G.s&&G.s[q])return dvUrai({m:G.s[q]})}try{const r=await fetch(DV_PUB+q+'_b.json');if(!r.ok)return null;const j=await r.json();return j&&j.ok?dvUrai(j):null}catch(e){return null}}
 /* 8 Des 2026 (pemilik: Accum ACES ada di Non Admin, tidak di Admin; angka server benar, Admin menyusun bm.json bawaan s.d. 2 Nov + hari-hari dari HP): pindai di Admin memakai data Bandar Volume seluruh pasar dari server (pasar/bm, bentuk sama dengan bm.json) seperti Non Admin. Gagal -> data di HP seperti sebelumnya. */
 async function dvBm(){if(window.CS_NONADMIN||typeof CSW==='undefined'||typeof csDev!=='function')return typeof xdBm==='function'?await xdBm():null;
  try{const r=await fetch(CSW+'/app/api/pasar/bm',{headers:{'X-CS-Device':csDev()}});const j=await r.json();if(r.ok&&j&&j.ok&&j.d&&j.d.dates&&j.d.dates.length&&j.d.t)return{dates:j.d.dates,t:j.d.t}}catch(e){}
@@ -5826,7 +5832,7 @@ function dvPantauHitung(p,B,bm){const i2=B.findIndex(b=>b.t>=p.t2);if(i2<0)retur
 function dvHarian(rows){const p=lwPrep(rows,'Daily'),B=p.B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,d:b.d}));
  const W=tvAggDay(p.B,d=>wkOf(d.slice(2).replace(/-/g,''))).map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v}));
  let nil=0,k=0;for(let i=Math.max(0,B.length-20);i<B.length;i++){nil+=B[i].c*B[i].v;k++}return{D:B,W,nil:k?nil/k:0,d:B.length?B[B.length-1].d:''}}
-async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';for(const k in DVT)delete DVT[k];const DVT0=Date.now();DV.err='';DV.p=0;DV.hasil=null;if(S.p==='dvmtf')render();
+async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;window.DV_BS_ON=1;dvBS();for(const k in DVT)delete DVT[k];const DVT0=Date.now();DV.err='';DV.p=0;DV.hasil=null;if(S.p==='dvmtf')render();
  try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}
   const fs=[...new Set(Object.values(CH.idx))].sort(),rows=[],harian={};DV.tot=fs.length+1;
   let bm=null;try{bm=await dvBm()}catch(e){}
@@ -5850,10 +5856,10 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';for(const k i
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,false)});
   const PN=PL.map((p,i)=>PH[i]||{...p,ket:'tidak terbaca di pindai ini'});dvPSet(PN);
   const asof=Object.values(harian).reduce((m,h)=>h.d>m?h.d:m,'');
-  const ymdA=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null;/* accum = Bandar Volume 5 sesi terakhir positif (sama dengan bintang di tab Divergen) */ABCR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});ABTR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});if(RPO){try{rpTambah(RPO,rows,ABCR,LT);rpRapih(RPO);rpSave(RPO)}catch(e){}}dvT('TOTAL PINDAI',DVT0);DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,abc:ABCR,turun:ABTR,at:Date.now(),bm:!!bm};DV.fase='ok';
+  const ymdA=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null;/* accum = Bandar Volume 5 sesi terakhir positif (sama dengan bintang di tab Divergen) */ABCR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});ABTR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});if(RPO){try{rpTambah(RPO,rows,ABCR,LT);rpRapih(RPO);rpSave(RPO)}catch(e){}}dvT('TOTAL PINDAI',DVT0);DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,abc:ABCR,turun:ABTR,at:Date.now(),bm:!!bm};DV.fase='ok';window.DV_BS_ON=0;
   /* 10 Des 2026: hasil pindai ±4 MB+ (ABC naik >10 ribu baris) melebihi jatah localStorage (±5 MB bersama kunci lain), sehingga simpanan gagal diam-diam dan setelah aplikasi dibuka ulang yang tampil hasil LAMA (7 Des, 05.27). Kini disimpan di IndexedDB; kunci lama dihapus agar jatah localStorage lega (Rapor Sinyal juga memakainya). */
   try{localStorage.removeItem('cs_dvg4')}catch(e){}dvPut('_hasil',{h:DV.hasil,at:Date.now()})}
- catch(e){DV.err=e.message||String(e);DV.fase=''}
+ catch(e){DV.err=e.message||String(e);DV.fase='';window.DV_BS_ON=0}
  if(S.p==='dvmtf')render()}
 function dvBuka(i){dvBukaR((DV.hasil&&DV.hasil.rows||[])[i])}
 function dvBukaR(r){if(!r)return;const q=r.q,D=tvDraws(q);

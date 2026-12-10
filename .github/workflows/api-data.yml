@@ -105,7 +105,7 @@ jobs:
           idx = json.load(open(src + "/_index.json")); bl = sorted(b for b in idx.get("bulan", []) if len(b) == 6 and b.isdigit())
           if not bl: raise SystemExit("Tidak ada bulan tutup.")
           brj = str(idx.get("berjalan") or ""); asof = str(idx.get("as_of") or ""); brj = brj if len(brj) == 6 and brj not in bl else ""
-          ada = []; ubah = 0
+          ada = []; ubah = 0; semua = {}
           for kode in sorted(os.listdir(src)):
               d = os.path.join(src, kode)
               if len(kode) != 4 or not os.path.isdir(d): continue
@@ -122,9 +122,18 @@ jobs:
               if brj:
                   fb = os.path.join(d, brj + ".json")
                   if os.path.exists(fb):
-                      tb = '{"ok":true,"kode":%s,"as_of":"%s","m":[%s]}' % (json.dumps(kode), asof, open(fb, encoding="utf-8").read())
+                      isi_b = open(fb, encoding="utf-8").read(); semua[kode] = isi_b
+                      tb = '{"ok":true,"kode":%s,"as_of":"%s","m":[%s]}' % (json.dumps(kode), asof, isi_b)
                       ob = os.path.join(dst, kode + "_b.json"); lb = open(ob, encoding="utf-8").read() if os.path.exists(ob) else None
                       if lb != tb: open(ob, "w", encoding="utf-8").write(tb); ubah += 1
+          # 10 Des 2026: SATU berkas gabungan bulan berjalan semua saham (_b_semua.json). Aplikasi (pindai Screener Divergen MTF) memuatnya sekali, bukan 600+ berkas _b.json satu per satu (±4 dtk per permintaan di HP). Gagal di sini tidak mengganggu berkas lain; aplikasi lalu kembali ke cara per saham.
+          try:
+              if brj and semua:
+                  tg = '{"ok":true,"as_of":"%s","s":{%s}}' % (asof, ",".join("%s:[%s]" % (json.dumps(k), v) for k, v in sorted(semua.items())))
+                  og = os.path.join(dst, "_b_semua.json"); lg = open(og, encoding="utf-8").read() if os.path.exists(og) else None
+                  if lg != tg: open(og, "w", encoding="utf-8").write(tg); ubah += 1
+          except Exception as e:
+              print("Gabungan bulan berjalan gagal:", e)
           open(os.path.join(dst, "_index.json"), "w").write(json.dumps({"bulan_terakhir": bl[-1], "berjalan": brj, "as_of": asof, "saham": ada}, separators=(",", ":")))
           print(len(ada), "saham,", ubah, "berkas berubah")
           PY

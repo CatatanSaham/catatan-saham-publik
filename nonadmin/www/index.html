@@ -588,19 +588,20 @@ function lwFsCss(){if(document.getElementById('lwfs-css'))return;const st=docume
 #lwwrap.lwfs .lwsub{height:22vh;touch-action:none}#lwwrap.lwfs #lwc{touch-action:none}#lwwrap .lwqw{position:relative;flex:1 1 120px;min-width:110px}#lwwrap .lwqw .sel{width:100%;margin:0;padding:6px 10px;font-size:14px;box-sizing:border-box}#lwwrap .lwqw .sgp{position:absolute;left:0;right:0;top:100%;z-index:30;margin:2px 0 0;max-height:46vh}
 #lwwrap .lwbar{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}#lwwrap .lwbar .row{margin:6px 0 0;gap:6px;flex-wrap:wrap}#lwwrap .lwbar .btn{padding:6px 10px;font-size:13px}
 #lwwrap.lwfs{position:fixed;inset:0;z-index:2147483000;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg,var(--card));padding:calc(8px + env(safe-area-inset-top,0px)) max(var(--fsg,36px),env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
-#lwfsg{position:absolute;width:26px;z-index:7;touch-action:none;cursor:ew-resize;display:flex;justify-content:center}#lwfsg i{display:block;width:3px;height:100%;border-radius:2px;background:var(--mute,#888);opacity:0}#lwfsg.on i{opacity:.7}
-#lwwrap.lwfs #lwc{flex:1;height:auto;min-height:0}#lwwrap.lwfs #lwn{display:none}
+#lwfsg{position:absolute;z-index:7;touch-action:none;cursor:ew-resize;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;font-weight:700;color:var(--mute,#888);border-radius:8px;user-select:none;-webkit-user-select:none}#lwfsg.on{background:var(--chip,#8883);color:var(--ink,#222)}
+#lwwrap.lwfs #lwc{flex:1 1 0;height:auto;min-height:max(120px,34svh)}#lwwrap.lwfs .tvmain,#lwwrap.lwfs .tvcol{min-height:0;overflow:hidden}#lwwrap.lwfs .lwsub{flex:0 1 auto;min-height:0}#lwwrap.lwfs .tvbb{position:static}#lwwrap.lwfs #lwn{display:none}
 html.lwfson,html.lwfson body{overflow:hidden}`;document.head.appendChild(st)}
+/* 11 Des 2026 (pemilik, video iPhone web): di layar penuh bar BBCA/1D/fx naik ke tengah dan menutupi panel RSI; panel indikator bawah menjuntai di bawah bar. Sebab: tinggi panel tetap (px) tidak mau menyusut di WebKit dan bar 'sticky'. Kini kolom chart tidak meluap (overflow tersembunyi), panel boleh menyusut, chart harga minimal 34svh, bar ditaruh normal di dasar. */
 /* 29 Nov 2026: layar penuh chart = lapisan CSS saja (seperti di APK). Dulu juga memanggil requestFullscreen + kunci landscape: di APK ditolak WebView sehingga tak berpengaruh, tapi di Chrome web memutar layar ke landscape otomatis dan muncul pesan "Untuk keluar dari layar penuh…". */
-/* 10 Des 2026 (pemilik): di layar penuh kolom harga/indikator menempel di tepi layar dan tersapu gestur sistem. Jarak kanan tetap 36px (padding #lwwrap.lwfs) + garis panjang di batas chart/kolom harga:
+/* 11 Des 2026 (pemilik): garis panjang sering ikut tergeser saat menggeser harga chart. Kini pegangan kecil bertanda ⇔ di sudut kanan bawah (sebelah angka waktu, di bawah panel paling akhir); di tempat lain tidak ada yang bisa digeser. Sebelumnya, 10 Des 2026 (pemilik): di layar penuh kolom harga/indikator menempel di tepi layar dan tersapu gestur sistem. Jarak kanan tetap 36px (padding #lwwrap.lwfs) + garis panjang di batas chart/kolom harga:
    geser ke kiri = kolom harga dan angka semua panel makin lebar (minimumWidth sama di semua chart), ke kanan = kembali. Lebar tersimpan di cs_axw. */
 const lwAxW=()=>{let v=0;try{v=+localStorage.getItem('cs_axw')||0}catch(e){}return Math.max(0,Math.min(160,v))};
 function lwAxStrip(ALL){const wr=document.getElementById('lwwrap'),box=document.getElementById('lwc');if(!wr||!box||!S.lwfs)return;const o=document.getElementById('lwfsg');if(o)o.remove();
  const apply=w=>ALL.forEach(c=>{try{c.applyOptions({rightPriceScale:{minimumWidth:Math.max(40,w)}})}catch(_){}});
  const base=()=>{let m=40;ALL.forEach(c=>{try{m=Math.max(m,c.priceScale('right').width())}catch(_){}});return m};
- const g=document.createElement('div');g.id='lwfsg';g.innerHTML='<i></i>';wr.appendChild(g);
+ const g=document.createElement('div');g.id='lwfsg';g.textContent='⇔';g.setAttribute('aria-label','Geser untuk melebarkan kolom harga');wr.appendChild(g);
  const pos=()=>{const r=wr.getBoundingClientRect(),b=box.getBoundingClientRect();let last=box;wr.querySelectorAll('.lwsub').forEach(x=>{if(x.style.display!=='none'&&x.offsetHeight)last=x});const lb=last.getBoundingClientRect();
-  g.style.top=(b.top-r.top)+'px';g.style.height=Math.max(40,lb.bottom-b.top)+'px';g.style.left=(b.right-r.left-base()-16)+'px'};
+  const w=base();g.style.width=Math.max(44,w)+'px';g.style.height='26px';g.style.top=(lb.bottom-r.top-27)+'px';g.style.left=(b.right-r.left-Math.max(44,w))+'px'};
  const w0=lwAxW();if(w0)apply(w0);pos();setTimeout(pos,80);setTimeout(pos,400);
  let d=null;
  g.addEventListener('pointerdown',e=>{d={x:e.clientX,w:base(),id:e.pointerId,n:0};g.classList.add('on');try{g.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();e.stopPropagation()});

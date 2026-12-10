@@ -1,31 +1,114 @@
 {
- "upd": "2026-12-09 16:37 WIB",
- "baru": 14,
+ "upd": "2026-12-10 16:37 WIB",
+ "baru": 8,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: 25",
+  "Katadata: gagal (The read operation timed out)",
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Google Berita: 10",
   "Google Berita: 4",
-  "Google Berita: 20",
-  "Google Berita: 34",
+  "Google Berita: 21",
+  "Google Berita: 21",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 56",
-  "Kabar Bursa (via Google): 10",
-  "IDX Channel (via Google): 73",
-  "Google Berita: 14",
-  "Google Berita: 17",
+  "Bisnis (via Google): 76",
+  "Kabar Bursa (via Google): 12",
+  "IDX Channel (via Google): 27",
+  "Google Berita: 10",
+  "Google Berita: 26",
   "Google Berita: 52",
-  "Google Berita: 48",
-  "Google Berita: 31",
+  "Google Berita: 43",
+  "Google Berita: 46",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "BREN Naikkan Dana Buyback Jadi Rp 2 Triliun, Berapa yang Sudah Direalisasikan?",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVmw1VmFpRWtCTEFlVlFfSjNDeTFRM09KeW9ucDFsUlNXVWR6akdHemYzb2gweHI4QlI2eXo0dGhQcEN3X2MtTmZlYVdKa2Q2NERVNTJzSE1DYzZGcHVJdTB4NDVKOUlZYTNGanFQWnJBTmpqcUpOYTRMVmtYZFRJYXNVbzJoOFFGaFJxWF9Qc18wbVZST1hlMjR4Q3piODJ1bWNqY3E5SWdEQ2FYYlVWX2dmM3Z5ajFreENZOWRnaEJ3eEVQVWhvUNIBzgFBVV95cUxQWEhVMnZSNGwzdFIteHdDNWJkSzJ5dXI1ejZ0R0pod2F0NXhuc3VKc0J6dXlQeFlwZGVZak5QQjFtdUdCNXY0TU5nN2p6SnZhRjA0bmRtYW1Rd3FkSHlyRzFkamF6R29XeDkxOVp2U2NyY0FGZ2NhSGpySHlLZWhYN1NfblFTa0xBakhZS2JTTlVBRDhMdDhOZ0RfenY4b0s4N0N4MWlXMk1RQVY1U25ZYmV4d0xMRkZXaW9LaFZsbWRmY3dRaWk4a214a0p4QQ?oc=5",
+   "src": "Katadata.co.id",
+   "ts": 1796889240,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BREN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
+  },
+  {
+   "t": "GEMS Bagikan Dividen Interim Kedua Rp1,84 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1rLW5fZmFKcVRmb29rLVlOUjUteEpVeTF2cVdSaDdIR2lrRC1GcjVfQWQwSl9OZFZFbFcxZzJzTXV2TVRrTS0yNGlFNUFFMGdBWEtZNUJ4MUt0ZjFXVl96aVI1U1Noalk?oc=5",
+   "src": "SuaraGarut.ID",
+   "ts": 1796877209,
+   "cat": "Buyback / dividen",
+   "k": [
+    "GEMS"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
+  },
+  {
+   "t": "Rencana Pengambilalihan Anak Usaha PMUI, PT Graha Prima Mentari Tbk, oleh PT Tunas Binatama Lestari Dibatalkan",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZlkxalNuOHVWM3hjWGV0dkJXUkNsbUlxd2xsUk41Smk0blRnNFloVktjWDRNbW5qb2V0aE5jcjhhY0hnSVBGcDlMOTkxWk1kQ1pScGtWY2cyNFlqR1pSc0MyWE0zSzNlZmZYNFNWYjIxeEx2dVdQcWJiZE45VkEzMFROWnZBbzk0OHJyMTFkTDRwX0JSenp6QjhuYTNOQWtvVS1EZ3YzM3FWUTdqOXoyN3NDd0xFRnFYRE9ZbzctRzFtZ3poWkQ1UUEyV0E?oc=5",
+   "src": "PintarSaham",
+   "ts": 1796869073,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "PMUI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
+  },
+  {
+   "t": "KETR Tumbuh 36%, INCO Kebut Proyek Nikel, dan GEMS Tebar Dividen Rp 1,84 T",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY04xOGlfOFhTZTVXbHExN1ZlUU9ZUmlseVY1M3NpdWVZbndUVzkxSGtKY21GRDc5TnJWZWNfaFhlY1BUc1FOSWtfODJDbWswQktMTkRXazZIYzlPTDJGallfMWJtSVV4MnBVOEtrRno5ODhWVWZoZndEb2RVWi1HMUJ1Mk9CUFh3LW4xMlpJcTExTnBSZ3JRN2diMFVONUhGTmRlQk1IX0xWMFFrMmZyODMxYXZjb21DSjZkSi1IS2nSAcYBQVVfeXFMUHFWUkNfUktNUlYtdURub1dWZmJuZVdEN2Y1N3RKSVVrcXprVU11b3I4SlRrTG9vcHBncVE2V0xjY1ZWZVVWaFJHTExwVjlGM0R2aUFKQWdBS3ZJMUhyRFgxNU5tR01fUzk3dHNFbHY4WkdjZlN6a1NjSFpmc0dVVGtJQVZBRkxCd0R1d19qZllhY0tTcVFQYkdJaVA2YnR6dWcwZ1dVbmNLQUgxY3lPVWF3Y2dqajUtNjE4VkJOczlHM2xBaG9n?oc=5",
+   "src": "detikFinance",
+   "ts": 1796866603,
+   "cat": "Buyback / dividen",
+   "k": [
+    "KETR",
+    "INCO",
+    "GEMS"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
+  },
+  {
+   "t": "Menakar Prospek Saham ASII di Tengah Pelemahan Penjualan Mobil dan Tender Offer AUTO - KONTAN",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAxTnQtNkRuY2lmREl6ZmpXcGtlMjczV2hIWUNZaklOSUpueHVXVGZGUlhBSW8xR1dTZFZ2MXVTM2pfaFI3MkEyQ0Nsdks1QXFmU3h3OVN3bEpHOEhuaWxIZk5Bcw?oc=5",
+   "src": "KONTAN",
+   "ts": 1796864312,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "ASII",
+    "AUTO"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
+  },
+  {
+   "t": "Flō Networks Membuka Penawaran Tender Tunai untuk Axtel dan Controladora Axtel",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUmxxVGJMWmpYbkd1a1U3UVJpQnNGUmUyeGlUUG14d29QM3BPNE1sdmwxTk1Rc05BMzA4M0JseF91MXlfUkppYzRVSFliZmJSbUx6SGd0ZmpDQ2V0NmJWTnZ0Unl0SHpKdUtXNE1IM1pQYk9hTjYxT1YzV0ltSTkwNlp6ZkZOeWFqOGdCWnA4QTF2STdKbDZaSm53?oc=5",
+   "src": "Securities.io",
+   "ts": 1796820062,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
+  },
+  {
+   "t": "Pertamina Buka Suara Soal Kabar Ambil Alih PI ExxonMobil di Blok Cepu - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMUMwdFBlQTJCajVKYWRpMHhjQm1MN0h2d0FfVVhuUnRKUnVpQ0duU29nWG0zbzhnaTFQU3g4QXgzRndDUGxKZ2doaUphSlUxMnNPazF6MkY0am9wSF9md09OSnJPenp5c2twcnFDSVBTUU5DeTBrTkJ4cHIyZjJwTVV4UnNFR0hid1RoRG03aTNMc3Z2b1JxY3hKWXlfRGdnOWhqc2NKc9IBoAFBVV95cUxPaE1FWUV0enNmeXcyLVhvTHpwSmRHN1E4dTlOa01uNjlUMEdteWF6eXE3RDZrT1ZycHZyS1JWQkJ4S2RVeVY1c0djdGtvNUpIUXhCRVJ6MjdrUDV0ZUJFRkt0cDN0SWR6Y3FDQWVfNHZ5OEV4RFdiRmZZanp5QWFjRlBNZ25JOVFZWlJXQ0gtSnlwYURHclljd214QnY2LWMz?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796810716,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
+  },
   {
    "t": "Minta Restu Go Private dan Delisting, SMCB Gelar RUPSLB Januari 2027",
    "link": "https://www.idxchannel.com/market-news/minta-restu-go-private-dan-delisting-smcb-gelar-rupslb-januari-2027",
@@ -137,6 +220,18 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "AADI Bagikan Dividen Interim Rp 9,21 Triliun pada Desember 2026",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1SNFNuVllUWHo0TmVfMzl2MW44WURhNGpTXzBhYlhleFprT25KaEppRnpfOFBCcEdFU25XRXY2SnpmLWhYSE5IOXpmTG1wdU1JTzNOM0xNRTBsYUdxWU9QMUxoWWsxYjQ?oc=5",
+   "src": "SuaraGarut.ID",
+   "ts": 1796773020,
+   "cat": "Buyback / dividen",
+   "k": [
+    "AADI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-10 16:37"
   },
   {
    "t": "BEI Lanjutkan Suspensi Saham WIKA",
@@ -2212,124 +2307,6 @@
     "BNGA"
    ],
    "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Menteri Koperasi Mau Bentuk Konsorsium Buat Akuisisi KB Bank (BBKP)",
-   "link": "https://www.cnbcindonesia.com/market/20261110085802-17-783758/menteri-koperasi-mau-bentuk-konsorsium-buat-akuisisi-kb-bank--bbkp-",
-   "src": "CNBC Indonesia",
-   "ts": 1794278703,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "BBKP"
-   ],
-   "found": "2026-11-10 22:18"
-  },
-  {
-   "t": "Menggeber Cuan, Akuisisi Jadi Pilihan",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBmYV9vWVVuMmpIMlpLN3B2cGE4M3RkWnZtakxudVNxaXNLNjM1OWhEUXpLUWtGTnlXc0VUMk42WEo0VmFqcWNIMElLcXJWUW5MQnJWZGM1Y3o4ZnR1Y3FHY0xSaFZWdE1XcmZYdXhYZHpoWV9iRkY5eQ?oc=5",
-   "src": "KONTAN",
-   "ts": 1794269126,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Investor Asing Borong Saham BBCA, AKRA Ambil Alih Penuh SPBU BP",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUU4yc3B5bDFncmZlbHI3U2FqUlRUZS0yWGZSTUVEUDhDTnlKT2xOVmc3OW8wbXQ4ZXZMVk14bkVMSHN3ajA3T1E5YUpPYWFiMm45b3JlYUpJbUlEbW54MHJpLW81QUs1M0hOU1dicVFSZ2JBWXdjbHRDTTNpQm5QN3EzLVN1Z2ctSmR4Zm43SnZLRUd5d1ow?oc=5",
-   "src": "https://www.suaralandak.co.id/",
-   "ts": 1794261685,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "BBCA",
-    "AKRA"
-   ],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Astra Gelontorkan Ratusan Miliar Tender Offer AUTO, Saham Terbang",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTXhWUEh2VF9CLVlILXBYcW5jS1pFcVZMcEZVeEwxaThwQ0VrRDV6QzgxRUNIWGVhZEg1cGowVzE1dDRLaEEzRWFoLU9SaW1ud0tQSGxCUWRLUHNSbUxtMElsYmtOcnVLbUtUZ0RCN20wWk9HRmxRM1U0VXdUeEpHeVhsTTdDbEhqc21KUjZ5Qlg1Ri1KSHJqTTVDUDBuNjlC?oc=5",
-   "src": "https://cetro.or.id/",
-   "ts": 1794246312,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "AUTO"
-   ],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Aksi Merger dan Akuisisi Emiten BEI, Simak Prospek Saham BOGA, IDEA, DOOH, dan KDTN",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2FUMEg2NDBfYWxxN2VVQ1FkaFh0WVNHajZydUNrQXJjUUkzd1l6SlQ5MUFRcHZnbnpDdnJKcTIzTlEwRXFSN2YtLTZ0UkUtSTBjZG1VZm5ISnRHZ0RSS08teHpjVENfU3BieUZtaVlIejBGTlppZi12WG02UVFhVHFQdkxHV2dBTkk2MkZmZ2x6Umo0eUFsSGczOTVEMm96Vmh2YkZodlZjbGVON3ZZN3hPU2xEZ9IBrgFBVV95cUxNdEtnc3FmX2xfdllBN0p3bXpSZGozUXVRbXYtdmZ2NlBDRjdCM09fekx2SHJST1RZbC13Q1ZqZmZxUEstTU9wNlBQd256dGJ3QUJaS2tPTzVyZ2hsRjFKbkhlNFIyNU9SeXFTeDhYa1NDdmdzbW8wNEhaZ3l4a09iQzFBZjVrbnN6WS12UTFvaUNkUWs3SnJxQ0JpU1JpODhBenhWRGhhV0Uwdi1fUmc?oc=5",
-   "src": "kontan.co.id",
-   "ts": 1794243340,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "BOGA",
-    "IDEA",
-    "DOOH",
-    "KDTN"
-   ],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Emiten BEI Ubah Arah Bisnis Lewat Aksi Akuisisi",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5zSmZncW5GYXJfWHZPMTN1SHZDaTFLekhvYldZSW9UU2N3ZzR3Q2FLYTZTTFRqYTBzRXZpUlAyd2VlNGhmbTBUWXhJS3RWbHJwTjBR?oc=5",
-   "src": "شبكة تواصل الإخبارية",
-   "ts": 1794226253,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Emiten BEI Perluas Bisnis Lewat Merger dan Akuisisi",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBTZ2ZvRzNUN0FwSXBsNHNDMTlKZzhQXzkwOUZzeUZCLUJUYW9CSGZicklUQUx2bDdvT3YwdWdIUjZXMG9GdTRzQ2Q5YlVKSDJMcUtsa3dCOHdEc2hZaXVCZEVuVl8tZw?oc=5",
-   "src": "Cirebon Times",
-   "ts": 1794226246,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Cakra Bhakti Kokoh Sebagai Pemegang Saham Pengendali Spindo (ISSP)",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUllXaTZtdkR2bFBUeVdlVFZ6cWlSTV9Ja0tMYkR6Tl9ocFJOVFlfbFFLSk9fc2FQeFEwbHFPQnREdzhWUk0xai1RUkM1LWF2X0ZHLW1FZWdCaXQwbmstcGh1M0o1R0FyQWdNb21qaTJocThMVm9KY3FhQ1ltRHZXcVA0cTluYjM5TEtDN0ZHOElfUHhHOXBIZUt4TEk?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1794225660,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "ISSP"
-   ],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Deretan Aksi Akuisisi Emiten Jelang Tutup Tahun, Ini Kata Analis",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZHZqWVdpYWVsbGRIS1FxQmlmdkMxSWxteTlEX1ZKVE9tU1NDQ29KMHhLRkpBWjJiZkk4Q3lzMkNDUFVpRkJISERHTE5VLTFnUVV0OU0tT3NHZXUxTnNTTTNLOHk0cHo1c1RFRWhuX19fRERxaUhqQ3lHZVJ6UUthdg?oc=5",
-   "src": "TradingView",
-   "ts": 1794225604,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-10 17:29"
-  },
-  {
-   "t": "Mulai Hari Ini, Visionary Capital Gelar Tender Wajib Saham TGUK Rp56 per Saham",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORy1KMERIc1Vsd0hsNnFxZm1uZGljUjk1VlZsV0MwUFpqYlRKb0JobEhBYzBYM19OUVJnVzFTVTJNcG9mSXZxNTNoSU9GUDM1WVZzVUJrcVgwc1I4alUyeV9FczlIb3d5eTJhMlprcUljd0pvdTVKYkJ5dk5GT0F5V0h1SDJoUTZYVFhZNURzbXdib0JGbGg0SEl0MWdWNDJLcU9EclpEOA?oc=5",
-   "src": "Berita Moneter",
-   "ts": 1794221940,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "TGUK"
-   ],
-   "found": "2026-11-11 17:35"
-  },
-  {
-   "t": "Garuda (GIAA) Rights Issue 248,7 Miliar Saham, Ambil Alih GMFI Lagi?",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZjMxMDk5M2VmRlZMZXJiWnFwUVRaQU01WGZ1NXVrN054M3VCWTFVYTNJdGdFSGtkX2RVQXQ2RGtVWUw4a1RJVEVMWmV0ZWtrY3BLcG5GdEVLNDRKRDZqQ1A1aE1NUk1vT1A5T24yQm1iYnBZTWVjNlJ5M0RjZjgwaHRNUUh0YzBtR0lxQVZUTjVPd014T0E?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1794218460,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "GIAA",
-    "GMFI"
-   ],
-   "found": "2026-11-09 17:25"
   }
  ]
 }

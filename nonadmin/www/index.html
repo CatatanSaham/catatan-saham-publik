@@ -4559,8 +4559,8 @@ async function dariPublik(q){
  if(!T||!T.length)return null;
  return B&&B.length?T.concat(B):T}
 async function dariServer(q){
- const P=await dariPublik(q);if(P&&P.length)return P;
- const r=await fetch(CSW+'/app/api/m15/'+encodeURIComponent(q),{headers:{'X-CS-Device':csDev()}});let j=null;try{j=await r.json()}catch(e){}
+ const tp=Date.now();const P=await dariPublik(q);try{window.dvT('publik (GitHub)',tp)}catch(e){}if(P&&P.length)return P;
+ const ts=Date.now();const r=await fetch(CSW+'/app/api/m15/'+encodeURIComponent(q),{headers:{'X-CS-Device':csDev()}});try{window.dvT('server',ts)}catch(e){}let j=null;try{j=await r.json()}catch(e){}
  if(r.status===404)return[];
  if(!r.ok||!j||!j.ok)throw new Error(r.status===429?'Batas permintaan tercapai. Coba lagi nanti.':(j&&j.error)||'Server data tidak bisa dihubungi.');
  return urai(j)}
@@ -4585,7 +4585,7 @@ m15Load=async function(q){
   const gal=[];
   let S=[],Y=[],eS=null,eY=null;
   /* 8 Des 2026: server dan Yahoo diminta bersamaan (sebelumnya berurutan) */
-  await Promise.all([dariServer(q).then(x=>{S=x},e=>{eS=(e&&e.message)||String(e)}),dariYahoo(q).then(x=>{Y=x},e=>{eY=(e&&e.message)||String(e)})]);
+  await Promise.all([dariServer(q).then(x=>{S=x},e=>{eS=(e&&e.message)||String(e)}),(ty=>dariYahoo(q).finally(()=>{try{window.dvT('yahoo',ty)}catch(e){}}))(Date.now()).then(x=>{Y=x},e=>{eY=(e&&e.message)||String(e)})]);
   if(eS)gal.push(eS);if(eY)gal.push(eY);
   S.sort((a,b)=>a[0]-b[0]);Y.sort((a,b)=>a[0]-b[0]);
   const akhir=S.length?hari(S[S.length-1][0]):-1;
@@ -5700,6 +5700,9 @@ function dvStruktur(B,O,n,os,win,baru){const a0=Math.max(1,n-(win||DVM.win));let
    disimpan di IndexedDB cs-m15pub, sama dengan Non Admin) + bulan berjalan (KODE_b.json); data HP hanya dipakai untuk hari SESUDAH data server.
    Di Non Admin m15Load sudah begitu, jadi dipanggil apa adanya. Bila data server tidak ada/gagal → data HP seperti sebelumnya. */
 const DV_PUB='https://raw.githubusercontent.com/CatatanSaham/catatan-saham-publik/m15-data/',DV_REVM15='r2';
+/* DIAGNOSA PINDAI (10 Des 2026, SEMENTARA): pemilik melaporkan pindai ±10 menit. Menampilkan lama tiap sumber data di kartu pindai. Cabut dengan DV_DIAG=false (atau hapus semua baris bertanda DIAG). */
+const DV_DIAG=true,DVT=window.DVT={};window.dvT=(k,t0)=>{const ms=Date.now()-t0,o=DVT[k]||(DVT[k]={n:0,ms:0,mx:0});o.n++;o.ms+=ms;if(ms>o.mx)o.mx=ms};
+const dvTs=()=>Object.keys(DVT).map(k=>{const o=DVT[k];return k+' '+o.n+'x, rata '+(o.ms/o.n/1000).toFixed(2)+'s, terlama '+(o.mx/1000).toFixed(1)+'s'}).join(' · ');
 function dvUrai(j){const A=[];for(const bl of j.m||[])for(const dt in bl.d||{}){const base=Date.UTC(+dt.slice(0,4),+dt.slice(4,6)-1,+dt.slice(6,8))/6e4;for(const b of bl.d[dt]){const hm=+b[0];A.push([base+Math.floor(hm/100)*60+hm%100,b[1],b[2],b[3],b[4],b[5]])}}return A}
 const dvDb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('cs-m15pub',1);r.onupgradeneeded=()=>r.result.createObjectStore('z');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
 const dvGet=async k=>{try{const d=await dvDb();return await new Promise(ok=>{const q=d.transaction('z').objectStore('z').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}};
@@ -5713,11 +5716,11 @@ async function dvPubBerjalan(q){try{const r=await fetch(DV_PUB+q+'_b.json');if(!
 async function dvBm(){if(window.CS_NONADMIN||typeof CSW==='undefined'||typeof csDev!=='function')return typeof xdBm==='function'?await xdBm():null;
  try{const r=await fetch(CSW+'/app/api/pasar/bm',{headers:{'X-CS-Device':csDev()}});const j=await r.json();if(r.ok&&j&&j.ok&&j.d&&j.d.dates&&j.d.dates.length&&j.d.t)return{dates:j.d.dates,t:j.d.t}}catch(e){}
  return typeof xdBm==='function'?await xdBm():null}
-async function dvM15(q){if(window.CS_NONADMIN)return m15Load(q);
- const[T,B]=await Promise.all([dvPubTutup(q),dvPubBerjalan(q)]);
- if(!T||!T.length)return m15Load(q);
+async function dvM15(q){if(window.CS_NONADMIN){const t0=Date.now();try{return await m15Load(q)}finally{dvT('15m (Non Admin)',t0)}}
+ const t1=Date.now();const[T,B]=await Promise.all([dvPubTutup(q).finally(()=>dvT('tutup',t1)),dvPubBerjalan(q).finally(()=>dvT('berjalan',t1))]);
+ if(!T||!T.length){const t3=Date.now();try{return await m15Load(q)}finally{dvT('lokal',t3)}}
  const S=B&&B.length?T.concat(B):T;S.sort((a,b)=>a[0]-b[0]);
- const hr=m=>Math.floor(m/1440),akhir=hr(S[S.length-1][0]);let L=[];try{L=await m15Load(q)}catch(e){}
+ const hr=m=>Math.floor(m/1440),akhir=hr(S[S.length-1][0]);let L=[];const t2=Date.now();try{L=await m15Load(q)}catch(e){}dvT('lokal',t2);
  return S.concat(L.filter(x=>hr(x[0])>akhir))}
 /* BO = lower high terakhir sebelum L2 (pantulan kecil terdekat, pivot 2 candle); bila tidak ada, high candle sebelum L2 */
 
@@ -5829,7 +5832,7 @@ function dvPantauHitung(p,B,bm){const i2=B.findIndex(b=>b.t>=p.t2);if(i2<0)retur
 function dvHarian(rows){const p=lwPrep(rows,'Daily'),B=p.B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,d:b.d}));
  const W=tvAggDay(p.B,d=>wkOf(d.slice(2).replace(/-/g,''))).map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v}));
  let nil=0,k=0;for(let i=Math.max(0,B.length-20);i<B.length;i++){nil+=B[i].c*B[i].v;k++}return{D:B,W,nil:k?nil/k:0,d:B.length?B[B.length-1].d:''}}
-async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.p=0;DV.hasil=null;if(S.p==='dvmtf')render();
+async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';for(const k in DVT)delete DVT[k];const DVT0=Date.now();DV.err='';DV.p=0;DV.hasil=null;if(S.p==='dvmtf')render();
  try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}
   const fs=[...new Set(Object.values(CH.idx))].sort(),rows=[],harian={};DV.tot=fs.length+1;
   let bm=null;try{bm=await dvBm()}catch(e){}
@@ -5851,7 +5854,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV.err='';DV.
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,false)});
   const PN=PL.map((p,i)=>PH[i]||{...p,ket:'tidak terbaca di pindai ini'});dvPSet(PN);
   const asof=Object.values(harian).reduce((m,h)=>h.d>m?h.d:m,'');
-  const ymdA=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null;/* accum = Bandar Volume 5 sesi terakhir positif (sama dengan bintang di tab Divergen) */ABCR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});ABTR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});if(RPO){try{rpTambah(RPO,rows,ABCR,LT);rpRapih(RPO);rpSave(RPO)}catch(e){}}DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,abc:ABCR,turun:ABTR,at:Date.now(),bm:!!bm};DV.fase='ok';
+  const ymdA=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null;/* accum = Bandar Volume 5 sesi terakhir positif (sama dengan bintang di tab Divergen) */ABCR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});ABTR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});if(RPO){try{rpTambah(RPO,rows,ABCR,LT);rpRapih(RPO);rpSave(RPO)}catch(e){}}dvT('TOTAL PINDAI',DVT0);DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,abc:ABCR,turun:ABTR,at:Date.now(),bm:!!bm};DV.fase='ok';
   try{localStorage.setItem('cs_dvg4',JSON.stringify(DV.hasil))}catch(e){}}
  catch(e){DV.err=e.message||String(e);DV.fase=''}
  if(S.p==='dvmtf')render()}
@@ -5907,7 +5910,7 @@ function dvmtf(){if(DV.sy){const y=DV.sy;DV.sy=0;setTimeout(()=>scrollTo(0,y),90
  const chip=(k,v,l)=>`<button class="btn${DV[k]===v?' on':''}" data-dvk="${k}" data-dvv="${v}">${l}</button>`;
  const kepala=`<div class="card"><h2 style="margin:0 0 4px">Screener Divergen MTF</h2><div class="mu" style="font-size:13px">Bullish divergence di 15m, 30m, 1h, 2h, 4h, 1D, dan 1W. Struktur: osilator terdalam di kaki turun terakhir = support (L1); harga <b>jebol support</b> sementara osilator tidak lebih dalam. Pemicu: candle hijau atau <b>breakout</b> high pantulan kecil.</div>
 <div class="row" style="margin-top:8px"><button class="btn on" data-dvgo="1"${DV.fase==='load'?' disabled':''}>${DV.fase==='load'?'Memindai…':h?'Pindai ulang':'Pindai semua saham'}</button></div>
-${DV.fase==='load'?`<div class="mu" style="font-size:12px">Data harian ${Math.min(DV.p,DV.tot)}/${DV.tot}${DV.ket?' · '+esc(DV.ket):''}</div>`:''}${DV.err?`<div class="note">Gagal memindai: ${esc(DV.err)}</div>`:''}
+${DV.fase==='load'?`<div class="mu" style="font-size:12px">Data harian ${Math.min(DV.p,DV.tot)}/${DV.tot}${DV.ket?' · '+esc(DV.ket):''}</div>`:''}${DV_DIAG&&dvTs()?`<div class="mu" style="font-size:11px">⏱ ${esc(dvTs())}</div>`:''}${DV.err?`<div class="note">Gagal memindai: ${esc(DV.err)}</div>`:''}
 ${h?`<div class="mu" style="font-size:12px;margin-top:4px">Data harian s.d. ${esc(h.asof)} · ${N(h.saham)} saham · data 15 menit ada untuk ${N(h.ada15)} saham · dipindai ${new Date(h.at+7*36e5).toISOString().slice(11,16)} WIB</div>`:''}</div>`;
  const modeBar=`<div class="card"><div class="row">${chip('mode','div','Divergen')}${chip('mode','abc','ABC naik')}${chip('mode','hb','Hidden bullish')}${chip('mode','turun','ABC turun')}</div></div>`;
  if(!h)return kepala+`<div class="note">Ketuk <b>Pindai semua saham</b>. Butuh beberapa detik sampai sekitar satu menit tergantung HP.</div>`;

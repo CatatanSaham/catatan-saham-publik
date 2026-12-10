@@ -5841,7 +5841,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';for(const k i
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));
   /* 8 Des 2026: data 15 menit dimuat 6 saham sekaligus (Non Admin: tiap saham = permintaan ke server + Yahoo, sebelumnya satu per satu ±1,5 detik) lalu dianalisis berurutan */
   /* 10 Des 2026: Admin ±30 menit; ukur: tiap permintaan GitHub rata-rata 3,9 dtk (terlama 12,8 dtk) dan satu kelompok menunggu yang terlambat. Admin kini memuat data kelompok BERIKUTNYA lebih dulu (maks. 16 saham sedang diminta) selagi kelompok sekarang dihitung; urutan hitung tetap sama. Non Admin tetap 6 (batas laju server). */
-  const PAR=6,AHEAD=window.CS_NONADMIN?0:10,Q=new Map(),ambil=i=>{if(i<kode.length&&!Q.has(i))Q.set(i,dvM15(kode[i]).catch(()=>[]))};
+  const PAR=6,AHEAD=window.CS_NONADMIN?6:10,Q=new Map(),ambil=i=>{if(i<kode.length&&!Q.has(i))Q.set(i,dvM15(kode[i]).catch(()=>[]))};
   for(let k0=0;k0<kode.length;k0+=PAR){for(let j=k0;j<k0+PAR+AHEAD;j++)ambil(j);const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map((t,g)=>Q.get(k0+g)));grp.forEach((t,g)=>Q.delete(k0+g));
    for(let g=0;g<grp.length;g++){const t=grp[g],R=RS[g];
    if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);for(const ax of abcBanyak(B,DVM.win,4))ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}

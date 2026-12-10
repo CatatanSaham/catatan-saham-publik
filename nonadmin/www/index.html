@@ -1842,7 +1842,7 @@ function agR(){if(S.p==='agambar'||S.p==='vzip')render()}
 async function agInit(){if(AG.ready)return;AG.ready=true;if(window.CS_APK_ADMIN&&!(window.claude&&claude.use)){AG.admin=true;AG.msg='APK pribadi: penyimpanan analisa hanya aktif di claude.ai.';return}try{if(!window.claude||!claude.use){AG.msg='Penyimpanan analisa hanya aktif saat halaman dibuka di claude.ai.';return agR()}
 const[u,db,as]=await Promise.all([claude.use('user'),claude.use('db'),claude.use('assets')]);AG.db=db;AG.as=as;
 if(!db){AG.msg='Masuk ke claude.ai untuk melihat analisa yang diterbitkan.';return agR()}
-AG.admin=!!(u&&((await u.isOwner())||(await u.canEdit())));try{AG.me=u&&u.me?await u.me():null}catch(e){}
+AG.admin=!window.CS_NONADMIN&&!!(u&&((await u.isOwner())||(await u.canEdit())));/* 10 Des 2026: penyimpanan lokal APK selalu menjawab 'pemilik'; Non Admin tidak boleh ikut jadi admin */try{AG.me=u&&u.me?await u.me():null}catch(e){}
 vzSub(db);udSub(db);db.collection('analisa_pub').onSnapshot(s=>{AG.pub=s.docs.map(d=>({id:d.id,...d.data()}));agR()},e=>{AG.msg='Gagal memuat analisa: '+(e&&e.message);agR()});
 if(AG.admin)db.collection('analisa_draft').onSnapshot(s=>{AG.dr=s.docs.map(d=>({id:d.id,...d.data()}));agR()},e=>{AG.msg='Gagal memuat draft: '+(e&&e.message);agR()});agR()}catch(e){AG.msg='Fitur tidak tersedia: '+(e&&e.message);agR()}}
 async function agAudit(action,obj,result){try{if(AG.admin)await AG.db.collection('audit').add({action,obj,result,actor:(AG.me&&AG.me.id)||'admin',ts:new Date().toISOString(),tsWIB:wib(new Date().toISOString())})}catch(e){}}

@@ -1,31 +1,77 @@
 {
- "upd": "2026-12-10 16:37 WIB",
- "baru": 8,
+ "upd": "2026-12-11 09:52 WIB",
+ "baru": 7,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: gagal (The read operation timed out)",
+  "Katadata: 25",
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 10",
-  "Google Berita: 4",
-  "Google Berita: 21",
-  "Google Berita: 21",
-  "Kontan (via Google): 100",
-  "Bisnis (via Google): 76",
-  "Kabar Bursa (via Google): 12",
-  "IDX Channel (via Google): 27",
-  "Google Berita: 10",
-  "Google Berita: 26",
+  "Google Berita: 9",
+  "Google Berita: 2",
+  "Google Berita: 15",
   "Google Berita: 52",
-  "Google Berita: 43",
-  "Google Berita: 46",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 49",
+  "Kabar Bursa (via Google): 6",
+  "IDX Channel (via Google): 26",
+  "Google Berita: 9",
+  "Google Berita: 14",
+  "Google Berita: 50",
+  "Google Berita: 45",
+  "Google Berita: 40",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "TBIG Bagikan Dividen Rp1,06 Triliun kepada Pemegang Saham",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5GN28xWldIYTdyTjBRRDJzZUVxOTB3d1ZnRENKWHp2RFZpWC16QkRvYW9Qc1BPaGt5amU3YmVxRjEtZWFvYzdzQlNMdnlDb2R5UWxlNXNKd1k2RndIbTZ2dHFIajhTc1dhWHc?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1796922360,
+   "cat": "Buyback / dividen",
+   "k": [
+    "TBIG"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-11 09:52"
+  },
+  {
+   "t": "Trimegah Bangun Persada (NCKL) Tebar Dividen Interim Rp1,85 Triliun, Cek Jadwalnya",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWXFlbjN2clZ5WDhnblUzZHJQR0RHaUljSnlBanhsSUhKS3o4bk5WcklteGtQTjdhcUhXNFhEbXFmcmRhVVRESDNHQzVsZ25HcUVhVzBGUEdLTDZudEZNS3BYYVZHdkU3M1ZrUXA0d0FxbXloRjhCaWY2dDl2UDJNOTUwY29mNnJ1Wlcwa2lrUGNOZkhPcXNaM3VYdldSdDk3V3pR?oc=5",
+   "src": "StockWatch.id",
+   "ts": 1796913640,
+   "cat": "Buyback / dividen",
+   "k": [
+    "NCKL"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-11 09:52"
+  },
+  {
+   "t": "ADRO Tetapkan Dividen Interim Rp223,5 per Saham, Total Rp6,4 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPX0xZUVZOTGQ5elBDZkV6d2JodVVtdjZVZjdLN3BiSUV6alA2eV9wRlBpU2FqS1VLcWpDMXN3UlRUMy0zZ0tZTjFoYjR1Z0toN2dCZ0UtbkkyYjBwS3RFWFVzM3ZzbEpTTFRPOVhWRXBGSzVvNzc1U1BWZDBsQjdycXV6ZWlOMWFEdGVuV0JfN3ZGdmJCSHg4VWFvSDFMdw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796906700,
+   "cat": "Buyback / dividen",
+   "k": [
+    "ADRO"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-11 09:52"
+  },
+  {
+   "t": "Putin Batalkan Pengambilalihan Aset Coca-Cola di Rusia Usai Permintaan Trump - kontan.co.id",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdDVMVENNT2xSV3pQZ0Q0aE9qalRkdFZQUTQ0b0VueXBldXlSYnJhMk5VVnpxWGxVZTc2aElJSDA4UWU4c25yRzFWa3FfV216VjZSbmZDdkxjbGhKb1JSN0RsMEFlOU1zWGNSdGJ6Yl95S1UtNDlmdElEUUxRc1BBd2Vlb1RmS3RLcDdCd1dHVTk5Y0ZUMTFsTEVBQkpHQ2dBcXU2RjNlTTlhSDJxU3hXN280UVBhV1HSAaoBQVVfeXFMTTM1ZjJTaVdjbjF3TVotN3RMZFNaUzFCLWRDOHhnNm9NQ2YxeUJUY2RuLS1kSmFSNUNDd3lmNGtPUFcwajJXR1hTTXRyNVZ4R3Y3Y1RmMFZPaGpKQm1pMFlEbDBMeTg3OVppREs5QkFvak80VXIwbFFZaGl0cUcwdjFmUThJRTdiYW5sU0kyVXBPNUhHUGVQU2kzZmJnaUF2c2dJTEZwSE5lSXc?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1796904290,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-11 09:52"
+  },
   {
    "t": "BREN Naikkan Dana Buyback Jadi Rp 2 Triliun, Berapa yang Sudah Direalisasikan?",
    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVmw1VmFpRWtCTEFlVlFfSjNDeTFRM09KeW9ucDFsUlNXVWR6akdHemYzb2gweHI4QlI2eXo0dGhQcEN3X2MtTmZlYVdKa2Q2NERVNTJzSE1DYzZGcHVJdTB4NDVKOUlZYTNGanFQWnJBTmpqcUpOYTRMVmtYZFRJYXNVbzJoOFFGaFJxWF9Qc18wbVZST1hlMjR4Q3piODJ1bWNqY3E5SWdEQ2FYYlVWX2dmM3Z5ajFreENZOWRnaEJ3eEVQVWhvUNIBzgFBVV95cUxQWEhVMnZSNGwzdFIteHdDNWJkSzJ5dXI1ejZ0R0pod2F0NXhuc3VKc0J6dXlQeFlwZGVZak5QQjFtdUdCNXY0TU5nN2p6SnZhRjA0bmRtYW1Rd3FkSHlyRzFkamF6R29XeDkxOVp2U2NyY0FGZ2NhSGpySHlLZWhYN1NfblFTa0xBakhZS2JTTlVBRDhMdDhOZ0RfenY4b0s4N0N4MWlXMk1RQVY1U25ZYmV4d0xMRkZXaW9LaFZsbWRmY3dRaWk4a214a0p4QQ?oc=5",
@@ -37,6 +83,18 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-10 16:37"
+  },
+  {
+   "t": "MTO Tuntas, TGUK Siapkan Modal Kerja Rp20 Miliar untuk Perkuat Bisnis Daging - IDX Channel",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLTBqZHdYYlpYTDFUbU5HbnltM0wwZFR6MnlOeTVpeXc3WmZzTW93VDdETHF2WFc3YkljdWI2djBvd3ZKR18wUGdJZF80bkcydjBfS3RSdG14SDFqNl80RENKYjhkWlpWVWVpQzU4OEZVZjdKbmNDZHpPTUlIV0dMYVpBZEh1ZXdwU3BBYUlqd256YVNEaFlxSnpGeWZtandzTUU3M0UtMjRpc3RxSTBheGdRVzjSAboBQVVfeXFMTW9xSFpCb2xMajVjc1NOTmNDYXBPV1hkS004ZW56VTVsYXJJTmNEaC1XREM5ZzJ3S0xqWUdManpWNEJwQUNsQUNzWXRobTNtUjZfYnFSVHVfVkdmR09UNVZCME1HZUhHSTQyTkM2a3hoSnpjTmhoMndwQmJCZkVfdXdIN2dwMEh5OGp1UXVpLUVCLTY2LTdYWFBpM1dZSW9kZW1xbk43bEVIZ1hab2d6NDRiT2NybmZ1WXpn?oc=5",
+   "src": "IDX Channel",
+   "ts": 1796887980,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "TGUK"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-11 09:52"
   },
   {
    "t": "GEMS Bagikan Dividen Interim Kedua Rp1,84 Triliun",
@@ -90,6 +148,18 @@
    "found": "2026-12-10 16:37"
   },
   {
+   "t": "Gagal Bayar Obligasi Rp15,7 Miliar, ADCP Bertahan idCCC",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdEpENm82bVZJRGFoUmVYaXNmMkJCeTB2MUxSMWpwTjN0bHk0Vjc5ckFlSTd4czYtaXB1RHBjeExtSmNXNFo2T29XcDcwRVNSZExOcWZXckxKc1NnZEpiaUxtQU8yeUluWTl4TkktdVJXYnh5Z0tKZEFVMUhjV3Q0RW1yTllLWjJEa2VfV2RR?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796857080,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "ADCP"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-11 09:52"
+  },
+  {
    "t": "Flō Networks Membuka Penawaran Tender Tunai untuk Axtel dan Controladora Axtel",
    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUmxxVGJMWmpYbkd1a1U3UVJpQnNGUmUyeGlUUG14d29QM3BPNE1sdmwxTk1Rc05BMzA4M0JseF91MXlfUkppYzRVSFliZmJSbUx6SGd0ZmpDQ2V0NmJWTnZ0Unl0SHpKdUtXNE1IM1pQYk9hTjYxT1YzV0ltSTkwNlp6ZkZOeWFqOGdCWnA4QTF2STdKbDZaSm53?oc=5",
    "src": "Securities.io",
@@ -132,6 +202,16 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-09 16:37"
+  },
+  {
+   "t": "Bank Ina Siapkan Private Placement Rp750 Miliar Meski Free Float Turun",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1NcnJDdmVVQy13VVNJem8tZjl3WU5nbWVfeE1Ca2JadUppT0w2N0dVTFBZdnNBb2Z5NlktWWNnRUtRVkJ6c3Q0NHlZUnJKWnoxel82SkhoUFlaNnVGdW8wY0lMZEUzWk0xZ0tB?oc=5",
+   "src": "SuaraGarut.ID",
+   "ts": 1796797358,
+   "cat": "Private placement",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-11 09:52"
   },
   {
    "t": "Bank Ina Siapkan Private Placement Rp750 Miliar Meski Free Float Menyusut",
@@ -2273,40 +2353,6 @@
     "HRME"
    ],
    "found": "2026-11-11 17:35"
-  },
-  {
-   "t": "Nawa Capital Akuisisi Idea Indonesia Akademi (IDEA), Kantongi 66,58% Saham",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUEMweUNZaGJ2UFpPSnFBNnJKOUJtT0pKNTR5NjcyUERTVUhZdFVKQ1VGZ2kzbTB6XzlZa2t2eG96bFJYRHJUWHA2c3lSMHlZZG1TMnlUbGttajVGa0wxdms0QzNMX0dLT0lmbnJ0ei1NRWNsVXJEdUp6TGkxeVlRdmljemE2eERCY291dW1OanM5UXhhNVNQY0dRRkIzeDBh?oc=5",
-   "src": "SWA.co.id",
-   "ts": 1794307500,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "IDEA"
-   ],
-   "found": "2026-11-10 22:18"
-  },
-  {
-   "t": "DOOH Mau Caplok 29,88% Saham INET, Rogoh Modal Hingga Rp5 T",
-   "link": "https://www.cnbcindonesia.com/market/20261110224208-17-784067/dooh-mau-caplok-2988-saham-inet-rogoh-modal-hingga-rp5-t",
-   "src": "CNBC Indonesia",
-   "ts": 1794306600,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "DOOH",
-    "INET"
-   ],
-   "found": "2026-11-11 17:35"
-  },
-  {
-   "t": "CIMB Niaga (BNGA) Suntik Modal SLCapital Rp365,28 Miliar Lewat inbreng Aset",
-   "link": "https://stockwatch.id/cimb-niaga-bnga-suntik-modal-slcapital-rp36528-miliar-lewat-inbreng-aset/",
-   "src": "StockWatch",
-   "ts": 1794306427,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "BNGA"
-   ],
-   "found": "2026-11-10 17:29"
   }
  ]
 }

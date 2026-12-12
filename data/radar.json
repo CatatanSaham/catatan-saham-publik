@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-11 09:52 WIB",
- "baru": 7,
+ "upd": "2026-12-12 09:49 WIB",
+ "baru": 11,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -11,21 +11,127 @@
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Google Berita: 9",
   "Google Berita: 2",
-  "Google Berita: 15",
-  "Google Berita: 52",
+  "Google Berita: 13",
+  "Google Berita: 57",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 49",
-  "Kabar Bursa (via Google): 6",
-  "IDX Channel (via Google): 26",
-  "Google Berita: 9",
-  "Google Berita: 14",
-  "Google Berita: 50",
-  "Google Berita: 45",
-  "Google Berita: 40",
+  "Bisnis (via Google): 79",
+  "Kabar Bursa (via Google): 4",
+  "IDX Channel (via Google): 47",
+  "Google Berita: 8",
+  "Google Berita: 7",
+  "Google Berita: 44",
+  "Google Berita: 43",
+  "Google Berita: 25",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "BIKE Ajukan Pinjaman Siaga Rp1,1 Triliun dari Pengendali, Danai Empat Proyek Baru",
+   "link": "https://www.idxchannel.com/market-news/bike-ajukan-pinjaman-siaga-rp11-triliun-dari-pengendali-danai-empat-proyek-baru",
+   "src": "IDX Channel",
+   "ts": 1797026640,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "BIKE"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "Buyback Lima Emiten Prajogo Pangestu Tembus Rp2 Triliun, TPIA Terbesar",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObGpZMEwzcTREVUE0dWl2dFZkMlAyd3Z2Wkt0NDRfaGdNdUFSTHZjZGZNTmh1cnloeEh3X1VhUm5wR1dTbUh4MHNVY2JJRGFELUxWQ3BieTJNRk5lakRWeFNJVk92WmxJMXlNYUk2TU9TTmtkX3NKWmtsLTVZZWFHbEVWNGU3NWYzVDNUcVktODdUVF9RNlFGRTdQNmtLLXN6?oc=5",
+   "src": "Inforiau",
+   "ts": 1796997062,
+   "cat": "Buyback / dividen",
+   "k": [
+    "TPIA"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "Bebas Suspensi, Free Float BAJA, KPIG, KING Susut 40,63 Miliar Saham",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVG0zV09EbGg1R21ER3NReTZROUhVTkwyR0Z1YVc0c0E3TGpEMXY2WkRWR1dRVF9wNndrVy1DMTdtR21QZWQtYVR2LUMwUm5GaXlDSWZna2x5LUZCWlQ4QjdXdmFlekRWYVp3M1NnOG5zdmNESWk2d0U1SnRKZ0VPRXp2QVMtSzJNRnhHYVZiYVE1OTM0OFlEamZnX00?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796990820,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BAJA",
+    "KPIG",
+    "KING"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "BREN Komitmen Penuhi Free Float 15%, Koordinasi ke Pemegang Saham Pengendali - Bisnis.com - Market",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMWpuSTdCQzh0OG55T2RlUFVFeVZLeC1ZU2l1eTN4MzZ6a21WcUh3TzhBaGZGM0xKS0lnT2tyMnFZYXBGcW53aHhtQkJxUlhUSWxzYVVpNlowOEdWcVZOZW8xTV9HU1J3ekJoV3liZzNnRW0wRm5PbE5fQS1wWF9Fa1FsUDlBY0dKaGNQcTVnYU9hQ2Q4NWpaNWx2c09GOUhFUzUxNEljQWhKRmNpV3RLZEhrM0FfNXp0YzZyT3ROZ3AwbnNU?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1796987606,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "BREN"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "Organon SCPI Buka Penawaran Tender Rp100.000 per Saham Mulai 14 Desember",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRV9QSlJkUTVYR3Y0dnd1aWdDaFgtNU5rT1Nlb2NUVGZlWmRFaUF3NzdlZnE5eUN6dm9SVVp6bXRoZlhzZVh4REgxNzZ0VWh6Z21MTDhlZG9PWWtSazNaRHNXclFpWkpMZ0E2Vnd3MTRhRnZlNlpIc015dzV1dTU5Nl9NMzZqTU5YWHJj?oc=5",
+   "src": "gadget.qoo10.co.id",
+   "ts": 1796987320,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "SCPI"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "BULL Mau Akuisisi 100% Saham Perusahaan Asal UEA, Total USD52,75 Juta",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQM3Y2dFNYb25SQmJHY3h6Uk4tVGI2OGNYVXdjclNkdHVxa2thdUpwZERRblNhMGZzSkRxZm0teU9UUkJuUUMyX2w2anVfeHdMMk5WeDdHeGJUVFk3YW9vTTNwbjZobDlTVGs4d2ZSUEFFMXBaVUkwLTkwLVdhMzM4cjJ0S3pxY0hFa0I4US1KYzFlcnU0dVBJbVZLX0lJVnc?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1796975100,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "BULL"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "325 Emiten di BEI Tak Penuhi Free Float, 7 Entitas Pilih Delisting Termasuk SUPR",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQS0tBWmpxSWpHRkZUeFplRUxGejBITDdpX2lzMk5udjZ4VlBWelBJM3hLTjVtVVRsNC1aUU1UOTlPZXpSQnF5d1NVZFlyMzBOX1pvaG9ubmp4RXRaMkVsLVY3eWtOLXphYi1zTzhFOGJaT0RSMHpxekFPN0xFVGRHVlFMMDZxalREc1BoVDdnYkV3LWxDbmhUWDhlSi0yeTd5SWJoV3BGbFdSWG91VW1lVjVOelc4V1g3SW5lQTNzTTFyYjNYWEJNWEVMOWjSAdIBQVVfeXFMTm5sekEwYTNoc0J6d2ItWHdhTDRSSGkzUDBDckx4Mm84N2dHVDlsUEd6V2EtSktGalptWXR5NTVYbFd1QmFzdGZOM1A4MkhhNm9faFBhNldjUVFTbjhkNkVzMEtkX1pONG05M0tGS29fYkU5c1JJRDM3eGNJM0FlUG10QzlJQWNFbHZQRGR5TEs2UUFJdzVIMGNqTWt0OTBaeW9seHJOSDRRTmQ1eFAwZ3lIMldYa1pEY2ljekhzcHZpZEhlYTRrc01hOURFd05JbjJB?oc=5",
+   "src": "Katadata.co.id",
+   "ts": 1796973960,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "SUPR"
+   ],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "Amran Sebut Ada Serangan Brutal Usai Pemerintah Ambil Alih 6 Juta Ha Lahan Sawit - Bisnis.com - Ekonomi",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPYWtQeC1BS1g5ZTk4b054elFibHU2U3QzTmg4WGNFbDdaTHVpT1B4NGhpckJLWFBMd1hxZlZWTHpHaXc2LWIzX0ZhMjdicDZTd0tfUkNlUFRwWDB1NkYtX2lEYWV4YWQyeG93a01CcURyNUtXc1p3Z0NET3BNeVI0bHpOa08wOEdxOVVYS0JZRnIyVWUzbjNWVkV0SGtMa2ZVeWo2bnZwUEZnTVdvNV9MS1NSLW9YQmFUX3dBMlU4VmNPMTlrbmktcm8zbHc?oc=5",
+   "src": "Bisnis.com - Ekonomi",
+   "ts": 1796968200,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
+  {
+   "t": "Amran: 6 Juta Ha Sawit Diambil Alih, Pupuk Turun 20%",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZlRTR2EyYVJnakpCTHd0QnB6cGlRc0thbFVfTEk4YkMtelpFV0xBdW1jVHJvbFZ4aE5sSTZuUGlFSlJyTndEbFdWa2xOOXRFeFB4T1UxZG02N0ltT3pPRlZDTHNUUFhhdW4zZERXWU5UMEM2YzViOEc3NFpPTThPU0tIenZ2dw?oc=5",
+   "src": "https://feedberry.com/",
+   "ts": 1796961240,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
+  },
   {
    "t": "TBIG Bagikan Dividen Rp1,06 Triliun kepada Pemegang Saham",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5GN28xWldIYTdyTjBRRDJzZUVxOTB3d1ZnRENKWHp2RFZpWC16QkRvYW9Qc1BPaGt5amU3YmVxRjEtZWFvYzdzQlNMdnlDb2R5UWxlNXNKd1k2RndIbTZ2dHFIajhTc1dhWHc?oc=5",
@@ -37,6 +143,16 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-11 09:52"
+  },
+  {
+   "t": "Couche-Tard Menguasai 95,58% Saham Żabka melalui Penawaran Tender",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcXZZTWthamlsaTcwdk5zVFBRVUlCaXJNNFB6TjRtUWUxSkt5RkZIMUVmMnVXZmdfUHBPdVZYTDQxRk55a2trbV91WUxPUkwzVTg4c0JYRnV2bkxGQXF1Ni1UUTA5ZHg4aHRsZFRUbmZFSWZ0S0JrM0wwNURLMnBlQXU4MDFMa0dHc0lUbElB?oc=5",
+   "src": "Securities.io",
+   "ts": 1796920104,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
   },
   {
    "t": "Trimegah Bangun Persada (NCKL) Tebar Dividen Interim Rp1,85 Triliun, Cek Jadwalnya",
@@ -61,6 +177,16 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-11 09:52"
+  },
+  {
+   "t": "Putin Batalkan Pengambilalihan Aset Coca-Cola di Rusia Usai Permintaan Trump - KONTAN",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMzVmMlNpV2NuMXdNWi03dExkU1pTMUItZEM4eGc2b01DZjF5QlRjZG4tLWRKYVI1Q0N3eWY0a09QVzBqMldHWFNNdHI1VnhHdjdjVGYwVk9oakpCbWkwWURsMEx5ODc5WmlESzlCQW9qTzRVcjBsUVloaXRxRzB2MWZROElFN2JhbmxTSTJVcE81SEdQZVBTaTNmYmdpQXZzZ0lMRnBITmVJd9IBqgFBVV95cUxNMzVmMlNpV2NuMXdNWi03dExkU1pTMUItZEM4eGc2b01DZjF5QlRjZG4tLWRKYVI1Q0N3eWY0a09QVzBqMldHWFNNdHI1VnhHdjdjVGYwVk9oakpCbWkwWURsMEx5ODc5WmlESzlCQW9qTzRVcjBsUVloaXRxRzB2MWZROElFN2JhbmxTSTJVcE81SEdQZVBTaTNmYmdpQXZzZ0lMRnBITmVJdw?oc=5",
+   "src": "KONTAN",
+   "ts": 1796904290,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [],
+   "impact": "Tinggi",
+   "found": "2026-12-12 09:49"
   },
   {
    "t": "Putin Batalkan Pengambilalihan Aset Coca-Cola di Rusia Usai Permintaan Trump - kontan.co.id",
@@ -2220,139 +2346,6 @@
    ],
    "impact": "Tinggi",
    "found": "2026-11-13 17:35"
-  },
-  {
-   "t": "Smart (SMAR) Siapkan Dividen Interim Rp1,4 Triliun, Investor Berpeluang Kantongi Rp490 per Saham",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObzJZcEl1Ym1DNWtXVHFoMXJsVHdGUGVfV0FRV3hpZHd4LU5jeWVtX0V0c196YnNBblR6NWl1TmlORlZwNnFtUnlMSlM2MFNhbE45bXdpZUZObEtQX2NYb0xidkVpd05NcHp3b1NUdHBZU2pnRUNPcHdSemVzUVBtMVJ4ZzYzbEpzUE10bmlvOWFhWkZlVF9ZRFlqaTAyRlNLSVF5YlR6bWFUSG5LbDg0QlN6Yw?oc=5",
-   "src": "TOPIK.ID",
-   "ts": 1794449429,
-   "cat": "Buyback / dividen",
-   "k": [
-    "SMAR"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-13 17:35"
-  },
-  {
-   "t": "VIVA Terbitkan 86,17 Miliar Saham untuk Konversi Utang",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBWTHN5UlJ2cDRXSEhWNWtiVkduLUFQOUlkT2kwRHpkRUFISlRPMW5HLVpFN3BtdndIOTRQVFd0WVRhSzBNbTdndzJfOEYxMFBNRDd2djZTSnJkYmFDbjh3d216RHAzejlyaTNfTTZrMnY2QQ?oc=5",
-   "src": "Cirebon Times",
-   "ts": 1794440100,
-   "cat": "HMETD / waran / konversi utang",
-   "k": [
-    "VIVA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-13 17:35"
-  },
-  {
-   "t": "BEI Buka Suspensi Saham UDNG SEMA ALKA Simak Analisisnya",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTVVLSFVadHIwdFdtNU9EdEEwa1BEQ2hUQ0Y5Z2xITUQ1YmNtTjd3YUtZR25KMGpRcnlEcE5KUEdybThlVk1hQUYzSmFUc280MXRIVjUwN3VPcWplRVdyY0MzdV9aZ0h1V3VTYlN5eVo3NVN0b0pkRk9TT3ZSS3lyNTJ4Qi1zQk9rUmJEZVppT0FVN0lnTHJ1RWQwT2VCeE4yVkhoVUgyWWdHdnM1UWpZ?oc=5",
-   "src": "https://cetro.or.id/",
-   "ts": 1794428464,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "UDNG",
-    "SEMA",
-    "ALKA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-13 17:35"
-  },
-  {
-   "t": "BTPN Syariah Ajukan Buyback Saham Rp1 Triliun dalam RUPSLB",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ZVHpKdW9CMS1FN0lBLW9jR0VIWVk5VlBYeDJlLUJRX2g5QVJTVExHMnNZRTdYTko3YXNrZ0t4SnlPWDlGQUNUQ1FoSF83cmxLTDYtUURrU3laN1BNTG13?oc=5",
-   "src": "Lensa Hukum",
-   "ts": 1794418860,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BTPN"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-13 17:35"
-  },
-  {
-   "t": "Keluarga pendiri Vinasun akan mengambil alih kendali perusahaan taksi tersebut.",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVU16SldZcUxVNjhManlGSTQzR2V4SW40aDBrWDhDd0ZhdEs4MWRfQWxRTDVtUHRHNzJyZkN0Y2xZQTlGQUZ3dE5OSjlYUmFjbFM1SUE2TVFNWWhmLTFDeDVpdWMySm9lY1FfMUNJM3htdTRhSnAzY0d6ejI1QndiRXVhTFp0dC1ZaUJMR2paZ2FsQQ?oc=5",
-   "src": "Vietnam.vn",
-   "ts": 1794416125,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [],
-   "impact": "Tinggi",
-   "found": "2026-11-12 17:36"
-  },
-  {
-   "t": "Japfa (JPFA) Tabur Dividen Rp1,05 Triliun, Cair 12 November 2026!",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQYWNXcE10QjR5bXhKWlpZLWt3MUhnNmhnY2NMVm41NjBoNHdOZFlQZUtGd0Vsb3d0Y2ZZc0VWeHdxWGZna3JqSnBYWWxQWlVDb0haNDRvaXRHVEQyalJJT3h5Q3VEd0VJR1JWTGlBcVRabkNaNnhwT0hJaEJFSkllME9pWXFqdGxQNS1KVWNZSzhjZw?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1794411270,
-   "cat": "Buyback / dividen",
-   "k": [
-    "JPFA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-13 17:35"
-  },
-  {
-   "t": "UNTR Siapkan Dana Rp2 Triliun untuk Aksi Buyback Saham",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMF9MYlVIMEg4bXp1ak9TYWN6LUlwbS1hNGtTc3Eyb2l0RnBFRlVxcDU1QV9sbFpqYUlQV3RXSjFZQUtsWmNIQllMXzVHTEhibEZ5S3VFN2liX09MNG9EYmhTTk5Td0dsTnhmN1pPcjExOERJRWs2YnlNc2t6Uzc4WWZaS0JZWWJWSjBBQ1l1TTVTRE5Zakp2RC1fVjl6NFpI?oc=5",
-   "src": "https://cetro.or.id/",
-   "ts": 1794402107,
-   "cat": "Buyback / dividen",
-   "k": [
-    "UNTR"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-13 17:35"
-  },
-  {
-   "t": "Usai Caplok Bayan, Haji Isam Kini Bidik Tambang Nikel Weda Bay Milik Eramet",
-   "link": "https://katadata.co.id/berita/energi/6af43eadbe822/usai-caplok-bayan-haji-isam-kini-bidik-tambang-nikel-weda-bay-milik-eramet",
-   "src": "Katadata",
-   "ts": 1794391680,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-11 17:35"
-  },
-  {
-   "t": "Garuda Indonesia Siapkan Rights Issue Rp 6,21 Triliun, Danantara Inbreng Saham GMFI",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRWlGUUpsQjZoU3pzVFVrcW9GVFBRRW9USE5sdjFta09tcF9YbWJQTzFBT3BiM2tjazhMOXlfTDVtamxlZEdldjVUMkhoXy1oWlhDMUM3Z2RLX0Q0V25ZY2Q1Y3RJRFhERFE4V0pZbFcyUTBDZzFZcm9iZUtsVjVnNVdlTlBuRTc2VlRXSlF1RV84Z09ucVozeGNOU3gtd3R0MnZBQk1vRUJra2Y1V1NVOVk5TTh3NnA30gGwAUFVX3lxTE5FRzU2RHFFVGZzR0NfaUVFV0REOTQzSjJEM0pHMUd4M3lnMWRaTzdlLXRIZTd2WXlJeW9JMjhJNkp4Z010cGcyZ1NQY3EtQWMtazlfa2dzZE5mQ0pGV3ZxZllzbk1yRjZoOEE2cEVIdXhoWmx0eVQ5RTQ3SlJheG1Qajk0dXU3ZFpBOGZ6Tm1QMTVyZHhLZlFONTJnTlUtQjFmbVgtOEZFNHhOZHU0bmJJ?oc=5",
-   "src": "kontan.co.id",
-   "ts": 1794385683,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "GMFI"
-   ],
-   "found": "2026-11-11 17:35"
-  },
-  {
-   "t": "Wacana Koperasi Akuisisi KB Bank Bergulir, Manajemen Buka Suara",
-   "link": "https://www.cnbcindonesia.com/market/20261111133219-17-784259/wacana-koperasi-akuisisi-kb-bank-bergulir-manajemen-buka-suara",
-   "src": "CNBC Indonesia",
-   "ts": 1794380726,
-   "cat": "Backdoor / akuisisi",
-   "k": [],
-   "found": "2026-11-11 17:35"
-  },
-  {
-   "t": "Berita dengan Tags \"Rumor Ganti Pengendali\"",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE40d2J2QzBXSUpYY2tPYWRkcmZRMkZqLXk0c1NnMXdiMUd3N3BUdEsxOW5veDJZNXE0U1gtUmJsZk94a3FERldMRHpibDVpa3ZfYTZUT3VxYnExSWIzanc?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1794379862,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [],
-   "found": "2026-11-11 17:35"
-  },
-  {
-   "t": "Sahamnya ARA Usai Kabarkan PPJBS, HRME Mau Ganti Pengendali?",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNemhtN2ZUbmo3V2Rpc3FKVm1jNXdWcEZoS1BPWXRuLThVQkpnSmtvUUlEbWRzOHMyV3ZOcE1fVDNORlVIR3p0VDZaaWJhemdoN0YtODZZQm9wOXJNVzdPb1FnQ2xZWG1nQjQza1BCZHd6M25uZzR0RnNHeFNUUXBzZnNoTjdZN1lYLXJxMVEyelViRy05?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1794376380,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "HRME"
-   ],
-   "found": "2026-11-11 17:35"
   }
  ]
 }

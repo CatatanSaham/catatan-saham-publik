@@ -1,0 +1,35 @@
+# BARU (13 Des 2026): padatkan RIWAYAT repo privat catatan-saham-dd jadi satu commit (seperti repo catatan-saham-api),
+# supaya repo tidak membengkak. Isi/data terbaru TIDAK berubah; hanya riwayat commit lama yang hilang (tidak dipakai siapa pun:
+# robot memakai --depth 1, Worker dan aplikasi membaca versi terbaru).
+# Aman terhadap robot lain: memakai grup antrean "done-detail" yang sama dengan semua robot penulis dd
+# (done-detail, ringkas-bs, ringkas-dd), jadi tidak berjalan bersamaan dengan mereka.
+# Jalan tiap Senin 00.00 WIB (= Minggu 17.00 UTC, bursa tutup), atau manual dari tab Actions.
+name: Ringkas riwayat done detail
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 17 * * 0'
+permissions:
+  contents: read
+concurrency:
+  group: done-detail
+  cancel-in-progress: false
+jobs:
+  ringkas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REPO_DD: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-dd.git
+    steps:
+      - name: Ambil cabang main (hanya komit terbaru)
+        run: git clone -q --depth 1 --branch main "$REPO_DD" out
+      - name: Padatkan riwayat jadi 1 komit
+        run: |
+          cd out
+          git config user.name "Running Trade"
+          git config user.email "noreply@github.com"
+          git checkout -q --orphan ringkas
+          git add -A
+          git commit -q -m "dd diringkas $(date -u +%Y%m%d)"
+          git push -q -f origin ringkas:main
+          echo "Riwayat done detail dipadatkan jadi 1 komit."

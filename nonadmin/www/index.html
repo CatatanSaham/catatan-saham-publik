@@ -4962,7 +4962,7 @@ window.fdKw=function(c,q){const id='fdkw'+Math.random().toString(36).slice(2,8),
      GET|POST /app/api/alert        daftar / buat alert;  DELETE /app/api/alert/ID
      GET  /app/api/alert/cek        alert yang baru terpicu (notifikasi di dalam aplikasi)
    Alert dicek server tiap 5 menit di jam bursa dan dikirim ke Telegram bila HP ditautkan (tombol Sambungkan Telegram → t.me/BOT?start=tautkan_ID; admin juga bisa /tautkan ID). */
-const ALR={list:[],tautan:false,bot:'',err:'',live:{},stLive:null,tick:0};
+const ALR={list:[],tautan:false,push:false,pnErr:'',bot:'',err:'',live:{},stLive:null,tick:0};
 const AL_OP=[['cross','Memotong'],['up','Memotong ke atas'],['down','Memotong ke bawah'],['gte','Lebih besar atau sama (≥)'],['lte','Lebih kecil atau sama (≤)']];
 const AL_OPL={cross:'memotong',up:'memotong ke atas',down:'memotong ke bawah',gte:'≥',lte:'≤'};
 const alRp=n=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:2});
@@ -4973,10 +4973,10 @@ function alCss(){if(document.getElementById('alcss'))return;const st=document.cr
 function alToast(t){alCss();let n=document.getElementById('alnt');if(!n){n=document.createElement('div');n.id='alnt';document.body.appendChild(n)}n.innerHTML='<div></div><button class="btn" aria-label="Tutup">✕</button>';n.firstChild.innerHTML=t;n.lastChild.onclick=()=>n.remove();clearTimeout(alToast.t);alToast.t=setTimeout(()=>{if(n.isConnected)n.remove()},15000);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{if(window.Notification&&Notification.permission==='granted')new Notification('Catatan Saham',{body:n.innerText.replace('✕','').trim()})}catch(e){}}
 function alTg(){const g=document.getElementById('altg');if(!g)return;const u=ALR.bot&&'https://t.me/'+encodeURIComponent(ALR.bot)+'?start=tautkan_'+encodeURIComponent(csDev());
   g.innerHTML=ALR.tautan?'<div class="note" style="font-size:12px">✓ Telegram tersambung. Alert dari HP ini juga dikirim ke Telegram Anda.</div>':u?`<a class="btn on" href="${u}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Sambungkan Telegram</a><div class="mu" style="font-size:12px;margin-top:4px">Ketuk, lalu tekan <b>Start</b> di Telegram. Alert hanya dikirim ke akun Telegram Anda sendiri.</div>`:'<div class="mu" style="font-size:12px">Tombol Telegram belum tersedia. Notifikasi tetap muncul di aplikasi saat terbuka.</div>'}
-function alRender(q){alTg();const w=document.getElementById('alw');if(!w)return;const L=ALR.list.filter(a=>a.status!=='dihapus');
+function alRender(q){alTg();alPn();const w=document.getElementById('alw');if(!w)return;const L=ALR.list.filter(a=>a.status!=='dihapus');
   w.innerHTML=(ALR.err?`<div class="note" style="font-size:12px">${esc(ALR.err)}</div>`:'')+(L.length?L.slice().reverse().map(a=>`<div class="alrow"><span><b>${esc(a.kode)}</b> ${AL_OPL[a.op]||a.op} ${alRp(a.val)} <span class="bd">· ${a.trig==='always'?'tiap kali':'sekali'}${a.status!=='aktif'?' · '+(a.status==='terpicu'?'sudah terpicu':'kedaluwarsa'):''}</span>${a.pesan?`<br><span class="bd">${esc(a.pesan)}</span>`:''}</span><button class="btn" data-alx="${a.id}" aria-label="Hapus alert ${esc(a.kode)}">Hapus</button></div>`).join(''):'<div class="mu" style="font-size:12px">Belum ada alert.</div>');
   w.querySelectorAll('[data-alx]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await alApi('alert/'+b.dataset.alx,{method:'DELETE'});ALR.list=ALR.list.filter(a=>String(a.id)!==b.dataset.alx)}catch(e){ALR.err='Gagal menghapus: '+e.message}alRender(q)})}
-async function alLoad(q){try{const j=await alApi('alert');ALR.list=j.alert||[];ALR.tautan=!!j.tautan;ALR.bot=j.bot||ALR.bot;ALR.err=''}catch(e){ALR.err='Alert belum bisa dibaca dari server ('+e.message+').'}alRender(q)}
+async function alLoad(q){try{const j=await alApi('alert');ALR.list=j.alert||[];ALR.tautan=!!j.tautan;ALR.push=!!j.push;ALR.bot=j.bot||ALR.bot;ALR.err=''}catch(e){ALR.err='Alert belum bisa dibaca dari server ('+e.message+').'}alRender(q)}
 function alSheet(q){alCss();q=(q||'BBCA').toUpperCase();const st=(typeof TVD!=='undefined'&&TVD.st&&TVD.st.q===q)?TVD.st:null,lv=ALR.live[q],px=lv?lv.harga:(st&&st.C&&st.C.B&&st.C.B.length?st.C.B[st.C.B.length-1].c:'');
   tvSheet('Peringatan',`<div class="alf"><label for="alq">Saham</label><input class="sel" id="alq" value="${esc(q)}" placeholder="Kode saham" maxlength="6">
 <label for="alk">Kondisi</label><select class="sel" id="alk" aria-label="Kondisi"><option>Harga</option></select>
@@ -4987,14 +4987,35 @@ function alSheet(q){alCss();q=(q||'BBCA').toUpperCase();const st=(typeof TVD!=='
 <label for="alps">Pesan (opsional)</label><input class="sel" id="alps" maxlength="120" placeholder="mis. ${esc(q)} menembus 8000"></div>
 <div class="row"><button class="btn on" id="albuat">Buat</button><button class="btn" id="albatal">Batal</button></div><div id="alerr" class="note" style="font-size:12px;display:none"></div>
 <div class="tvsec">TELEGRAM</div><div id="altg"></div>
+<div class="tvsec">NOTIFIKASI HP</div><div id="alpn"></div>
 <div class="tvsec">ALERT SAYA</div><div id="alw"><div class="mu" style="font-size:12px">Memuat…</div></div>
-<div class="mu" style="font-size:12px;margin-top:8px">Harga dicek server tiap 5 menit di jam bursa (Senin–Jumat, 09:00–15:55 WIB), maksimal 20 alert aktif per HP. Sumber utama IDX Edge; bila gagal dipakai Yahoo (telat ±15 menit). Pesan Telegram menyebut sumber harganya. Notifikasi muncul di aplikasi saat terbuka. Kondisi SMA/RSI menyusul.</div>`);
+<div class="mu" style="font-size:12px;margin-top:8px">Harga dicek server tiap 5 menit di jam bursa (Senin–Jumat, 09:00–15:55 WIB), maksimal 20 alert aktif per HP. Sumber utama IDX Edge; bila gagal dipakai Yahoo (telat ±15 menit). Pesan Telegram menyebut sumber harganya. Notifikasi HP (tombol di atas) tetap masuk walau aplikasi tertutup. Kondisi SMA/RSI menyusul.</div>`);
   setTimeout(()=>{const $$=id=>document.getElementById(id);if(!$$('albuat'))return;$$('albatal').onclick=()=>tvSheetClose();
     $$('albuat').onclick=async()=>{const er=$$('alerr');er.style.display='none';const b=$$('albuat');b.disabled=true;
       try{const val=+String($$('alv').value).replace(/\./g,'').replace(',','.');if(!(val>0))throw new Error('isi nilai harga');
         await alApi('alert',{method:'POST',body:JSON.stringify({kode:$$('alq').value.trim().toUpperCase(),op:$$('alop').value,val,trig:$$('altrig').value,hari:+$$('alhari').value,pesan:$$('alps').value.trim()})});
         try{localStorage.setItem('cs_alert_poll','1')}catch(e){}await alLoad(q);alPoll()}catch(e){er.textContent='Gagal membuat alert: '+e.message;er.style.display=''}b.disabled=false};
     alLoad(q)},0)}
+/* ===== Notifikasi HP (Firebase FCM, plugin Capacitor PushNotifications) =====
+   Hanya di APK yang sudah memuat plugin (APK terbaru); di web / APK lama tombolnya memberi tahu. Token HP dikirim ke
+   server (POST /app/api/alert/token); server mengirim push saat alert terpicu, walau aplikasi tertutup. */
+function pnPlug(){try{const C=window.Capacitor;return(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PushNotifications)||null}catch(e){return null}}
+let PN_INIT=0;
+async function pnNyala(){const P=pnPlug();if(!P)throw new Error('perlu APK terbaru');
+  if(!PN_INIT){PN_INIT=1;
+    P.addListener('registration',async t=>{try{await alApi('alert/token',{method:'POST',body:JSON.stringify({token:t.value})});ALR.push=true;ALR.pnErr='';try{localStorage.setItem('cs_push','1')}catch(e){}}catch(e){ALR.pnErr='Token belum terkirim ke server: '+e.message}alPn()});
+    P.addListener('registrationError',e=>{ALR.pnErr='Pendaftaran notifikasi gagal: '+((e&&e.error)||'tidak diketahui');alPn()});
+    P.addListener('pushNotificationReceived',n=>alToast('🔔 <b>'+esc(n.title||'')+'</b><br>'+esc(n.body||'')))}
+  let s=await P.checkPermissions();if(s.receive!=='granted')s=await P.requestPermissions();
+  if(s.receive!=='granted')throw new Error('izin notifikasi ditolak di pengaturan HP');
+  try{await P.createChannel({id:'alert',name:'Alert harga',description:'Alert harga saham',importance:4,visibility:1,vibration:true})}catch(e){}
+  await P.register()}
+async function pnMati(){await alApi('alert/token',{method:'POST',body:JSON.stringify({hapus:true})});ALR.push=false;try{localStorage.removeItem('cs_push')}catch(e){}const P=pnPlug();try{P&&await P.unregister()}catch(e){}}
+function alPn(){const g=document.getElementById('alpn');if(!g)return;
+  if(!pnPlug()){g.innerHTML='<div class="mu" style="font-size:12px">Notifikasi HP tersedia di aplikasi Android versi terbaru (pasang APK baru dulu). Sementara itu alert tetap masuk lewat Telegram.</div>';return}
+  g.innerHTML=(ALR.pnErr?`<div class="note" style="font-size:12px">${esc(ALR.pnErr)}</div>`:'')+(ALR.push?'<div class="note" style="font-size:12px">✓ Notifikasi HP aktif. Alert yang terpicu masuk ke HP ini.</div><button class="btn" id="alpnx" style="margin-top:6px">Matikan notifikasi HP</button>':'<button class="btn on" id="alpnx" style="display:block;width:100%">Nyalakan notifikasi HP</button>');
+  const b=document.getElementById('alpnx');if(b)b.onclick=async()=>{b.disabled=true;ALR.pnErr='';try{if(ALR.push)await pnMati();else await pnNyala()}catch(e){ALR.pnErr='Gagal: '+e.message}alPn()}}
+try{if(localStorage.getItem('cs_push')==='1')setTimeout(()=>{if(pnPlug())pnNyala().catch(()=>{})},4000)}catch(e){}
 /* kembali dari Telegram: segarkan status tautan */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('altg'))alLoad()});
 /* cek alert terpicu (saat aplikasi terbuka) */

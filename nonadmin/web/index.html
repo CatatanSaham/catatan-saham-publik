@@ -5034,6 +5034,40 @@ setInterval(alLive,5000);
 try{if(localStorage.getItem('cs_alert_poll')==='1')alPoll()}catch(e){}
 </script>
 <script type="text/x-cs">
+/* ===== Pengaturan (13 Des 2026, permintaan pemilik): notifikasi, update APK, bahasa (menyusul). Di-include sesudah 18m-alert-harga.js (memakai pnPlug/pnNyala/pnMati/alLoad/ALR/alToast) ===== */
+const PGA={rel:null,err:'',busy:false,load:false};
+const PGA_REL='https://api.github.com/repos/CatatanSaham/catatan-saham-publik/releases/tags/apk-nonadmin';
+const PGA_URL='https://github.com/CatatanSaham/catatan-saham-publik/releases/download/apk-nonadmin/CatatanSahamNonAdmin.apk';
+function pgaApk(){try{const C=window.Capacitor;return!!(C&&(C.isNativePlatform?C.isNativePlatform():C.Plugins))}catch(e){return false}}
+/* rilis APK Non Admin terbaru (publik, tanpa kunci); disimpan 6 jam supaya tidak membebani batas GitHub */
+async function pgaRel(paksa){try{const c=JSON.parse(localStorage.getItem('cs_pga_rel')||'null');if(!paksa&&c&&c.pub&&Date.now()-c.t<216e5){PGA.rel=c;return c}}catch(e){}
+  const r=await fetch(PGA_REL,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();const v={pub:j.published_at,t:Date.now()};PGA.rel=v;try{localStorage.setItem('cs_pga_rel',JSON.stringify(v))}catch(e){}return v}
+/* APK terpasang dianggap lama bila: belum memuat plugin notifikasi, atau rilis terbaru terbit >30 menit sesudah APK ini dibangun */
+function pgaBaru(){if(!pgaApk()||window.CS_APK_ADMIN)return false;if(!pnPlug())return true;const b=Date.parse(window.CS_APK_BUILT||''),p=PGA.rel&&Date.parse(PGA.rel.pub);return!!(b&&p&&p>b+30*6e4)}
+const pgaTgl=s=>{try{return new Date(s).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB'}catch(e){return s}};
+async function pgaMuat(paksa){if(PGA.load)return;PGA.load=true;PGA.err='';try{if(pgaApk()&&!window.CS_APK_ADMIN)await pgaRel(paksa)}catch(e){PGA.err='Belum bisa memeriksa rilis terbaru ('+e.message+').'}
+  try{await alLoad()}catch(e){}PGA.load=false;if(typeof S!=='undefined'&&S.p==='pengaturan')render()}
+async function pgaToggle(){if(PGA.busy)return;PGA.busy=true;ALR.pnErr='';try{if(ALR.push)await pnMati();else await pnNyala()}catch(e){ALR.pnErr='Gagal: '+e.message}PGA.busy=false;if(S.p==='pengaturan')render()}
+function pgaCek(){try{localStorage.removeItem('cs_pga_rel')}catch(e){}PGA.rel=null;pgaMuat(true);render()}
+function pengaturan(){setTimeout(()=>pgaMuat(false),0);
+  const apk=pgaApk(),adm=!!window.CS_APK_ADMIN,plug=!!pnPlug();
+  const baris=(j,t,h)=>`<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0"><div style="flex:1"><b>${j}</b><div class="mu" style="font-size:12.5px;line-height:1.5">${t}</div></div>${h||''}</div>`;
+  const nHarga=!apk?baris('Alert harga','Notifikasi HP hanya ada di aplikasi Android. Di web, alert dikirim lewat Telegram.',''):!plug?baris('Alert harga','Perlu APK terbaru dulu (lihat bagian Update APK di bawah).',''):baris('Alert harga',ALR.push?'Aktif. Alert yang terpicu masuk ke HP ini, walau aplikasi tertutup.':'Mati. Nyalakan agar alert harga masuk ke HP ini.',`<button class="btn ${ALR.push?'':'on'}" onclick="pgaToggle()" ${PGA.busy?'disabled':''}>${PGA.busy?'…':ALR.push?'Matikan':'Nyalakan'}</button>`);
+  const err=ALR.pnErr?`<div class="note" style="font-size:12px">${esc(ALR.pnErr)}</div>`:'';
+  let upd;
+  if(adm)upd='<div class="mu" style="font-size:13px;line-height:1.6">APK Admin: pembaruan dan tombol unduh ada di kartu Auto-update (menu admin).</div>';
+  else if(!apk)upd='<div class="mu" style="font-size:13px;line-height:1.6">Kamu memakai versi web, yang selalu terbaru. Untuk aplikasi Android, buka menu <b>Pasang Aplikasi Android</b>.</div>';
+  else{const b=window.CS_APK_BUILT;upd=`<div class="mu" style="font-size:13px;line-height:1.7">APK terpasang: ${b?pgaTgl(b):'tidak diketahui'}<br>Tampilan: ${typeof csVer==='function'&&csVer()||'bawaan APK'} (diperbarui otomatis)<br>Rilis APK terbaru: ${PGA.rel?pgaTgl(PGA.rel.pub):(PGA.load?'memeriksa…':'belum diketahui')}</div>`+(pgaBaru()?`<div class="note" style="border-left-color:var(--gold)"><b>Ada APK baru.</b> ${plug?'Ada perbaikan pada bagian dalam aplikasi.':'APK ini belum memuat notifikasi HP.'} Ketuk Unduh, buka file-nya, lalu pasang di atas aplikasi lama. Data di HP tidak hilang.<div class="row"><a class="btn on" href="${PGA_URL}" target="_blank" rel="noopener">Unduh APK terbaru</a></div></div>`:(PGA.rel?'<div class="note" style="font-size:12.5px">✓ APK ini sudah yang terbaru.</div>':''))+(PGA.err?`<div class="note" style="font-size:12px">${esc(PGA.err)}</div>`:'')+'<div class="row"><button class="btn" onclick="pgaCek()">Cek pembaruan</button></div>'}
+  return `<div class="brand">PENGATURAN</div><h1>Pengaturan</h1>
+<div class="card"><b>Notifikasi</b>${err}${nHarga}${baris('Berita (News)','Segera hadir.','<span class="mu" style="font-size:12px">segera</span>')}${baris('Lainnya','Menyusul sesuai kebutuhan.','<span class="mu" style="font-size:12px">segera</span>')}</div>
+<div class="card"><b>Update APK</b>${upd}</div>
+<div class="card"><b>Bahasa</b>${baris('Bahasa aplikasi','Indonesia (bawaan). English menyusul bertahap.','<span class="mu" style="font-size:12px">ID</span>')}</div>`}
+try{P.pengaturan=pengaturan;if(!MENU.some(g=>g[1].some(x=>x[0]==='pengaturan')))MENU.push(['Pengaturan',[['pengaturan','Pengaturan']]])}catch(e){}
+/* spanduk sekali per rilis: "Ada APK baru" (khusus APK Non Admin) */
+setTimeout(async()=>{try{if(!pgaApk()||window.CS_APK_ADMIN)return;try{await pgaRel(false)}catch(e){}if(!pgaBaru())return;const m=pnPlug()?(PGA.rel&&PGA.rel.pub):'push1';if(!m||localStorage.getItem('cs_pga_bn')===m)return;localStorage.setItem('cs_pga_bn',m);
+  alToast(`⬆️ <b>Ada APK baru</b>${pnPlug()?'':' dengan notifikasi HP'}.<br><a href="${PGA_URL}" target="_blank" rel="noopener" style="font-weight:700">Unduh APK</a> · atau buka Pengaturan → Update APK`)}catch(e){}},7000);
+</script>
+<script type="text/x-cs">
 /* ===== Harga live IDX Edge (WebSocket, khusus APK) =====
    wss://stock.arjum.com/ws/price, header X-API-Key (akun paid). WebView tidak bisa mengirim header WebSocket,
    jadi koneksi dibuka plugin Android CsLive (apk/native/CsLivePlugin.java) dan pesannya diteruskan ke sini.

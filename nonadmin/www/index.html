@@ -2485,65 +2485,16 @@ const isStock=el=>{const ty=(el.getAttribute('type')||'text').toLowerCase();if(t
 document.addEventListener('input',e=>{const el=e.target;if(!el||el.tagName!=='INPUT'||!isStock(el))return;hide();const v=el.value.trim().toUpperCase();if(!v)return;const R=[];for(const c in NM){const nm=(NM[c]||'').toUpperCase();const sc=c===v?0:c.startsWith(v)?1:c.includes(v)?2:nm.startsWith(v)?3:nm.includes(v)?4:9;if(sc<9)R.push([sc,c,NM[c]])}if(!R.length)return;R.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));const box=document.createElement('div');box.className='sgp';box.innerHTML=R.slice(0,40).map(r=>`<div class="sgi" data-sg="${r[1]}"><b>${r[1]}</b> <span>${esc(r[2]||'')}</span></div>`).join('');box.addEventListener('mousedown',ev=>ev.preventDefault());box.addEventListener('click',ev=>{const it=ev.target.closest('.sgi');if(!it)return;ev.preventDefault();el.value=it.dataset.sg;hide();el.dispatchEvent(new Event('change',{bubbles:true}));el.blur()});/* 29 Nov 2026: bila kotak input ada di baris sejajar (flex-row/grid, mis. HAKA HAKI & Untung rugi broker), daftar saran ditaruh di bawah baris itu, bukan jadi kolom di sebelah input */let an=el;try{for(let q=el.parentElement,n=0;q&&q!==document.body&&n<3;q=q.parentElement,n++){const cs=getComputedStyle(q),fx=/flex/.test(cs.display)&&/^row/.test(cs.flexDirection),gr=/grid/.test(cs.display);if(fx||gr)an=q;else break}}catch(e){an=el}an.insertAdjacentElement('afterend',box)});
 document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')setTimeout(hide,500)});
 })();
-/* ===== Berita Terbaru otomatis (judul dari RSS media, disaring kata kunci) ===== */
-const NWQ=q=>'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:3d')+'&hl=id&gl=ID&ceid=ID:id';
-const NWF=[['https://www.idxchannel.com/rss/market-news','IDX Channel'],['https://www.antaranews.com/rss/ekonomi-bursa.xml','Antara'],['https://stockwatch.id/feed/','StockWatch'],['https://katadata.co.id/rss','Katadata'],['https://www.cnbcindonesia.com/market/rss','CNBC Indonesia'],['https://investasi.kontan.co.id/rss','Kontan'],['https://market.bisnis.com/rss','Bisnis'],
- [NWQ('saham "tender offer" OR "rights issue" OR buyback OR delisting'),'Google Berita'],[NWQ('emiten akuisisi OR "ganti pengendali" OR backdoor OR inbreng'),'Google Berita'],[NWQ('saham dividen interim OR "cum date" OR "private placement"'),'Google Berita'],[NWQ('saham suspensi OR UMA OR "papan pemantauan khusus" OR pailit'),'Google Berita']];
-const NWC=[['Ganti pengendali / tender offer',/tender offer|penawaran tender|\bmto\b|ganti pengendali|pengendali baru|pengambilalihan|pengendali saham|mengambil ?alih/i],['Backdoor / akuisisi',/backdoor|back door|inbreng|akuisisi|mencaplok|caplok|merger|reverse takeover/i]];
-const NW={busy:false,items:null,at:0,ok:0,tot:0,cat:'Semua',pg:0,err:''};
+/* ===== Alat baca RSS dipakai bersama Radar/News (nwGet, nwParse, nwWords, nwSim, nwWib). 13 Des 2026: kartu "Berita terbaru" dan "Keterbukaan BEI" lama dihapus; News kini hanya dari robot Radar. ===== */
 function nwGet(u){const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;if(H&&H.get)return H.get({url:u,headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/rss+xml, application/xml, text/xml, */*'},responseType:'text',connectTimeout:15000,readTimeout:15000}).then(r=>{if(r.status!==200)throw new Error('HTTP '+r.status);return typeof r.data==='string'?r.data:JSON.stringify(r.data)});return fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})}
 const nwTxt=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 function nwParse(xml,src){const d=new DOMParser().parseFromString(xml,'text/xml'),o=[];d.querySelectorAll('item').forEach(it=>{const g=t=>{const e=it.querySelector(t);return e?e.textContent:''};let ti=nwTxt(g('title')),sr=nwTxt(g('source'))||src;if(src==='Google Berita'){const m=/^(.*)\s[-–|]\s([^-–|]{2,40})$/.exec(ti);if(m){ti=m[1].trim();if(!nwTxt(g('source')))sr=m[2].trim()}}ti=ti.replace(/\s[-–|]\s[\w.]+\.(com|id|co\.id|net)$/i,'').trim();const ts=Date.parse(g('pubDate')||g('date'));if(ti&&isFinite(ts))o.push({t:ti,l:nwTxt(g('link')),s:sr,ts,d:nwTxt(g('description')).slice(0,400)})});return o}
-function nwTick(){if(nwTick.s)return nwTick.s;const s=new Set();try{const k=Object.keys(D.days).sort().at(-1);D.days[k].t.forEach(t=>s.add(t))}catch(e){}return nwTick.s=s}
 const NWSW=new Set('dan yang di ke dari untuk pada dengan ini itu akan jadi juga atau dalam oleh para saham emiten tbk pt rp miliar triliun juta persen usai hingga kini bakal siap resmi soal begini simak berikut tahun hari'.split(' '));
 function nwWords(t){return new Set(t.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>=3&&!NWSW.has(w)))}
 function nwSim(A,B){let n=0;A.forEach(w=>{if(B.has(w))n++});const mi=Math.min(A.size,B.size);return {j:n/(A.size+B.size-n||1),o:mi?n/mi:0,n}}
-function nwProc(all){const lim=Date.now()-5*864e5,seen=new Set(),o=[];all.sort((a,b)=>b.ts-a.ts).forEach(x=>{if(x.ts<lim)return;const key=x.t.toLowerCase().replace(/[^a-z0-9]+/g,' ').slice(0,70);if(seen.has(key)||(x.l&&seen.has(x.l))){const p=o.find(y=>y.key===key);if(p&&!p.al.includes(x.s)&&x.s!==p.s)p.al.push(x.s);return}seen.add(key);if(x.l)seen.add(x.l);const tx=x.t+' '+x.d,c=NWC.filter(k=>k[1].test(tx)).map(k=>k[0]);if(!c.length)return;const T=nwTick(),tk=[...new Set((x.t.match(/\b[A-Z]{4}\b/g)||[]).filter(t=>T.has(t)))].slice(0,4);x.c=c;x.k=tk;x.key=key;x.w=nwWords(x.t);x.al=[];
- const p=o.find(y=>{if(Math.abs(y.ts-x.ts)>3*864e5)return false;const m=nwSim(x.w,y.w),tk2=x.k.length&&x.k.some(t=>y.k.includes(t));return m.j>=0.5||(m.n>=4&&m.o>=0.7)||(tk2&&m.n>=3&&m.o>=0.5&&x.c.some(z=>y.c.includes(z)))});
- if(p){p.dup=(p.dup||0)+1;if(x.s!==p.s&&!p.al.includes(x.s))p.al.push(x.s);x.k.forEach(t=>{if(!p.k.includes(t)&&p.k.length<4)p.k.push(t)});return}o.push(x)});return o}
-async function nwLoad(){if(NW.busy)return;NW.busy=true;NW.err='';render();let all=[],ok=0;
- const rs=await Promise.allSettled(NWF.map(([u,n])=>Promise.race([nwGet(u),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),20000))]).then(x=>nwParse(x,n))));
- rs.forEach(r=>{if(r.status==='fulfilled'){ok++;all=all.concat(r.value)}});NW.ok=ok;NW.tot=NWF.length;
- if(!ok)NW.err=window.Capacitor?'Tidak ada sumber yang bisa dibuka. Periksa internet HP lalu coba lagi.':'Berita otomatis hanya jalan di aplikasi APK (browser memblokir pengambilan langsung).';
- else{NW.items=nwProc(all);NW.at=Date.now()}NW.pg=0;NW.busy=false;render()}
 function nwWib(ts){try{return new Date(ts).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace('.',':')+' WIB'}catch(e){return ''}}
 
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-nwc],[data-nwr],[data-nwp]');if(!t)return;if(t.dataset.nwc!=null){NW.cat=t.dataset.nwc;NW.pg=0;render()}else if(t.dataset.nwr){nwLoad()}else if(t.dataset.nwp){NW.pg=Math.max(0,NW.pg+(+t.dataset.nwp));render();window.scrollTo(0,0)}});
 
-
-/* ===== Keterbukaan informasi BEI (langsung dari idx.co.id, khusus APK) ===== */
-const IK={busy:false,items:null,at:0,err:'',dbg:'',hari:1,kode:'',cat:'Semua',pg:0};
-const IKC=[['Pengendali / tender offer',/pengendali|tender offer|pengambilalihan|penawaran tender/i],['Backdoor / akuisisi',/backdoor|inbreng|akuisisi|penggabungan usaha|peleburan|merger|reverse takeover/i]];
-function ikYmd(t){const d=new Date(t+7*36e5);return d.toISOString().slice(0,10).replace(/-/g,'')}
-function ikGet(u){const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;const hd={'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/json, text/plain, */*','Referer':'https://www.idx.co.id/id/perusahaan-tercatat/keterbukaan-informasi/','Accept-Language':'id-ID,id;q=0.9'};
- if(H&&H.get)return H.get({url:u,headers:hd,responseType:'text',connectTimeout:20000,readTimeout:20000}).then(r=>{const t=typeof r.data==='string'?r.data:JSON.stringify(r.data);if(r.status!==200)throw new Error('HTTP '+r.status+' · '+t.replace(/\s+/g,' ').slice(0,90));return t});
- return fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})}
-function ikFind(o,out){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(x=>ikFind(x,out));return}
- const p=o.pengumuman||o.Pengumuman||null,b=p||o,ks=Object.keys(b),pick=re=>{const k=ks.find(k=>re.test(k));return k?b[k]:null};
- const ti=pick(/^(JudulPengumuman|Judul|Title|PerihalPengumuman|Perihal)$/i),tg=pick(/^(TglPengumuman|Tanggal|PublishDate|PublishedDate|CreatedDate|Date)$/i);
- if(ti&&tg){const kd=String(pick(/^(Kode_?Emiten|KodeEmiten|Code|EmitenCode)$/i)||'').trim().toUpperCase(),at=[];
-  const A=o.attachments||o.Attachments||b.attachments||[];(Array.isArray(A)?A:[]).forEach(a=>{let u=a.FullSavePath||a.Url||a.url||a.Path||'';if(u&&u[0]==='/')u='https://www.idx.co.id'+u;if(u)at.push([u,a.OriginalFilename||a.FileName||'Lampiran'])});
-  let ts;const mm=/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d))?$/.exec(String(tg).trim().replace(/\.\d+$/,''));ts=mm?Date.UTC(+mm[1],mm[2]-1,+mm[3],+mm[4],+mm[5],+(mm[6]||0))-7*36e5:Date.parse(tg);
-  out.push({t:String(ti).trim(),k:kd,ts,no:String(pick(/^(NoPengumuman|Nomor|Id2?|Id)$/i)||''),j:String(pick(/^(JenisPengumuman|Jenis|Type)$/i)||''),at});return}
- for(const k in o)if(o[k]&&typeof o[k]==='object')ikFind(o[k],out)}
-async function ikLoad(){if(IK.busy)return;IK.busy=true;IK.err='';IK.dbg='';render();
- const to=ikYmd(Date.now()),fr=ikYmd(Date.now()-(IK.hari-1)*864e5);const U=[];
- for(let i=0;i<4;i++)U.push(`https://www.idx.co.id/primary/ListedCompany/GetAnnouncement?kodeEmiten=&emitenType=*&indexFrom=${i*100}&pageSize=100&dateFrom=${fr}&dateTo=${to}&lang=id&keyword=`);
- let all=[],er=[];
- for(const u of U){try{const t=await Promise.race([ikGet(u),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),25000))]);let j;try{j=JSON.parse(t)}catch(e){throw new Error('bukan JSON · '+t.replace(/\s+/g,' ').slice(0,90))}const o=[];ikFind(j,o);all=all.concat(o);if(o.length<100)break}catch(e){er.push(String(e&&e.message||e));break}}
- if(!all.length){try{const t=await ikGet('https://www.idx.co.id/primary/NewsAnnouncement/GetAllAnnouncement?keywords=&pageNumber=1&pageSize=100&lang=id');const o=[];ikFind(JSON.parse(t),o);all=o}catch(e){er.push('cadangan: '+String(e&&e.message||e))}}
- IK.src='bei';if(!all.length){IK.src='media';const Q=['"keterbukaan informasi" BEI emiten','emiten umumkan OR menyampaikan "keterbukaan informasi"','site:emitennews.com','site:idxchannel.com emiten','"RUPSLB" OR "dividen interim" OR "HMETD" emiten'];
-  const rs=await Promise.allSettled(Q.map(q=>Promise.race([nwGet('https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:'+Math.max(1,IK.hari)+'d')+'&hl=id&gl=ID&ceid=ID:id'),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),20000))]).then(x=>nwParse(x,'Google Berita'))));
-  const T=nwTick(),lim=Date.now()-IK.hari*864e5-6*36e5,o=[];rs.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(x=>{if(x.ts<lim)return;const k=(x.t.match(/\b[A-Z]{4}\b/g)||[]).find(t=>T.has(t))||'';o.push({t:x.t,k,ts:x.ts,no:'',j:x.s,at:[],l:x.l,w:nwWords(x.t)})})});
-  o.sort((a,b)=>b.ts-a.ts);all=[];const sk=new Set();o.forEach(x=>{const kk=x.l||x.t.toLowerCase();if(sk.has(kk))return;sk.add(kk);const p=all.find(y=>{const m=nwSim(x.w,y.w);return m.j>=0.5||(m.n>=4&&m.o>=0.7)});if(p){p.dup=(p.dup||0)+1;return}all.push(x)})}
- const seen=new Set();IK.items=all.filter(x=>{const key=x.no||x.k+x.t;if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>(b.ts||0)-(a.ts||0));
- IK.items.forEach(x=>x.c=IKC.filter(c=>c[1].test(x.t+' '+x.j)).map(c=>c[0]));const ikAll=IK.items.length;IK.items=IK.items.filter(x=>x.c.length);
- if(ikAll&&!IK.items.length)IK.err='Belum ada keterbukaan ganti pengendali, tender offer, atau akuisisi pada rentang ini.';else if(!IK.items.length)IK.err=window.Capacitor?'Situs BEI meminta cek manusia, dan berita pengganti juga belum bisa dimuat. Periksa internet lalu Muat ulang, atau buka situs BEI langsung.':'Keterbukaan langsung dari BEI hanya jalan di aplikasi APK.';
- IK.dbg=er.join(' | ');IK.at=Date.now();IK.pg=0;IK.busy=false;render()}
-
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ikh],[data-ikr],[data-ikc],[data-ikp],[data-ikkd]');if(!t)return;const d=t.dataset;
- if(d.ikh){IK.hari=+d.ikh;ikLoad()}else if(d.ikr){ikLoad()}else if(d.ikc!=null){IK.cat=d.ikc;IK.pg=0;render()}else if(d.ikp){IK.pg=Math.max(0,IK.pg+(+d.ikp));render()}else if(d.ikkd){IK.kode=IK.kode===d.ikkd?'':d.ikkd;IK.pg=0;render()}});
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='ikk'){IK.kode=e.target.value.trim().toUpperCase();IK.pg=0;render()}});
 
 /* ===== Formula Screener: mesin formula ===== */
 const FSE=(()=>{

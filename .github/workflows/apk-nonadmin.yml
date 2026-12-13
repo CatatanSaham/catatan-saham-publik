@@ -57,7 +57,7 @@ jobs:
       - name: Bangun APK Non Admin
         if: github.event.inputs.rilis == 'true'
         run: |
-          mkdir build && cp apk/package.json apk/make_icons.py build/ && cp -r apk/signing apk/native build/ && cp -r apk/icon-src-nonadmin build/icon-src && cp -r na/www build/www
+          mkdir build && cp apk/package.json apk/make_icons.py apk/google-services.json build/ && cp -r apk/signing apk/native build/ && cp -r apk/icon-src-nonadmin build/icon-src && cp -r na/www build/www
           cd build
           python3 - <<'PY'
           import json
@@ -78,6 +78,7 @@ jobs:
           python make_icons.py android/app/src/main/res
           npx cap sync android
           python native/pasang.py android
+          python native/pasang_push.py android
           sed -i "s/versionCode 1/versionCode $((100 + ${{ github.run_number }}))/; s/versionName \"1.0\"/versionName \"NA.$((100 + ${{ github.run_number }}))\"/" android/app/build.gradle
           python3 - <<'PY'
           p='android/app/build.gradle'

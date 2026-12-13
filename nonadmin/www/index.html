@@ -5760,7 +5760,10 @@ function abcBebas(B,kp){const n=B.length,a0=Math.max(kp,n-600),res=new Map();
     if(rusak)continue;const key=iA+'|'+iBO,o=res.get(key);if(!o||B[i].l<B[o.iB].l||(B[i].l===B[o.iB].l&&L0<o.L0))res.set(key,{i0,iA,iB:i,iBO,L0,A,ret})}}}
  return[...res.values()]}
 function abcBanyak(B,win,kp){const n=B.length;if(n<50)return[];let O;try{O=dvOsc(B)}catch(e){O=null}
- const L=abcBebas(B,kp||3).sort((a,b)=>b.iB-a.iB||b.iA-a.iA).slice(0,6),c=B[n-1].c,out=[];
+ const L0s=abcBebas(B,kp||3),knDari=x=>{if(x.iBO<0)return 0;const Bp=B[x.iB].l,rg=x.A-x.L0;let m2=-Infinity;for(let i=x.iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;return ABC_K7.filter(k=>m2>=Math.round((Bp+k*rg)*100)/100).length};
+ /* 13 Des 2026 (pemilik, FUTR 1h): bila di dalam kenaikan 0->A sudah ada ABC kecil (low yang sama atau nyaris sama, A lebih rendah) yang BO-nya terjadi sebelum A besar dan targetnya sudah ada yang kena, maka ABC besar hanyalah lanjutan dari yang kecil, bukan gelombang 0->A baru: dibuang supaya yang tampil ABC kecil dengan target yang sudah kena (dicoret), bukan target jauh dan SL lebar. */
+ for(const x of L0s)x.kn0=knDari(x);
+ const L=L0s.filter(x=>!L0s.some(y=>y!==x&&y.iBO>=0&&y.kn0>=1&&y.iBO<x.iA&&y.A<x.A&&y.iA<x.iA&&y.L0>=x.L0*.97&&y.L0<=x.L0*1.03)).sort((a,b)=>b.iB-a.iB||b.iA-a.iA).slice(0,6),c=B[n-1].c,out=[];
  for(const x of L){const{i0,iA,iB,iBO,L0,A,ret}=x,Bp=B[iB].l,rg=A-L0,ch=ABC_K7.map(k=>Math.round((Bp+k*rg)*100)/100);let kn=0;
   if(iBO>=0){let m2=-Infinity;for(let i=iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=ch.filter(v=>m2>=v).length}
   const r={ix:{i2:i0,iA,iB,iBO},st:iBO<0?'koreksi':kn>=ch.length?'selesai':'bo',os:'RSI',L1:L0,Hm:A,L2:L0,A,B:Bp,ret,dalam:ret>.786,bB:iBO>=0&&c<Bp,ch,kn,c,sl:L0-dvTick(L0),tL2:B[i0].t,tA:B[iA].t,tB:B[iB].t,tBO:iBO>=0?B[iBO].t:null};

@@ -3,7 +3,7 @@
 # robot memakai --depth 1, Worker dan aplikasi membaca versi terbaru).
 # Aman terhadap robot lain: memakai grup antrean "done-detail" yang sama dengan semua robot penulis dd
 # (done-detail, ringkas-bs, ringkas-dd), jadi tidak berjalan bersamaan dengan mereka.
-# Jalan tiap Minggu 00.00 WIB (bursa tutup), atau manual dari tab Actions.
+# Jalan tiap Senin 00.00 WIB (= Minggu 17.00 UTC, bursa tutup), atau manual dari tab Actions.
 name: Ringkas riwayat done detail
 on:
   workflow_dispatch:

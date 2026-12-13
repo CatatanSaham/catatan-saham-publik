@@ -52,6 +52,8 @@ jobs:
           npx cap sync android
       - name: Pasang AI lokal (plugin CsAi, LiteRT-LM)
         run: python native/pasang.py android
+      - name: Pasang notifikasi HP (Firebase FCM)
+        run: python native/pasang_push.py android
       - name: Tanda tangan tetap + nomor versi
         run: |
           mkdir -p ~/.android && cp signing/debug.keystore ~/.android/debug.keystore

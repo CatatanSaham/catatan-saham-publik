@@ -3747,7 +3747,7 @@ function dupCalc(J,k){const q=J.q3&&J.q3[k];if(!q)return null;const row=fdRow(J,
  const a=mk(q.li,q.rev,q.aset,q.eki||q.ek),b=mk(q.li0,q.rev0,q.aset0,q.eki0);if(!a)return null;
  const roe=a.npm*a.ato*a.em*100,roe0=b?b.npm*b.ato*b.em*100:null,bank=row.sektor==='Keuangan';
  let drv=null;if(b&&b.npm>0&&a.npm>0){const dR=roe-roe0;const ch=[['m',Math.log(a.npm/b.npm)],['t',Math.log(a.ato/b.ato)],['l',Math.log(a.em/b.em)]].filter(z=>(z[1]>0)===(dR>0)).sort((u,v)=>Math.abs(v[1])-Math.abs(u[1]));drv=ch.length?ch[0][0]:null}
- const pbv=row.pbv>0?row.pbv:null;
+ const pbv=row.pbv>0&&row.pbv<1000?row.pbv:null;
  const levUp=b?a.em>b.em*1.05:false,hiLev=!bank&&a.em>3,extreme=roe>60;
  const salesFlat=q.rev0>0&&q.rev<=q.rev0*1.05,jump=q.li>0&&q.li0!=null&&(q.li0<=0||q.li>q.li0*1.5),noSales=jump&&salesFlat;
  const oneoff=(q.gli!=null&&q.gli>100)||noSales;
@@ -3775,7 +3775,7 @@ function dupWhy(d){const P=v=>N(v*100,1)+'%',X=v=>N(v,2)+'×',w=[];const up=d.ro
  w.push('ROE '+N(d.roe,1)+'%'+(d.roe0!=null?' ('+(d.roe>=d.roe0?'naik ':'turun ')+N(Math.abs(d.roe-d.roe0),1)+' poin)':'')+(d.drv?', terutama karena '+W[d.drv]:'')+'.');
  if(d.b)w.push('Margin '+P(d.b.npm)+' → '+P(d.a.npm)+'; perputaran aset '+X(d.b.ato)+' → '+X(d.a.ato)+'; leverage '+X(d.b.em)+' → '+X(d.a.em)+'.');
  else w.push('Margin '+P(d.a.npm)+', perputaran aset '+X(d.a.ato)+', leverage '+X(d.a.em)+'.');
- if(d.pbv&&d.fair)w.push('PBV '+X(d.pbv)+' vs wajar ~'+X(d.fair)+' (= (ROE '+N(d.roe,1)+'% − tumbuh '+N(d.gF,1)+'%) ÷ ('+DUPK+'% − '+N(d.gF,1)+'%); harga wajar ≈ Rp '+N(d.fair*d.q.px/d.pbv,0)+')'+(d.disc>0.15?' → terlihat murah.':d.disc<-0.15?' → terlihat mahal.':' → kurang lebih wajar.'));
+ if(d.pbv&&d.fair)w.push('PBV '+X(d.pbv)+' vs wajar ~'+X(d.fair)+' (= (ROE '+N(d.roe,1)+'% − tumbuh '+N(d.gF,1)+'%) ÷ ('+DUPK+'% − '+N(d.gF,1)+'%); harga wajar ≈ Rp '+N(d.fair*((d.row&&d.row.lpx)||d.q.px)/d.pbv,0)+')'+(d.disc>0.15?' → terlihat murah.':d.disc<-0.15?' → terlihat mahal.':' → kurang lebih wajar.'));
  if(d.q.pb)w.push(d.q.pb.ok===0?'Pita PBV saham ini tidak andal (nilai buku atau PBV-nya berubah terlalu jauh), jadi tidak dipakai sebagai harga wajar.':'Pita PBV 1 tahun: harga wajar moderat Rp '+N(d.q.pb.fm,0)+' ('+(d.q.pb.mid>0?'+':'')+N(d.q.pb.mid,0)+'% dari harga).');
  if(d.gExp!=null)w.push((d.dvNa?'Tidak tercatat pembayaran dividen di 9M 2026, jadi laba 2025 dianggap ditahan semua':'Dividen dibayar 9M '+fdRp(d.dv)+' ≈ '+N(d.dpr*100,0)+'% dari laba 2025 (perkiraan), laba ditahan '+N(d.rr*100,0)+'%')+'. Pertumbuhan wajar dari laba ditahan (SGR = ROE tahun lalu × laba ditahan) ≈ '+N(d.gExp,1)+'% per tahun'+(d.gAct!=null?', nyatanya laba 9M tumbuh '+(d.gAct>=0?'+':'')+N(d.gAct,1)+'% → '+(d.kaget?'⚡ saham "kaget": sudah bagi dividen besar tapi labanya tetap tumbuh melampaui SGR.':d.kej>=3?'di atas SGR.':d.kecewa?'jauh di bawah SGR (pasar bisa kecewa).':d.kej<=-3?'di bawah SGR.':'sesuai SGR.'):'.')+(d.gNext!=null?' Dengan ROE sekarang, pertumbuhan wajar tahun depan ≈ '+N(d.gNext,1)+'% per tahun bila porsi dividen sama.':''));
  if(d.cfrR!=null)w.push('Kas diterima dari pelanggan '+N(d.cfrR*100,0)+'% dari penjualan'+(d.cfrR>=0.9?' (bagus).':d.cfrR>=0.8?' (cukup).':' (rendah).'));
@@ -3799,7 +3799,7 @@ function dupFlags(d){const q=d.q,f=[],M=v=>fdRp(v),gr=q.rev0>0?(q.rev/q.rev0-1)*
  return f}
 const dupFlagHtml=f=>f.length?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(194,65,12,.09);border:1px solid rgba(194,65,12,.35);font-size:12.5px;line-height:1.45"><b style="color:#c2410c">⚠ Perlu dicek</b><ul style="margin:4px 0 0;padding-left:18px">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
 const DUPC={kualitas:['ROE berkualitas','#15803d'],membaik:['Membaik','#0369a1'],balikU:['Berbalik dari usaha','#0d9488'],balik:['Berbalik untung (cek)','#9333ea'],utang:['Waspada utang','#c2410c'],lain:['Biasa','#7b6c49'],rugi:['Rugi','#d0293f']};
-function dupScr(){setTimeout(dupPage,0);chkWire('dpq',dupChk);return `<div class="brand">SCREENER</div><h1>DuPont Analysis</h1><div class="mu">Saham ber-laporan Q3 2026 dinilai dari kualitas ROE. Pilih kelompok, saring sektor, lalu urutkan.</div><details class="det"><summary>Cara kerja</summary><div class="mu" style="font-size:13px">Mengurutkan emiten yang sudah memakai laporan Q3 2026 berdasarkan kualitas ROE: ROE = margin laba × perputaran aset × leverage. ROE yang naik karena margin atau aset lebih produktif dinilai lebih baik daripada ROE yang naik karena utang. PBV wajar = (ROE − g) ÷ (${DUPK}% − g), dengan g = ROE × porsi laba ditahan (paling tinggi ${DUPG}%/tahun) dan ${DUPK}% = imbal hasil yang umumnya diminta investor saham Indonesia. Cara ini (justified PBV) lazim dipakai untuk bank; perkiraan kasar.</div></details>${chkBox('dpq','Kode atau nama saham, mis. BBCA')}<div id="dpp"><div class="ld"><i></i> Memuat…</div></div>`}
+function dupScr(){setTimeout(dupPage,0);chkWire('dpq',dupChk);return `<div class="brand">SCREENER</div><h1>DuPont Analysis</h1><div class="mu">Saham ber-laporan Q3 2026 dinilai dari kualitas ROE. Pilih kelompok, saring sektor, lalu urutkan. Jumlah emiten di sini bisa lebih sedikit daripada di Penyaring Fundamental, karena DuPont hanya menghitung emiten yang pendapatan, laba, aset, dan ekuitasnya lengkap dan positif.</div><details class="det"><summary>Cara kerja</summary><div class="mu" style="font-size:13px">Mengurutkan emiten yang sudah memakai laporan Q3 2026 berdasarkan kualitas ROE: ROE = margin laba × perputaran aset × leverage. ROE yang naik karena margin atau aset lebih produktif dinilai lebih baik daripada ROE yang naik karena utang. PBV wajar = (ROE − g) ÷ (${DUPK}% − g), dengan g = ROE × porsi laba ditahan (paling tinggi ${DUPG}%/tahun) dan ${DUPK}% = imbal hasil yang umumnya diminta investor saham Indonesia. Cara ini (justified PBV) lazim dipakai untuk bank; perkiraan kasar.</div></details>${chkBox('dpq','Kode atau nama saham, mis. BBCA')}<div id="dpp"><div class="ld"><i></i> Memuat…</div></div>`}
 async function dupPage(){const box=$('#dpp');if(!box)return;let J;try{J=await fdLoad()}catch(e){box.innerHTML='Data tidak bisa dimuat.';return}if($('#dpp')!==box)return;
  const all=Object.keys(J.q3||{}).map(k=>dupCalc(J,k)).filter(Boolean);
  const ct=['kualitas','membaik','balikU','balik','utang','kaget','semua'].includes(S.dpc)?S.dpc:'kualitas',so=['sc','roe','disc','droe','pbm','kgt'].includes(S.dpo)?S.dpo:'sc';
@@ -3983,7 +3983,7 @@ function catCard(J,c,x){const cat=J.cat&&J.cat[c],sc=cat?null:shChg(J,c,x);if(!c
 
 /*MURAH*/
 function mmCard(J,c,x){const q=q3Live(J,c),m=fdMed(J,x)||{},bank=x.sektor==='Keuangan';
- const eps=q&&q.eps!=null?q.eps:x.eps,per=q&&q.perx>0?q.perx:x.per,pbv=q&&q.pbv>0?q.pbv:x.pbv,roe=q&&q.roe!=null?q.roe:x.roe,px=q&&q.px>0?q.px:x.lpx;
+ const eps=q&&q.eps!=null?q.eps:x.eps,per=q&&q.perx>0?q.perx:x.per,pbv0=q&&q.pbv>0?q.pbv:x.pbv,pbv=pbv0<1000?pbv0:null,roe=q&&q.roe!=null?q.roe:x.roe,px=q&&q.px>0?q.px:x.lpx;
  if(eps==null&&!(per>0)&&!(pbv>0)&&roe==null)return '';
  const C={g:'var(--up)',b:'var(--dn)',n:'#b45309'},T={g:'murah',b:'mahal',n:'netral'},tgl=q&&q.pxd?q.pxd:(x.lpd?fd(x.lpd):'');
  const rows=[];

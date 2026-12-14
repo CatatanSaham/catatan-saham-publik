@@ -5761,7 +5761,7 @@ function abcBebas(B,kp){const n=B.length,a0=Math.max(kp,n-600),res=new Map();
  for(let i0=a0;i0<n-kp;i0++){if(!abcPv(B,i0,kp,false))continue;const L0=B[i0].l;let cur=null,first=null;
   for(let iA=i0;iA<n-kp;iA++){if(iA>i0&&B[iA].l<L0)break;if(!abcPv(B,iA,Math.max(1,kp-1),true))continue;const A=B[iA].h;if(A<L0*1.08)continue;
    let lo=Infinity,iB=-1,iBO=-1,rusak=false;const tol=L0-.1*(A-L0);/* dasar ganda: B boleh sedikit di bawah 0 (10% tinggi A-0) */
-   for(let j=iA+1;j<n;j++){if(B[j].l<tol){rusak=true;break}if(B[j].c>A){iBO=j;break}if(B[j].l<lo){lo=B[j].l;iB=j}}
+   for(let j=iA+1;j<n;j++){if(B[j].l<tol){rusak=true;break}if(iBO<0){if(B[j].c>A)iBO=j;else if(B[j].l<lo){lo=B[j].l;iB=j}}}/* 0 yang kemudian ditembus (juga sesudah BO) = gugur */
    if(rusak){if(cur)break;continue}if(iB<0)continue;const ret=(A-lo)/(A-L0);
    if(!cur){if(ret>=.3&&ret<=1.1)cur=first={iA,A,iB,iBO,lo}}
    else if(A>cur.A){if(ret<.3)continue;if(A<=first.lo+1.272*(first.A-L0)||lo<=cur.lo)cur={iA,A,iB,iBO,lo};else break}}
@@ -5772,7 +5772,7 @@ function abcBanyak(B,win,kp){const n=B.length;if(n<50)return[];let O;try{O=dvOsc
  /* 13 Des 2026 (pemilik, FUTR 1h): bila di dalam kenaikan 0->A sudah ada ABC kecil (low yang sama atau nyaris sama, A lebih rendah) yang BO-nya terjadi sebelum A besar dan targetnya sudah ada yang kena, maka ABC besar hanyalah lanjutan dari yang kecil, bukan gelombang 0->A baru: dibuang supaya yang tampil ABC kecil dengan target yang sudah kena (dicoret), bukan target jauh dan SL lebar. */
  for(const x of L0s)x.kn0=knDari(x);
  /* 14 Des 2026 (pemilik, FUTR dan IDEA): ABC yang titik 0-nya lahir SESUDAH BO ABC lain yang semua targetnya (sampai 3,618) sudah kena bukan ABC baru: itu gelombang 4 (hidden bullish bila pola chart terbentuk), jadi tidak ditampilkan sebagai ABC naik. */
- const L=L0s.filter(x=>!L0s.some(y=>y!==x&&y.iBO>=0&&y.kn0>=1&&y.A>=y.L0*1.3&&y.iBO<=x.iA&&y.A<x.A&&y.iA<x.iA&&y.L0>=x.L0*.9&&y.L0<=x.L0*1.03)&&!L0s.some(y=>y!==x&&y.iBO>=0&&y.kn0>=ABC_K7.length&&x.i0>y.iBO)).sort((a,b)=>b.iB-a.iB||b.iA-a.iA).slice(0,6),c=B[n-1].c,out=[];
+ const L=L0s.filter(x=>!L0s.some(y=>y!==x&&y.iBO>=0&&x.i0>y.iA&&x.i0<=y.iBO&&x.A>y.A)&&!L0s.some(y=>y!==x&&y.iBO>=0&&y.kn0>=3&&x.i0>y.iBO&&x.L0>B[y.iB].l&&x.A>y.A)/* 14 Des 2026 (pemilik, DKHH 12345): ABC yang titik 0-nya lahir di koreksi (A sampai BO) ABC lain dan puncaknya lebih tinggi hanyalah gelombang 3-5 dari ABC itu, bukan ABC baru. Juga ABC yang titik 0-nya lahir sesudah BO ABC lain yang sudah kena >= 3 target, di atas B ABC itu: gelombang 4-5 (hidden bullish), bukan ABC baru */).filter(x=>!L0s.some(y=>y!==x&&y.iBO>=0&&y.kn0>=1&&y.A>=y.L0*1.3&&y.iBO<=x.iA&&y.A<x.A&&y.iA<x.iA&&y.L0>=x.L0*.9&&y.L0<=x.L0*1.03)&&!L0s.some(y=>y!==x&&y.iBO>=0&&y.kn0>=ABC_K7.length&&x.i0>y.iBO)).sort((a,b)=>b.iB-a.iB||b.iA-a.iA).slice(0,6),c=B[n-1].c,out=[];
  for(const x of L){const{i0,iA,iB,iBO,L0,A,ret}=x,Bp=B[iB].l,rg=A-L0,ch=ABC_K7.map(k=>Math.round((Bp+k*rg)*100)/100);let kn=0;
   if(iBO>=0){let m2=-Infinity;for(let i=iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=ch.filter(v=>m2>=v).length}
   const r={ix:{i2:i0,iA,iB,iBO},st:iBO<0?'koreksi':kn>=ch.length?'selesai':'bo',os:'RSI',L1:L0,Hm:A,L2:L0,A,B:Bp,ret,dalam:ret>.786,bB:iBO>=0&&c<Bp,ch,kn,c,sl:L0-dvTick(L0),tL2:B[i0].t,tA:B[iA].t,tB:B[iB].t,tBO:iBO>=0?B[iBO].t:null};

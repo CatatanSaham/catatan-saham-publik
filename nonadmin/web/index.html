@@ -5683,7 +5683,7 @@ try{P.obrolan=obrolan;const g=MENU.find(x=>x[0]==='Komunitas');if(g)g[1].unshift
 /* ===== Screener Divergen MTF (19 Nov 2026). Aturan lengkap ada di catatan proyek pemilik (tidak ditulis di aplikasi atas permintaan pemilik).
    Data: harian dari shard chart (+ unggahan), 15m dari data 15 menit di HP (m15Load). Dihitung di HP, tanpa server. */
 const DVM={win:700,winD:250,winW:60,baru:80,baruD:40,rsiMax:45,zona:[1.2,2],tol:2.1,liq:1e9};
-const DVTF=[['15','15m','cepat · rawan gagal'],['30','30m','cepat · rawan gagal'],['60','1h','sedang'],['120','2h','sedang'],['240','4h','lebih jelas'],['D','1D','jelas'],['W','1W','paling jelas · lambat']];
+const DVTF=[['60','1h','sedang'],['120','2h','sedang'],['240','4h','lebih jelas'],['D','1D','jelas'],['W','1W','paling jelas · lambat']];
 const DVST={valid:['Candle hijau','color:var(--up)'],tunggu:['Tunggu candle hijau','color:var(--gold,#c98a1a)'],dekat:['Baru jebol','color:var(--mute)'],tp:['Target 0,5 kena (bukan divergen lagi)','color:var(--mute)'],lanjut:['Daily sudah tuntas (fase lanjut)','color:var(--mute)'],abc:['Lewat fase divergen (jebol resist)','color:var(--mute)']};
 const DVOS=[['RSI','RSI 14'],['MACD','MACD']];
 const DV={lim:{},fase:'',p:0,tot:0,hasil:null,err:'',tf:'semua',st:'semua',os:'semua',bt:0,liq:true,mode:'div',atf:'semua',ast:'aktif',hst:'aktif',tst:'aktif',acc:false,q:''};
@@ -5897,7 +5897,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;wi
   const PAR=6,AHEAD=window.CS_NONADMIN?6:10,Q=new Map(),ambil=i=>{if(i<kode.length&&!Q.has(i))Q.set(i,dvM15(kode[i]).catch(()=>[]))};
   for(let k0=0;k0<kode.length;k0+=PAR){for(let j=k0;j<k0+PAR+AHEAD;j++)ambil(j);const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map((t,g)=>Q.get(k0+g)));grp.forEach((t,g)=>Q.delete(k0+g));
    for(let g=0;g<grp.length;g++){const t=grp[g],R=RS[g];
-   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,5)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);for(const ax of abcBanyak(B,DVM.win,4))ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
+   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,3)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);for(const ax of abcBanyak(B,DVM.win,4))ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});pantau(t,tf,B)}}
    }
    if((k0/PAR)%7===0){DV.ket='15 menit: '+Math.min(k0+PAR,kode.length)+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;r.ak=dvAkum(bm,r.q,dvYmd(r.at||r.t2));r.akd=dvAkumD(bm,r.q,dvYmd(r.at||r.t2));r.bt=dvBintang(true,r.ak,false)});

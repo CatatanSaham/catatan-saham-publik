@@ -1,6 +1,6 @@
 # Robot laporan keuangan (Excel BEI). DIPINDAH dari repo privat (menit Actions repo privat habis).
 # Membaca file apk-data/lk/**/*.xlsx (diunggah dari APK admin) di repo privat, memperbarui fund.json dengan tools/lk/lk.py (apk-next),
-# lalu mendorong cabang lk/auto dan membuka DRAFT PR ke apk-next. Tidak pernah merge sendiri (merge ke apk-next = rilis OTA).
+# lalu mendorong cabang lk/auto dan membuka DRAFT PR ke apk-next. Merge sendiri HANYA bila tools/lk/aman.py menyatakan AMAN (merge ke apk-next = rilis OTA); selain itu draft menunggu 'Gabung' pemilik.
 # Jangan cetak isi data mentah ke log (log repo ini publik); laporan hanya kode saham dan status.
 name: Proses Laporan Keuangan (Excel BEI)
 on:
@@ -96,7 +96,12 @@ jobs:
           else
             echo "PR terbuka sudah ada; isinya ikut diperbarui lewat cabang lk/auto."
           fi
-          if [ "$AMAN" = "1" ] && [ -s ../pr.txt ]; then
-            sleep 5
-            gh api -X PUT "repos/$R/pulls/$(cat ../pr.txt)/merge" -f merge_method=squash --jq .merged || echo "Rilis otomatis gagal digabung; PR menunggu persetujuan pemilik."
+          if [ "$AMAN" = "1" ]; then
+            # PR draft lama (dari putaran yang dulu TIDAK AMAN) ikut dijadikan siap lalu digabung
+            [ -s ../pr.txt ] || gh api "repos/$R/pulls?state=open&head=CatatanSaham:lk/auto" --jq '.[0].number // empty' > ../pr.txt 2>/dev/null || true
+            if [ -s ../pr.txt ]; then
+              gh pr ready "$(cat ../pr.txt)" -R "$R" >/dev/null 2>&1 || true
+              sleep 5
+              gh api -X PUT "repos/$R/pulls/$(cat ../pr.txt)/merge" -f merge_method=squash --jq .merged || echo "Rilis otomatis gagal digabung; PR menunggu persetujuan pemilik."
+            fi
           fi

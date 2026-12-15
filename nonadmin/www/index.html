@@ -5328,9 +5328,9 @@ const dtMenit=a=>{const m=/^(\d{1,2}):(\d{2})/.exec(String(a||''));return m?(+m[
 const dtJam=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 /* S = {KODE:{n,lot,val,pv,p,pc}}; o = {minVal (Rp), minN, n}. Saham tipis dibuang; catatan posisi terhadap VWAP. */
 function dtGerak(S,o){const mv=+o.minVal||0,mn=+o.minN||0,n=+o.n||10,g=[],l=[];let sg=0,sl=0;
- for(const k in S){const s=S[k];if(!(s.val>=mv)||!(s.n>=mn)){if(s.pc>0)sg++;else if(s.pc<0)sl++;continue}const vw=s.lot>0?s.pv/s.lot:0,cat=[];
+ for(const k in S){const s=S[k];if(!(s.val>=mv)||(s.n!=null&&!(s.n>=mn))){if(s.pc>0)sg++;else if(s.pc<0)sl++;continue}const vw=s.lot>0?s.pv/s.lot:0,cat=[];
   if(vw>0){const d=s.p/vw-1;if(Math.abs(d)>.25)cat.push('harga '+(d>=0?'+':'')+Math.round(d*100)+'% dari VWAP: cek aksi korporasi atau data');else cat.push(d>=0?'di atas VWAP':'di bawah VWAP ('+(d*100).toFixed(1).replace('.',',')+'%)')}
-  const r={kode:k,harga:s.p,pc:s.pc,val:s.val,n:s.n,vwap:vw,cat};if(s.pc>0)g.push(r);else if(s.pc<0)l.push(r)}
+  const r={kode:k,harga:s.p,pc:s.pc,val:s.val,n:s.n,lot:s.lot,vwap:vw,cat};if(s.pc>0)g.push(r);else if(s.pc<0)l.push(r)}
  g.sort((a,b)=>b.pc-a.pc||b.val-a.val);l.sort((a,b)=>a.pc-b.pc||b.val-a.val);return{gainer:g.slice(0,n),loser:l.slice(0,n),totG:g.length,totL:l.length,sembG:sg,sembL:sl}}
 /* B = {menitMulai: [open,high,low,close,lot]} bar 5 menit dari 09:00. o.now = menit transaksi terbaru: bar yang belum selesai tidak dinilai. */
 function dtMasuk(B,o){o=o||{};const orM=o.orMenit||15,tf=o.tf||5,batas=dtMenit(o.sampai||'14:30'),dv=o.volume!==false,buka=540;
@@ -5368,7 +5368,11 @@ async function dtMov(force){const M=DT.mv;if(!ltKey()){M.err='kode akses belum d
   if(!j||!Array.isArray(j.gainers))throw new Error('format data tidak dikenal');M.j=j;M.err='';M.ok=Date.now()}catch(e){M.err=e.message||'gagal'}
  M.busy=false;if(dtAktif())dtPaint(true)}
 /* peringkat server -> bentuk S untuk dtGerak (pv = vwap x lot) */
-function dtSrvS(){const j=DT.mv.j;if(!j)return null;const S={};[].concat(j.gainers||[],j.losers||[]).forEach(r=>{if(!r||!r.code||!(r.last_price>0))return;S[r.code]={n:+r.freq||0,lot:+r.lot||0,val:+r.value||0,pv:(+r.vwap||0)*(+r.lot||0),p:+r.last_price,pc:+r.change_pct||0}});return S}
+function dtSrvS(){const j=DT.mv.j,S={};
+ /* hitungan sendiri dari running trade sejak buka (server menyimpannya): semua saham yang bertransaksi, bukan hanya 20 teratas server. Jumlah transaksi tidak tersedia (n:null). */
+ try{for(const k in PB.st){const q=PB.st[k];if(!q||!(q.p>0)||!(q.lot>0))continue;S[k]={n:null,lot:q.lot,val:q.val,pv:q.val/100,p:q.p,pc:+q.pc||0}}}catch(e){}
+ if(j)[].concat(j.gainers||[],j.losers||[]).forEach(r=>{if(!r||!r.code||!(r.last_price>0))return;S[r.code]={n:+r.freq||0,lot:+r.lot||0,val:+r.value||0,pv:(+r.vwap||0)*(+r.lot||0),p:+r.last_price,pc:+r.change_pct||0}});
+ return Object.keys(S).length?S:null}
 function dtGerakAmbil(n){const mv=(+String(DT.f.minVal).replace(',','.')||0)*1e9,S=dtSrvS();return dtGerak(S||DT.s,{minVal:mv,minN:+DT.f.minN||0,n:n||10})}
 async function dtBf(k){const x=DT.bf[k]||(DT.bf[k]={at:0,busy:false,b:null,p:0,note:''});if(x.busy||!ltKey()||Date.now()-x.at<90000)return;x.busy=true;x.at=Date.now();
  try{const j=await dtGet('https://stock.arjum.com/api/chart/'+k+'?interval=300&limit=120'),B={};let p=0;
@@ -5392,10 +5396,10 @@ try{const _pa=pbAdd;pbAdd=function(r){try{_pa(r)}catch(e){}try{dtAdd(r)}catch(e)
 
 const dtAktif=()=>S.p==='ltrade'&&LT.view==='daytrade';
 const dtLengkap=()=>DT.mulai!=null&&DT.mulai<=541&&!DT.putus;
-function dtRow(r,i){return `<div class="ltt"><span class="mu">${i+1}</span><b data-dtq="${esc(r.kode)}">${esc(r.kode)}</b><span>${ltN(r.harga)}<br><small class="mu" style="font-size:10px">${esc(r.cat[0]||'')}</small></span><span>${dtRp(r.val)}<br><small class="mu" style="font-size:10px">${ltN(r.n)} transaksi</small></span><span class="${r.pc>=0?'u':'d'}">${dtPc(r.pc)}</span></div>`}
+function dtRow(r,i){return `<div class="ltt"><span class="mu">${i+1}</span><b data-dtq="${esc(r.kode)}">${esc(r.kode)}</b><span>${ltN(r.harga)}<br><small class="mu" style="font-size:10px">${esc(r.cat[0]||'')}</small></span><span>${dtRp(r.val)}<br><small class="mu" style="font-size:10px">${r.n!=null?ltN(r.n)+' transaksi':ltN(r.lot)+' lot'}</small></span><span class="${r.pc>=0?'u':'d'}">${dtPc(r.pc)}</span></div>`}
 function dtHtmlGerak(){const L=dtGerakAmbil(20),M=DT.mv,
  sec=(j,a,tot,semb)=>`<div class="card"><b>${j}</b>${M.j?`<div class="mu" style="font-size:11px">Tampil ${a.length} saham${semb?', '+ltN(semb)+' saham disembunyikan oleh saringan (nilai atau transaksi terlalu kecil; ubah di Filter)':''}.</div>`:''}${a.length?'<div class="ltt" style="font-size:11px;opacity:.65"><span>#</span><span>Kode</span><span>Harga</span><span>Nilai</span><span>%</span></div>'+a.map(dtRow).join(''):'<div class="mu" style="font-size:12px;padding:6px 0">'+(M.j?'Belum ada saham yang memenuhi saringan.':M.err?'Peringkat server gagal: '+esc(M.err):'Mengambil peringkat dari server…')+'</div>'}</div>`;
- const jam=M.ok?new Date(M.ok+7*36e5).toISOString().slice(11,19):'',sumber=M.j?`<div class="mu" style="font-size:11px">Sumber: peringkat harian server Catatan Saham, dihitung sejak pembukaan (bukan sejak halaman dibuka). Diperbarui ${jam} WIB, tiap ±20 detik.${M.err?' Pembaruan terakhir gagal: '+esc(M.err):''}</div>`:'';
+ const jam=M.ok?new Date(M.ok+7*36e5).toISOString().slice(11,19):'',sumber=M.j?`<div class="mu" style="font-size:11px">Sumber: peringkat harian server Catatan Saham, dihitung sejak pembukaan (bukan sejak halaman dibuka), ditambah hitungan dari running trade untuk saham di luar 20 teratas server (tanpa jumlah transaksi). Diperbarui ${jam} WIB, tiap ±20 detik.${M.err?' Pembaruan terakhir gagal: '+esc(M.err):''}</div>`:'';
  return sumber+sec('Top Gainer',L.gainer,L.totG,L.sembG)+sec('Top Loser',L.loser,L.totL,L.sembL)}
 const dtLab={'belum-buka':'Belum ada transaksi','terbentuk':'Rentang pembukaan belum selesai','tidak-ada':'Tidak ada transaksi di rentang pembukaan','menunggu':'Menunggu breakout','terpicu':'TERPICU','batal':'Batal','lewat':'Lewat jam'};
 function dtHtmlMasuk(){const C=dtCodes();if(!C.length)return '<div class="mu" style="font-size:12px;padding:6px 0">Isi kode saham (maks 10) atau ambil dari Top Gainer, lalu tekan Simpan.</div>';

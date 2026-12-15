@@ -5866,20 +5866,11 @@ const dvAlItems=(r,kd)=>{const fm=v=>v>=1e3?N(Math.round(v)):N(v,v<10?2:0),tg=(a
  if(kd==='abc')return[['bo','Breakout: harga naik melewati A '+fm(r.A),'up',r.A,1],['sl','Jebol SL: harga turun melewati '+fm(r.sl),'down',r.sl,1]].concat(tg(r.ch,r.kn,'Target C','c'));
  if(kd==='turun')return[['jb','Jebol support: harga turun melewati A '+fm(r.A),'down',r.A,1]].concat(tg(r.ch,r.kn,'Area pantulan ','p'));
  const b=r.hb;return[['bo','Breakout resist R: harga naik melewati '+fm(b.R),'up',b.R,1],['sl','Jebol SL: harga turun melewati '+fm(b.sl),'down',b.sl,1]].concat(tg(b.t,b.kn,'Target ','t'))};
-const dvAlBtn=(r,kd,ix,ALS)=>{const n=dvAlItems(r,kd).filter(x=>ALS.has(dvAlKey(r,kd)+'|'+x[0])).length;return`<button class="btn" data-dval="${kd}:${ix}">${n?'🔔 Alert ✓ ('+n+')':'🔔 Alert'}</button>`};
-const dvAlDlg=(r,kd)=>{
+const dvAlBtn=(r,kd,ix,ALS)=>{const n=dvAlItems(r,kd).filter(x=>ALS.has(dvAlKey(r,kd)+'|'+x[0])).length;return`<button class="btn" data-dval="${kd}:${ix}">🔔 Alert</button>`};
+const dvAlDlg=(r,kd)=>{/* 15 Des 2026 (pemilik): tombol Alert di kartu membuka form alert yang sama dengan di chart (harga diisi sendiri, bisa untuk area beli); tidak lagi 3 alert tetap */
  const old=document.getElementById('dvaldlg');if(old)old.remove();
- if(typeof alApi!=='function'){try{toast('Alert tidak tersedia di versi ini')}catch(e){}return}
- const A=dvAlS(),k=dvAlKey(r,kd),tf=dvTfL(r.tf),it=dvAlItems(r,kd);
- const o=document.createElement('div');o.id='dvaldlg';o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px';
- o.innerHTML='<div class="card" style="max-width:420px;width:100%;margin:0"><div class="tvsec" style="margin-top:0">🔔 ALERT '+esc(r.q)+' '+esc(tf)+'</div>'+it.map(x=>{const on=A.has(k+'|'+x[0]);return '<label style="display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><input type="checkbox" data-k="'+x[0]+'"'+(on?' checked disabled':x[4]?' checked':'')+'><span>'+x[1]+(on?' <b>(sudah terpasang)</b>':'')+'</span></label>'}).join('')+'<div class="mu" style="font-size:12px;margin:6px 0">Tiap pilihan memakai 1 dari maksimal 20 alert aktif per HP. Berlaku 30 hari, bunyi sekali. Hapus di menu Alert harga.</div><div class="row" style="gap:8px"><button class="btn on" data-go="1">Pasang</button><button class="btn" data-x="1">Tutup</button></div><div class="mu" id="dvalmsg" style="font-size:12px;margin-top:6px"></div></div>';
- document.body.appendChild(o);
- o.addEventListener('click',async e=>{const t=e.target;if(t===o||(t.dataset&&t.dataset.x)){o.remove();return}
-  if(!(t.dataset&&t.dataset.go))return;const m=o.querySelector('#dvalmsg'),pil=it.filter(x=>{const c=o.querySelector('[data-k="'+x[0]+'"]');return c&&c.checked&&!c.disabled});
-  if(!pil.length){m.textContent='Pilih minimal satu.';return}t.disabled=true;let ok=0,gal='';
-  for(const x of pil){try{await alApi('alert',{method:'POST',body:JSON.stringify({kode:r.q,op:x[2],val:x[3],trig:'once',hari:30,pesan:x[0].toUpperCase()+' divergen '+tf+' '+r.q})});A.add(k+'|'+x[0]);ok++}catch(er){gal=er.message;break}}
-  try{localStorage.setItem('cs_dv_al',JSON.stringify([...A]));if(ok){localStorage.setItem('cs_alert_poll','1');alPoll()}}catch(e){}
-  if(gal){t.disabled=false;m.textContent='Gagal: '+gal+' · maks 20 alert aktif per HP, hapus yang lama di menu Alert harga'}else{o.remove();render()}})};
+ if(typeof alSheet!=='function'){try{toast('Alert tidak tersedia di versi ini')}catch(e){}return}
+ alSheet(r.q)};
 const dvAlS=()=>{try{return new Set(JSON.parse(localStorage.getItem('cs_dv_al')||'[]'))}catch(e){return new Set()}};
 /* ===== Rapor Sinyal (9 Des 2026, permintaan pemilik; hanya Admin). Tiap Pindai ulang mencatat sinyal baru (divergen candle hijau, hidden bullish, ABC naik; saham likuid),
    lalu sinyal lama dinilai dengan candle yang masuk sesudahnya: kena target berikutnya dulu = TP, kena SL dulu = SL, candle yang sama menyentuh dua-duanya = SL (hitungan hati-hati).

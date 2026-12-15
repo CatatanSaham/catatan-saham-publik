@@ -6285,6 +6285,26 @@ setTimeout(tick,8000);setInterval(tick,6e4);window.addEventListener('online',()=
 })();
 </script>
 <script>
+/* ===== 15 Des 2026: iklan pop-up (AdMob interstisial) di APK Non Admin =====
+   Hanya jalan di APK Non Admin yang memuat plugin AdMob; di web, Admin, atau APK lama tidak berbuat apa-apa.
+   Mode uji (uji:true) menampilkan iklan percobaan Google. Ubah uji ke false hanya setelah tampilan disetujui pemilik. */
+(function(){
+const IK={unit:'ca-app-pub-9832717737384700/8521064670',uji:true,tunda:6000,jeda:30*60*1000};
+const plug=()=>{try{const C=window.Capacitor;return(C&&C.isNativePlatform&&C.isNativePlatform()&&!window.CS_APK_ADMIN&&C.Plugins&&C.Plugins.AdMob)||null}catch(e){return null}};
+async function tampil(){
+ const A=plug();if(!A)return;
+ try{const t=+localStorage.getItem('cs_ik_t')||0;if(Date.now()-t<IK.jeda)return}catch(e){}
+ try{
+  await A.initialize({initializeForTesting:IK.uji});
+  await A.prepareInterstitial({adId:IK.unit,isTesting:IK.uji});
+  await A.showInterstitial();
+  try{localStorage.setItem('cs_ik_t',String(Date.now()))}catch(e){}
+ }catch(e){}
+}
+setTimeout(tampil,IK.tunda);
+})();
+</script>
+<script>
 /* ===== Urutan menu Komunitas (9 Des 2026, permintaan pemilik): "Support" selalu paling bawah. Di-include paling akhir oleh 18-hub (sebelum </body>), sesudah semua file yang menambah menu ===== */
 /* halaman admin: hanya ada bila 18c4-pengunjung-admin.js ikut (edisi admin). Blok //#if tidak berlaku di file yang di-include, jadi dijaga typeof */
 try{if(typeof pgj==='function'){P.pgj=pgj;P.visit=pgj;/* halaman lama 'visit' (claude.ai) selalu 0 di APK; alamat/riwayat lama '#visit' kini membuka halaman baru */ADMP.add('pgj');if(!ADMU.includes('pgj'))ADMU.push('pgj');const g=MENU.find(x=>x[0]==='Komunitas');if(g&&!g[1].some(x=>x[0]==='pgj'))g[1].push(['pgj','Pengunjung · admin'])}}catch(e){}

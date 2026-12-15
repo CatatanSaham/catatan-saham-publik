@@ -5174,9 +5174,9 @@ function ltCss(){if(document.getElementById('ltcss'))return;const s=document.cre
 .ltseg{display:flex;gap:6px;flex-wrap:wrap}.ltseg .btn{padding:6px 12px;min-height:34px}
 .ltf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.ltf input{width:100%;box-sizing:border-box}.ltf .full{grid-column:1/-1}.ltf label{font-size:11px;opacity:.7;display:block;margin-bottom:2px}
 .ltl{font-variant-numeric:tabular-nums;font-size:12.5px;max-height:62svh;overflow:auto;border-top:1px solid var(--line)}
-.ltr{display:grid;grid-template-columns:58px 52px 20px 1fr 1fr 1.1fr;gap:4px;padding:5px 2px;border-bottom:1px solid var(--line);align-items:center}
-.ltr>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltr>:nth-child(n+4){text-align:right}.ltr.h{font-size:11px;opacity:.65;position:sticky;top:0;background:var(--card,#fff);z-index:1}
-.ltr.b>:nth-child(3){color:var(--up,#1f9d55);font-weight:700}.ltr.s>:nth-child(3){color:var(--dn,#d64545);font-weight:700}
+.ltr{display:grid;grid-template-columns:62px 52px 132px 48px 62px 84px;gap:6px;padding:5px 2px;border-bottom:1px solid var(--line);align-items:center;min-width:470px}
+.ltr>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltr>:nth-child(n+5){text-align:right}.ltr>:nth-child(3){text-align:right}.ltr.h{font-size:11px;opacity:.65;position:sticky;top:0;background:var(--card,#fff);z-index:1}
+.ltr.b>:nth-child(4),.ltr.b>:nth-child(6){color:var(--up,#1f9d55);font-weight:600}.ltr.s>:nth-child(4),.ltr.s>:nth-child(6){color:var(--dn,#d64545);font-weight:600}.ltr>.z{opacity:.6}
 .ltr.j{background:rgba(224,164,0,.18)}.ltr.j>:nth-child(6){font-weight:800}.ltr b{cursor:pointer}
 .lttb{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.lttb .btn{white-space:nowrap;padding:6px 10px;min-height:32px}
 .ltt{display:grid;grid-template-columns:22px 56px 1fr 1fr 64px;gap:4px;padding:6px 2px;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums;align-items:center}.ltt>:nth-child(n+3){text-align:right}
@@ -5292,7 +5292,7 @@ function ltPaint(force){if(S.p!=='ltrade')return;if(!LT.dirty&&!force)return;LT.
  const nn=document.getElementById('ltn');if(nn)nn.textContent=LT.n?LT.n.toLocaleString('id-ID')+' transaksi':'';
  ltPb();
  if(LT.pause)return;const l=document.getElementById('ltl');if(!l)return;const J=(+LT.f.jumbo||1000)*1e6;
- l.innerHTML='<div class="ltr h"><span>Jam</span><span>Kode</span><span></span><span>Harga</span><span>Lot</span><span>Nilai</span></div>'+(LT.rows.some(ltLolos)?LT.rows.filter(ltLolos).slice(0,150).map(r=>`<div class="ltr ${r.c==='buy'?'b':'s'}${r.v>=J?' j':''}"><span>${esc(r.a||'')}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span>${r.c==='buy'?'B':'S'}</span><span class="${r.pc>=0?'u':'d'}">${ltN(r.p)}</span><span>${ltN(r.l)}</span><span>${ltRp(r.v)}</span></div>`).join(''):'<div class="mu" style="font-size:12px;padding:8px 2px">Belum ada transaksi. Data mengalir di jam bursa (Senin–Jumat).</div>')}
+ l.innerHTML='<div class="ltr h"><span>Jam</span><span>Kode</span><span>Harga</span><span>Aksi</span><span>Lot</span><span>Nilai</span></div>'+(LT.rows.some(ltLolos)?LT.rows.filter(ltLolos).slice(0,150).map(r=>`<div class="ltr ${r.c==='buy'?'b':'s'}${r.v>=J?' j':''}"><span>${esc(r.a||'')}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${r.pc>0?'u':r.pc<0?'d':'z'}">${ltN(r.p)} (${r.pc>0?'+':''}${(+r.pc||0).toFixed(2).replace('.',',')}%)</span><span>${r.c==='buy'?'Buy':'Sell'}</span><span>${ltN(r.l)}</span><span>${ltRp(r.v)}</span></div>`).join(''):'<div class="mu" style="font-size:12px;padding:8px 2px">Belum ada transaksi. Data mengalir di jam bursa (Senin–Jumat).</div>')}
 function ltPb(){const t=Date.now();if(t-(LT.pbT||0)<500)return;LT.pbT=t;try{pbPaint()}catch(e){}}
 setInterval(()=>{ltJaga();ltPaint();if(S.p==='ltrade')ltPb()},120);document.addEventListener('visibilitychange',ltJaga);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ltt],[data-lta],[data-ltap],[data-ltrs],[data-ltpz],[data-ltq],[data-ltg],[data-ltk],[data-ltv],[data-pbt],[data-pbgb],[data-pbref],[data-pbap]');if(!b||S.p!=='ltrade')return;const d=b.dataset;

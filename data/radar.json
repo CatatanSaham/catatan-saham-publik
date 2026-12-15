@@ -1,32 +1,74 @@
 {
- "upd": "2026-12-15 14:00 WIB",
- "baru": 4,
+ "upd": "2026-12-15 16:37 WIB",
+ "baru": 5,
  "sumber": [
-  "IDX Channel: gagal (HTTP Error 522: <none>)",
+  "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: 25",
+  "Katadata: gagal (The read operation timed out)",
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
   "Google Berita: 10",
   "Google Berita: 8",
-  "Google Berita: 19",
-  "Google Berita: 34",
-  "Kontan (via Google): 100",
+  "Google Berita: 20",
+  "Google Berita: 32",
+  "Kontan (via Google): 98",
   "Bisnis (via Google): 33",
   "Kabar Bursa (via Google): 0",
-  "IDX Channel (via Google): 8",
-  "Google Berita: 12",
-  "Google Berita: 18",
-  "Google Berita: 46",
-  "Google Berita: 54",
-  "Google Berita: 26",
+  "IDX Channel (via Google): 9",
+  "Google Berita: 14",
+  "Google Berita: 19",
+  "Google Berita: 48",
+  "Google Berita: 51",
+  "Google Berita: 34",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Kinerja Membaik, Waskita Karya (WSKT) Kantongi Kontrak Baru Rp7,1 Triliun per Oktober 2026",
+   "link": "https://stockwatch.id/kinerja-membaik-waskita-karya-wskt-kantongi-kontrak-baru-rp71-triliun-per-oktober-2026/",
+   "src": "StockWatch",
+   "ts": 1797322323,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "WSKT"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-15 16:37"
+  },
+  {
+   "t": "Waskita (WSKT) Targetkan Suspensi Saham Dibuka pada Kuartal I-2027",
+   "link": "https://www.idxchannel.com/market-news/waskita-wskt-targetkan-suspensi-saham-dibuka-pada-kuartal-i-2027",
+   "src": "IDX Channel",
+   "ts": 1797321840,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "WSKT"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-15 16:37"
+  },
+  {
+   "t": "Penawaran Tender Sukarela IPAC untuk Rencana Go Private",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUTd3ZXgyNnZhQnJxSGNlTkt3RTNBazVIekxfSnRsNTBKeUFWUE51UlBkcmwxejR5U21TU1ZNRjF6azV5cmFzY1NVWHdHdVVwUThxNEFQMndkYy1ZTnNUWG9MdDBzelpNbm8tYktyLXpzS0NmcFh2RUhtcDdGNndfM2JDQk5Ldw?oc=5",
+   "src": "PintarSaham",
+   "ts": 1797319832,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "IPAC"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-15 16:37"
+  },
   {
    "t": "Emiten Haji Isam (PACK) Ekspansi ke Bisnis Nikel, Siapkan Akuisisi Rp1,4 Triliun dan Right Issue Rp8,2 Triliun",
    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPNHdPa0RsY051UUVzQTAwVkNiVmlPbHdJRFJZOTE2d3pNZTg4OGZtSVJEZkVIZDczQ1ptQzBzT1FvUnFxWEhsSUtFa2FyTGdTNFczWHd0UUFKWEFjSFVmMHpvc2JyNHNvcnhfbGhsRlNOWTNJaUQwbnNRZDFfcUs3b1htQm5WRDdWTXNNMzdMa3ZjN1pKRkJiVG1Ma3NxczltRXV0NFFSTXpiR2FhTjA5ZGNDMTVlWUJJR0xHREdZUUFLU3hGS0l5b3JnTndMWHd5aHd2R3JMRzJ5Q0HSAeABQVVfeXFMUE13QW9qa1NKTlU3OU5kQW5YSVFmRVc5TncxaURPRzh1S21DV1F6MTY0SnlfUHl4R1VrWDJfN1ZEcllwSTcyUjJFdUZ5QlVDMUR6U21sel94eGd1RmxzWEdZN2h6T2RVUk5aYTZKSkEtdGd2RlVKVEpwczNuQjg1ajQtSDVuV19xcTUyVm85YWd5Z1J6dHBGYnlxQ2hWVGNvVHgyRGFDNlB2eFE5RE50Y2sxaS1SNmNrOVdmTFF4NmhNai03NXNDRmJ2VjFjWmx2ZHhZMjVRX0J6TnNfVmZWRTk?oc=5",
@@ -42,6 +84,20 @@
    "found": "2026-12-15 14:00"
   },
   {
+   "t": "Saham BBTN: Profil BTN, Kinerja Q3 2026, Dividen & 1 Lot",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE40VE1pMzJnNHFKaDhPQUVKTVA0WG5VSFBxanY1cXBsT3ZqRjR0a3NVekpIX19Wd0lSS1VtUFRBYUVYMF9xMTJYTVhCME51a0NROGJSMHM3eG03SnYzYm9nR2dKTFhicjBNeUFTVzRHampBT3JMWmpV?oc=5",
+   "src": "Pluang",
+   "ts": 1797311478,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBTN"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-15 16:37"
+  },
+  {
    "t": "TOTO dan MLBI Bagikan Dividen Interim Rp583,39 Miliar Hari Ini",
    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZXRaelhBVlo0WW8xZjZJWWUzZUVWU0RiYmhaYmRoZ3o0eUY1anpESFVneTdUZ1lsQTFmZWFud1VuTzFiSFlQa1BvVTBCSjBzcEJpTTVwc0pIZ19FQUliVkoyYlh5U1pmSmVIN193SlRHTzJETTlvd1RTRkJFUkRTUFROc19XU2NybHZqd0NNNzczdm9RaHBKbFFRa3d4RFBZbEE?oc=5",
    "src": "Industry.co.id",
@@ -55,6 +111,20 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-15 14:00"
+  },
+  {
+   "t": "Sewa Menara Susut, Lini Baru TOWR Kerek Laba dan Dividen Rp449,76M",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcDRqNnhDZFNvV3BHWnpwSTFROUYyLUVQdTR2OHF1ZUpmNHhXeWczTktOaC1ISk9COUhaOGl6dXFhbXo3a2I3SFRKX3Z1eDlvSWxyaEdDY1dfRTM2SkpJSS1lTlJjN2RvcFFnamg5UXlaVjhQVlRnZGktcHJEVm9JUy1tYmw0VERpUmlVaDAwMkhUNWFHMDQ4RDdTOWhIdw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797254460,
+   "cat": "Buyback / dividen",
+   "k": [
+    "TOWR"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-15 16:37"
   },
   {
    "t": "Bobby Gafur Lego 11,42 Juta Saham OASA Usai Rombak Alokasi Dana Rights Issue",
@@ -205,20 +275,6 @@
    "k": [
     "GEMS",
     "NCKL"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-13 16:38"
-  },
-  {
-   "t": "Anak Usaha TOWR, Protelindo Kembali Tebar Dividen Interim Rp110 Miliar",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM1B5dGcwWnU1aTRDb05Jc05oWTMzT1ZmQmZYVjFFQVVDbk4tZEZUNWk3LW85TmE4UG1JR2RLY29LdHRaYzJ5eUVndGtDMElyWHFlZnNncjY0TTBadzl1UW94Y1ZCQUJhc0NtQlhjd0VLOEFTaTFSMVBuSEhzbFF4V2M3d3drSW1CMFNnMzVwbUMzSWZEODFXOFAxRTBoQlBqdmJfZWFEOGgzYnd60gGyAUFVX3lxTE5keUFlTEhkMmZOQ1VOV2hvTGxVaDhEazFyV3ZZMXFSd3QxWWJlQm40V2Vxd2tjSkFSSjVuTVRXS3dHT09UV0k4SlZUY2hvSEZQcTFwVlpDeTZjdHdGTEFrVnB1YXRvblZFb0dMNHFmUVBCM0dzLUZBVFNVZk1ENlp1NWsydkJycXU2VXRONTdBUDlBZnBMN2JsYnVxMnAzSkNVcVE2NUswN3prLU95TE9UVmc?oc=5",
-   "src": "IDX Channel",
-   "ts": 1797060780,
-   "cat": "Buyback / dividen",
-   "k": [
-    "TOWR"
    ],
    "impact": "Tinggi",
    "tahap": "",

@@ -5211,7 +5211,12 @@ function ltLolos(r){const f=LT.f,C=ltCodes();if((f.a==='buy'||f.a==='sell')&&r.c
  const lot=parseInt(String(f.lot).replace(/\D/g,''))||0,val=parseInt(String(f.val).replace(/\D/g,''))||0;return !(lot>0&&r.l<lot)&&!(val>0&&r.v<val*1e6)}
 /* tunda tampil = jam sekarang (WIB) − jam transaksi dari IDX Edge; hanya angka wajar (0–600 dtk) */
 function ltTunda(a){const m=/^(\d\d):(\d\d)(?::(\d\d))?$/.exec(String(a||''));if(!m)return null;const w=new Date(Date.now()+7*36e5),d=w.getUTCHours()*3600+w.getUTCMinutes()*60+w.getUTCSeconds()-(+m[1]*3600+ +m[2]*60+(+m[3]||0));return d>=-5&&d<=600?Math.max(0,d):null}
-function ltAdd(r,live){if(!r)return;LT.rows.unshift(r);if(LT.rows.length>600)LT.rows.length=600;if(live){LT.n++;LT.lastT=Date.now();const t=ltTunda(r.a);if(t!=null){LT.tunda=t;LT.tundaAt=Date.now()}}
+/* 15 Des 2026 (pemilik): kode yang difilter punya simpanan sendiri (maks 200 baris per kode) supaya baris tidak terdorong keluar oleh saham lain dari 600 baris umum. Riwayat mulai dari saat kode dipantau. */
+const LTK_MAX=200;
+function ltKeep(r){const C=ltCodes();if(!C.includes(r.t))return;const K=LT.keep||(LT.keep={}),G=LT.ksig||(LT.ksig={}),sg=r.a+'|'+r.p+'|'+r.l+'|'+r.c+'|'+(r.tn||''),st=G[r.t]||(G[r.t]=new Set());if(st.has(sg))return;st.add(sg);const A=K[r.t]||(K[r.t]=[]);A.unshift(r);if(A.length>LTK_MAX)A.length=LTK_MAX}
+function ltSeed(){const C=ltCodes();C.forEach(c=>{if(LT.keep&&LT.keep[c])return;LT.rows.slice().reverse().forEach(r=>{if(r.t===c)ltKeep(r)})})}
+function ltSrc(){const C=ltCodes();if(!C.length)return LT.rows;const out=[];C.forEach(c=>{(LT.keep&&LT.keep[c]||[]).forEach(r=>out.push(r))});return out.sort((x,y)=>String(y.a).localeCompare(String(x.a)))}
+function ltAdd(r,live){if(!r)return;LT.rows.unshift(r);if(LT.rows.length>600)LT.rows.length=600;ltKeep(r);if(live){LT.n++;LT.lastT=Date.now();const t=ltTunda(r.a);if(t!=null){LT.tunda=t;LT.tundaAt=Date.now()}}
  if(live){const k=LT.rek[r.t]||(LT.rek[r.t]={b:0,s:0,vb:0,vs:0});if(r.c==='buy'){k.b+=r.l;k.vb+=r.v}else{k.s+=r.l;k.vs+=r.v}}
 if(live)try{pbAdd(r)}catch(e){}
  if(live&&LT.f.getar&&ltLolos(r)&&r.v>=(+LT.f.jumbo||1000)*1e6&&Date.now()-LT.gt>3000){LT.gt=Date.now();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
@@ -5292,7 +5297,7 @@ function ltPaint(force){if(S.p!=='ltrade')return;if(!LT.dirty&&!force)return;LT.
  const nn=document.getElementById('ltn');if(nn)nn.textContent=LT.n?LT.n.toLocaleString('id-ID')+' transaksi':'';
  ltPb();
  if(LT.pause)return;const l=document.getElementById('ltl');if(!l)return;const J=(+LT.f.jumbo||1000)*1e6;
- l.innerHTML='<div class="ltr h"><span>Jam</span><span>Kode</span><span>Harga</span><span>Aksi</span><span>Lot</span><span>Nilai</span></div>'+(LT.rows.some(ltLolos)?LT.rows.filter(ltLolos).slice(0,150).map(r=>`<div class="ltr ${r.c==='buy'?'b':'s'}${r.v>=J?' j':''}"><span>${esc(r.a||'')}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${r.pc>0?'u':r.pc<0?'d':'z'}">${ltN(r.p)} (${r.pc>0?'+':''}${(+r.pc||0).toFixed(2).replace('.',',')}%)</span><span>${r.c==='buy'?'Buy':'Sell'}</span><span>${ltN(r.l)}</span><span>${ltRp(r.v)}</span></div>`).join(''):'<div class="mu" style="font-size:12px;padding:8px 2px">Belum ada transaksi. Data mengalir di jam bursa (Senin–Jumat).</div>')}
+ l.innerHTML='<div class="ltr h"><span>Jam</span><span>Kode</span><span>Harga</span><span>Aksi</span><span>Lot</span><span>Nilai</span></div>'+(ltSrc().some(ltLolos)?ltSrc().filter(ltLolos).slice(0,150).map(r=>`<div class="ltr ${r.c==='buy'?'b':'s'}${r.v>=J?' j':''}"><span>${esc(r.a||'')}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${r.pc>0?'u':r.pc<0?'d':'z'}">${ltN(r.p)} (${r.pc>0?'+':''}${(+r.pc||0).toFixed(2).replace('.',',')}%)</span><span>${r.c==='buy'?'Buy':'Sell'}</span><span>${ltN(r.l)}</span><span>${ltRp(r.v)}</span></div>`).join(''):'<div class="mu" style="font-size:12px;padding:8px 2px">'+(ltCodes().length?'Belum ada transaksi kode ini sejak dipantau. Transaksi baru akan muncul di sini dan tidak hilang.':'Belum ada transaksi. Data mengalir di jam bursa (Senin–Jumat).')+'</div>')}
 function ltPb(){const t=Date.now();if(t-(LT.pbT||0)<500)return;LT.pbT=t;try{pbPaint()}catch(e){}}
 setInterval(()=>{ltJaga();ltPaint();if(S.p==='ltrade')ltPb()},120);document.addEventListener('visibilitychange',ltJaga);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ltt],[data-lta],[data-ltap],[data-ltap2],[data-ltrs],[data-ltpz],[data-ltq],[data-ltg],[data-ltk],[data-ltv],[data-pbt],[data-pbgb],[data-pbref],[data-pbap]');if(!b||S.p!=='ltrade')return;const d=b.dataset;
@@ -5308,8 +5313,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(d.pbref){LT.f.pb_ref=d.pbref;ltSave();PB.seen={};document.querySelectorAll('[data-pbref]').forEach(x=>x.classList.toggle('on',x===b));pbPaint(true);return}
  const v=id=>{const x=document.getElementById(id);return x?x.value.trim():''};
  if(d.pbap){LT.f.pb_minp=v('pbminp');LT.f.pb_minv=v('pbminv');LT.f.pb_rv=v('pbrv')||'3';LT.f.pb_minb=v('pbminb')||'100';ltSave();pbPaint(true);try{tvToast('Pengaturan papan disimpan')}catch(e){}return}
- if(d.ltap2){LT.f.codes=v('ltc').toUpperCase();ltSave();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);try{pbPaint(true)}catch(e){}return}
- if(d.ltap){LT.f.codes=v('ltc').toUpperCase();LT.f.lot=v('ltlot');LT.f.val=v('ltval');LT.f.jumbo=v('ltj')||'1000';ltSave();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);return}
+ if(d.ltap2){LT.f.codes=v('ltc').toUpperCase();ltSave();ltSeed();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);try{pbPaint(true)}catch(e){}return}
+ if(d.ltap){LT.f.codes=v('ltc').toUpperCase();LT.f.lot=v('ltlot');LT.f.val=v('ltval');LT.f.jumbo=v('ltj')||'1000';ltSave();ltSeed();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);return}
  if(d.ltrs){LT.f=Object.assign(LT.f,{a:'all',codes:'',lot:'',val:''});ltSave();LT.dirty=true;render();return}});
 /* 6 Des 2026: Live Trade dihapus dari edisi Non Admin (permintaan pemilik); halaman tetap ada di edisi admin */
 try{P.ltrade=ltrade;const g=MENU.find(x=>x[0]==='Pasar');if(g)g[1].splice(1,0,['ltrade','Live Trade'])}catch(e){}

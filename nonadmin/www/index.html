@@ -5301,11 +5301,11 @@ function ltPn(){try{const a=JSON.parse(localStorage.getItem(LTPK)||'[]');return 
 function ltPnSave(a){try{localStorage.setItem(LTPK,JSON.stringify(a.slice(0,30)))}catch(e){}}
 function ltPnPaint(){const el=document.getElementById('ltpn');if(!el)return;const C=ltPn();
  if(!C.length){el.innerHTML='<div class="mu" style="font-size:12px;padding:6px 0">Belum ada saham. Isi kode di atas lalu ketuk Tambah (maks 30).</div>';return}
- el.innerHTML=C.map(c=>{const k=LT.rek[c],st=PB.st[c]||{},vb=k?+k.vb||0:0,vs=k?+k.vs||0:0,tot=vb+vs,pb=tot>0?vb/tot*100:0,net=vb-vs,pc=+st.pc||0;
+ el.innerHTML=C.map(c=>{const k=LT.rek[c],st=PB.st[c]||{},vb=k?+k.vb||0:0,vs=k?+k.vs||0:0,tot=vb+vs,pb=tot>0?vb/tot*100:0,net=vb-vs,pc=+st.pc||0,lb=k?+k.b||0:0,ls=k?+k.s||0:0;
   const lab=tot<=0?'Belum ada transaksi':vb>vs?`Condong beli ${Math.round(pb)}%`:vs>vb?`Condong jual ${Math.round(100-pb)}%`:'Seimbang 50%';
   const cls=tot<=0||vb===vs?'':vb>vs?'u':'d';
   return `<div class="ltpr"><div class="h1"><b data-ltq="${esc(c)}" style="cursor:pointer">${esc(c)}</b><span>${st.p?ltN(st.p):'-'} <span class="${pc>=0?'u':'d'}">${pc>=0?'+':''}${String(pc.toFixed(2)).replace('.',',')}%</span></span><button class="btn" data-ltpx="${esc(c)}" aria-label="Hapus ${esc(c)}">✕</button></div>
-<div class="ltt" style="grid-template-columns:1fr 1fr 1fr;font-size:12.5px"><span style="text-align:left">Beli <b class="u">${ltRp(vb)}</b></span><span style="text-align:center">Jual <b class="d">${ltRp(vs)}</b></span><span>Net <b class="${net>=0?'u':'d'}">${net>0?'+':''}${ltRp(net)}</b></span></div>
+<div class="ltt" style="grid-template-columns:1fr 1fr 1fr;font-size:12.5px"><span style="text-align:left">Beli <b class="u">${ltRp(vb)}</b><br><small class="mu">${ltN(lb)} lot</small></span><span style="text-align:center">Jual <b class="d">${ltRp(vs)}</b><br><small class="mu">${ltN(ls)} lot</small></span><span>Net <b class="${net>=0?'u':'d'}">${net>0?'+':''}${ltRp(net)}</b><br><small class="mu">${lb-ls>0?'+':''}${ltN(lb-ls)} lot</small></span></div>
 <div class="ltpb"><i style="width:${tot>0?pb:50}%;background:${tot>0?'var(--up,#1f9d55)':'transparent'}"></i><i style="width:${tot>0?100-pb:50}%;background:${tot>0?'var(--dn,#d64545)':'transparent'}"></i></div><div class="${cls}" style="font-size:12px;font-weight:600">${lab}</div></div>`}).join('')
   +`<div class="mu" style="font-size:11px;margin-top:6px">Sejak ${LT.mulai?new Date(LT.mulai+7*36e5).toISOString().slice(11,16)+' WIB':'buka bursa'} (hitungan server). Ketuk ✕ untuk menghapus.</div>`}
 function ltPaint(force){if(S.p!=='ltrade')return;if(!LT.dirty&&!force)return;LT.dirty=false;ltStat();

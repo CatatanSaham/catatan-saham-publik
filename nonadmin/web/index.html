@@ -5183,14 +5183,14 @@ function ltCss(){if(document.getElementById('ltcss'))return;const s=document.cre
 .u{color:var(--up,#1f9d55)}.d{color:var(--dn,#d64545)}`;document.head.appendChild(s)}
 function ltTopCard(){return `<div class="card"><div class="lttb" id="lttb">${[['freq','Frekuensi'],['lot','Lot'],['value','Nilai'],['net_buy','Net Buy'],['net_sell','Net Sell']].map(([k,n])=>`<button class="btn${LT.tab===k?' on':''}" data-ltt="${k}">${n}</button>`).join('')}</div><div id="lttop"><div class="mu" style="font-size:12px">Menunggu data Top 5…</div></div></div>`}
 function ltrade(){ltCss();LT.dirty=true;setTimeout(()=>{ltJaga();ltPaint(true)},0);const f=LT.f,apk=!!ltP();
- const tb=`<div class="ltseg" style="margin:8px 0">${[['trade','Running trade'],['daytrade','Top Gainer/Loser']].map(([k,n])=>`<button class="btn${LT.view===k?' on':''}" data-ltv="${k}">${n}</button>`).join('')}</div>`;
+ const tb=`<div class="ltseg" style="margin:8px 0">${[['trade','Running trade'],['papan','Papan Catatan Saham'],['daytrade','Top Gainer/Loser']].map(([k,n])=>`<button class="btn${LT.view===k?' on':''}" data-ltv="${k}">${n}</button>`).join('')}</div>`;
  if(LT.view==='pantau')LT.view='trade';
  if(LT.view==='daytrade'&&typeof dtBody==='function')return `<div class="brand">PASAR</div><h1>Live Trade</h1>`+tb+`<div class="card"><div class="ltst" id="ltst"></div></div>`+ltTopCard()+dtBody();
+ if(LT.view==='papan')return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="card"><div class="ltst" id="ltst"></div></div>${lpbCard()}<details class="det card" ${ltCodes().length?'open':''}><summary>Filter kode</summary><div class="ltf"><div class="full"><label for="ltc">Kode (pisah koma, maks 50)</label><input class="sel" id="ltc" value="${esc(f.codes)}" placeholder="BBCA, BBRI, TLKM" autocapitalize="characters"></div></div><div class="row" style="margin-top:8px"><button class="btn on" data-ltap2="1">Terapkan</button><button class="btn" data-ltrs="1">Reset filter</button></div></details>`
  return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="mu">Running trade, Top 5, dan Net Buy/Sell real-time. Hitungan sejak buka bursa disimpan di server, jadi tidak mulai dari nol saat halaman dibuka lagi.</div>
 ${apk?'':'<div class="note" role="alert">Live Trade hanya tersedia di APK Catatan Saham.</div>'}
 <div class="card"><div class="ltst" id="ltst"></div></div>
 
-${lpbCard()}
 <details class="det card" ${ltCodes().length||f.a!=='all'||f.lot||f.val?'open':''}><summary>Filter</summary>
 <div class="ltseg" style="margin-top:6px">${[['all','Semua'],['buy','Beli'],['sell','Jual']].map(([k,n])=>`<button class="btn${f.a===k?' on':''}" data-lta="${k}">${n}</button>`).join('')}</div>
 <div class="ltf"><div class="full"><label for="ltc">Kode (pisah koma, maks 50)</label><input class="sel" id="ltc" value="${esc(f.codes)}" placeholder="BBCA, BBRI, TLKM" autocapitalize="characters"></div>
@@ -5295,7 +5295,7 @@ function ltPaint(force){if(S.p!=='ltrade')return;if(!LT.dirty&&!force)return;LT.
  l.innerHTML='<div class="ltr h"><span>Jam</span><span>Kode</span><span>Harga</span><span>Aksi</span><span>Lot</span><span>Nilai</span></div>'+(LT.rows.some(ltLolos)?LT.rows.filter(ltLolos).slice(0,150).map(r=>`<div class="ltr ${r.c==='buy'?'b':'s'}${r.v>=J?' j':''}"><span>${esc(r.a||'')}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${r.pc>0?'u':r.pc<0?'d':'z'}">${ltN(r.p)} (${r.pc>0?'+':''}${(+r.pc||0).toFixed(2).replace('.',',')}%)</span><span>${r.c==='buy'?'Buy':'Sell'}</span><span>${ltN(r.l)}</span><span>${ltRp(r.v)}</span></div>`).join(''):'<div class="mu" style="font-size:12px;padding:8px 2px">Belum ada transaksi. Data mengalir di jam bursa (Senin–Jumat).</div>')}
 function ltPb(){const t=Date.now();if(t-(LT.pbT||0)<500)return;LT.pbT=t;try{pbPaint()}catch(e){}}
 setInterval(()=>{ltJaga();ltPaint();if(S.p==='ltrade')ltPb()},120);document.addEventListener('visibilitychange',ltJaga);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ltt],[data-lta],[data-ltap],[data-ltrs],[data-ltpz],[data-ltq],[data-ltg],[data-ltk],[data-ltv],[data-pbt],[data-pbgb],[data-pbref],[data-pbap]');if(!b||S.p!=='ltrade')return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ltt],[data-lta],[data-ltap],[data-ltap2],[data-ltrs],[data-ltpz],[data-ltq],[data-ltg],[data-ltk],[data-ltv],[data-pbt],[data-pbgb],[data-pbref],[data-pbap]');if(!b||S.p!=='ltrade')return;const d=b.dataset;
  if(d.ltv){LT.view=d.ltv;LT.dirty=true;render();setTimeout(()=>{ltJaga();if(typeof lvJaga==='function')lvJaga()},0);return}
  if(d.ltt){LT.tab=d.ltt;document.querySelectorAll('[data-ltt]').forEach(x=>x.classList.toggle('on',x===b));ltPaint(true);return}
  if(d.lta){LT.f.a=d.lta;document.querySelectorAll('[data-lta]').forEach(x=>x.classList.toggle('on',x===b));return}
@@ -5308,6 +5308,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(d.pbref){LT.f.pb_ref=d.pbref;ltSave();PB.seen={};document.querySelectorAll('[data-pbref]').forEach(x=>x.classList.toggle('on',x===b));pbPaint(true);return}
  const v=id=>{const x=document.getElementById(id);return x?x.value.trim():''};
  if(d.pbap){LT.f.pb_minp=v('pbminp');LT.f.pb_minv=v('pbminv');LT.f.pb_rv=v('pbrv')||'3';LT.f.pb_minb=v('pbminb')||'100';ltSave();pbPaint(true);try{tvToast('Pengaturan papan disimpan')}catch(e){}return}
+ if(d.ltap2){LT.f.codes=v('ltc').toUpperCase();ltSave();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);try{pbPaint(true)}catch(e){}return}
  if(d.ltap){LT.f.codes=v('ltc').toUpperCase();LT.f.lot=v('ltlot');LT.f.val=v('ltval');LT.f.jumbo=v('ltj')||'1000';ltSave();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);return}
  if(d.ltrs){LT.f=Object.assign(LT.f,{a:'all',codes:'',lot:'',val:''});ltSave();LT.dirty=true;render();return}});
 /* 6 Des 2026: Live Trade dihapus dari edisi Non Admin (permintaan pemilik); halaman tetap ada di edisi admin */

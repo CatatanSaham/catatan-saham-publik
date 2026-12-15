@@ -5153,7 +5153,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 try{P.lvpantau=lvpantau}catch(e){}
 </script>
 <script>
-/* ===== Live Trade (khusus APK admin) =====
+/* ===== Live Trade (Admin, Non Admin, web) =====
    14 Des 2026: aplikasi TIDAK lagi menyambung ke IDX Edge dan tidak menyimpan kunci IDX Edge. Satu koneksi dipegang server Catatan Saham
    (Cloudflare, kunci di sana); aplikasi menyambung ke server dengan kode akses admin (localStorage cs_live_k).
    wss://<server>/live/ws?k=<kode>. Pesan: admin {rekAll,recent,top,market,n,mulai} (bingkai awal) · live {top,win,market,n,status} tiap 3 dtk ·
@@ -5163,8 +5163,8 @@ const LSV='https://radar-catatan-saham-bot.zzsaw66.workers.dev';
 const LT={view:'trade',on:false,ws:false,stop:'',err:'',mkt:null,top:null,win:0,rows:[],pause:false,dirty:true,tab:'freq',rek:{},since:0,n:0,lis:false,tutup:0,retry:0,gt:0,
  f:(()=>{try{return Object.assign({a:'all',codes:'',lot:'',val:'',jumbo:1000,getar:true},JSON.parse(localStorage.getItem('cs_lt')||'{}'))}catch(e){return{a:'all',codes:'',lot:'',val:'',jumbo:1000,getar:true}}})()};
 const ltSave=()=>{try{localStorage.setItem('cs_lt',JSON.stringify(LT.f))}catch(e){}};
-const ltP=()=>{const C=window.Capacitor;return C&&C.Plugins&&C.Plugins.CsLive};
-const ltKey=()=>{try{return localStorage.getItem('cs_live_k')||''}catch(e){return ''}};
+const ltP=()=>true;/* 15 Des 2026: Live Trade terbuka untuk Admin, Non Admin, dan web (tidak lagi khusus APK) */
+const ltKey=()=>'terbuka';/* tidak ada kode di perangkat: server membuka aliran penuh untuk semua; nilai ini hanya penanda sambungan */
 try{localStorage.removeItem('cs_edge_key')}catch(e){}/* kunci IDX Edge tidak dipakai lagi di HP */
 const ltCodes=()=>String(LT.f.codes||'').toUpperCase().split(/[^A-Z0-9]+/).filter(x=>/^[A-Z0-9]{4}$/.test(x)).slice(0,50);
 const ltRp=v=>{v=+v||0;const a=Math.abs(v),s=v<0?'-':'';return a>=1e12?s+(a/1e12).toFixed(2).replace('.',',')+' T':a>=1e9?s+(a/1e9).toFixed(2).replace('.',',')+' M':a>=1e6?s+(a/1e6).toFixed(1).replace('.',',')+' jt':a>=1e3?s+Math.round(a/1e3)+' rb':s+Math.round(a)};
@@ -5204,7 +5204,7 @@ ${apk?'':'<div class="note" role="alert">Live Trade hanya tersedia di APK Catata
 <div class="ltl" id="ltl"></div></div>`}
 function ltStat(){const el=document.getElementById('ltst');if(!el)return;const m=LT.mkt||{},k=ltKey();
  let t=!ltP()?'Hanya di APK':!k?'Kode akses belum diisi':LT.stop?LT.stop:LT.on?'Tersambung':LT.err||'Menyambung…';
- el.innerHTML=`<span class="ltdot${LT.on?' on':''}"></span><b>${esc(t)}</b>${(m.label||LT.lastT)?`<span class="mu">· ${esc(LT.on&&Date.now()-(LT.lastT||0)<30000?'Market buka':m.label)}${m.session_end&&!(LT.on&&Date.now()-(LT.lastT||0)<30000)?' · s/d '+esc(m.session_end):''}</span>`:''}${LT.on&&LT.tunda!=null&&Date.now()-(LT.tundaAt||0)<2e4?`<span class="mu">· tunda ~${LT.tunda} dtk</span>`:''}${ltP()?`<button class="btn" data-ltk="1" style="margin-left:auto;padding:4px 10px;min-height:30px">⚡ Kode</button>`:''}`}
+ el.innerHTML=`<span class="ltdot${LT.on?' on':''}"></span><b>${esc(t)}</b>${(m.label||LT.lastT)?`<span class="mu">· ${esc(LT.on&&Date.now()-(LT.lastT||0)<30000?'Market buka':m.label)}${m.session_end&&!(LT.on&&Date.now()-(LT.lastT||0)<30000)?' · s/d '+esc(m.session_end):''}</span>`:''}${LT.on&&LT.tunda!=null&&Date.now()-(LT.tundaAt||0)<2e4?`<span class="mu">· tunda ~${LT.tunda} dtk</span>`:''}`}
 function ltRow(x){if(!x)return null;const d=x.data||x;return d&&d.t?{t:d.t,c:d.c,a:d.a,p:+d.p,l:+d.l,v:+d.v,pc:+d.pc,tn:d.tn}:null}
 /* filter dihitung di aplikasi: server memegang satu aliran untuk semua */
 function ltLolos(r){const f=LT.f,C=ltCodes();if((f.a==='buy'||f.a==='sell')&&r.c!==f.a)return false;if(C.length&&!C.includes(r.t))return false;
@@ -5226,7 +5226,7 @@ function ltMsg(t){let m;try{m=JSON.parse(t)}catch(e){return}
   LT.mulai=m.mulai||0;LT.admOk=1;LT.dirty=true;ltStat();return}
  if(m.type==='live'){/* bingkai publik tanpa bingkai admin = kode akses salah */
     LT.mkt=m.market||LT.mkt;if(m.top)LT.top=m.top;LT.win=m.win||0;if(m.n>=LT.n)LT.n=m.n;
-  {LT.nLive=(LT.nLive||0)+1;if(LT.nLive>=2&&!LT.admOk){LT.stop='Kode akses salah. Ketuk ⚡ Kode untuk mengisi ulang.';ltClose()}}
+  {LT.nLive=(LT.nLive||0)+1;if(LT.nLive>=2&&!LT.admOk){LT.stop='Server belum membuka aliran penuh Live Trade. Coba lagi nanti.';ltClose()}}
   LT.dirty=true;return}}
 function ltStatus(o){if(o.s==='open'){LT.on=true;LT.retry=0;LT.err='';LT.since=Date.now();LT.nLive=0;LT.admOk=0;ltStat();return}
  LT.on=false;LT.ws=false;const c=+o.code;
@@ -5312,7 +5312,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(d.ltap){LT.f.codes=v('ltc').toUpperCase();LT.f.lot=v('ltlot');LT.f.val=v('ltval');LT.f.jumbo=v('ltj')||'1000';ltSave();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);return}
  if(d.ltrs){LT.f=Object.assign(LT.f,{a:'all',codes:'',lot:'',val:''});ltSave();LT.dirty=true;render();return}});
 /* 6 Des 2026: Live Trade dihapus dari edisi Non Admin (permintaan pemilik); halaman tetap ada di edisi admin */
-try{if(!window.CS_NONADMIN){P.ltrade=ltrade;const g=MENU.find(x=>x[0]==='Pasar');if(g)g[1].splice(1,0,['ltrade','Live Trade'])}}catch(e){}
+try{P.ltrade=ltrade;const g=MENU.find(x=>x[0]==='Pasar');if(g)g[1].splice(1,0,['ltrade','Live Trade'])}catch(e){}
 </script>
 <script>
 /* ===== Day Trade (khusus admin, tab di dalam Live Trade): papan gerak, masuk (ORB), rencana (stop/target) =====

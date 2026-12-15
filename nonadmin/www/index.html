@@ -5190,7 +5190,7 @@ function ltrade(){ltCss();LT.dirty=true;setTimeout(()=>{ltJaga();ltPaint(true)},
  /* 15 Des 2026 (pemilik): tab ke-4 Pantauan: pilih saham sendiri, tampil nilai beli, nilai jual, net, dan condong ke beli/jual (running trade sejak buka bursa) */
  if(LT.view==='pantau')return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="card"><div class="ltst" id="ltst"></div></div><div class="card"><b>Pantauan saya</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Pilih saham yang mau dipantau. Nilai beli dan jual dihitung dari running trade sejak buka bursa hari ini (beli = HAKA, jual = HAKI). Ketuk kode untuk membuka chart.</div><div class="row" style="margin:0 0 6px;gap:6px"><input class="sel" id="ltpi" placeholder="Kode, mis. BBCA atau BBCA, BBRI" autocapitalize="characters" style="flex:1;min-width:0"><button class="btn on" data-ltpa="1">Tambah</button></div><div id="ltpn"></div></div>`;
  if(LT.view==='daytrade'&&typeof dtBody==='function')return `<div class="brand">PASAR</div><h1>Live Trade</h1>`+tb+`<div class="card"><div class="ltst" id="ltst"></div></div>`+dtBody();
- if(LT.view==='papan')return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="card"><div class="ltst" id="ltst"></div></div>${lpbCard()}<details class="det card" ${ltCodes().length?'open':''}><summary>Filter kode</summary><div class="ltf"><div class="full"><label for="ltc">Kode (pisah koma, maks 50)</label><input class="sel" id="ltc" value="${esc(f.codes)}" placeholder="BBCA, BBRI, TLKM" autocapitalize="characters"></div></div><div class="row" style="margin-top:8px"><button class="btn on" data-ltap2="1">Terapkan</button><button class="btn" data-ltrs="1">Reset filter</button></div></details>`
+ if(LT.view==='papan')return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="card"><div class="ltst" id="ltst"></div></div>${lpbCard()}`
  return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="mu">Running trade real-time. Hitungan sejak buka bursa disimpan di server, jadi tidak mulai dari nol saat halaman dibuka lagi.</div>
 ${apk?'':'<div class="note" role="alert">Live Trade hanya tersedia di APK Catatan Saham.</div>'}
 <div class="card"><div class="ltst" id="ltst"></div></div>
@@ -5200,8 +5200,8 @@ ${apk?'':'<div class="note" role="alert">Live Trade hanya tersedia di APK Catata
 <div class="ltf"><div class="full"><label for="ltc">Kode (pisah koma, maks 50)</label><input class="sel" id="ltc" value="${esc(f.codes)}" placeholder="BBCA, BBRI, TLKM" autocapitalize="characters"></div>
 <div><label for="ltlot">Min. lot</label><input class="sel" id="ltlot" inputmode="numeric" value="${esc(f.lot)}" placeholder="mis. 1000"></div>
 <div><label for="ltval">Min. nilai (Rp juta)</label><input class="sel" id="ltval" inputmode="numeric" value="${esc(f.val)}" placeholder="mis. 100"></div>
-<div><label for="ltj">Tandai jumbo ≥ (Rp juta)</label><input class="sel" id="ltj" inputmode="numeric" value="${esc(f.jumbo)}"></div>
-<div><label>&nbsp;</label><button class="btn${f.getar?' on':''}" data-ltg="1" style="width:100%">${f.getar?'Getar: nyala':'Getar: mati'}</button></div></div>
+<div><label for="ltj">Batas order jumbo (Rp juta)</label><input class="sel" id="ltj" inputmode="numeric" value="${esc(f.jumbo)}"></div>
+</div>
 <div class="row" style="margin-top:8px"><button class="btn on" data-ltap="1">Terapkan</button><button class="btn" data-ltrs="1">Reset filter</button></div></details>
 
 <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>Running trade</b><span class="row" style="margin:0"><span class="mu" id="ltn" style="font-size:12px"></span><button class="btn" data-ltpz="1">${LT.pause?'▶ Lanjut':'⏸ Jeda'}</button></span></div>
@@ -5225,7 +5225,6 @@ function ltSrc(){const C=ltCodes();if(!C.length)return LT.rows;const out=[];C.fo
 function ltAdd(r,live){if(!r)return;LT.rows.unshift(r);if(LT.rows.length>600)LT.rows.length=600;ltKeep(r);if(live){LT.n++;LT.lastT=Date.now();const t=ltTunda(r.a);if(t!=null){LT.tunda=t;LT.tundaAt=Date.now()}}
  if(live){const k=LT.rek[r.t]||(LT.rek[r.t]={b:0,s:0,vb:0,vs:0});if(r.c==='buy'){k.b+=r.l;k.vb+=r.v}else{k.s+=r.l;k.vs+=r.v}}
 if(live)try{pbAdd(r)}catch(e){}
- if(live&&LT.f.getar&&ltLolos(r)&&r.v>=(+LT.f.jumbo||1000)*1e6&&Date.now()-LT.gt>3000){LT.gt=Date.now();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
  LT.dirty=true}
 function ltMsg(t){let m;try{m=JSON.parse(t)}catch(e){return}
  if(m.type==='trade'){const r=ltRow(m);ltAdd(r,true);if(typeof lvFeed==='function')lvFeed(r);return}
@@ -5272,7 +5271,7 @@ async function pbOpen(t){const x=PBO[t]||(PBO[t]={o:0,lo:0,at:0,busy:false});if(
  x.busy=false;PB.pt=0}
 function pbOk(t,s){const mp=+LT.f.pb_minp||0,mv=(+LT.f.pb_minv||0)*1e6;return s.p>=mp&&s.val>=mv}
 function pbRows(){const ref=pbRef(),now=Date.now(),out=[],rv=+LT.f.pb_rv||3;
- const CK=ltCodes();for(const t in PB.st){const s=PB.st[t];if(CK.length&&!CK.includes(t))continue;if(!pbOk(t,s))continue;const f=ref[t]||null;let m=null,x='';
+ for(const t in PB.st){const s=PB.st[t];if(!pbOk(t,s))continue;const f=ref[t]||null;let m=null,x='';
   if(PB.tab==='brk'){if(!f)continue;const lv=LT.f.pb_ref==='20'?f.h20:f.ph;if(!(lv>0&&s.p>lv))continue;m=(s.p/lv-1)*100;x='> '+ltN(lv)+(LT.f.pb_ref!=='20'&&f.h20>0&&s.p>f.h20?' · 20H':'')}
   else if(PB.tab==='vol'){if(!f||!f.n)continue;const w=s.w.filter(a=>now-a[0]<=3e5),l5=w.reduce((a,b)=>a+b[2],0),exp=f.vs/f.n/66;if(!(exp>0))continue;m=l5/exp;if(m<rv)continue;x=ltN(l5)+' lot/5m'}
   else if(PB.tab==='up5'){const w=s.w.filter(a=>now-a[0]<=3e5);if(w.length<2)continue;m=(s.p/w[0][1]-1)*100;if(!(m>0))continue;x='dari '+ltN(w[0][1])}
@@ -5291,7 +5290,7 @@ function lpbCard(){const f=LT.f;return `<div class="card"><b style="font-size:14
 <div><label for="pbminb">Beli kumulatif ≥ (Rp juta)</label><input class="sel" id="pbminb" inputmode="numeric" value="${esc(f.pb_minb||'100')}"></div>
 <div><label for="pbrv">Lonjakan volume ≥ (× normal)</label><input class="sel" id="pbrv" inputmode="decimal" value="${esc(f.pb_rv||'3')}"></div>
 <div><label>&nbsp;</label><button class="btn${f.pb_gb!==false?' on':''}" data-pbgb="1" style="width:100%">${f.pb_gb!==false?'Getar breakout: nyala':'Getar breakout: mati'}</button></div></div>
-<div class="row" style="margin-top:8px"><button class="btn on" data-pbap="1">Simpan</button></div><div class="mu" style="font-size:11px;margin-top:4px">Beli kumulatif = total nilai beli agresif sejak buka bursa hari ini, harga belum pernah turun di bawah open hari ini (Open = Low). Order jumbo memakai batas "Tandai jumbo" di Filter. Papan asing tidak tersedia: running trade tidak membawa kode broker.</div></details></div>`}
+<div class="row" style="margin-top:8px"><button class="btn on" data-pbap="1">Simpan</button></div><div class="mu" style="font-size:11px;margin-top:4px">Beli kumulatif = total nilai beli agresif sejak buka bursa hari ini, harga belum pernah turun di bawah open hari ini (Open = Low). Order jumbo memakai "Batas order jumbo" di Filter Running trade. Papan asing tidak tersedia: running trade tidak membawa kode broker.</div></details></div>`}
 function pbPaint(force){const el=document.getElementById('pbl');if(!el)return;const now=Date.now();if(!force&&now-(PB.pt||0)<900)return;PB.pt=now;const L=pbRows();
  const lab={brk:'% di atas acuan',vol:'× normal',up5:'% naik 5 menit',jmb:'net jumbo',bk:'total beli',nb:'net beli',ns:'net jual'}[PB.tab];
  el.innerHTML=L.length?`<div class="ltt" style="font-size:11px;opacity:.65"><span>#</span><span>Kode</span><span>${lab}</span><span>Harga</span><span>%</span></div>`+L.map((r,i)=>`<div class="ltt"><span class="mu">${i+1}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${PB.tab==='jmb'||PB.tab==='ns'?(r.m>=0?'u':'d'):'u'}">${PB.tab==='jmb'||PB.tab==='bk'||PB.tab==='nb'||PB.tab==='ns'?ltRp(r.m):PB.tab==='vol'?r.m.toFixed(1).replace('.',',')+'×':'+'+r.m.toFixed(2).replace('.',',')+'%'}<br><small class="mu" style="font-size:10px">${esc(r.x)}</small></span><span>${ltN(r.p)}</span><span class="${r.pc>=0?'u':'d'}">${r.pc>=0?'+':''}${String((+r.pc||0).toFixed(2)).replace('.',',')}%</span></div>`).join('')
@@ -5315,8 +5314,8 @@ function ltPaint(force){if(S.p!=='ltrade')return;if(!LT.dirty&&!force)return;LT.
  ltPnPaint();
  const nn=document.getElementById('ltn');if(nn)nn.textContent=LT.n?LT.n.toLocaleString('id-ID')+' transaksi':'';
  ltPb();
- if(LT.pause)return;const l=document.getElementById('ltl');if(!l)return;const J=(+LT.f.jumbo||1000)*1e6;
- l.innerHTML='<div class="ltr h"><span>Jam</span><span>Kode</span><span>Harga</span><span>Aksi</span><span>Lot</span><span>Nilai</span></div>'+(ltSrc().some(ltLolos)?ltSrc().filter(ltLolos).slice(0,150).map(r=>`<div class="ltr ${r.c==='buy'?'b':'s'}${r.v>=J?' j':''}"><span>${esc(r.a||'')}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${r.pc>0?'u':r.pc<0?'d':'z'}">${ltN(r.p)} (${r.pc>0?'+':''}${(+r.pc||0).toFixed(2).replace('.',',')}%)</span><span>${r.c==='buy'?'Buy':'Sell'}</span><span>${ltN(r.l)}</span><span>${ltRp(r.v)}</span></div>`).join(''):'<div class="mu" style="font-size:12px;padding:8px 2px">'+(ltCodes().length?'Belum ada transaksi kode ini sejak dipantau. Transaksi baru akan muncul di sini dan tidak hilang.':'Belum ada transaksi. Data mengalir di jam bursa (Senin–Jumat).')+'</div>')}
+ if(LT.pause)return;const l=document.getElementById('ltl');if(!l)return;
+ l.innerHTML='<div class="ltr h"><span>Jam</span><span>Kode</span><span>Harga</span><span>Aksi</span><span>Lot</span><span>Nilai</span></div>'+(ltSrc().some(ltLolos)?ltSrc().filter(ltLolos).slice(0,150).map(r=>`<div class="ltr ${r.c==='buy'?'b':'s'}"><span>${esc(r.a||'')}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${r.pc>0?'u':r.pc<0?'d':'z'}">${ltN(r.p)} (${r.pc>0?'+':''}${(+r.pc||0).toFixed(2).replace('.',',')}%)</span><span>${r.c==='buy'?'Buy':'Sell'}</span><span>${ltN(r.l)}</span><span>${ltRp(r.v)}</span></div>`).join(''):'<div class="mu" style="font-size:12px;padding:8px 2px">'+(ltCodes().length?'Belum ada transaksi kode ini sejak dipantau. Transaksi baru akan muncul di sini dan tidak hilang.':'Belum ada transaksi. Data mengalir di jam bursa (Senin–Jumat).')+'</div>')}
 function ltPb(){const t=Date.now();if(t-(LT.pbT||0)<500)return;LT.pbT=t;try{pbPaint()}catch(e){}}
 setInterval(()=>{ltJaga();ltPaint();if(S.p==='ltrade')ltPb()},120);document.addEventListener('visibilitychange',ltJaga);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ltt],[data-lta],[data-ltap],[data-ltap2],[data-ltrs],[data-ltpz],[data-ltq],[data-ltg],[data-ltk],[data-ltv],[data-ltpa],[data-ltpx],[data-pbt],[data-pbgb],[data-pbref],[data-pbap]');if(!b||S.p!=='ltrade')return;const d=b.dataset;

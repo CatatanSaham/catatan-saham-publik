@@ -1,8 +1,8 @@
 {
- "upd": "2026-12-14 16:37 WIB",
- "baru": 8,
+ "upd": "2026-12-15 14:00 WIB",
+ "baru": 4,
  "sumber": [
-  "IDX Channel: 10",
+  "IDX Channel: gagal (HTTP Error 522: <none>)",
   "Antara: 20",
   "StockWatch: 12",
   "Katadata: 25",
@@ -11,22 +11,65 @@
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
   "Google Berita: 10",
-  "Google Berita: 6",
-  "Google Berita: 15",
-  "Google Berita: 9",
+  "Google Berita: 8",
+  "Google Berita: 19",
+  "Google Berita: 34",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 36",
-  "Kabar Bursa (via Google): 1",
-  "IDX Channel (via Google): 24",
-  "Google Berita: 5",
-  "Google Berita: 10",
+  "Bisnis (via Google): 33",
+  "Kabar Bursa (via Google): 0",
+  "IDX Channel (via Google): 8",
+  "Google Berita: 12",
+  "Google Berita: 18",
+  "Google Berita: 46",
+  "Google Berita: 54",
   "Google Berita: 26",
-  "Google Berita: 36",
-  "Google Berita: 13",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Emiten Haji Isam (PACK) Ekspansi ke Bisnis Nikel, Siapkan Akuisisi Rp1,4 Triliun dan Right Issue Rp8,2 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPNHdPa0RsY051UUVzQTAwVkNiVmlPbHdJRFJZOTE2d3pNZTg4OGZtSVJEZkVIZDczQ1ptQzBzT1FvUnFxWEhsSUtFa2FyTGdTNFczWHd0UUFKWEFjSFVmMHpvc2JyNHNvcnhfbGhsRlNOWTNJaUQwbnNRZDFfcUs3b1htQm5WRDdWTXNNMzdMa3ZjN1pKRkJiVG1Ma3NxczltRXV0NFFSTXpiR2FhTjA5ZGNDMTVlWUJJR0xHREdZUUFLU3hGS0l5b3JnTndMWHd5aHd2R3JMRzJ5Q0HSAeABQVVfeXFMUE13QW9qa1NKTlU3OU5kQW5YSVFmRVc5TncxaURPRzh1S21DV1F6MTY0SnlfUHl4R1VrWDJfN1ZEcllwSTcyUjJFdUZ5QlVDMUR6U21sel94eGd1RmxzWEdZN2h6T2RVUk5aYTZKSkEtdGd2RlVKVEpwczNuQjg1ajQtSDVuV19xcTUyVm85YWd5Z1J6dHBGYnlxQ2hWVGNvVHgyRGFDNlB2eFE5RE50Y2sxaS1SNmNrOVdmTFF4NmhNai03NXNDRmJ2VjFjWmx2ZHhZMjVRX0J6TnNfVmZWRTk?oc=5",
+   "src": "Warta Ekonomi",
+   "ts": 1797316920,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "PACK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-15 14:00"
+  },
+  {
+   "t": "TOTO dan MLBI Bagikan Dividen Interim Rp583,39 Miliar Hari Ini",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZXRaelhBVlo0WW8xZjZJWWUzZUVWU0RiYmhaYmRoZ3o0eUY1anpESFVneTdUZ1lsQTFmZWFud1VuTzFiSFlQa1BvVTBCSjBzcEJpTTVwc0pIZ19FQUliVkoyYlh5U1pmSmVIN193SlRHTzJETTlvd1RTRkJFUkRTUFROc19XU2NybHZqd0NNNzczdm9RaHBKbFFRa3d4RFBZbEE?oc=5",
+   "src": "Industry.co.id",
+   "ts": 1797303540,
+   "cat": "Buyback / dividen",
+   "k": [
+    "TOTO",
+    "MLBI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-15 14:00"
+  },
+  {
+   "t": "Bobby Gafur Lego 11,42 Juta Saham OASA Usai Rombak Alokasi Dana Rights Issue",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPczB2S01wVm5pNERabGM5UFVkbHRHdEI3dXAyOTNic2JuX2p3UGJ3N0Q3YW9odS00LU5tNjF6VTZXMWdVOTg3N1lZaXZseXdaS0RRaDExV0ZMUE0tR09vMmNQd0tqZ0xJcTBNVnFoSmZZcktIWU1HdUFyVmRubjAyRnZxc0FGR19pcWlZODNlN3JLUWJxWFNsT1oxRVpDOXpITGFlOUtMamFIbW1JWXYzMGQwYkVwZzRhOEtueEhFN3ByQlBtZm9Z?oc=5",
+   "src": "Bisnis Indonesia Premium",
+   "ts": 1797250320,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "OASA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-15 14:00"
+  },
   {
    "t": "Lo Kheng Hong hingga Bos SKRN Berpotensi Raup Dividen Akhir Tahun, Dapat Berapa?",
    "link": "https://katadata.co.id/finansial/bursa/6b1fb5f7ded31/lo-kheng-hong-hingga-bos-skrn-berpotensi-raup-dividen-akhir-tahun-dapat-berapa",
@@ -112,6 +155,20 @@
    "found": "2026-12-14 16:37"
   },
   {
+   "t": "Saham BTEL Disuspensi, Lapkeu 2025 Baru Muncul, Ekuitas Negatif",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONzRuNlozZ3E4SWxrcFlWNWVhWmYzOTZvd3BUbUJWNzNiVFNlSHNWRm1jb0U5bElOcy1rWUtoUnFFaERJU25vWUVfdlNLZnNSekFpdFFqTy1ndnhEOFEyVHZUWWJvRHloRzBPd2FmTmdPM2ZfcEZQODB1VzZUZzJxeDd5RWk0SjV6Y203WGxYYkRaUmM?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797209340,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BTEL"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-15 14:00"
+  },
+  {
    "t": "Saham ADRO Melemah Usai Cum Date Dividen Interim",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kelAtMUpNS0tLSDZiNHhwZVg0Q2ZhRkY2dE84cmJ5bi14MkZYQWFibXRzTUUwX3MzRXRsNW5HRW01LVh4dWJIaGpMS0FtZE5UaGM1U2o1ZXlNX1VMcXEyUXNxbmFsUll1UEMw?oc=5",
    "src": "Demokratis.co.id",
@@ -162,20 +219,6 @@
    "cat": "Buyback / dividen",
    "k": [
     "TOWR"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-13 16:38"
-  },
-  {
-   "t": "Makin Fokus EBT, OASA Rombak Alokasi Dana Rights Issue",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOHVsTjJxNkxrZGxBUGpXX1FXTU1GNDNpb3R5aEZRRHdDRGpMbVpSUkRHUXZNRXlvblpBMUNYeFh6bzF6cHNzTVZYYThTdDFVVUwtc0dvcC16NURfVDd0RHZCRTg0QVVsOE5wMXVBRUpUVzl4WUdSR0Z5OEhOMlU4ZnRLdXpSS2FaUGJZMEFXRXRlSFR4dm16bk1qWGZNX1ZPRFdhUVh5OEg?oc=5",
-   "src": "Bisnis.com - Market",
-   "ts": 1797040785,
-   "cat": "HMETD / waran / konversi utang",
-   "k": [
-    "OASA"
    ],
    "impact": "Tinggi",
    "tahap": "",
@@ -1915,20 +1958,6 @@
    "impact": "Tinggi",
    "found": "2026-11-17 17:36",
    "tahap": "Selesai",
-   "rinci": ""
-  },
-  {
-   "t": "JP Morgan Soroti Prospek Saham ICBP, Pertumbuhan Laba dan Buyback Rp1,75 Triliun Jadi Katalis Investor",
-   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOb3MtTmYwdC1TQktyS2JWMU5kaUVSRGNKQmlrVzBzM3hDTHBlazUxMFpxWWY2QVc0RldRY2Q4QUdib2c3N242UGtYRVozT2F5S1VMb09qQ3dmRi1kVmQ1T3dOaDEyclc4aGxNcEdiRWR1UkIxbS1XTm42LXlqTjF1eUlzWG5uTEVWZFRBS1FfdXNqVW5KQWVmTmVjWGNaUW5kcHF1QUJWVFBOcVd6X2JtNzFwZklqU01OdzZySWxmS3hHb0plX1JWeUxrWGdGQU5xZmJyWUdsOXVwRVJ6ZVVON1B1TnAwM0h50gHoAUFVX3lxTE5vcy1OZjB0LVNCS3JLYlYxTmRpRVJEY0pCaWtXMHMzeENMcGVrNTEwWnFZZjZBVzRGV1FjZDhBR2JvZzc3bjZQa1hFWjNPYXlLVUxvT2pDd2ZGLWRWZDVPd05oMTJyVzhobE1wR2JFZHVSQjFtLVdObjYteWpOMXV5SXNYbm5MRVZkVEFLUV91c2pVbkpBZWZOZWNYY1pRbmRwcXVBQlZUUE5xV3pfYm03MXBmSWpTTU53NnJJbGZLeEdvSmVfUlZ5TGtYZ0ZBTnFmYnJZR2w5dXBFUnplVU43UHVOcDAzSHk?oc=5",
-   "src": "Hallo.id",
-   "ts": 1794720120,
-   "cat": "Buyback / dividen",
-   "k": [
-    "ICBP"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-16 17:59",
-   "tahap": "",
    "rinci": ""
   }
  ]

@@ -96,6 +96,6 @@ jobs:
           GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
         run: |
           gh release delete apk-uji-cap8 --repo CatatanSaham/catatan-saham-publik --yes --cleanup-tag || true
-          gh release create apk-uji-cap8 build/CatatanSahamNonAdmin-Cap8.apk --repo CatatanSaham/catatan-saham-publik --prerelease \
+          gh release create apk-uji-cap8 CatatanSahamNonAdmin-Cap8.apk --repo CatatanSaham/catatan-saham-publik --prerelease \
             --title "UJI Capacitor 8 (bukan rilis)" \
             --notes "APK uji untuk Play Store (Capacitor 8, target API 36). Bukan rilis utama; rilis utama tetap apk-nonadmin."

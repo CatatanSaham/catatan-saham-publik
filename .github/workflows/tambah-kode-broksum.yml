@@ -1,0 +1,85 @@
+# BARU (15 Des 2026): tambahkan broksum saham tertentu (mis. IPO baru yang tidak ada di universe.json) ke data harian yang sudah ada.
+# Kode: repo privat catatan-saham-mtf tools/broksum/tambah_kode.py. Hanya MENAMBAH kode yang belum ada; data lama tidak diubah.
+# Menulis ke cabang privat broksum-harian (bf + ZIP .xls robot) dan apk-data (ZIP harian, bagian bfN baru). Dijalankan manual.
+# Log publik: hanya tanggal, kode, dan jumlah (tidak pernah angka broker).
+name: Tambah kode broksum
+on:
+  workflow_dispatch:
+    inputs:
+      tanggal:
+        description: "Tanggal YYYY-MM-DD dipisah spasi"
+        default: "2026-12-09 2026-12-10 2026-12-11 2026-12-14 2026-12-15"
+      kode:
+        description: "Kode saham dipisah koma"
+        default: "BUAT,ANDA"
+permissions:
+  contents: read
+concurrency:
+  group: lengkapi-zip-broksum
+  cancel-in-progress: false
+jobs:
+  tambah:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IDX_EDGE_KEY: ${{ secrets.IDX_EDGE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: main
+          path: main
+          sparse-checkout: |
+            tools/backfill
+            tools/broksum
+            tools/derive
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: apk-data
+          path: data
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /apk-data/harian/
+      - uses: actions/checkout@v4
+        with:
+          repository: CatatanSaham/catatan-saham-mtf
+          token: ${{ secrets.PRIVAT_TOKEN }}
+          ref: broksum-harian
+          path: bfr
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /harian/
+            /zip/
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q xlwt
+      - name: Tambah kode
+        run: |
+          for t in ${{ github.event.inputs.tanggal }}; do
+            d=$(echo "$t" | tr -d '-')
+            python3 main/tools/broksum/tambah_kode.py --tanggal "$t" --kode "${{ github.event.inputs.kode }}" \
+              --bf "bfr/harian/bf_$d.json.gz" --zip-robot "bfr/zip/broker_$d.zip" --zip "data/apk-data/harian/$d.zip" || echo "$t: gagal diproses"
+            [ -f "data/apk-data/harian/$d.zip" ] && python3 main/tools/broksum/cek_zip.py "data/apk-data/harian/$d.zip" "data" || true
+          done
+      - name: Simpan ke apk-data
+        run: |
+          cd data
+          git config user.name "Tambah Kode Broksum"
+          git config user.email "noreply@github.com"
+          git add -A apk-data/harian
+          git diff --cached --quiet && { echo "apk-data: tidak ada perubahan."; exit 0; }
+          git diff --cached --name-only
+          git commit -q -m "harian: tambah kode broksum (${{ github.event.inputs.kode }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin apk-data && git push -q origin HEAD:apk-data && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); done
+      - name: Simpan ke broksum-harian
+        run: |
+          cd bfr
+          git config user.name "Tambah Kode Broksum"
+          git config user.email "noreply@github.com"
+          git add -A harian zip
+          git diff --cached --quiet && { echo "broksum-harian: tidak ada perubahan."; exit 0; }
+          git diff --cached --name-only
+          git commit -q -m "broksum-harian: tambah kode (${{ github.event.inputs.kode }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin broksum-harian && git push -q origin HEAD:broksum-harian && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); done

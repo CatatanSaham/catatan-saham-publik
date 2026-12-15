@@ -5202,9 +5202,11 @@ ${apk?'':'<div class="note" role="alert">Live Trade hanya tersedia di APK Catata
 
 <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>Running trade</b><span class="row" style="margin:0"><span class="mu" id="ltn" style="font-size:12px"></span><button class="btn" data-ltpz="1">${LT.pause?'▶ Lanjut':'⏸ Jeda'}</button></span></div>
 <div class="ltl" id="ltl"></div></div>`}
+/* 15 Des 2026 (pemilik): tampilan terakhir tetap ada saat pasar tutup; tandai tanggal datanya bila bukan hari ini */
+function ltHariLbl(){const h=LT.hari;if(!/^\d{4}-\d\d-\d\d$/.test(h||''))return'';const w=new Date(Date.now()+7*36e5).toISOString().slice(0,10);if(h===w&&(LT.on&&Date.now()-(LT.lastT||0)<30000))return'';const B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];return h===w?'':' · data '+(+h.slice(8))+' '+B[+h.slice(5,7)-1]+' (pasar tutup)'}
 function ltStat(){const el=document.getElementById('ltst');if(!el)return;const m=LT.mkt||{},k=ltKey();
  let t=!ltP()?'Hanya di APK':!k?'Kode akses belum diisi':LT.stop?LT.stop:LT.on?'Tersambung':LT.err||'Menyambung…';
- el.innerHTML=`<span class="ltdot${LT.on?' on':''}"></span><b>${esc(t)}</b>${(m.label||LT.lastT)?`<span class="mu">· ${esc(LT.on&&Date.now()-(LT.lastT||0)<30000?'Market buka':m.label)}${m.session_end&&!(LT.on&&Date.now()-(LT.lastT||0)<30000)?' · s/d '+esc(m.session_end):''}</span>`:''}${LT.on&&LT.tunda!=null&&Date.now()-(LT.tundaAt||0)<2e4?`<span class="mu">· tunda ~${LT.tunda} dtk</span>`:''}`}
+ el.innerHTML=`<span class="ltdot${LT.on?' on':''}"></span><b>${esc(t)}</b>${ltHariLbl()?`<span class="mu">${esc(ltHariLbl())}</span>`:''}${(m.label||LT.lastT)?`<span class="mu">· ${esc(LT.on&&Date.now()-(LT.lastT||0)<30000?'Market buka':m.label)}${m.session_end&&!(LT.on&&Date.now()-(LT.lastT||0)<30000)?' · s/d '+esc(m.session_end):''}</span>`:''}${LT.on&&LT.tunda!=null&&Date.now()-(LT.tundaAt||0)<2e4?`<span class="mu">· tunda ~${LT.tunda} dtk</span>`:''}`}
 function ltRow(x){if(!x)return null;const d=x.data||x;return d&&d.t?{t:d.t,c:d.c,a:d.a,p:+d.p,l:+d.l,v:+d.v,pc:+d.pc,tn:d.tn}:null}
 /* filter dihitung di aplikasi: server memegang satu aliran untuk semua */
 function ltLolos(r){const f=LT.f,C=ltCodes();if((f.a==='buy'||f.a==='sell')&&r.c!==f.a)return false;if(C.length&&!C.includes(r.t))return false;
@@ -5224,13 +5226,13 @@ if(live)try{pbAdd(r)}catch(e){}
 function ltMsg(t){let m;try{m=JSON.parse(t)}catch(e){return}
  if(m.type==='trade'){const r=ltRow(m);ltAdd(r,true);if(typeof lvFeed==='function')lvFeed(r);return}
  if(m.type==='admin'){/* bingkai awal: hitungan sejak buka bursa dari server */
-  LT.mkt=m.market||LT.mkt;if(m.top)LT.top=m.top;LT.win=m.win||0;LT.rows=[];LT.rek={};PB.st={};PB.seen={};
+  LT.hari=m.hari||LT.hari;LT.mkt=m.market||LT.mkt;if(m.top)LT.top=m.top;LT.win=m.win||0;LT.rows=[];LT.rek={};PB.st={};PB.seen={};
   (m.recent||[]).slice().reverse().forEach(x=>ltAdd(ltRow(x),false));LT.n=m.n||0;
   const R=m.rekAll||{};for(const c in R){const k=R[c];LT.rek[c]={b:k.b,s:k.s,vb:k.vb,vs:k.vs};
    PB.st[c]={p0:k.p,p:k.p,pc:k.pc,lot:k.b+k.s,val:k.vb+k.vs,w:[],jb:k.jb||0,js:k.js||0,jn:k.jn||0,vb:k.vb,vs:k.vs,mn:k.mn||k.p}}
   LT.mulai=m.mulai||0;LT.admOk=1;LT.dirty=true;ltStat();return}
  if(m.type==='live'){/* bingkai publik tanpa bingkai admin = kode akses salah */
-    LT.mkt=m.market||LT.mkt;if(m.top)LT.top=m.top;LT.win=m.win||0;if(m.n>=LT.n)LT.n=m.n;
+    LT.hari=m.hari||LT.hari;LT.mkt=m.market||LT.mkt;if(m.top)LT.top=m.top;LT.win=m.win||0;if(m.n>=LT.n)LT.n=m.n;
   {LT.nLive=(LT.nLive||0)+1;if(LT.nLive>=2&&!LT.admOk){LT.stop='Server belum membuka aliran penuh Live Trade. Coba lagi nanti.';ltClose()}}
   LT.dirty=true;return}}
 function ltStatus(o){if(o.s==='open'){LT.on=true;LT.retry=0;LT.err='';LT.since=Date.now();LT.nLive=0;LT.admOk=0;ltStat();return}

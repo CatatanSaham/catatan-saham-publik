@@ -4,6 +4,10 @@
 name: Uji bundel Play (tanpa rilis)
 on:
   workflow_dispatch:
+    inputs:
+      apk:
+        description: "Bangun juga APK uji (Capacitor 8) dan terbitkan sebagai rilis terpisah apk-uji-cap8"
+        default: "false"
 permissions:
   contents: read
 concurrency:
@@ -73,3 +77,25 @@ jobs:
           echo "so total: $(find . -name '*.so' | wc -l)"
           echo "so dengan perataan < 0x4000 (16 KB): $(find . -name '*.so' | while read f; do readelf -lW "$f" 2>/dev/null | awk '$1=="LOAD"{print $NF}' | sort -u | while read v; do [ $((v)) -lt 16384 ] && echo "$f" && break; done; done | sort -u | wc -l)"
           ls -la ../app-release.aab
+      - name: Bangun APK uji (kunci uji, bukan untuk Play)
+        if: github.event.inputs.apk == 'true'
+        run: |
+          cd build/android
+          python3 - <<'PY'
+          p='app/build.gradle'
+          t=open(p).read()
+          blk='android {\n    signingConfigs {\n        debug {\n            storeFile file("$rootDir/../signing/debug.keystore")\n            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }\n'
+          assert t.count('android {\n')==1
+          open(p,'w').write(t.replace('android {\n',blk,1))
+          PY
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../CatatanSahamNonAdmin-Cap8.apk && ls -la ../../CatatanSahamNonAdmin-Cap8.apk
+      - name: Terbitkan APK uji sebagai rilis terpisah
+        if: github.event.inputs.apk == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PRIVAT_TOKEN }}
+        run: |
+          gh release delete apk-uji-cap8 --repo CatatanSaham/catatan-saham-publik --yes --cleanup-tag || true
+          gh release create apk-uji-cap8 build/CatatanSahamNonAdmin-Cap8.apk --repo CatatanSaham/catatan-saham-publik --prerelease \
+            --title "UJI Capacitor 8 (bukan rilis)" \
+            --notes "APK uji untuk Play Store (Capacitor 8, target API 36). Bukan rilis utama; rilis utama tetap apk-nonadmin."

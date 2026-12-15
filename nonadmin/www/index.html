@@ -5195,12 +5195,12 @@ function ltrade(){ltCss();LT.dirty=true;setTimeout(()=>{ltJaga();ltPaint(true)},
 ${apk?'':'<div class="note" role="alert">Live Trade hanya tersedia di APK Catatan Saham.</div>'}
 <div class="card"><div class="ltst" id="ltst"></div></div>
 
-<details class="det card" ${ltCodes().length||f.a!=='all'||f.lot||f.val?'open':''}><summary>Filter</summary>
+<details class="det card" ${ltCodes().length||f.a!=='all'||f.lot||f.val||f.hrg?'open':''}><summary>Filter</summary>
 <div class="ltseg" style="margin-top:6px">${[['all','Semua'],['buy','Beli'],['sell','Jual']].map(([k,n])=>`<button class="btn${f.a===k?' on':''}" data-lta="${k}">${n}</button>`).join('')}</div>
 <div class="ltf"><div class="full"><label for="ltc">Kode (pisah koma, maks 50)</label><input class="sel" id="ltc" value="${esc(f.codes)}" placeholder="BBCA, BBRI, TLKM" autocapitalize="characters"></div>
 <div><label for="ltlot">Min. lot</label><input class="sel" id="ltlot" inputmode="numeric" value="${esc(f.lot)}" placeholder="mis. 1000"></div>
 <div><label for="ltval">Min. nilai (Rp juta)</label><input class="sel" id="ltval" inputmode="numeric" value="${esc(f.val)}" placeholder="mis. 100"></div>
-<div><label for="ltj">Batas order jumbo (Rp juta)</label><input class="sel" id="ltj" inputmode="numeric" value="${esc(f.jumbo)}"></div>
+<div><label for="ltharga">Min. harga saham</label><input class="sel" id="ltharga" inputmode="numeric" value="${esc(f.hrg||'')}" placeholder="mis. 100"></div>
 </div>
 <div class="row" style="margin-top:8px"><button class="btn on" data-ltap="1">Terapkan</button><button class="btn" data-ltrs="1">Reset filter</button></div></details>
 
@@ -5214,7 +5214,7 @@ function ltStat(){const el=document.getElementById('ltst');if(!el)return;const m
 function ltRow(x){if(!x)return null;const d=x.data||x;return d&&d.t?{t:d.t,c:d.c,a:d.a,p:+d.p,l:+d.l,v:+d.v,pc:+d.pc,tn:d.tn}:null}
 /* filter dihitung di aplikasi: server memegang satu aliran untuk semua */
 function ltLolos(r){const f=LT.f,C=ltCodes();if((f.a==='buy'||f.a==='sell')&&r.c!==f.a)return false;if(C.length&&!C.includes(r.t))return false;
- const lot=parseInt(String(f.lot).replace(/\D/g,''))||0,val=parseInt(String(f.val).replace(/\D/g,''))||0;return !(lot>0&&r.l<lot)&&!(val>0&&r.v<val*1e6)}
+ const lot=parseInt(String(f.lot).replace(/\D/g,''))||0,val=parseInt(String(f.val).replace(/\D/g,''))||0,hrg=parseInt(String(f.hrg||'').replace(/\D/g,''))||0;return !(lot>0&&r.l<lot)&&!(val>0&&r.v<val*1e6)&&!(hrg>0&&r.p<hrg)}
 /* tunda tampil = jam sekarang (WIB) − jam transaksi dari IDX Edge; hanya angka wajar (0–600 dtk) */
 function ltTunda(a){const m=/^(\d\d):(\d\d)(?::(\d\d))?$/.exec(String(a||''));if(!m)return null;const w=new Date(Date.now()+7*36e5),d=w.getUTCHours()*3600+w.getUTCMinutes()*60+w.getUTCSeconds()-(+m[1]*3600+ +m[2]*60+(+m[3]||0));return d>=-5&&d<=600?Math.max(0,d):null}
 /* 15 Des 2026 (pemilik): kode yang difilter punya simpanan sendiri (maks 200 baris per kode) supaya baris tidak terdorong keluar oleh saham lain dari 600 baris umum. Riwayat mulai dari saat kode dipantau. */
@@ -5289,8 +5289,9 @@ function lpbCard(){const f=LT.f;return `<div class="card"><b style="font-size:14
 <div><label for="pbminv">Min. nilai transaksi (Rp juta)</label><input class="sel" id="pbminv" inputmode="numeric" value="${esc(f.pb_minv||'')}" placeholder="mis. 100"></div>
 <div><label for="pbminb">Beli kumulatif ≥ (Rp juta)</label><input class="sel" id="pbminb" inputmode="numeric" value="${esc(f.pb_minb||'100')}"></div>
 <div><label for="pbrv">Lonjakan volume ≥ (× normal)</label><input class="sel" id="pbrv" inputmode="decimal" value="${esc(f.pb_rv||'3')}"></div>
+<div><label for="pbj">Batas order jumbo (Rp juta)</label><input class="sel" id="pbj" inputmode="numeric" value="${esc(f.jumbo||'1000')}"></div>
 <div><label>&nbsp;</label><button class="btn${f.pb_gb!==false?' on':''}" data-pbgb="1" style="width:100%">${f.pb_gb!==false?'Getar breakout: nyala':'Getar breakout: mati'}</button></div></div>
-<div class="row" style="margin-top:8px"><button class="btn on" data-pbap="1">Simpan</button></div><div class="mu" style="font-size:11px;margin-top:4px">Beli kumulatif = total nilai beli agresif sejak buka bursa hari ini, harga belum pernah turun di bawah open hari ini (Open = Low). Order jumbo memakai "Batas order jumbo" di Filter Running trade. Papan asing tidak tersedia: running trade tidak membawa kode broker.</div></details></div>`}
+<div class="row" style="margin-top:8px"><button class="btn on" data-pbap="1">Simpan</button></div><div class="mu" style="font-size:11px;margin-top:4px">Beli kumulatif = total nilai beli agresif sejak buka bursa hari ini, harga belum pernah turun di bawah open hari ini (Open = Low). Order jumbo = transaksi sekali jalan sebesar "Batas order jumbo" atau lebih. Papan asing tidak tersedia: running trade tidak membawa kode broker.</div></details></div>`}
 function pbPaint(force){const el=document.getElementById('pbl');if(!el)return;const now=Date.now();if(!force&&now-(PB.pt||0)<900)return;PB.pt=now;const L=pbRows();
  const lab={brk:'% di atas acuan',vol:'× normal',up5:'% naik 5 menit',jmb:'net jumbo',bk:'total beli',nb:'net beli',ns:'net jual'}[PB.tab];
  el.innerHTML=L.length?`<div class="ltt" style="font-size:11px;opacity:.65"><span>#</span><span>Kode</span><span>${lab}</span><span>Harga</span><span>%</span></div>`+L.map((r,i)=>`<div class="ltt"><span class="mu">${i+1}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${PB.tab==='jmb'||PB.tab==='ns'?(r.m>=0?'u':'d'):'u'}">${PB.tab==='jmb'||PB.tab==='bk'||PB.tab==='nb'||PB.tab==='ns'?ltRp(r.m):PB.tab==='vol'?r.m.toFixed(1).replace('.',',')+'×':'+'+r.m.toFixed(2).replace('.',',')+'%'}<br><small class="mu" style="font-size:10px">${esc(r.x)}</small></span><span>${ltN(r.p)}</span><span class="${r.pc>=0?'u':'d'}">${r.pc>=0?'+':''}${String((+r.pc||0).toFixed(2)).replace('.',',')}%</span></div>`).join('')
@@ -5332,10 +5333,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(d.pbgb){LT.f.pb_gb=!LT.f.pb_gb;ltSave();b.classList.toggle('on',LT.f.pb_gb);b.textContent=LT.f.pb_gb?'Getar breakout: nyala':'Getar breakout: mati';return}
  if(d.pbref){LT.f.pb_ref=d.pbref;ltSave();PB.seen={};document.querySelectorAll('[data-pbref]').forEach(x=>x.classList.toggle('on',x===b));pbPaint(true);return}
  const v=id=>{const x=document.getElementById(id);return x?x.value.trim():''};
- if(d.pbap){LT.f.pb_minp=v('pbminp');LT.f.pb_minv=v('pbminv');LT.f.pb_rv=v('pbrv')||'3';LT.f.pb_minb=v('pbminb')||'100';ltSave();pbPaint(true);try{tvToast('Pengaturan papan disimpan')}catch(e){}return}
+ if(d.pbap){LT.f.pb_minp=v('pbminp');LT.f.pb_minv=v('pbminv');LT.f.pb_rv=v('pbrv')||'3';LT.f.pb_minb=v('pbminb')||'100';LT.f.jumbo=v('pbj')||'1000';ltSave();pbPaint(true);try{tvToast('Pengaturan papan disimpan')}catch(e){}return}
  if(d.ltap2){LT.f.codes=v('ltc').toUpperCase();ltSave();ltSeed();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);try{pbPaint(true)}catch(e){}return}
- if(d.ltap){LT.f.codes=v('ltc').toUpperCase();LT.f.lot=v('ltlot');LT.f.val=v('ltval');LT.f.jumbo=v('ltj')||'1000';ltSave();ltSeed();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);return}
- if(d.ltrs){LT.f=Object.assign(LT.f,{a:'all',codes:'',lot:'',val:''});ltSave();LT.dirty=true;render();return}});
+ if(d.ltap){LT.f.codes=v('ltc').toUpperCase();LT.f.lot=v('ltlot');LT.f.val=v('ltval');LT.f.hrg=v('ltharga');ltSave();ltSeed();try{tvToast('Filter diterapkan')}catch(e){}LT.dirty=true;ltPaint(true);return}
+ if(d.ltrs){LT.f=Object.assign(LT.f,{a:'all',codes:'',lot:'',val:'',hrg:''});ltSave();LT.dirty=true;render();return}});
 /* 6 Des 2026: Live Trade dihapus dari edisi Non Admin (permintaan pemilik); halaman tetap ada di edisi admin */
 try{P.ltrade=ltrade;const g=MENU.find(x=>x[0]==='Pasar');if(g)g[1].splice(1,0,['ltrade','Live Trade'])}catch(e){}
 </script>

@@ -8,6 +8,9 @@ on:
       apk:
         description: "Bangun juga APK uji (Capacitor 8) dan terbitkan sebagai rilis terpisah apk-uji-cap8"
         default: "false"
+      adi:
+        description: "Kode akun dari Play Console (verifikasi developer Android). Bila diisi, APK uji memuat assets/adi-registration.properties"
+        default: ""
 permissions:
   contents: read
 concurrency:
@@ -79,8 +82,11 @@ jobs:
           ls -la ../app-release.aab
       - name: Bangun APK uji (kunci uji, bukan untuk Play)
         if: github.event.inputs.apk == 'true'
+        env:
+          ADI: ${{ github.event.inputs.adi }}
         run: |
           cd build/android
+          if [ -n "$ADI" ]; then mkdir -p app/src/main/assets && printf '%s\n' "$ADI" > app/src/main/assets/adi-registration.properties; fi
           python3 - <<'PY'
           p='app/build.gradle'
           t=open(p).read()

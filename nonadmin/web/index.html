@@ -3745,7 +3745,8 @@ async function fdChk(c,box){if(!box)return;if(!c){box.innerHTML='';return}box.in
 /*DUPSCR*/
 const KGT0={d:"20261030",ix:5057.05,p:{"ACES":324,"ADMR":1250,"ADRO":2400,"ANTM":2620,"AUTO":3280,"AVIA":298,"AXIO":119,"BBCA":4980,"BBNI":3320,"BFIN":745,"BLOG":314,"BMRI":3720,"BOLT":735,"BSSR":5125,"BYAN":9150,"CEKA":2200,"CLPI":1570,"CPIN":2550,"DRMA":950,"ELSA":625,"HMSP":665,"JPFA":1740,"JTPE":540,"KEJU":575,"LSIP":1420,"MARK":1150,"MCOL":3440,"MDIY":755,"MDLA":191,"MIDI":258,"MIKA":1310,"MKPI":18400,"MPMX":1020,"MYOH":960,"NCKL":725,"OMED":185,"PGAS":1320,"POWR":960,"SCMA":130,"SIMP":500,"SOHO":1100,"STAA":1055,"TAPG":1895,"TGKA":5150,"TLKM":1980,"ULTJ":2110,"WIIM":1530}};
 const DUPK=12,DUPG=8;
-function dupCalc(J,k){const q=J.q3&&J.q3[k];if(!q)return null;const row=fdRow(J,k);
+/* 16 Des 2026: pita PBV (selisih harga wajar moderat dari harga) memakai harga TERBARU lewat q3Live; dulu kartu DuPont membaca selisih beku dari harga saat pita dibuat (TAPG: −3% vs seharusnya +9%). Bagian lain q tidak diubah. */
+function dupCalc(J,k){const q0=J.q3&&J.q3[k];if(!q0)return null;let q=q0;try{const l=q3Live(J,k);if(l&&l.pb)q=Object.assign({},q0,{pb:l.pb})}catch(e){q=q0}const row=fdRow(J,k);
  const mk=(li,rev,aset,ek)=>(li==null||!rev||rev<=0||!aset||!ek||ek<=0)?null:{npm:li/rev,ato:rev*4/3/aset,em:aset/ek};
  const a=mk(q.li,q.rev,q.aset,q.eki||q.ek),b=mk(q.li0,q.rev0,q.aset0,q.eki0);if(!a)return null;
  const roe=a.npm*a.ato*a.em*100,roe0=b?b.npm*b.ato*b.em*100:null,bank=row.sektor==='Keuangan';

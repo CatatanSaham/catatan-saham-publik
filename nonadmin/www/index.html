@@ -5189,7 +5189,7 @@ function ltrade(){ltCss();LT.dirty=true;setTimeout(()=>{ltJaga();ltPaint(true)},
  const tb=`<div class="ltseg" style="margin:8px 0;flex-wrap:nowrap">${[['trade','Running trade'],['papan','Papan'],['daytrade','Gainer/Loser'],['pantau','Pantauan']].map(([k,n])=>`<button class="btn${LT.view===k?' on':''}" data-ltv="${k}">${n}</button>`).join('')}</div>`;
  /* 15 Des 2026 (pemilik): tab ke-4 Pantauan: pilih saham sendiri, tampil nilai beli, nilai jual, net, dan condong ke beli/jual (running trade sejak buka bursa) */
  if(LT.view==='pantau'){const pm=`<div class="lttb" style="margin:0 0 8px">${[['saya','Pantauan saya'],['lonjak','Lonjakan buy']].map(([k,n])=>`<button class="btn${LT.pv===k?' on':''}" data-ltpv="${k}">${n}</button>`).join('')}</div>`;
-  const isi=LT.pv==='lonjak'?`<b>Lonjakan buy</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Semua saham di bursa yang nilai belinya (HAKA) dalam 5 menit terakhir melonjak dibanding laju beli rata-rata hari ini. Ketuk kode untuk membuka chart.</div><div id="ltlb"></div>`:`<b>Pantauan saya</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Pilih saham yang mau dipantau. Nilai beli dan jual dihitung dari running trade sejak buka bursa hari ini (beli = HAKA, jual = HAKI). Ketuk kode untuk membuka chart.</div><div class="row" style="margin:0 0 6px;gap:6px"><input class="sel" id="ltpi" placeholder="Kode, mis. BBCA atau BBCA, BBRI" autocapitalize="characters" style="flex:1;min-width:0"><button class="btn on" data-ltpa="1">Tambah</button></div><div id="ltpn"></div>`;
+  const isi=LT.pv==='lonjak'?`<b>Lonjakan buy</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Riwayat saham (semua saham bursa) yang nilai belinya (HAKA) melonjak dibanding laju beli rata-rata hari ini, terbaru di atas. Ketuk kode untuk membuka chart.</div><div id="ltlb"></div>`:`<b>Pantauan saya</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Pilih saham yang mau dipantau. Nilai beli dan jual dihitung dari running trade sejak buka bursa hari ini (beli = HAKA, jual = HAKI). Ketuk kode untuk membuka chart.</div><div class="row" style="margin:0 0 6px;gap:6px"><input class="sel" id="ltpi" placeholder="Kode, mis. BBCA atau BBCA, BBRI" autocapitalize="characters" style="flex:1;min-width:0"><button class="btn on" data-ltpa="1">Tambah</button></div><div id="ltpn"></div>`;
   return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="card"><div class="ltst" id="ltst"></div></div><div class="card">${pm}${isi}</div>`}
  if(LT.view==='daytrade'&&typeof dtBody==='function')return `<div class="brand">PASAR</div><h1>Live Trade</h1>`+tb+`<div class="card"><div class="ltst" id="ltst"></div></div>`+dtBody();
  if(LT.view==='papan')return `<div class="brand">PASAR</div><h1>Live Trade</h1>${tb}<div class="card"><div class="ltst" id="ltst"></div></div>${lpbCard()}`
@@ -5235,7 +5235,8 @@ function ltMsg(t){let m;try{m=JSON.parse(t)}catch(e){return}
   (m.recent||[]).slice().reverse().forEach(x=>ltAdd(ltRow(x),false));LT.n=m.n||0;
   const R=m.rekAll||{};for(const c in R){const k=R[c];LT.rek[c]={b:k.b,s:k.s,vb:k.vb,vs:k.vs};
    PB.st[c]={p0:k.p,p:k.p,pc:k.pc,lot:k.b+k.s,val:k.vb+k.vs,w:[],jb:k.jb||0,js:k.js||0,jn:k.jn||0,vb:k.vb,vs:k.vs,mn:k.mn||k.p}}
-  LT.mulai=m.mulai||0;LT.admOk=1;LT.dirty=true;ltStat();return}
+  LT.mulai=m.mulai||0;LT.lonjak=Array.isArray(m.lonjak)?m.lonjak:[];LT.admOk=1;LT.dirty=true;ltStat();return}
+ if(m.type==='lonjak'){if(m.data&&m.data.t){(LT.lonjak||(LT.lonjak=[])).unshift(m.data);if(LT.lonjak.length>200)LT.lonjak.length=200;LT.dirty=true}return}
  if(m.type==='live'){/* bingkai publik tanpa bingkai admin = kode akses salah */
     LT.hari=m.hari||LT.hari;LT.mkt=m.market||LT.mkt;if(m.top)LT.top=m.top;LT.win=m.win||0;if(m.n>=LT.n)LT.n=m.n;
   {LT.nLive=(LT.nLive||0)+1;if(LT.nLive>=2&&!LT.admOk){LT.stop='Server belum membuka aliran penuh Live Trade. Coba lagi nanti.';ltClose()}}
@@ -5264,7 +5265,6 @@ function pbRef(){const td=pbToday();if(PB.ref&&PB.refAt===td)return PB.ref;const
  PB.ref=R;PB.refAt=td;return R}
 function pbAdd(r){if(!r||!(r.p>0))return;const now=Date.now(),s=PB.st[r.t]||(PB.st[r.t]={p0:r.p,p:r.p,pc:r.pc,lot:0,val:0,w:[],jb:0,js:0,jn:0,vb:0,vs:0,mn:r.p});
  s.p=r.p;if(r.p<s.mn)s.mn=r.p;s.pc=r.pc;s.lot+=r.l;s.val+=r.v;if(r.c==='buy')s.vb+=r.v;else s.vs+=r.v;s.w.push([now,r.p,r.l]);while(s.w.length&&now-s.w[0][0]>3e5)s.w.shift();
- (s.bw||(s.bw=[])).push([now,r.c==='buy'?r.v:0,r.c==='buy'?0:r.v]);while(s.bw.length&&now-s.bw[0][0]>3e5)s.bw.shift();
  const J=(+LT.f.jumbo||1000)*1e6;if(r.v>=J){s.jn++;if(r.c==='buy')s.jb+=r.v;else s.js+=r.v}
  const ref=pbRef()[r.t];if(ref&&LT.f.pb_gb!==false){const lv=LT.f.pb_ref==='20'?ref.h20:ref.ph;if(lv>0&&r.p>lv&&!PB.seen[r.t]&&pbOk(r.t,s)){PB.seen[r.t]=1;
   PB.last=now}}}
@@ -5299,23 +5299,14 @@ function pbPaint(force){const el=document.getElementById('pbl');if(!el)return;co
  const lab={brk:'% di atas acuan',vol:'× normal',up5:'% naik 5 menit',jmb:'net jumbo',bk:'total beli',nb:'net beli',ns:'net jual'}[PB.tab];
  el.innerHTML=L.length?`<div class="ltt" style="font-size:11px;opacity:.65"><span>#</span><span>Kode</span><span>${lab}</span><span>Harga</span><span>%</span></div>`+L.map((r,i)=>`<div class="ltt"><span class="mu">${i+1}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="${PB.tab==='jmb'||PB.tab==='ns'?(r.m>=0?'u':'d'):'u'}">${PB.tab==='jmb'||PB.tab==='bk'||PB.tab==='nb'||PB.tab==='ns'?ltRp(r.m):PB.tab==='vol'?r.m.toFixed(1).replace('.',',')+'×':'+'+r.m.toFixed(2).replace('.',',')+'%'}<br><small class="mu" style="font-size:10px">${esc(r.x)}</small></span><span>${ltN(r.p)}</span><span class="${r.pc>=0?'u':'d'}">${r.pc>=0?'+':''}${String((+r.pc||0).toFixed(2)).replace('.',',')}%</span></div>`).join('')
   :`<div class="mu" style="font-size:12px;padding:6px 0">${LT.on?'Belum ada saham yang memenuhi.':'Menunggu running trade…'}</div>`}
-/* 16 Des 2026 (pemilik): menu Lonjakan buy di Pantauan, untuk SEMUA saham bursa. Nilai beli (HAKA) 5 menit terakhir dibanding laju beli rata-rata hari ini (di luar 5 menit itu).
-   Syarat: nilai beli 5 menit >= Rp100 juta, >= 3x laju normal, dan >= 65% nilai transaksi 5 menit itu sisi beli. Jendela 5 menit terisi dari aliran yang diterima halaman (bukan dari server). */
-const LB={min:1e8,x:3,sh:65,t:0};
-function ltMenitBursa(a,b){const W=z=>new Date(z+7*36e5),A=W(a),B=W(b);if(A.toISOString().slice(0,10)!==B.toISOString().slice(0,10))return 0;
- const jum=B.getUTCDay()===5,S=jum?[[540,690],[840,960]]:[[540,720],[810,960]],x=A.getUTCHours()*60+A.getUTCMinutes()+A.getUTCSeconds()/60,y=B.getUTCHours()*60+B.getUTCMinutes()+B.getUTCSeconds()/60;
- let m=0;S.forEach(([s,e])=>{const lo=Math.max(s,x),hi=Math.min(e,y);if(hi>lo)m+=hi-lo});return m}
-function lbRows(){const now=Date.now(),d=new Date(now+7*36e5);d.setUTCHours(9,0,0,0);const buka=d.getTime()-7*36e5,el=ltMenitBursa(Math.max(LT.mulai||0,buka),now);
- if(el<10)return{wait:1,rows:[]};const out=[];
- for(const t in PB.st){const s=PB.st[t];if(!s.bw||!(s.p>0))continue;let B=0,Sl=0;for(const a of s.bw){if(now-a[0]<=3e5){B+=a[1];Sl+=a[2]}}
-  if(B<LB.min)continue;const sh=B/(B+Sl)*100;if(sh<LB.sh)continue;const base=((+s.vb||0)-B)/Math.max(el-5,5)*5,x=base>0?B/base:99;if(x<LB.x)continue;
-  out.push({t,B,sh,x:Math.min(x,99),p:s.p,pc:+s.pc||0})}
- out.sort((a,b)=>b.x-a.x);return{rows:out.slice(0,20)}}
-function ltLb(force){const el=document.getElementById('ltlb');if(!el)return;const n=Date.now();if(!force&&n-LB.t<900)return;LB.t=n;const R=lbRows(),L=R.rows;
- const isi=LT.since&&n-LT.since<3e5?Math.max(0,Math.floor((n-LT.since)/6e4)):5;
- const cat=isi<5?`<div class="mu" style="font-size:11px;margin-top:6px">Jendela 5 menit baru terisi ±${isi} menit sejak halaman tersambung; angka bisa lebih kecil dari sebenarnya.</div>`:'';
- el.innerHTML=(R.wait?'<div class="mu" style="font-size:12px;padding:6px 0">Menunggu data cukup (butuh ±10 menit sejak buka bursa).</div>':L.length?`<div class="ltt" style="font-size:11px;opacity:.65"><span>#</span><span>Kode</span><span>beli 5 menit</span><span>Harga</span><span>%</span></div>`+L.map((r,i)=>`<div class="ltt"><span class="mu">${i+1}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="u">${ltRp(r.B)}<br><small class="mu" style="font-size:10px">${r.x.toFixed(1).replace('.',',')}× normal · beli ${Math.round(r.sh)}%</small></span><span>${ltN(r.p)}</span><span class="${r.pc>=0?'u':'d'}">${r.pc>=0?'+':''}${String(r.pc.toFixed(2)).replace('.',',')}%</span></div>`).join('')
-  :`<div class="mu" style="font-size:12px;padding:6px 0">${LT.on?'Belum ada lonjakan buy.':'Menunggu running trade…'}</div>`)+`<div class="mu" style="font-size:11px;margin-top:6px">Syarat: beli ≥ Rp100 juta dalam 5 menit, ≥ 3× laju beli rata-rata hari ini, dan ≥ 65% transaksi 5 menit itu adalah beli.</div>`+cat}
+/* 16 Des 2026 (pemilik): menu Lonjakan buy di Pantauan, untuk SEMUA saham bursa. Dicatat SERVER (tetap jalan walau aplikasi tertutup); aplikasi hanya menampilkan riwayat hari ini.
+   Syarat di server: beli (HAKA) 5 menit >= Rp100 juta, >= 3x laju beli rata-rata hari ini, dan >= 65% transaksi 5 menit itu adalah beli. */
+const LB={t:0};
+function ltLb(force){const el=document.getElementById('ltlb');if(!el)return;const n=Date.now();if(!force&&n-LB.t<900)return;LB.t=n;
+ const L=(LT.lonjak||[]).slice(0,100),jam=ts=>{const d=new Date(ts+7*36e5);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+ el.innerHTML=(L.length?`<div class="ltt" style="font-size:11px;opacity:.65"><span>Jam</span><span>Kode</span><span>Beli 5 menit</span><span>Harga saat itu</span><span>Kini</span></div>`+L.map(r=>{const st=PB.st[r.t],now=st&&st.p>0?st.p:0,d=now&&r.p>0?(now-r.p)/r.p*100:null;
+  return `<div class="ltt"><span class="mu">${jam(r.ts)}</span><b data-ltq="${esc(r.t)}">${esc(r.t)}</b><span class="u">${ltRp(r.B)}<br><small class="mu" style="font-size:10px">${Number(r.x).toFixed(1).replace('.',',')}× normal · beli ${Math.round(r.sh)}%</small></span><span>${ltN(r.p)}</span><span>${now?ltN(now):'-'}${d==null?'':`<br><small class="${d>=0?'u':'d'}" style="font-size:10px">${d>=0?'+':''}${String(d.toFixed(2)).replace('.',',')}%</small>`}</span></div>`}).join('')
+  :`<div class="mu" style="font-size:12px;padding:6px 0">${LT.on?'Belum ada lonjakan buy hari ini.':'Menunggu sambungan ke server…'}</div>`)+`<div class="mu" style="font-size:11px;margin-top:6px">Dicatat server selama bursa buka, jadi tetap tercatat walau aplikasi ditutup. Syarat: beli ≥ Rp100 juta dalam 5 menit, ≥ 3× laju beli rata-rata hari ini, dan ≥ 65% transaksi 5 menit itu adalah beli. Satu saham dicatat paling sering sekali per 10 menit. Ini catatan kejadian yang sudah lewat, bukan prediksi.</div>`}
 const LTPK='cs_lt_pantau';
 function ltPn(){try{const a=JSON.parse(localStorage.getItem(LTPK)||'[]');return Array.isArray(a)?a.filter(x=>/^[A-Z0-9]{4}$/.test(x)).slice(0,30):[]}catch(e){return[]}}
 function ltPnSave(a){try{localStorage.setItem(LTPK,JSON.stringify(a.slice(0,30)))}catch(e){}}

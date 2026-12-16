@@ -5747,7 +5747,7 @@ try{P.obrolan=obrolan;const g=MENU.find(x=>x[0]==='Komunitas');if(g)g[1].unshift
 <script type="text/x-cs">
 /* ===== Screener Divergen MTF (19 Nov 2026). Aturan lengkap ada di catatan proyek pemilik (tidak ditulis di aplikasi atas permintaan pemilik).
    Data: harian dari shard chart (+ unggahan), 15m dari data 15 menit di HP (m15Load). Dihitung di HP, tanpa server. */
-const DVM={win:700,winD:250,winW:60,baru:80,baruD:40,rsiMax:45,zona:[1.2,2],tol:2.1,liq:1e9};
+const DVM={win:700,winD:250,winW:60,wins:[20,60,120,250],baru:80,baruD:40,rsiMax:45,zona:[1.2,2],tol:2.1,liq:1e9};
 const DVTF=[['60','1h','sedang'],['120','2h','sedang'],['240','4h','lebih jelas'],['D','1D','jelas'],['W','1W','paling jelas · lambat']];
 const DVST={valid:['Candle hijau','color:var(--up)'],tunggu:['Tunggu candle hijau','color:var(--gold,#c98a1a)'],dekat:['Baru jebol','color:var(--mute)'],tp:['Target 0,5 kena (bukan divergen lagi)','color:var(--mute)'],lanjut:['Daily sudah tuntas (fase lanjut)','color:var(--mute)'],abc:['Lewat fase divergen (jebol resist)','color:var(--mute)']};
 const DVOS=[['RSI','RSI 14']];/* 14 Des 2026 (pemilik): cukup RSI, MACD dimatikan (struktur MACD pernah menghasilkan fibo 1 yang tidak masuk akal, mis. PADI 4h H 179) */
@@ -5765,13 +5765,13 @@ function dvStruktur(B,O,n,os,win,baru){const a0=Math.max(1,n-(win||DVM.win));let
  let a=-1;for(let i=top;i<=i2-2;i++)if(O[i]!=null&&(a<0||O[i]<O[a]-1e-9||(Math.abs(O[i]-O[a])<=1e-9&&B[i].l<B[a].l)))a=i;if(a<0)return null;
  if(O[a]>DVM.rsiMax)return null;
  /* H = pantulan tertinggi antara acuan dan L2; support L1 = low terendah sebelum pantulan itu (sejak acuan−2) */
- let ih=a;for(let i=a;i<=i2;i++)if(B[i].h>B[ih].h)ih=i;let i1=Math.max(top,a-2);for(let i=i1;i<=ih;i++)if(B[i].l<B[i1].l)i1=i;
+ let ih=a;for(let i=a;i<=i2;i++)if(B[i].h>B[ih].h)ih=i;let i1=Math.max(top,a-2);for(let i=i1;i<=ih;i++)if(B[i].l<B[i1].l)i1=i;/* 16 Des 2026 (RGAS 1D): bila low terendah jatuh di candle pantulan itu sendiri (candle lebar), support diambil di sekitar RSI terdalam (±2 candle), bukan low candle pantulan */if(i1>=ih){i1=Math.max(top,a-2);const e2=Math.min(ih,a+2);for(let i=i1;i<=e2;i++)if(B[i].l<B[i1].l)i1=i}
  const L1=B[i1].l,L2=B[i2].l,Hm=B[ih].h;if(!(L2<L1)||!(Hm>L1)||ih<=i1)return null;
  let j=-1;for(let i=ih;i<=i2;i++)if(B[i].l<L1){j=i;break}if(j<0)return null;
  let o2=null,io2=j;for(let i=j;i<n;i++)if(O[i]!=null&&(o2==null||O[i]<o2)){o2=O[i];io2=i}if(o2==null||o2<=O[a])return null;
  const r=(Hm-L2)/(Hm-L1);
  /* 14 Des 2026: batas r bukan angka kaku. Di atas DVM.tol (jebol lebih dalam dari fibo 2) tetap divergen bila ada candle hijau DAN harga sudah menutup kembali di atas level fibo 2 (balik ke area divergen); tanpa itu ditolak. */
- if(r>DVM.tol){const f2=2*L1-Hm;let hj=false,kb=false;for(let i=i2;i<n;i++){if(B[i].c>B[i].o)hj=true;if(i>i2&&B[i].c>=f2)kb=true}if(!(hj&&kb))return null}
+ if(r>DVM.tol){const f2=2*L1-Hm;let hj=false,kb=false;for(let i=i2;i<n;i++){if(B[i].c>B[i].o)hj=true;if(i>=i2&&B[i].c>=f2)kb=true}if(!(hj&&kb))return null}
  return{a,i1,ih,i2,j,io2,L1,L2,Hm,r,age,oa:O[a],o2}}
 function dvStrukturT(B,O,n,os,win,baru,topF){const a0=Math.max(1,n-(win||DVM.win));let i2=Math.max(a0,n-1-(baru||DVM.baru));for(let i=i2;i<n;i++)if(B[i].l<B[i2].l)i2=i;const age=n-1-i2;
  let top=a0;for(let i=a0;i<=i2;i++)if(B[i].h>B[top].h)top=i;if(topF!=null)top=topF;for(let i=top;i<n;i++)if(B[i].l<B[i2].l)return null; /* L2 harus low terendah kaki turun itu */
@@ -5779,13 +5779,13 @@ function dvStrukturT(B,O,n,os,win,baru,topF){const a0=Math.max(1,n-(win||DVM.win
  let a=-1;for(let i=top;i<=i2-2;i++)if(O[i]!=null&&(a<0||O[i]<O[a]-1e-9||(Math.abs(O[i]-O[a])<=1e-9&&B[i].l<B[a].l)))a=i;if(a<0)return null;
  if(O[a]>DVM.rsiMax)return null;
  /* H = pantulan tertinggi antara acuan dan L2; support L1 = low terendah sebelum pantulan itu (sejak acuan−2) */
- let ih=a;for(let i=a;i<=i2;i++)if(B[i].h>B[ih].h)ih=i;let i1=Math.max(top,a-2);for(let i=i1;i<=ih;i++)if(B[i].l<B[i1].l)i1=i;
+ let ih=a;for(let i=a;i<=i2;i++)if(B[i].h>B[ih].h)ih=i;let i1=Math.max(top,a-2);for(let i=i1;i<=ih;i++)if(B[i].l<B[i1].l)i1=i;/* 16 Des 2026 (RGAS 1D): bila low terendah jatuh di candle pantulan itu sendiri (candle lebar), support diambil di sekitar RSI terdalam (±2 candle), bukan low candle pantulan */if(i1>=ih){i1=Math.max(top,a-2);const e2=Math.min(ih,a+2);for(let i=i1;i<=e2;i++)if(B[i].l<B[i1].l)i1=i}
  const L1=B[i1].l,L2=B[i2].l,Hm=B[ih].h;if(!(L2<L1)||!(Hm>L1)||ih<=i1)return null;
  let j=-1;for(let i=ih;i<=i2;i++)if(B[i].l<L1){j=i;break}if(j<0)return null;
  let o2=null,io2=j;for(let i=j;i<n;i++)if(O[i]!=null&&(o2==null||O[i]<o2)){o2=O[i];io2=i}if(o2==null||o2<=O[a])return null;
  const r=(Hm-L2)/(Hm-L1);
  /* 14 Des 2026: batas r bukan angka kaku. Di atas DVM.tol (jebol lebih dalam dari fibo 2) tetap divergen bila ada candle hijau DAN harga sudah menutup kembali di atas level fibo 2 (balik ke area divergen); tanpa itu ditolak. */
- if(r>DVM.tol){const f2=2*L1-Hm;let hj=false,kb=false;for(let i=i2;i<n;i++){if(B[i].c>B[i].o)hj=true;if(i>i2&&B[i].c>=f2)kb=true}if(!(hj&&kb))return null}
+ if(r>DVM.tol){const f2=2*L1-Hm;let hj=false,kb=false;for(let i=i2;i<n;i++){if(B[i].c>B[i].o)hj=true;if(i>=i2&&B[i].c>=f2)kb=true}if(!(hj&&kb))return null}
  return{a,i1,ih,i2,j,io2,L1,L2,Hm,r,age,oa:O[a],o2}}
 /* 15 Des 2026 (pemilik): DOUBLE DIVERGEN. Divergen pertama terbentuk (target kena atau belum), harga jebol lagi ke area divergen dan membentuk divergen lagi. Fibo kedua: 0 = low divergen pertama, 1 = puncak pantulan, ekstensi ke low baru. Acuan RSI = yang TERDALAM sejak low divergen pertama (boleh lebih dalam dari RSI divergen pertama); RSI sesudah jebol harus lebih tinggi dari acuan itu. Dicari pivot low P sebelum low terbaru yang sendiri divergen sah, lalu aturan divergen dijalankan mulai dari P. */
 function dvDouble(B,O,n,os,win,baru){const a0=Math.max(1,n-(win||DVM.win));let i2=Math.max(a0,n-1-(baru||DVM.baru));for(let i=i2;i<n;i++)if(B[i].l<B[i2].l)i2=i;const L2=B[i2].l,ps=[];
@@ -5827,6 +5827,9 @@ async function dvM15(q){if(window.CS_NONADMIN){const t0=Date.now();try{return aw
  const hr=m=>Math.floor(m/1440),akhir=hr(S[S.length-1][0]);let L=[];const t2=Date.now();try{L=await m15Load(q)}catch(e){}dvT('lokal',t2);
  return S.concat(L.filter(x=>hr(x[0])>akhir))}
 /* BO = lower high terakhir sebelum L2 (pantulan kecil terdekat, pivot 2 candle); bila tidak ada, high candle sebelum L2 */
+/* 16 Des 2026 (pemilik): beberapa jendela per time frame; jendela terpendek yang menghasilkan pola dipakai (struktur terbaru lebih dulu). */
+function dvAnalisaJ(B,wins,baru){for(const w of wins){const x=dvAnalisa(B,null,w,baru);if(x){x.jd=w;return x}}return null}
+function dvDoubleJ(B,wins,baru){for(const w of wins){const x=dvDoubleAnalisa(B,w,baru);if(x){x.jd=w;return x}}return null}
 
 /* Pola ABC naik (7 Des 2026, tahap 2). Urutan menurut pemilik: divergen -> target 0,5 kena -> A = high pantulan sesudah L2 -> B = koreksi (minimal 0,5 dari L2-A, L2 tidak jebol) -> BO = PENUTUPAN di atas A -> target C = B + k x (A-L2), k 1/1,2/1,4/1,6/2. Sumbu yang menusuk A tanpa penutupan memperpanjang A. */
 const ABC_K=[1,1.272,1.414,1.618,2];
@@ -5967,8 +5970,8 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;wi
   const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)});if(RPO&&B.length){LT[q+'|'+tf]=B[B.length-1].t;const L=RPI[q+'|'+tf];if(L)L.forEach(x=>rpNilai(x,B))}};
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
    for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}
-    const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisa(h.D,null,DVM.winD,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
-    for(const[tf,B]of[['D',h.D],['W',h.W]]){for(const ax of abcBanyak(B,DVM.winD,tf==='W'?2:3))ABCR.push({q:t,tf,...ax});{const az=abcTurunAnalisa(B,tf==='W'?DVM.winW:DVM.winD);if(az)ABTR.push({q:t,tf,...az})}/* 9 Des 2026: ABC turun juga dicari di mingguan */const x=dvAnalisa(B,null,tf==='W'?DVM.winW:DVM.winD,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleAnalisa(B,tf==='W'?DVM.winW:DVM.winD,DVM.baruD);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
+    const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisaJ(h.D,DVM.wins,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
+    for(const[tf,B]of[['D',h.D],['W',h.W]]){for(const ax of abcBanyak(B,DVM.winD,tf==='W'?2:3))ABCR.push({q:t,tf,...ax});{const az=abcTurunAnalisa(B,tf==='W'?DVM.winW:DVM.winD);if(az)ABTR.push({q:t,tf,...az})}/* 9 Des 2026: ABC turun juga dicari di mingguan */const x=dvAnalisaJ(B,DVM.wins,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleJ(B,DVM.wins,DVM.baruD);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
    sh=null;DV.p++;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}
   /* intraday dari data 15 menit di HP */
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));

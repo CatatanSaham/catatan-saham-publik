@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-16 11:30 WIB",
- "baru": 10,
+ "upd": "2026-12-16 16:37 WIB",
+ "baru": 3,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -11,22 +11,65 @@
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
   "Google Berita: 9",
-  "Google Berita: 8",
-  "Google Berita: 23",
-  "Google Berita: 56",
-  "Kontan (via Google): 65",
-  "Bisnis (via Google): 56",
+  "Google Berita: 7",
+  "Google Berita: 22",
+  "Google Berita: 45",
+  "Kontan (via Google): 61",
+  "Bisnis (via Google): 58",
   "Kabar Bursa (via Google): 0",
-  "IDX Channel (via Google): 26",
-  "Google Berita: 33",
+  "IDX Channel (via Google): 21",
+  "Google Berita: 35",
   "Google Berita: 21",
   "Google Berita: 49",
-  "Google Berita: 49",
-  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
+  "Google Berita: 51",
+  "Google Berita: 38",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "LPIN Bagikan Dividen Interim Rp68 per Saham, Ini Jadwalnya",
+   "link": "https://stockwatch.id/lpin-bagikan-dividen-interim-rp68-per-saham-ini-jadwalnya/",
+   "src": "StockWatch",
+   "ts": 1797411098,
+   "cat": "Buyback / dividen",
+   "k": [
+    "LPIN"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Dividen Rp68/saham",
+   "found": "2026-12-16 16:37"
+  },
+  {
+   "t": "SMBC Indonesia Gelar RUPSLB Januari 2027, Minta Restu Delisting",
+   "link": "https://www.cnbcindonesia.com/market/20261216113452-17-794669/smbc-indonesia-gelar-rupslb-januari-2027-minta-restu-delisting",
+   "src": "CNBC Indonesia",
+   "ts": 1797398753,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BTPN"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Jadwal Januari 2027",
+   "found": "2026-12-16 16:37"
+  },
+  {
+   "t": "Setelah SRIL Pailit, Kini Giliran Produsen GT Man (RICY) Digugat PKPU Askrindo",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5kTUdoS3FtdllrbVoxcGJjR3JYLUJqMzJnanFJX3pvS1ROdUl0a1lBUmM3XzU0Y05wYWl1MUVlU05QN1B6Ul9pblFoTzdvc3Jfd3ZZblJB?oc=5",
+   "src": "KONTAN",
+   "ts": 1797394050,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "SRIL",
+    "RICY"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 16:37"
+  },
   {
    "t": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63",
    "link": "https://www.idxchannel.com/market-news/garuda-giaa-gelar-rights-issue-9869-miliar-saham-harga-eksekusi-dipatok-rp63",
@@ -2114,48 +2157,6 @@
    "found": "2026-11-17 17:36",
    "tahap": "",
    "rinci": "Porsi 66,58%"
-  },
-  {
-   "t": "BEI Suspensi Saham TRUK Usai Kenaikan Harga Signifikan",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9xekM0eHVsS3NlMlctSTMybzd6MEN5TXE0aDFiakZjdzZTWHNsMnM3TW04S1h2MFU4eDdWVzJyVlZzZFJkWFJwZWhhTXM0OWc2cEhUZFdrLUtFa0dp?oc=5",
-   "src": "Demokratis.co.id",
-   "ts": 1794812007,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "TRUK"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-16 17:59",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Dividen Interim DMAS Rp1,39 Triliun Cair Hari Ini, Rp29 per Saham Masuk ke RDN",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOWZNV3pGSFFFaEk4aXJ1YWpaR0ZPUVoxTEhBRkRPampHLWxlRmZ0RGpoQmxTdTR5NjZ2WHFZV0FtQWZoQU5EN2NoMHFJTEI0TVJvRGFXLTdHdDNkLTk5VGhLamR2cklxZHp6ZG5rWjA3dks3VEtvVGstaTNOUE1TZmYyQVhORjl0blVUWW5DYmxSX1dZeHkyM2tQRzE0X1YwUkJTRVhpRHRyUHJKV0pvdVVOMA?oc=5",
-   "src": "NNC Netralnews",
-   "ts": 1794808800,
-   "cat": "Buyback / dividen",
-   "k": [
-    "DMAS"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-17 17:36",
-   "tahap": "",
-   "rinci": "Dividen Rp29/saham"
-  },
-  {
-   "t": "Hassana Boga (NAYZ) Tender Offer Wajib Terserap 193,93 Juta Saham",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZm1fOHhabFBCSzJTVzBNdW40aFphY1dNZjNwLWhLR0YxSXJRd2JLcU9nWXFoVXpTZTdTVmNhMmswa0pUNDZqNGMyenZRY0FGdDRQMEFyeGhPQ3hpQzFXSlNpbFQzcXZjYVA0aFFNRTJqVVVvM3BHd0lWZFpNZjBBOXhiNi02Y2xiNG5F?oc=5",
-   "src": "Periskop.id",
-   "ts": 1794808200,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "NAYZ"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-17 17:36",
-   "tahap": "Selesai",
-   "rinci": ""
   }
  ]
 }

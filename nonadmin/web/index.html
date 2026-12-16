@@ -5961,7 +5961,7 @@ function dvPantauHitung(p,B,bm){const i2=B.findIndex(b=>b.t>=p.t2);if(i2<0)retur
  for(let i=i2+1;i<B.length;i++){mx=Math.max(mx,B[i].h);mn=Math.min(mn,B[i].l);if(B[i].h>p.bo)bo=true}
  const c=B[B.length-1].c,kena=mn<=p.sl,tp=p.tp.filter(v=>mx>=v).length,ak=dvAkum(bm,p.q,dvYmd(B[B.length-1].t));const akd=dvAkumD(bm,p.q,dvYmd(B[B.length-1].t));
  return{...p,c,kena,tpHit:tp,bo,ak,akd,bt:kena?0:dvBintang(true,ak,bo),up:(c/p.L2-1)*100,at:B[B.length-1].t}}
-function dvHarian(rows){const p=lwPrep(rows,'Daily'),B=p.B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,d:b.d}));
+function dvHarian(rows){const p=lwPrep(rows,'Daily');/* 16 Des 2026: hari tanpa transaksi (high/low = 0, volume 0; mis. MSIN 21 Okt) dijadikan candle datar di close, supaya low 0 tidak dibaca sebagai support */p.B.forEach(b=>{if(!(b.h>0)||!(b.l>0)){b.o=b.h=b.l=b.c}});const B=p.B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,d:b.d}));
  const W=tvAggDay(p.B,d=>wkOf(d.slice(2).replace(/-/g,''))).map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v}));
  let nil=0,k=0;for(let i=Math.max(0,B.length-20);i<B.length;i++){nil+=B[i].c*B[i].v;k++}return{D:B,W,nil:k?nil/k:0,d:B.length?B[B.length-1].d:''}}
 async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;window.DV_BS_ON=1;dvBS();for(const k in DVT)delete DVT[k];const DVT0=Date.now();DV.err='';DV.p=0;DV.hasil=null;if(S.p==='dvmtf')render();

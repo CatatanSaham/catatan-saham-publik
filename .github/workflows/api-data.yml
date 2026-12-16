@@ -69,6 +69,10 @@ jobs:
           ref: broksum-backfill
           path: bfm
           sparse-checkout: bf
+      - uses: actions/checkout@v4
+        with:
+          path: pub
+          sparse-checkout: data/aksi.json
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Ambil cabang api-data (buat baru bila belum ada)
@@ -95,7 +99,7 @@ jobs:
         # 16 Des 2026 (permintaan pemilik: kumpulkan datanya dulu). Jumlah saham = PERKIRAAN dari Pengumuman Free Float BEI, sebulan sekali;
         # belum ada koreksi aksi korporasi. Kode ada di repo privat (tools/api/build_mc.py, harus sudah di main). Gagal di sini tidak menghentikan data lain.
         continue-on-error: true
-        run: python main/tools/api/build_mc.py --zips data/apk-data/harian --ff next/apk/www/shards/ff.json --out out
+        run: python main/tools/api/build_mc.py --zips data/apk-data/harian --ff next/apk/www/shards/ff.json --indeks next/apk/www/shards/index.json --aksi pub/data/aksi.json --out out
       - name: Data 15 menit publik (cabang m15-data, bulan tutup saja, hanya bila berubah)
         # 8 Des 2026: Non Admin mengambil data 15 menit langsung dari raw.githubusercontent.com/<repo>/m15-data/KODE.json
         # (tanpa Worker, tanpa batas 40/menit & 400/hari). Satu berkas per saham, isi = bulan yang sudah tutup, format sama dengan /app/api/m15.

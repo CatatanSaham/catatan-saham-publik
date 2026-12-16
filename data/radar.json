@@ -1,32 +1,117 @@
 {
- "upd": "2026-12-15 16:37 WIB",
- "baru": 5,
+ "upd": "2026-12-16 11:30 WIB",
+ "baru": 10,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: gagal (The read operation timed out)",
+  "Katadata: 25",
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
-  "Google Berita: 10",
+  "Google Berita: 9",
   "Google Berita: 8",
-  "Google Berita: 20",
-  "Google Berita: 32",
-  "Kontan (via Google): 98",
-  "Bisnis (via Google): 33",
+  "Google Berita: 23",
+  "Google Berita: 56",
+  "Kontan (via Google): 65",
+  "Bisnis (via Google): 56",
   "Kabar Bursa (via Google): 0",
-  "IDX Channel (via Google): 9",
-  "Google Berita: 14",
-  "Google Berita: 19",
-  "Google Berita: 48",
-  "Google Berita: 51",
-  "Google Berita: 34",
+  "IDX Channel (via Google): 26",
+  "Google Berita: 33",
+  "Google Berita: 21",
+  "Google Berita: 49",
+  "Google Berita: 49",
+  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Garuda (GIAA) Gelar Rights Issue 98,69 Miliar Saham, Harga Eksekusi Dipatok Rp63",
+   "link": "https://www.idxchannel.com/market-news/garuda-giaa-gelar-rights-issue-9869-miliar-saham-harga-eksekusi-dipatok-rp63",
+   "src": "IDX Channel",
+   "ts": 1797390900,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "GIAA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 11:30"
+  },
+  {
+   "t": "Garuda Indonesia GIAA Lakukan PMHMETD III dengan Inbreng Saham GMFI Senilai Rp5,66 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNU2JGOXhYMmw1cDd5ZWdxbGpNdE9uZVdnaWZLdU0xQ0d6bVlISmZPUHhYdXJBQVZzOW1KdERvSE9YZk9nRzk4bkZDSWlVSjVaMGd2c3JGX3EtNkVHMHRrXzdDRktUSnQ0MHN3N0RsSzlSMWRldEJBakFxdkFMUUZxdFZCOWtGaHJBMlFyeElaNm1iZ1JqTnNXbUJ3QlpwWG5OSlBYa3ZsSURFdGlCanRPNFA0TQ?oc=5",
+   "src": "PintarSaham",
+   "ts": 1797384723,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "GIAA",
+    "GMFI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 11:30"
+  },
+  {
+   "t": "Tiga Emiten Cairkan Dividen Hari Ini, Terbesar BBCA Rp35 per Saham",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWjVfTzkzaE40c0ZyeWNjSEYtUC1EOFdRWlV3dnQ1b3cwdmhScnVtdW5pNTF1ck81bVBQamViNndXWnBldDlyOVprdGdiYmUyOVFvbHFpQ01CWXlYRXRBOWwzWGlpRnlkLUg2ZzlGcjh4NlVIcGN0bTFVUTh3MEpvbWtnTUlGSHZ6SlpzWmVNeGhLNkpjOW5FdlBPaEZRWkxDbGVjRmRWa9IBrAFBVV95cUxQTFZZSUJ5b1NONDdBeHpXZUx4c0lXZ3hUSjV4eFg1dnNIaGVNd3AzU0h6ejlMZjkxdEppWktMT1N2cVZTSHg1cVJhcmZLeE1XRFFmdFliaXhzZ1ZIMXc2b0t6R2NXY0RMdFk2MEF3emNEM3Bud2ZYRGlkYzFxTFdKRVlrbko0TjQ4em1LdDhIUl9ibWkwNkdrNm81LXg5UkpGOW1RWWFyVGp2cFlr?oc=5",
+   "src": "IDX Channel",
+   "ts": 1797380280,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBCA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Dividen Rp35/saham",
+   "found": "2026-12-16 11:30"
+  },
+  {
+   "t": "Tembus LQ45, Raih Rating idA, hingga DEWA Bagi Dividen Perdana",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaFY5TTl6d0pabHdtbjI0d2gtVHJHMTVYV25CZ29oYUZmZ185TVlDZ05KS3Vub3hBbWdyZDQ4RWtNRXNQRDJNd2NGb1BBRi02T0tPVkhpLVlLcnV0SDVDQlY4eXY5MjFPUzk3dTYwNWRUSURmMzIwdHI2b2NhTHFyS3V6c0RSdUVQTFg5aFBQdmRxdw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797344400,
+   "cat": "Buyback / dividen",
+   "k": [
+    "DEWA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 11:30"
+  },
+  {
+   "t": "Morgan Stanley Bidik 100 Persen Saham IPAC, Siapkan Delisting Rp22,32 Miliar",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZTF6QXNYRXl6aFd5LVlGSUwtcXpQWkxZcmptRWktNEhpZ0dtX1E0aUgyNG13a2lISVNTczZlaF83UWUtdWxvOFROeTBzZ0R1V2JXWnUtYzY3QUR5TXc2eEV5c2NvN1hyOG1NdnJ2RFl0bHRZcjFiTmt6QVg0bjFGaWMyZ3pRUERIdTBWSUlHM244ZjJqekMySTA2bzh1TGswajM3aG5Nbw?oc=5",
+   "src": "The Econopost",
+   "ts": 1797340371,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "IPAC"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Porsi 100%",
+   "found": "2026-12-16 11:30"
+  },
+  {
+   "t": "VAST Tebar Dividen Interim Rp1,636 per Saham, Distribusi 21 Desember",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMnRjTTZadlRsTjNhZTlkWTZzYm83QVEwU1hZRU5sbnZvZXZYTTdnM21xWTRTQ2dPYzEyNUcxMnVjMWk5c2kxdE9xYVU0R2M1RU1NdjIxbE9vUno4TlVpWW81RmxQWTZJTl93V0NVTDgyek5XTHhkek1mY2l1VHBvaERfNEdDcl9LUW5lLWZEOWtaM04xQTZpTTlR?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797328860,
+   "cat": "Buyback / dividen",
+   "k": [
+    "VAST"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Dividen Rp1,636/saham",
+   "found": "2026-12-16 11:30"
+  },
   {
    "t": "Kinerja Membaik, Waskita Karya (WSKT) Kantongi Kontrak Baru Rp7,1 Triliun per Oktober 2026",
    "link": "https://stockwatch.id/kinerja-membaik-waskita-karya-wskt-kantongi-kontrak-baru-rp71-triliun-per-oktober-2026/",
@@ -84,6 +169,20 @@
    "found": "2026-12-15 14:00"
   },
   {
+   "t": "Bukaka (BUKK) Kantongi Dividen Rp122,56 Miliar dari Malea Energy",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZVc4VGpaTXE4WmZQMVJ1VHZmYk16dlBVWmxqMHJ2QWw1MTlOdExMQ2l6QUtyay1kbFdTUFBldVpYWGRsQW92WWs5aXBoTDltTHgyWWx4eXJDMkZ1c2Vub2tUTmR3RW9VMkl6V245VnVuXzF5VXdqcW10SWZrX0FsenRXeDk2R1lGamg5aUNUbFdSSXJUNElpYQ?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797316680,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BUKK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 11:30"
+  },
+  {
    "t": "Saham BBTN: Profil BTN, Kinerja Q3 2026, Dividen & 1 Lot",
    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE40VE1pMzJnNHFKaDhPQUVKTVA0WG5VSFBxanY1cXBsT3ZqRjR0a3NVekpIX19Wd0lSS1VtUFRBYUVYMF9xMTJYTVhCME51a0NROGJSMHM3eG03SnYzYm9nR2dKTFhicjBNeUFTVzRHampBT3JMWmpV?oc=5",
    "src": "Pluang",
@@ -96,6 +195,20 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-15 16:37"
+  },
+  {
+   "t": "PTPP Raih Kontrak Jaringan Gas Rumah Tangga Rp4,19 Triliun dari ESDM",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaTlSMzFBYlRvYUtPc09NSXU4Y1ZfV0g2amtsenRwTnNaUDZvLU5kMmJ6bDJKcWdKRDBJNlRETEJqVEJCbVdQOHhRQmptb1F2cDBvVzV4Z2hLNTAycGJpa3VQb1kzN1ZpbkNVUjVkekhWbURCdEZOMy1mRnI1ZXoyT09MYjZoXzhpWnJqQlpTNDg0VHFmQWN6RXBJZHlFYmlWN2VDN1E3bHg3X21yZW9abUJzY0dNU0NoU1lJ?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1797308306,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "PTPP"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 11:30"
   },
   {
    "t": "TOTO dan MLBI Bagikan Dividen Interim Rp583,39 Miliar Hari Ini",
@@ -111,6 +224,34 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-15 14:00"
+  },
+  {
+   "t": "Proyek Rp15 Triliun Chandra Asri (TPIA) Siap Operasi 2027, Ini Progresnya",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaFZOQ3V4OFVJQm1OaTZHZWpidS1YMDFidmFRM2N1Sm5nay1HY09EZnV6VVc0MllUMTJhOW54X2VKWG5ZWGxQakdGMU9ENE8wMU4yX1RrTVVaMXRQelNMT2lkbHp0SGxzUFdMWkdsT3JNNkUxdGRZTVVHQ0c0cW9qVHY0V1JmODVWMlZlUElGajc4ckVZV20tVng0ZGNOeVpQVFNOTWdUTVhxX093YldmWmc4aTZNRkI1RTd5R0dTUQ?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1797302936,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "TPIA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 11:30"
+  },
+  {
+   "t": "PACK Tambah Kegiatan Perdagangan Nikel, Incar Pendapatan di Luar Dividen Anak",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYkk2Zk9FVTFmU1M2bzFZdnFxdVRwV0dMQmhsUUFEeGVjREF6YzhZc2IwQ0dqQjRaYnBjaEN3bU1fWUFxX2dqcFdKeThDNjJWekFYZ3owUjNONU8wb2Flazg0aHVOM3NPQ0hfVWNUSlFKYTRZb2hqeHk5WHd0U2FMSlV0QS1ydGl3V0E3aUtma1l4UzEzLWw3T0xqcHBZZzNESTgydFVRMUZLNExIS2U2djNMZ2d1UdIBuwFBVV95cUxNeEQ0SDY3Tnlybzd0NUE4OG14US1mTTN1dmtFNDczQXd4bkY3ZTZiRWlKcGJXNnBXcXVJMXBtczRUXzdnczd6bjktSEtxeWhZeTBHcUFIQUhEWGJqR1JCWHdnMklNVERsTkNleDRuNVhvMnlYQ2FkdEttUHlTRlRMSmhRVnNLRU4zQ2Rsd3hxT2liZlhvRmFCSVFCOU1sYWFPa29Dc0ZoejJVWWRPYUxMRkZBekk0bG94c2pN?oc=5",
+   "src": "IDX Channel",
+   "ts": 1797295620,
+   "cat": "Buyback / dividen",
+   "k": [
+    "PACK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-16 11:30"
   },
   {
    "t": "Sewa Menara Susut, Lini Baru TOWR Kerek Laba dan Dividen Rp449,76M",

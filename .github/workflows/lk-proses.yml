@@ -81,7 +81,7 @@ jobs:
           cd next
           git config user.name "lk-robot"; git config user.email "lk-robot@users.noreply.github.com"
           mkdir -p ../lama && for f in fund qk rasio trend; do git show HEAD:apk/www/shards/$f.json > ../lama/$f.json 2>/dev/null || true; done
-          if python3 tools/lk/aman.py --lama ../lama --baru apk/www/shards --laporan ../laporan.md | tee ../aman.txt | grep -q '^AMAN'; then echo "AMAN=1" >> $GITHUB_ENV; else echo "AMAN=0" >> $GITHUB_ENV; fi
+          if python3 tools/lk/aman.py --lama ../lama --baru apk/www/shards --laporan ../laporan.md | tee ../aman.txt | grep -q '^AMAN'; then AMAN=1; else AMAN=0; fi; echo "AMAN=$AMAN" >> $GITHUB_ENV  # AMAN juga diisi di langkah ini: $GITHUB_ENV baru terbaca di langkah berikutnya, sehingga dulu PR aman tetap draft dan tidak digabung sendiri
           git checkout -q -b lk/auto
           git add apk/www/shards
           git commit -q -m "Laporan keuangan: perbarui fund.json dari file Excel BEI"

@@ -220,6 +220,8 @@ const fd=d=>d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(0,4),cl=v=>v>0?'up':v<0?'dn'
 const rp=v=>{const a=Math.abs(v),s=v<0?'-':'';return a>=1e12?'Rp '+s+N(a/1e12,2)+' T':'Rp '+s+N(a/1e9,a>=1e9?2:3)+' M'};
 const fj=v=>{if(v==null||Number.isNaN(+v))return '—';const a=Math.abs(v),s=v<0?'-':'';return a>=1e6?s+N(a/1e6,2)+' T':a>=1e3?s+N(a/1e3,2)+' M':s+N(a)+' jt'};
 const hist={};dates.forEach((d,i)=>{const x=D.days[d];x.t.forEach((t,j)=>{(hist[t]??=Array(dates.length).fill(null))[i]=x.c[j]})});
+/* 16 Des 2026: hari yang ditambahkan sesudah muat (unggahan admin, harian publik Non Admin) ikut masuk hist; sebelumnya hist berhenti di 2 Nov sehingga Flow "Harga tidak tersedia" dan MA20/harga lama di Analisa. */
+function histAdd(d){const i=dates.indexOf(d),x=D.days[d];if(i<0||!x)return;x.t.forEach((t,j)=>{(hist[t]??=Array(dates.length).fill(null))[i]=x.c[j]});for(const t in hist){const h=hist[t];while(h.length<dates.length)h.push(null)}}
 const cbd={};D.cb.forEach(([d,t,s,p])=>{((cbd[d]??={})[t]??={s:new Set(),p})['s'].add(s)});const cbDates=Object.keys(cbd).sort();
 const S={bb:false,p:'home',d:null,tab:'aktif',ma:'x',src:'Semua'},NAMES={IDXHEALTH:'Kesehatan',IDXPROPERT:'Properti',IDXINFRA:'Infrastruktur',IDXNONCYC:'Konsumen primer',IDXCYCLIC:'Konsumen nonprimer',IDXFINANCE:'Keuangan',IDXBASIC:'Bahan baku',IDXENERGY:'Energi',IDXTRANS:'Transportasi & logistik',IDXINDUST:'Perindustrian',IDXTECHNO:'Teknologi'};
 const MENU=[['Pasar',[['market','Market Overview'],['gainer','Top Gainer & Loser'],['sektor','Heatmap Sektor']]],['Screener',[['cleanbuy','Clean Buy'],['own','Foreign Ownership'],['pmg','Pemegang Saham ≥1% & ≥5%'],['ma','Harga, MA & EMA'],['fsc','Formula Screener'],['fund','Penyaring Fundamental'],['jps','Pemegang Saham (JPS)'],['dup','Screener DuPont'],['siklus','Siklus Ekonomi'],['htp','Harta Terpendam']]],['Broker Intelligence',[['bdet','Broker Detector'],['bbroker','Cari Broker (pilih banyak broker)'],['bdm','Bandarmologi']]],['Analisis Emiten',[['cari','Pencarian'],['profil','Profil Emiten'],['chart','Chart Saham'],['ai','Analisa AI'],['achart','Analisa Chart'],['agambar','Analisa Gambar'],['lap','Infografis Saham'],['prev','Prediksi & Evaluasi']]],['Berita & Katalis',[['radar','News']]],['Komunitas',[['tanya','Tanya Admin'],['support','❤️ Support'],['privasi','Privasi & Disclaimer']]]];
@@ -1828,7 +1830,7 @@ function achart(){const q=(S.cq||'BBCA').toUpperCase();setTimeout(()=>{const b=$
 return `<div class="brand">ANALISIS EMITEN</div><h1>Analisa Chart</h1><input class="sel" id="qc" value="${q}" placeholder="Kode saham"><div id="ac" class="mu">Memuat…</div><div class="row"><button class="btn" data-go="chart">Lihat grafik</button><button class="btn" data-go="jejak" onclick="S.q='${q}'">Jejak broker</button></div>`}
 const rpm=v=>Math.abs(v)>=1000?'Rp '+N(Math.abs(v)/1000,2)+' M':'Rp '+N(Math.abs(v))+' jt';
 const aiBfCoba={};
-function aiLive(q,n){const NB=!bd.length&&typeof BFD!=='undefined'&&BFD.length&&typeof igDay==='function',ie=bd.length-1,from=Math.max(0,ie-n+1),days=NB?BFD.slice(-n):bd.slice(from),B={};let miss=0;
+function aiLive(q,n){const NB=(!bd.length||!!window.CS_NONADMIN)&&typeof BFD!=='undefined'&&BFD.length&&typeof igDay==='function',ie=bd.length-1,from=Math.max(0,ie-n+1),days=NB?BFD.slice(-n):bd.slice(from),B={};let miss=0;
 /* Non Admin: data broker lama (BR) dikosongkan; pakai broksum lengkap per hari (sama dengan bagian Analisa Chart di bawah) */
 if(NB)days.forEach(d=>{const r=igDay(q,d);if(!r){miss++;return}r.forEach(([b,v])=>{const o=B[b]??={buy:0,sell:0,n:0,pos:0};v>0?o.buy+=v:o.sell+=v;o.n++;if(v>0)o.pos++})});
 else days.forEach(d=>{const r=BR[d][q];if(!r){miss++;return}const m={};[r[0],r[1]].forEach(a=>{for(let j=0;j<a.length;j+=2){m[a[j]]=(m[a[j]]||0)+a[j+1];const o=B[a[j]]??={buy:0,sell:0,n:0,pos:0};a[j+1]>0?o.buy+=a[j+1]:o.sell+=a[j+1]}});for(const b in m){B[b].n++;if(m[b]>0)B[b].pos++}});
@@ -2481,7 +2483,7 @@ function udApply(){let any=false;const by={};for(const id in UDS.saved){const o=
    if(k.some(i=>i<0)||rs.length<500)continue;const day={t:[],c:[],p:[],v:[],a:[],f:[],b:[]},d6=dt.slice(2),chm={};
    for(const r of rs){const t=String(r[k[0]]).trim(),fb=+r[k[9]]||0,fs=+r[k[8]]||0;day.t.push(t);day.c.push(Math.trunc(+r[k[5]]||0));day.p.push(Math.trunc(+r[k[1]]||0));day.v.push(Math.trunc(+r[k[6]]||0));day.a.push(Math.round((+r[k[7]]||0)/1e6));day.f.push(Math.trunc(fb-fs));day.b.push(Math.round(fb/100));
     chm[t]=[d6,Math.trunc(+r[k[2]]||0),Math.trunc(+r[k[3]]||0),Math.trunc(+r[k[4]]||0),Math.trunc(+r[k[5]]||0),Math.trunc(+r[k[6]]||0)]}
-   D.days[dt]=day;dates.push(dt);UDX.ch[d6]=chm;UDX.dates.push(d6);
+   D.days[dt]=day;dates.push(dt);try{histAdd(dt)}catch(e){}UDX.ch[d6]=chm;UDX.dates.push(d6);
    const idx=day.t.map((_,i)=>i).filter(i=>day.v[i]>0&&day.p[i]>0).sort((a,b)=>(day.c[b]-day.p[b])/day.p[b]-(day.c[a]-day.p[a])/day.p[a]),sel=idx.slice(0,50).concat(idx.slice(-50)),oh={};
    for(const i of sel){const c=chm[day.t[i]];oh[day.t[i]]=[c[1]||null,c[2],c[3]]}OHL[dt]=oh;
    if(g.ri){const ri=JSON.parse(g.ri.rows),cc=n=>g.ri.cols.indexOf(n),IXo={};for(const r of ri){IXo[String(r[0]).trim()]=[r[cc('Penutupan')],r[cc('Sebelumnya')],r[cc('Tertinggi')],r[cc('Terendah')],Math.trunc(r[cc('Nilai')]),Math.trunc(r[cc('Volume')]),Math.trunc(r[cc('Frekuensi')])]}D.ix[dt]=IXo;ixd.push(dt)}

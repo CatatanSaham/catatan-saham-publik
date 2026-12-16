@@ -1821,12 +1821,16 @@ ${fl.length?`<li>Fundamental (${esc(FU.sumber||'laporan')}): ${fl.join(' · ')}$
 function achart(){const q=(S.cq||'BBCA').toUpperCase();setTimeout(()=>{const b=$('#ac');if(b)chA(q,b).catch(()=>{b.innerHTML='Data chart tidak bisa dimuat.'})},0);
 return `<div class="brand">ANALISIS EMITEN</div><h1>Analisa Chart</h1><input class="sel" id="qc" value="${q}" placeholder="Kode saham"><div id="ac" class="mu">Memuat…</div><div class="row"><button class="btn" data-go="chart">Lihat grafik</button><button class="btn" data-go="jejak" onclick="S.q='${q}'">Jejak broker</button></div>`}
 const rpm=v=>Math.abs(v)>=1000?'Rp '+N(Math.abs(v)/1000,2)+' M':'Rp '+N(Math.abs(v))+' jt';
-function aiLive(q,n){const ie=bd.length-1,from=Math.max(0,ie-n+1),days=bd.slice(from),B={};let miss=0;
-days.forEach(d=>{const r=BR[d][q];if(!r){miss++;return}const m={};[r[0],r[1]].forEach(a=>{for(let j=0;j<a.length;j+=2){m[a[j]]=(m[a[j]]||0)+a[j+1];const o=B[a[j]]??={buy:0,sell:0,n:0,pos:0};a[j+1]>0?o.buy+=a[j+1]:o.sell+=a[j+1]}});for(const b in m){B[b].n++;if(m[b]>0)B[b].pos++}});
+const aiBfCoba={};
+function aiLive(q,n){const NB=!bd.length&&typeof BFD!=='undefined'&&BFD.length&&typeof igDay==='function',ie=bd.length-1,from=Math.max(0,ie-n+1),days=NB?BFD.slice(-n):bd.slice(from),B={};let miss=0;
+/* Non Admin: data broker lama (BR) dikosongkan; pakai broksum lengkap per hari (sama dengan bagian Analisa Chart di bawah) */
+if(NB)days.forEach(d=>{const r=igDay(q,d);if(!r){miss++;return}r.forEach(([b,v])=>{const o=B[b]??={buy:0,sell:0,n:0,pos:0};v>0?o.buy+=v:o.sell+=v;o.n++;if(v>0)o.pos++})});
+else days.forEach(d=>{const r=BR[d][q];if(!r){miss++;return}const m={};[r[0],r[1]].forEach(a=>{for(let j=0;j<a.length;j+=2){m[a[j]]=(m[a[j]]||0)+a[j+1];const o=B[a[j]]??={buy:0,sell:0,n:0,pos:0};a[j+1]>0?o.buy+=a[j+1]:o.sell+=a[j+1]}});for(const b in m){B[b].n++;if(m[b]>0)B[b].pos++}});
 const L=Object.entries(B).map(([b,o])=>({b,net:o.buy+o.sell,buy:o.buy,sell:-o.sell,n:o.n,pos:o.pos})).sort((a,b)=>b.net-a.net);
+if(!L.length&&NB&&!aiBfCoba[q]){aiBfCoba[q]=1;try{igBfPrep(q).then(()=>{try{render()}catch(e){}}).catch(()=>{})}catch(e){}return `<div class="card"><div class="ld"><i></i> Memuat data broker ${q}…</div></div>`}
 if(!L.length)return `<div class="card">Tidak ada data broker untuk <b>${q}</b> pada ${n} sesi terakhir (saham tidak masuk 4 broker teratas, atau tidak diperdagangkan). Itu bukan berarti nol transaksi.</div>`;
 const buyers=L.filter(x=>x.net>0),sellers=L.filter(x=>x.net<0).reverse(),pn=buyers.reduce((a,x)=>a+x.net,0),t3=buyers.slice(0,3).reduce((a,x)=>a+x.net,0);
-const h=hist[q],di=dates.indexOf(bd[from-1]??bd[from]),de=dates.length-1,p0=h&&h[di],p1=h&&h[de],chg=p0&&p1?(p1/p0-1)*100:null;
+const h=hist[q],di=dates.indexOf(NB?(BFD[BFD.length-n-1]??days[0]):(bd[from-1]??bd[from])),de=dates.length-1,p0=h&&h[di],p1=h&&h[de],chg=p0&&p1?(p1/p0-1)*100:null;
 const last20=h?h.slice(-20).filter(v=>v!=null):[],ma20=last20.length>=15?last20.reduce((a,v)=>a+v,0)/last20.length:null,hi=last20.length?Math.max(...last20):null,lo=last20.length?Math.min(...last20):null;
 const fl=days.reduce((a,d)=>{const x=D.days[d],i=x?x.t.indexOf(q):-1;return i<0?a:a+x.f[i]/100},0),cbn=days.filter(d=>cbd[d]&&cbd[d][q]).length;
 const top=buyers[0],sup=sellers[0];

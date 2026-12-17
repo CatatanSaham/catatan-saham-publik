@@ -64,7 +64,7 @@ jobs:
           python native/pasang_push.py android
           python native/pasang_iklan.py android
           python native/pasang_rilis.py android
-          sed -i "s/versionCode 1/versionCode $((10000 + ${{ github.run_number }}))/; s/versionName \"1.0\"/versionName \"NA.$((10000 + ${{ github.run_number }}))\"/" android/app/build.gradle
+          sed -i "s/versionCode 1/versionCode $((10000 + ${{ github.run_number }}))/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
           echo "=== variables.gradle ==="; cat android/variables.gradle
           cd android && ./gradlew bundleRelease --no-daemon
           ls -la app/build/outputs/bundle/release/

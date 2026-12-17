@@ -43,7 +43,7 @@ jobs:
       REPO_ASING: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-asing.git
     steps:
       - uses: actions/checkout@v4
-        with: {path: main, repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: main, sparse-checkout: tools/donedetail}
+        with: {path: main, repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: main, sparse-checkout: "tools/donedetail\ntools/asing"}
       - uses: actions/checkout@v4
         with: {path: robot, repository: CatatanSaham/catatan-saham-mtf, token: "${{ secrets.PRIVAT_TOKEN }}", ref: broksum-harian, sparse-checkout: harian}
       - uses: actions/setup-python@v5
@@ -113,6 +113,8 @@ jobs:
           git clone -q --depth 1 --branch main "$REPO_ASING" bfa
           [ -f "bfa/bfa/bfa_$T.json.gz" ] && { echo "bfa $T sudah ada, dilewati."; exit 0; }
           python main/tools/donedetail/dd_ke_bfa.py --dd "out/dd/$T" --out bfa/bfa
+          # 17 Des 2026: susun juga berkas per saham (yang dibaca aplikasi) saat itu juga, tidak menunggu robot isi-mundur dini hari.
+          python main/tools/asing/per_saham.py bfa
           cd bfa
           git config user.name "Running Trade"
           git config user.email "noreply@github.com"

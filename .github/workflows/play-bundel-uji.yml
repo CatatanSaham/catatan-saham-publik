@@ -68,6 +68,12 @@ jobs:
           echo "=== variables.gradle ==="; cat android/variables.gradle
           cd android && ./gradlew bundleRelease --no-daemon
           ls -la app/build/outputs/bundle/release/
+      - name: Simpan AAB sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 14
       - name: Periksa hasil (target API, perataan 16 KB)
         run: |
           cd build/android/app/build/outputs/bundle/release

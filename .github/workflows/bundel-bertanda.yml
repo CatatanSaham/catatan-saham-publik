@@ -68,10 +68,32 @@ jobs:
           python native/pasang.py android
           python native/pasang_push.py android
           python native/pasang_iklan.py android
+          # R8: kecilkan + acak nama kode (peringatan Play "Obfuscation 0%"). Gagal keras bila bentuk build.gradle berubah.
+          python3 - <<'PY'
+          p='android/app/build.gradle'
+          g=open(p,encoding='utf-8').read()
+          assert g.count('minifyEnabled false')==1, 'build.gradle: minifyEnabled false tidak tunggal'
+          g=g.replace('minifyEnabled false','minifyEnabled true\n            shrinkResources true')
+          open(p,'w',encoding='utf-8').write(g)
+          PY
+          cat >> android/app/proguard-rules.pro <<'EOF'
+          # Kode sendiri + pustaka JNI/refleksi: jangan diacak (aman, kodenya kecil).
+          -keep class id.catatansaham.** { *; }
+          -keep class com.google.ai.edge.litertlm.** { *; }
+          -keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+          -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+          -dontwarn org.bouncycastle.**
+          -dontwarn org.conscrypt.**
+          -dontwarn org.openjsse.**
+          EOF
           sed -i "s/versionCode 1/versionCode $((10000 + ${{ github.run_number }}))/; s/versionName \"1.0\"/versionName \"NA.$((10000 + ${{ github.run_number }}))\"/" android/app/build.gradle
           echo "=== variables.gradle ==="; cat android/variables.gradle
           cd android && ./gradlew bundleRelease --no-daemon
           ls -la app/build/outputs/bundle/release/
+          echo "=== cek R8 (berkas pemetaan nama harus ada di dalam AAB) ==="
+          M=$(unzip -l app/build/outputs/bundle/release/app-release.aab | grep -c "proguard.map" || true)
+          if [ "$M" -lt 1 ]; then echo "::error::R8 tidak aktif: pemetaan nama tidak ada di AAB."; exit 1; fi
+          unzip -p app/build/outputs/bundle/release/app-release.aab "BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map" | wc -l
       - name: Siapkan kunci unggah (buat sekali / buka dari simpanan terenkripsi)
         env:
           UNGGAH_SANDI: ${{ secrets.UNGGAH_SANDI }}
@@ -114,7 +136,7 @@ jobs:
           jarsigner -keystore "$RUNNER_TEMP/unggah.p12" -storepass:env UNGGAH_SANDI -sigalg SHA256withRSA -digestalg SHA-256 CatatanSaham-NonAdmin-Play.aab unggah
           jarsigner -verify CatatanSaham-NonAdmin-Play.aab | head -3
           echo "=== sidik jari sertifikat unggah (publik) ==="
-          keytool -list -v -keystore "$RUNNER_TEMP/unggah.p12" -storepass:env UNGGAH_SANDI | grep -E "SHA256:|Valid from"
+          keytool -list -v -keystore "$RUNNER_TEMP/unggah.p12" -storepass:env UNGGAH_SANDI | grep -E "SHA1:|SHA256:|Valid from"
           ls -la CatatanSaham-NonAdmin-Play.aab
       - name: Terbitkan bundel bertanda sebagai rilis terpisah
         env:

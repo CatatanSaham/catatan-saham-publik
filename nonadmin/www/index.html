@@ -6346,7 +6346,7 @@ setTimeout(tampil,IK.tunda);
 <script>
 /* ===== 17 Des 2026: pop-up ajakan jadi penguji Google Play (sementara, dihapus setelah rilis produksi) =====
    Hanya di HP Android (APK Non Admin atau web di HP Android). Muncul 8 detik setelah dibuka, paling banyak sekali sehari.
-   Tombol: Telegram (t.me/CtatanSaham), Nanti (tutup), "Saya sudah pakai versi Play" (tidak muncul lagi). */
+   Tombol: Telegram (t.me/CtatanSaham), Nanti (tutup), "Sudah terpasang dari Google Play" (tidak muncul lagi). */
 (function(){
 if(window.CS_APK_ADMIN)return;
 if(!/Android/i.test(navigator.userAgent||''))return;
@@ -6364,7 +6364,7 @@ function tampil(){
  +'<div style="margin-bottom:12px">Catatan Saham segera rilis di Google Play dan butuh sekitar 12 penguji. Kalau mau ikut, hubungi kami di Telegram dan kirim alamat <b>email Gmail</b> kamu. Setelah didaftarkan, kamu dapat link untuk memasang dari Play.</div>'
  +'<a id="csAjT" href="https://t.me/CtatanSaham" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:var(--gold,#8a6a1f);color:#fff;font-weight:700;border-radius:10px;padding:11px 10px;margin-bottom:8px">Hubungi di Telegram</a>'
  +'<div style="display:flex;gap:8px"><button id="csAjN" style="flex:1;border:1px solid var(--line,#ccc);background:var(--chip,#eee);color:var(--ink,#222);border-radius:10px;padding:9px 6px;font-size:13px">Nanti</button>'
- +'<button id="csAjS" style="flex:1.6;border:1px solid var(--line,#ccc);background:var(--chip,#eee);color:var(--ink,#222);border-radius:10px;padding:9px 6px;font-size:13px">Saya sudah pakai versi Play</button></div></div>';
+ +'<button id="csAjS" style="flex:1.6;border:1px solid var(--line,#ccc);background:var(--chip,#eee);color:var(--ink,#222);border-radius:10px;padding:9px 6px;font-size:13px">Sudah terpasang dari Google Play</button></div></div>';
  document.body.appendChild(d);
  ls(K_T,String(Date.now()));
  const tutup=()=>{try{d.remove()}catch(e){}};

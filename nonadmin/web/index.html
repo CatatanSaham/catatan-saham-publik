@@ -6344,6 +6344,37 @@ setTimeout(tampil,IK.tunda);
 })();
 </script>
 <script type="text/x-cs">
+/* ===== 17 Des 2026: pop-up ajakan jadi penguji Google Play (sementara, dihapus setelah rilis produksi) =====
+   Hanya di HP Android (APK Non Admin atau web di HP Android). Muncul 8 detik setelah dibuka, paling banyak sekali sehari.
+   Tombol: Telegram (t.me/CtatanSaham), Nanti (tutup), "Saya sudah pakai versi Play" (tidak muncul lagi). */
+(function(){
+if(window.CS_APK_ADMIN)return;
+if(!/Android/i.test(navigator.userAgent||''))return;
+const K_T='cs_aj_t',K_X='cs_aj_x',JEDA=24*3600*1000,TUNDA=8000;
+const ls=(a,b)=>{try{if(b===undefined)return localStorage.getItem(a);localStorage.setItem(a,b)}catch(e){return null}};
+if(ls(K_X))return;
+const t=+ls(K_T)||0;if(Date.now()-t<JEDA)return;
+function tampil(){
+ if(document.getElementById('csAj'))return;
+ const d=document.createElement('div');d.id='csAj';
+ d.style.cssText='position:fixed;inset:0;z-index:2147483500;background:#0008;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box';
+ d.innerHTML='<div style="position:relative;max-width:360px;width:100%;background:var(--card,#fff);color:var(--ink,#222);border:1.5px solid var(--gold,#c9a227);border-radius:14px;padding:18px 16px 14px;box-shadow:var(--shadow,0 6px 18px #0006);font:14px/1.5 system-ui,sans-serif">'
+ +'<button id="csAjX" aria-label="Tutup" style="position:absolute;right:8px;top:6px;border:0;background:none;color:var(--mute,#777);font-size:24px;line-height:1;padding:4px 8px">\u00d7</button>'
+ +'<div style="font-weight:700;font-size:16px;margin:0 22px 8px 0">Bantu uji Catatan Saham di Google Play</div>'
+ +'<div style="margin-bottom:12px">Catatan Saham segera rilis di Google Play dan butuh sekitar 12 penguji. Kalau mau ikut, hubungi kami di Telegram dan kirim alamat <b>email Gmail</b> kamu. Setelah didaftarkan, kamu dapat link untuk memasang dari Play.</div>'
+ +'<a id="csAjT" href="https://t.me/CtatanSaham" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:var(--gold,#8a6a1f);color:#fff;font-weight:700;border-radius:10px;padding:11px 10px;margin-bottom:8px">Hubungi di Telegram</a>'
+ +'<div style="display:flex;gap:8px"><button id="csAjN" style="flex:1;border:1px solid var(--line,#ccc);background:var(--chip,#eee);color:var(--ink,#222);border-radius:10px;padding:9px 6px;font-size:13px">Nanti</button>'
+ +'<button id="csAjS" style="flex:1.6;border:1px solid var(--line,#ccc);background:var(--chip,#eee);color:var(--ink,#222);border-radius:10px;padding:9px 6px;font-size:13px">Saya sudah pakai versi Play</button></div></div>';
+ document.body.appendChild(d);
+ ls(K_T,String(Date.now()));
+ const tutup=()=>{try{d.remove()}catch(e){}};
+ d.querySelector('#csAjX').onclick=tutup;d.querySelector('#csAjN').onclick=tutup;
+ d.querySelector('#csAjS').onclick=()=>{ls(K_X,'1');tutup()};
+}
+setTimeout(tampil,TUNDA);
+})();
+</script>
+<script type="text/x-cs">
 /* ===== Urutan menu Komunitas (9 Des 2026, permintaan pemilik): "Support" selalu paling bawah. Di-include paling akhir oleh 18-hub (sebelum </body>), sesudah semua file yang menambah menu ===== */
 /* halaman admin: hanya ada bila 18c4-pengunjung-admin.js ikut (edisi admin). Blok //#if tidak berlaku di file yang di-include, jadi dijaga typeof */
 try{if(typeof pgj==='function'){P.pgj=pgj;P.visit=pgj;/* halaman lama 'visit' (claude.ai) selalu 0 di APK; alamat/riwayat lama '#visit' kini membuka halaman baru */ADMP.add('pgj');if(!ADMU.includes('pgj'))ADMU.push('pgj');const g=MENU.find(x=>x[0]==='Komunitas');if(g&&!g[1].some(x=>x[0]==='pgj'))g[1].push(['pgj','Pengunjung · admin'])}}catch(e){}

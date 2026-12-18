@@ -5842,9 +5842,7 @@ function abcDari(B,x,pk){const n=B.length,L2=x.L2,i2=x.i2,t05=L2+.5*(x.Hm-L2),in
  if(iBO>=0){let m2=-Infinity;for(let i=iBO;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=ch.filter(v=>m2>=v).length}
  return{ix:{i2,iA,iB,iBO},st:iBO<0?'koreksi':kn>=ch.length?'selesai':'bo',os:pk,L1:x.L1,Hm:x.Hm,L2,A,B:Bp,ret,dalam:ret>.786,bB:iBO>=0&&B[n-1].c<Bp,ch,kn,c:B[n-1].c,sl:L2-dvTick(L2),tL2:B[i2].t,tA:B[iA].t,tB:B[iB].t,tBO:iBO>=0?B[iBO].t:null}}
 /* 8 Des 2026 (pemilik): ABC naik tanpa syarat divergen. 0 = swing low, B = swing low sesudahnya (di atas 0, boleh nyaris sama), A = high tertinggi di antara keduanya, koreksi B 0,3 s.d. 1,0 dari 0-A. Target C = B + k x (A - 0), k sampai 3,618. Untuk satu A dan BO yang sama dipilih B terdalam. Diuji ke contoh pemilik: PICO 1h, KOCI 1h/4h, IDEA 4h, FUTR 1h, AGAR 1W, GIAA 1D. */
-/* 18 Des 2026 (pemilik): lebar jendela pivot ABC naik per TF (candle di kiri dan kanan): 1H 40, 2H 20, 4H 12, 1D 5, 1W 3; A minimal 15% di atas titik 0. Terbukti cocok dengan titik pemilik (FUTR, PICO, KOCI 1h); jendela 3-4 candle memilih puncak kecil. Tanpa 15 menit (terlalu sempit, bias). */
-const ABC_JD={'60':40,'120':20,'240':12,D:5,W:3},ABC_NAIK=1.15,
-ABC_K7=[1,1.272,1.414,1.618,2,2.618,3.618],HB_K=[1,1.272,1.414,1.618,2,2.618,3,3.618];
+const ABC_K7=[1,1.272,1.414,1.618,2,2.618,3.618],HB_K=[1,1.272,1.414,1.618,2,2.618,3,3.618];
 function abcPv(B,i,k,hi){for(let j=Math.max(0,i-k);j<=Math.min(B.length-1,i+k);j++){if(j===i)continue;if(hi?B[j].h>B[i].h:B[j].l<B[i].l)return false}return true}
 /* 14 Des 2026 (pemilik, diuji ke FUTR 4h, PICO 1h/1D, KOCI 4h, DKHH 2h, PADI 1D, MEDC 4h): satu ABC per titik 0.
    0 = swing low. A = swing high yang naik minimal 10% dari 0 (boleh satu candle dengan 0) dan terkoreksi minimal 0,3 sampai B (B tidak di bawah 0).
@@ -5852,9 +5850,8 @@ function abcPv(B,i,k,hi){for(let j=Math.max(0,i-k);j<=Math.min(B.length-1,i+k);j
    (puncak itu masih dalam jangkauan target 1,272 ABC pertama ATAU koreksinya turun sampai B sebelumnya atau lebih rendah); selain itu ia gelombang 3, bukan A baru.
    Harga menembus 0 sesudah A: gugur. BO = penutupan di atas A. */
 function abcBebas(B,kp){const n=B.length,a0=Math.max(kp,n-600),res=new Map();
- /* 18 Des 2026 (pemilik): titik 0 = low candle paling rendah di seluruh data time frame itu (satu titik 0 per saham per time frame), bukan sembarang swing low. */let imin=-1;for(let i=a0;i<n;i++)if(imin<0||B[i].l<B[imin].l)imin=i;
- for(const i0 of(imin>=a0&&imin<n-kp?[imin]:[])){const L0=B[i0].l;let cur=null,first=null;
-  for(let iA=i0;iA<n-kp;iA++){if(iA>i0&&B[iA].l<L0)break;if(!abcPv(B,iA,Math.max(1,kp-1),true))continue;const A=B[iA].h;if(A<L0*ABC_NAIK)continue;
+ for(let i0=a0;i0<n-kp;i0++){if(!abcPv(B,i0,kp,false))continue;const L0=B[i0].l;let cur=null,first=null;
+  for(let iA=i0;iA<n-kp;iA++){if(iA>i0&&B[iA].l<L0)break;if(!abcPv(B,iA,Math.max(1,kp-1),true))continue;const A=B[iA].h;if(A<L0*1.08)continue;
    let lo=Infinity,iB=-1,iBO=-1,rusak=false;const tol=L0-.1*(A-L0);/* dasar ganda: B boleh sedikit di bawah 0 (10% tinggi A-0) */
    for(let j=iA+1;j<n;j++){if(B[j].l<tol){rusak=true;break}if(iBO<0){if(B[j].c>A)iBO=j;else if(B[j].l<lo){lo=B[j].l;iB=j}}}/* 0 yang kemudian ditembus (juga sesudah BO) = gugur */
    if(rusak){if(cur)break;continue}if(iB<0)continue;const ret=(A-lo)/(A-L0);
@@ -5976,7 +5973,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;wi
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
    for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}
     const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisaJ(h.D,DVM.wins,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
-    for(const[tf,B]of[['D',h.D],['W',h.W]]){for(const ax of abcBanyak(B,DVM.winD,ABC_JD[tf]))ABCR.push({q:t,tf,...ax});{const az=abcTurunAnalisa(B,tf==='W'?DVM.winW:DVM.winD);if(az)ABTR.push({q:t,tf,...az})}/* 9 Des 2026: ABC turun juga dicari di mingguan */const x=dvAnalisaJ(B,DVM.wins,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleJ(B,DVM.wins,DVM.baruD);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
+    for(const[tf,B]of[['D',h.D],['W',h.W]]){for(const ax of abcBanyak(B,DVM.winD,tf==='W'?2:3))ABCR.push({q:t,tf,...ax});{const az=abcTurunAnalisa(B,tf==='W'?DVM.winW:DVM.winD);if(az)ABTR.push({q:t,tf,...az})}/* 9 Des 2026: ABC turun juga dicari di mingguan */const x=dvAnalisaJ(B,DVM.wins,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleJ(B,DVM.wins,DVM.baruD);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
    sh=null;DV.p++;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}
   /* intraday dari data 15 menit di HP */
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));
@@ -5985,7 +5982,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;wi
   const PAR=6,AHEAD=window.CS_NONADMIN?6:10,Q=new Map(),ambil=i=>{if(i<kode.length&&!Q.has(i))Q.set(i,dvM15(kode[i]).catch(()=>[]))};
   for(let k0=0;k0<kode.length;k0+=PAR){for(let j=k0;j<k0+PAR+AHEAD;j++)ambil(j);const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map((t,g)=>Q.get(k0+g)));grp.forEach((t,g)=>Q.delete(k0+g));
    for(let g=0;g<grp.length;g++){const t=grp[g],R=RS[g];
-   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,3)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);for(const ax of abcBanyak(B,DVM.win,ABC_JD[tf]))ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleAnalisa(B);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
+   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,3)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);for(const ax of abcBanyak(B,DVM.win,4))ABCR.push({q:t,tf,...ax});const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleAnalisa(B);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
    }
    if((k0/PAR)%7===0){DV.ket='15 menit: '+Math.min(k0+PAR,kode.length)+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;const ymdT=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:'99999999';r.ak=dvAkum(bm,r.q,ymdT);r.akd=dvAkumD(bm,r.q,ymdT);r.bt=dvBintang(true,r.ak,false)});

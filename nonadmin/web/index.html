@@ -5879,9 +5879,11 @@ function abcPv(B,i,k,hi){for(let j=Math.max(0,i-k);j<=Math.min(B.length-1,i+k);j
    Puncak yang lebih tinggi sesudahnya MENGGANTIKAN A (masih gelombang 1 yang sama) bila koreksinya minimal 0,3 DAN
    (puncak itu masih dalam jangkauan target 1,272 ABC pertama ATAU koreksinya turun sampai B sebelumnya atau lebih rendah); selain itu ia gelombang 3, bukan A baru.
    Harga menembus 0 sesudah A: gugur. BO = penutupan di atas A. */
+/* 20 Des 2026 (pemilik, "Struktur"): titik 0 harus LL (lower low: di bawah swing low sebelumnya, atau paling tinggi 3% di atasnya = dasar ganda, yang dipisah satu swing high dari 0) dan A harus LH (di bawah high yang MENDAHULUI PENURUNAN ke 0). Awal penurunan = high tertinggi sebelum 0 sebelum harga (mundur ke belakang) satu candle penuh berada 15% lebih rendah darinya, jadi pantulan kecil di tengah penurunan tidak dihitung. Tanpa syarat ini ABC muncul di harga yang sudah terbang jauh dari titik 0. Diuji: FUTR, PICO, KOCI harian tetap terbaca persis. Mengembalikan high awal penurunan, atau -1 bila 0 bukan LL. */
+function abcStruk(B,i0,kp){const L0=B[i0].l;let jh=-1,ok=false;for(let j=i0-1;j>=kp;j--){if(abcPv(B,j,kp,true))jh=j;else if(jh>=0&&abcPv(B,j,kp,false)){ok=L0<=B[j].l*1.03;break}}if(!ok)return-1;let mx=-Infinity,im=-1;for(let j=i0-1;j>=0;j--){if(B[j].h>mx){mx=B[j].h;im=j}if(j<im&&B[j].h<=mx*.85)break}return mx}
 function abcBebas(B,kp){const n=B.length,a0=Math.max(kp,n-600),res=new Map();
- for(let i0=a0;i0<n-kp;i0++){if(!abcPv(B,i0,kp,false))continue;const L0=B[i0].l;let cur=null,first=null;
-  for(let iA=i0;iA<n-kp;iA++){if(iA>i0&&B[iA].l<L0)break;if(!abcPv(B,iA,Math.max(1,kp-1),true))continue;const A=B[iA].h;if(A<L0*1.08)continue;
+ for(let i0=a0;i0<n-kp;i0++){if(!abcPv(B,i0,kp,false))continue;const L0=B[i0].l,H2=abcStruk(B,i0,kp);if(H2<0)continue;let cur=null,first=null;
+  for(let iA=i0;iA<n-kp;iA++){if(iA>i0&&B[iA].l<L0)break;if(!abcPv(B,iA,Math.max(1,kp-1),true))continue;const A=B[iA].h;if(A<L0*1.08)continue;if(!cur&&A>=H2)break;/* A harus LH */
    let lo=Infinity,iB=-1,iBO=-1,rusak=false;const tol=L0-.1*(A-L0);/* dasar ganda: B boleh sedikit di bawah 0 (10% tinggi A-0) */
    for(let j=iA+1;j<n;j++){if(B[j].l<tol){rusak=true;break}if(iBO<0){if(B[j].c>A)iBO=j;else if(B[j].l<lo){lo=B[j].l;iB=j}}}/* 0 yang kemudian ditembus (juga sesudah BO) = gugur */
    if(rusak){if(cur)break;continue}if(iB<0)continue;const ret=(A-lo)/(A-L0);

@@ -1469,7 +1469,7 @@ function tvSubAttach(q,pn,X0){const {c,sr,el}=X0,st=TVD.st;if(!el||!st||!st.aliv
  /* 9 Des 2026 (video pemilik): menggeser titik garis di panel RSI membuat skala RSI melompat ke 100…-100 dan garis RSI gepeng. Titik dibatasi 0–100 (RSI tak pernah di luar itu) dan skala dikembalikan ke otomatis 0–100 selama dan sesudah gambar digeser/dipasang. */
  const ymax=()=>{let a=0;try{a=ts.height()||0}catch(_){}return Math.max(10,el.clientHeight-a-2)};
  const xsync=()=>{try{if(!SX)return;const C=st.C,c0=C&&C.ch;if(!c0||!c0.__xhPush)return;const lg=ts.coordinateToLogical(SX[0]);if(lg==null)return;const i=Math.max(0,Math.min(C.T.length-1,Math.round(lg)));c0.__xhPush(C.T[i],el.getBoundingClientRect().top+SX[1])}catch(e){}}; /* label nilai dan tanggal dari crosshair panel bawah, sama seperti silang panel harga yang turun ke RSI */
- const fixSc=()=>{try{c.priceScale('right').applyOptions({autoScale:true})}catch(e){}};
+ const fixSc=()=>{};/* 20 Des 2026 (video pemilik, Non Admin): dulu tiap geseran titik garis memaksa skala RSI kembali otomatis (melompat ke 100–0) dan membatalkan zoom RSI dari sumbu; titik kini sudah dibatasi 0–100 sehingga skala dibiarkan sesuai atur pemilik */
  const toPt=(x,y)=>{const lg=ts.coordinateToLogical(x);let pr=sr.coordinateToPrice(y);if(lg==null||pr==null)return null;pr=Math.max(0,Math.min(100,pr)); /* 16 Des 2026: komentar 9 Des bilang titik dibatasi 0–100 tetapi kodenya tidak; titik di luar 0–100 (jari menggeser ke atas/bawah panel) kini dipotong */return{t:tOfI(lg),p:pr}};
  const W=()=>{if(pw)return pw;try{return el.clientWidth-c.priceScale('right').width()}catch(e){return el.clientWidth-70}};
  const mine=()=>tvOpt().hide?[]:tvDraws(q).filter(d=>d.pn===pn);

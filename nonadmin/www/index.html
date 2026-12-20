@@ -3205,6 +3205,23 @@ window.brokerTeks=function(kode,q){const tg=d=>d?String(d).slice(6,8)+'/'+String
   L.push('- '+per+': '+v.label.toUpperCase()+' (skor 5 broker teratas '+(v.skor_top5_persen>0?'+':'')+Math.round(v.skor_top5_persen)+'%'+(v.broker_action_top3_persen!=null?'; Broker Action aplikasi, 3 broker teratas: '+(v.broker_action_top3_persen>0?'+':'')+Math.round(v.broker_action_top3_persen)+'%':'')+'). '+v.broker_net_beli+' broker net beli vs '+v.broker_net_jual+' net jual. Net beli terbesar ('+beli.length+'): '+beli.map(f).join(', ')+'. Net jual terbesar ('+jual.length+'): '+jual.map(f).join(', ')+'. Lima pembeli teratas menguasai '+v.konsentrasi_beli_top5_persen+'% net beli, lima penjual teratas '+v.konsentrasi_jual_top5_persen+'% net jual.')}
  if(!L.length)return'=== KESIMPULAN BROKER '+kode+': DATA TIDAK TERMUAT ===\nData broksum saham ini gagal dimuat saat ini (bukan berarti tidak ada akumulasi). ATURAN JAWABAN: jangan menyimpulkan akumulasi atau tidak akumulasi dari label Clean Buy atau tabel lain. Katakan terus terang "data broker belum termuat, coba kirim ulang pertanyaannya sebentar lagi". Angka lain boleh disebut hanya bila ada di DATA.\n';
  return L.length?'=== KESIMPULAN BROKER '+kode+' (hitung otomatis dari broksum harian, data s.d. '+tg(as)+'; sinyal, bukan kepastian arah harga) ===\n'+L.join('\n')+'\nATURAN JAWABAN: kalimat pertama = kesimpulan broker (Akumulasi/Distribusi/Netral/Big) untuk periode yang ditanya, lalu 2-3 broker kunci; bila periode tidak disebut bandingkan 1, 5, 20 sesi dan beri tahu pengguna periode bisa dipilih sendiri (mis. "broker '+kode+' 30 sesi"), jumlah broker bisa diubah ("top 10", "semua broker"). Sebut rentang tanggal.\n':''};
+/* 20 Des 2026: pertanyaan daftar "saham mana yang akumulasi / distribusi" tanpa menyebut kode → daftar kesimpulan broker SELURUH pasar dari server (/app/api/daftar/akum, berkas p/akum.json dari robot api-data). Sebelumnya AI tidak punya daftar dan hanya menyuruh buka menu. Per saham tetap lewat brokerSiap/brokerTeks. */
+const AIC_RE_AKL=/akumulasi|distribusi|\bakum\b/i,AIC_RE_AKM=/\b(cari|carikan|cariin|daftar|list|sebut|sebutkan|tampilkan|tunjukkan|kasih|beri|mana)\b|apa (saja|aja)|(saham|emiten) (apa|mana|yang)|ada (saham|emiten)/i,AIC_AK={};
+const aicAkmH=q=>{const s=String(q||'').toLowerCase();if(/\b(20 sesi|20 hari|sebulan|1 bulan)\b/.test(s))return[20];if(/\b(5 sesi|5 hari|seminggu|1 minggu|sepekan)\b/.test(s))return[5];return[5,20]};
+const aicAkmYa=q=>!aicKodeDisebut(q||'').length&&AIC_RE_AKL.test(q||'')&&AIC_RE_AKM.test(q||'');
+window.akumSiap=function(q){if(typeof CSW==='undefined'||typeof csDev!=='function')return Promise.resolve();
+ return Promise.all(aicAkmH(q).map(h=>{if(AIC_AK[h])return AIC_AK[h].p;const o=AIC_AK[h]={};
+  const amb=n=>fetch(CSW+'/app/api/daftar/akum?h='+h,{headers:{'X-CS-Device':csDev()}}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{j=j&&j.ok!==false&&Array.isArray(j.akumulasi)?j:null;return j||n<=0?j:new Promise(z=>setTimeout(z,1500)).then(()=>amb(n-1))});
+  o.p=amb(2).then(j=>{o.j=j;if(!o.j)setTimeout(()=>delete AIC_AK[h],3e4)}).catch(()=>{o.j=null;setTimeout(()=>delete AIC_AK[h],3e4)});return o.p}))};
+window.akumTeks=function(q){const tg=d=>d?String(d).slice(6,8)+'/'+String(d).slice(4,6)+'/'+String(d).slice(0,4):'',f1=v=>(v>0?'+':'')+String(+(+v).toFixed(1)).replace('.',','),rp=v=>{const a=Math.abs(v||0);return a>=1e12?'Rp '+(a/1e12).toFixed(2).replace('.',',')+' T':a>=1e9?'Rp '+(a/1e9).toFixed(1).replace('.',',')+' M':'Rp '+Math.round(a/1e6)+' jt'};
+ const s=String(q||'').toLowerCase(),mauA=/akumulasi|\bakum\b/.test(s)||!/distribusi/.test(s),mauD=/distribusi/.test(s),L=[];let ada=0;
+ for(const h of aicAkmH(q)){const o=AIC_AK[h],j=o&&o.j;if(!j)continue;ada++;
+  const lst=(t,a)=>a.slice(0,20).map((r,i)=>(i+1)+'. '+r[0]+' skor '+f1(r[1])+'% ('+r[3]+' broker net beli vs '+r[4]+' net jual, nilai transaksi '+rp(r[5])+')').join('\n');
+  L.push('--- '+h+' sesi ('+tg(j.dates[0])+'–'+tg(j.dates[1])+'); data s.d. '+tg(j.as_of)+'; hanya saham bernilai transaksi ≥ Rp'+j.min_nilai_miliar+' miliar ---');
+  if(mauA)L.push('Akumulasi (Akumulasi dan Big Akumulasi): '+j.jumlah.akumulasi+' saham seluruhnya; 20 skor tertinggi:\n'+lst('a',j.akumulasi));
+  if(mauD)L.push('Distribusi (Distribusi dan Big Distribusi): '+j.jumlah.distribusi+' saham seluruhnya; 20 skor terendah:\n'+lst('d',j.distribusi))}
+ if(!ada)return'=== DAFTAR SAHAM AKUMULASI MENURUT KESIMPULAN BROKER: DATA TIDAK TERMUAT ===\nDaftar dari server gagal dimuat saat ini. ATURAN JAWABAN: katakan terus terang "daftar belum termuat, coba kirim ulang pertanyaannya sebentar lagi". Jangan menyebut kode saham dari tabel halaman lain atau dari ingatan sebagai pengganti.\n';
+ return'=== DAFTAR SAHAM SELURUH PASAR MENURUT KESIMPULAN BROKER (hitung otomatis dari broksum harian) ===\n'+L.join('\n')+'\nATURAN JAWABAN: ini jawaban utama untuk pertanyaan daftar saham akumulasi/distribusi seluruh pasar. Sebut kode saham dari daftar ini apa adanya dengan skornya; jangan menambah saham yang tidak ada di daftar dan jangan memakai tabel halaman lain sebagai pengganti. Sebut tanggal data dan bahwa hanya saham bernilai transaksi minimal yang tertulis. Skor = selisih lot 5 broker net beli teratas dan 5 broker net jual teratas, dibagi jumlah keduanya (≥ +10% Akumulasi). 5 sesi = sekitar seminggu, 20 sesi = sekitar sebulan; bila periode tidak disebut tampilkan keduanya dan beri tahu bisa dipilih ("5 sesi" atau "20 sesi"). Ini sinyal dari data broksum, bukan rekomendasi beli. Jangan memakai kata "verdik".\n'};
 const AIC_RE_INS=/insider|orang dalam|direksi|direktur|komisaris|pengendali/i,AIC_RE_ASG=/asing|foreign/i,AIC_RE_KW=/kuartal|quarter|\bq[1-4]\b|laba|pendapatan|penjualan|kinerja|laporan keuangan/i;
 function aicKodeFitur(q){const ks=aicKodeDisebut(q||'');if(!ks.length&&AIC_RE_HK.test(q||'')){for(const w of String(q).match(/\b[A-Za-z]{4}\b/g)||[]){const u=w.toUpperCase();if(NM[u]&&!/^(HAKA|HAKI|YANG|SAJA|HARI|SESI|LAGI|JUGA|DARI|BISA)$/.test(u)&&!ks.includes(u))ks.push(u)}}if(!ks.length&&S.p==='saham'){try{ks.push(hubSync())}catch(e){}}return ks.slice(0,2)}
 async function aicSiapBaru(q){const ks=aicKodeFitur(q),J=[];
@@ -3214,6 +3231,7 @@ async function aicSiapBaru(q){const ks=aicKodeFitur(q),J=[];
  if(AIC_RE_BR.test(q||'')&&!/untung.?rugi|floating|mengambang|nyangkut|sangkut/i.test(q||'')&&window.brokerSiap)ks.forEach(k=>J.push(brokerSiap(k,q)));
  if(AIC_RE_KW.test(q||'')&&ks.length&&window.qkSiap)J.push(qkSiap());
  if(AIC_RE_HK.test(q||'')&&window.hakaSiap){if(ks.length)ks.forEach(k=>J.push(hakaSiap(k,q)));else J.push(hakaSiap('',q))}
+ if(aicAkmYa(q)&&window.akumSiap)J.push(akumSiap(q));
  if(J.length)await Promise.race([Promise.all(J.map(p=>Promise.resolve(p).catch(()=>{}))),new Promise(r=>setTimeout(r,7000))])}
 function aicTeksBaru(q){const ks=aicKodeFitur(q);let t='';
  try{if(window.sahamTeks)aicKodeDisebut(q||'').forEach(k=>t+=sahamTeks(k));if(AIC_RE_INS.test(q||'')&&window.insiderTeks){if(ks.length)ks.forEach(k=>t+=insiderTeks(k));else t+=insiderTeks('')}
@@ -3221,6 +3239,7 @@ function aicTeksBaru(q){const ks=aicKodeFitur(q);let t='';
  if(AIC_RE_BR.test(q||'')&&!/untung.?rugi|floating|mengambang|nyangkut|sangkut/i.test(q||'')&&window.brokerTeks)ks.forEach(k=>t+=brokerTeks(k,q));
  if(AIC_RE_KW.test(q||'')&&window.qkTeks)ks.forEach(k=>t+=qkTeks(k));
  if(AIC_RE_HK.test(q||'')&&window.hakaTeks){if(ks.length)ks.forEach(k=>t+=hakaTeks(k,q));else t+=hakaTeks('',q)}}catch(e){}
+ try{if(aicAkmYa(q)&&window.akumTeks)t+=akumTeks(q)}catch(e){}
  return t?'\n'+t:''}
 async function aicTungguHalaman(q,hp){try{await aicSiapBaru(AIC.qInv||q)}catch(e){}const ks=aicCariHalaman(q||'').slice(0,hp?1:2);
  for(const k of ks){for(let i=0;i<15;i++){let R=null;try{R=aicRakit(k)}catch(e){}if(!R||!/Memuat|memuat data|class="ld"/.test(R.t))break;await new Promise(r=>setTimeout(r,400))}}}

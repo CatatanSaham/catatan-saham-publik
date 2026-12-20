@@ -993,10 +993,12 @@ async function xdBmSrv(){if(window.CS_NONADMIN||typeof CSW==='undefined'||typeof
  window.XD_FB=true;return xdBm()}
 async function xdBm(){if(typeof BM==='undefined')return null;if(BM.d)return BM.d;try{await bmLoad()}catch(e){}let k=0;while(!BM.d&&BM.busy&&k++<80)await new Promise(r=>setTimeout(r,100));return BM.d||null}
 function xdMap(B,dates,valf,mode){const T=B.map(b=>b.t),L=T.length,out=new Array(L).fill(null);for(let i=0;i<dates.length;i++){const d=dates[i],t0=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))/1000;let a=0,b=L-1;if(t0<T[0]||t0>T[L-1]+40*86400)continue;while(a<b){const m=(a+b+1)>>1;if(T[m]<=t0)a=m;else b=m-1}const v=valf(i,d);if(v==null)continue;if(mode==='sum')out[a]=(out[a]||0)+v;else{const o=out[a]||(out[a]=[0,0]);o[0]+=v[0];o[1]+=v[1]}}return out}
-async function lwDraw(q,r,tf){tf=tvTf(tf);S.lwrr=r;const box=$('#lwc'),hd=$('#lwh'),nt=$('#lwn');if(!box)return;const tk=++RQ.c;let D0,LC;
+/* 20 Des 2026: kembali ke aplikasi (mis. dari WA) saat chart menampilkan "Belum ada data ..." → ingatan gagal dihapus dan chart dimuat ulang otomatis (sekali per kembali) */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const g=window.LW_GAGAL;if(!g||!$('#lwc'))return;window.LW_GAGAL=null;try{if(typeof m15Segar==='function')m15Segar()}catch(e){}try{lwDraw(g.q,g.r,g.tf)}catch(e){}});
+async function lwDraw(q,r,tf){window.LW_GAGAL=null;tf=tvTf(tf);S.lwrr=r;const box=$('#lwc'),hd=$('#lwh'),nt=$('#lwn');if(!box)return;const tk=++RQ.c;let D0,LC;
  try{[D0,LC]=await Promise.all([tvBars(q,tf),lwLib()])}catch(e){if(tk!==RQ.c||!$('#lwc'))return;hd.innerHTML='<b>'+esc(q)+'</b>';box.style.height='auto';box.style.minHeight='0';box.innerHTML=`<div class="note" role="alert">Chart Pro belum bisa dimuat (${esc(e.message||'jaringan')}). Coba lagi sebentar lagi.<div class="row"><button class="btn" data-k="cmode" data-v="pro">Coba lagi</button></div></div>`;return}
- if(tk!==RQ.c||$('#lwc')!==box)return;lwKill();box.querySelectorAll('.lwax,.tvcv,.tvact').forEach(x=>x.remove());document.querySelectorAll('#lwwrap .lwsep').forEach(x=>x.remove());box.style.height='';box.style.minHeight='';['lwr','lwm','lwb','lwf','lwi','lwx1','lwx2','lwx3','lwx4'].forEach(id=>{const e=$('#'+id);if(e){e.innerHTML='';e.style.display='none';e.style.height=''}});
- if(!D0||!D0.B.length){hd.innerHTML=`<b>${esc(q)}</b> <span class="mu">${TVL[tf]}</span><br>${tvIntra(tf)?'Belum ada data '+(tf==='1'||tf==='5'?(window.CS_NONADMIN?'1 menit (interval ini khusus admin)':'1 menit (butuh kunci GitHub di Data Otomatis, khusus APK admin)'):'15 menit')+' untuk saham ini.'+(typeof m15Why==='function'?m15Why(q):''):'Kode '+esc(q)+' tidak ada di data chart.'}`;box.style.height='auto';box.style.minHeight='0';return}
+ if(tk!==RQ.c||$('#lwc')!==box)return;window.LW_GAGAL=null;lwKill();box.querySelectorAll('.lwax,.tvcv,.tvact').forEach(x=>x.remove());document.querySelectorAll('#lwwrap .lwsep').forEach(x=>x.remove());box.style.height='';box.style.minHeight='';['lwr','lwm','lwb','lwf','lwi','lwx1','lwx2','lwx3','lwx4'].forEach(id=>{const e=$('#'+id);if(e){e.innerHTML='';e.style.display='none';e.style.height=''}});
+ if(!D0||!D0.B.length){window.LW_GAGAL={q,r,tf};hd.innerHTML=`<b>${esc(q)}</b> <span class="mu">${TVL[tf]}</span><br>${tvIntra(tf)?'Belum ada data '+(tf==='1'||tf==='5'?(window.CS_NONADMIN?'1 menit (interval ini khusus admin)':'1 menit (butuh kunci GitHub di Data Otomatis, khusus APK admin)'):'15 menit')+' untuk saham ini.'+(typeof m15Why==='function'?m15Why(q):''):'Kode '+esc(q)+' tidak ada di data chart.'}`;box.style.height='auto';box.style.minHeight='0';return}
  const intra=D0.intra,on=(k,d)=>S[k]===undefined?d:S[k]!==false,ty=S.cty||'candle',B=tvxPrep(D0.B,ty,intra,q+'|'+tf),ink=lwCol('--ink','#2a2415'),mute=lwCol('--mute','#7b6f55'),line=lwCol('--line','#d2bc82'),miss='rgba(128,128,128,.55)';
  const CS=cst(),up=CS.up||lwCol('--up','#1f9d55'),dn=CS.dn||lwCol('--dn','#d64545');const BGc=CS.bg||'transparent';box.style.background=CS.bg||'';/* 13 Des 2026 (pemilik): latar chart putih di tema gelap membuat teks legenda (judul, O/H/L/C, label panel) pudar karena ikut warna teks tema; ikuti kontras latar */box.style.color=CS.bg?lwTxt(CS.bg,''):'';
  if(B.length<2){hd.textContent='Data '+q+' terlalu sedikit.';return}
@@ -4540,6 +4542,8 @@ try{P.agambar=()=>'<div class="brand">ANALISIS EMITEN</div><h1>Analisa Gambar</h
    Hasil disimpan di memori selama aplikasi terbuka; format baris sama dengan m15Load asli: [menit WIB sejak epoch, O, H, L, C, volume lembar]. */
 (function(){
 const MEM={},ERR={},oLoad=m15Load;
+/* 20 Des 2026: ingatan gagal 1 menit dihapus saat kembali ke aplikasi, supaya chart bisa memuat ulang segera */
+window.m15Segar=()=>{for(const k in MEM)if(MEM[k]&&MEM[k].err)delete MEM[k]};
 window.m15Why=q=>ERR[q]?' '+ERR[q]:'';
 const hari=m=>Math.floor(m/1440);
 // Server: {m:[{bulan,d:{YYYYMMDD:[[hhmm,o,h,l,c,vol],...]}}]} -> baris [menit WIB, O, H, L, C, vol]
@@ -4598,7 +4602,10 @@ m15Load=async function(q){
   const gal=[];
   let S=[],Y=[],eS=null,eY=null;
   /* 8 Des 2026: server dan Yahoo diminta bersamaan (sebelumnya berurutan) */
+  /* 20 Des 2026: bila server dan Yahoo sama-sama gagal (mis. baru kembali dari aplikasi lain), coba sekali lagi setelah 1,5 detik */
+  for(let pc=0;pc<2;pc++){eS=null;eY=null;S=[];Y=[];
   await Promise.all([dariServer(q).then(x=>{S=x},e=>{eS=(e&&e.message)||String(e)}),(ty=>dariYahoo(q).finally(()=>{try{window.dvT('yahoo',ty)}catch(e){}}))(Date.now()).then(x=>{Y=x},e=>{eY=(e&&e.message)||String(e)})]);
+  if(!(eS||eY)||S.length||Y.length)break;await new Promise(z=>setTimeout(z,1500))}
   if(eS)gal.push(eS);if(eY)gal.push(eY);
   S.sort((a,b)=>a[0]-b[0]);Y.sort((a,b)=>a[0]-b[0]);
   const akhir=S.length?hari(S[S.length-1][0]):-1;

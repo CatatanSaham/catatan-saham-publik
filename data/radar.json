@@ -1,32 +1,104 @@
 {
- "upd": "2026-12-20 16:37 WIB",
- "baru": 18,
+ "upd": "2026-12-21 16:37 WIB",
+ "baru": 5,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
-  "StockWatch: gagal (HTTP Error 500: Internal Server Error)",
+  "StockWatch: 12",
   "Katadata: 25",
   "CNBC Indonesia: 100",
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
-  "Google Berita: 5",
-  "Google Berita: 1",
-  "Google Berita: 10",
-  "Google Berita: 5",
-  "Kontan (via Google): 23",
-  "Bisnis (via Google): 52",
-  "Kabar Bursa (via Google): 23",
-  "IDX Channel (via Google): 21",
-  "Google Berita: 9",
+  "Google Berita: 2",
+  "Google Berita: 0",
   "Google Berita: 8",
-  "Google Berita: 32",
-  "Google Berita: 20",
-  "Google Berita: 10",
+  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
+  "Kontan (via Google): 34",
+  "Bisnis (via Google): 31",
+  "Kabar Bursa (via Google): 31",
+  "IDX Channel (via Google): 13",
+  "Google Berita: 8",
+  "Google Berita: 11",
+  "Google Berita: 34",
+  "Google Berita: 19",
+  "Google Berita: 14",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Turun 18% Pasca Pembukaan Suspensi, Intip Profil Saham MORA dan Kinerja Terbaru",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZFZXMkFzZlZBbVRpNlNrZG9ETUVSRmRJdEdZVzQxd3B4dkhmOGRmZ29PQ054UEtEVDdkUE8walA1ZXBiNjhvS0pMU0RGc3Z5eXVXa0FuZzdKNVhaa1lsMDZPUjJHVTZxZmtSWk9GdndqRkhHcXlEbkhCUkM5THpFcVhkdWJpYm1Vc3JTM1llZWN2aFlJcXVQQ3VERm9qUmJuTDQzek16TjkyQzVvVTNPSEJlSkhNSzg?oc=5",
+   "src": "KONTAN",
+   "ts": 1797824114,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "MORA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-21 16:37"
+  },
+  {
+   "t": "Cek 8 Emiten yang Cum Date Dividen Sebelum Tahun Baru 2027: Ada BBRI hingga BMRI",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZ1h6a2Y4ZVRXOEtHdVptWHRTWXRobjFDbWVyelhWVGJ2WUk0dGF1cVlhTzhUWFp0X3ZGb0oxU0lnTm1ZMm9JSElNV2hpbmk0UTNELXZLOThuNFc2UkNDNnhac3l0VXFQRjlLUi12N2Fnb2Z1TVpLT1ljZDFuUlROMm5RZG80LVpPSy1FUS02R1ZSMXZocXpVaVpmMXNzMDNfakg0UDM3QVNkQVlDTmtmV3NrWXp5SkU?oc=5",
+   "src": "KONTAN",
+   "ts": 1797818832,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBRI",
+    "BMRI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-21 16:37"
+  },
+  {
+   "t": "Kado Nataru BMRI dan BBRI, Dividen Interim Total Tembus Rp33T",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPa0dqX0N4dnBWa3hYV25aVlEwbElvZVV5TGFXTXBWcF9obUN2ZHlWaVpRLVF1QlhkZ29lYUdTMmQ1eTZKbklnckc3RTdIRzFZYTdsaVNISXkyM2hfQmVwcjJwTnBYMnZ3UFotVk0tTXBrbndhY2ZrV2NrTktKVHhDazcwRDBya3huZlB5Wmt2XzIwZw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797812100,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BMRI",
+    "BBRI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-21 16:37"
+  },
+  {
+   "t": "NCKL Bagikan Dividen Rp 1,84 Triliun di Tengah Pelemahan Saham",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB3cXRScUY4Q3NreUE5RmJ0d2dkUWhXekdvcTZDbjZ1c3ZDUWFYYmZuNmdqcDdWT05QZmpRc0o5SjdrZjY0MDNFS1NxVGE4b1AzUHAxeUc1MHc0a0hYVS01cWdUVQ?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1797809760,
+   "cat": "Buyback / dividen",
+   "k": [
+    "NCKL"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-21 16:37"
+  },
+  {
+   "t": "KOTA Rights Issue Rp5,12 Triliun, Siapkan Rp4,4 Triliun untuk Akuisisi Dua Perusahaan",
+   "link": "https://www.kabarbursa.com/market-hari-ini/kota-rights-issue-rp512-triliun-siapkan-rp44-triliun-untuk-akuisisi-dua-perusahaan",
+   "src": "Kabar Bursa",
+   "ts": 1797764400,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "KOTA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-21 16:37"
+  },
   {
    "t": "Lanjutkan Proyek Bintan Land, BUVA Alihkan Rp32 Miliar Dana Rights Issue",
    "link": "https://www.idxchannel.com/market-news/lanjutkan-proyek-bintan-land-buva-alihkan-rp32-miliar-dana-rights-issue",
@@ -242,20 +314,6 @@
    "found": "2026-12-20 16:37"
   },
   {
-   "t": "BMRI Rencana Bagikan Dividen Interim Rp129 per Saham, Yield 3,4 Persen",
-   "link": "https://www.kabarbursa.com/market-hari-ini/bmri-rencana-bagikan-dividen-interim-rp129-per-saham-yield-34-persen",
-   "src": "Kabar Bursa",
-   "ts": 1797586020,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BMRI"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "Dividen Rp129/saham",
-   "found": "2026-12-20 16:37"
-  },
-  {
    "t": "Deretan Entitas Konglomerat Panen Dividen Alamtri (ADRO)",
    "link": "https://www.cnbcindonesia.com/market/20261218154441-17-795439/deretan-entitas-konglomerat-panen-dividen-alamtri--adro-",
    "src": "CNBC Indonesia",
@@ -267,20 +325,6 @@
    "impact": "Tinggi",
    "tahap": "",
    "rinci": "",
-   "found": "2026-12-20 16:37"
-  },
-  {
-   "t": "BRI (BBRI) Bagi Dividen Interim Rp140 Per Saham, Cek Jadwalnya",
-   "link": "https://www.cnbcindonesia.com/market/20261218105054-17-795317/bri--bbri--bagi-dividen-interim-rp140-per-saham-cek-jadwalnya",
-   "src": "CNBC Indonesia",
-   "ts": 1797570654,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BBRI"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "Dividen Rp140/saham",
    "found": "2026-12-20 16:37"
   },
   {
@@ -2271,20 +2315,6 @@
    "impact": "Tinggi",
    "found": "2026-11-23 18:40",
    "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Emiten BTPN Bakal Go Private dan Delisting",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNazJnMDMySkYzeDBkTFlXLUVmYThSRGVpYS1NZHFtU2xvcnN1N3pSYU9JTFc0LVRpdXlvT1JrRjlDUzBpR01lY28tZ2JPaWFJQXRvS3lOVVI2OXhEMXJacklZN3lDUXg0N0hLVEpaajAtUGxucXRVRnRVM0hJR2RYNEpVaGxDcHRxX3lhTUxjSdIBhgFBVV95cUxQWkI3RjZ5bjZiUkdNbEt0MGZYOW5ORnRqd0xMWUZwVHJGaG56VEpjR2VLTDl4NkN4c0FIQTVKVVpnTl9WQjlCSmsyLXJ1alJWMXlrcFdRblBrbWR3RmtCQ0p1dWlfRDEwZldfMGpkTWxIRkJlOFNDaUROWjVLVE9lWFVBWUpYUQ?oc=5",
-   "src": "Liputan6.com",
-   "ts": 1795179957,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "BTPN"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-21 00:59",
-   "tahap": "Rencana",
    "rinci": ""
   }
  ]

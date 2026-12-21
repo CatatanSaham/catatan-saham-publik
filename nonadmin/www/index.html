@@ -6373,9 +6373,10 @@ setTimeout(tick,8000);setInterval(tick,6e4);window.addEventListener('online',()=
    Hanya jalan di APK Non Admin yang memuat plugin AdMob; di web, Admin, atau APK lama tidak berbuat apa-apa.
    Mode uji (uji:true) menampilkan iklan percobaan Google. Ubah uji ke false hanya setelah tampilan disetujui pemilik. */
 (function(){
-const IK={unit:'ca-app-pub-9832717737384700/8521064670',uji:true,tunda:6000,jeda:30*60*1000};
+const IK={aktif:false,unit:'ca-app-pub-9832717737384700/8521064670',uji:true,tunda:6000,jeda:30*60*1000};
 const plug=()=>{try{const C=window.Capacitor;return(C&&C.isNativePlatform&&C.isNativePlatform()&&!window.CS_APK_ADMIN&&C.Plugins&&C.Plugins.AdMob)||null}catch(e){return null}};
 async function tampil(){
+ if(!IK.aktif)return;/* 21 Des 2026: dimatikan sementara (AdMob menolak akun); ubah aktif ke true untuk menyalakan lagi */
  const A=plug();if(!A)return;
  try{const t=+localStorage.getItem('cs_ik_t')||0;if(Date.now()-t<IK.jeda)return}catch(e){}
  try{

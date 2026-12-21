@@ -5918,7 +5918,7 @@ function hbHitung(B,O,r,kor,iR,iS,iBrk){const n=B.length,Bp=r.B;
  let iP=-1,oP=null;const akhir=iBrk>=0?iBrk:n-1;for(let i=iS+1;i<akhir;i++){if(!(B[i].l>S)||!(B[i].l<=B[i-1].l)||!(B[i+1]?B[i].l<B[i+1].l:true))continue;const o=wo(i);if(o!=null&&o<oS){iP=i;oP=o}}
  if(iP<0)return null;let patah=false;if(iBrk>=0)for(let i=iBrk;i<n;i++)if(B[i].l<S){patah=true;break}
  const rg=R-S,t=HB_K.map(k=>Math.round((S+k*rg)*100)/100);let kn=0;if(iBrk>=0&&!patah){let m2=-Infinity;for(let i=iBrk;i<n;i++)if(B[i].h>m2)m2=B[i].h;kn=t.filter(v=>m2>=v).length}
- return{st:patah?'gagal':iBrk<0?'pantau':(kn>=6||(kn>=3&&B[n-1].c<R))?'selesai':'jalan',fase:kor?'koreksi':'bo',R,S,oS,oP,t,kn,sl:S-dvTick(S)}}
+ return{st:patah?'gagal':iBrk<0?'pantau':(kn>=6||(kn>=3&&B[n-1].c<R))?'selesai':'jalan',fase:kor?'koreksi':'bo',R,S,oS,oP,t,kn,sl:S-dvTick(S),ta:B[iS].t,tb:B[iP].t}}
 /* ABC turun (tahap 4): pola naik gagal. 0 = R = high tertinggi di jendela (didahului kenaikan >= 25%), A = low pertama sesudah R (S = support; terkunci bila ada penutupan rebound >= 0,382 x (R - low A)), B = lower high, jebol = PENUTUPAN di bawah S, C = low sesudah jebol. Area pantulan = S - (k - 1) x (R - S), k 1,272 / 1,414 / 1,618 / 2. */
 const ABT_K=[1.272,1.414,1.618,2];
 function abcTurunDari(B,win){const n=B.length,i0=Math.max(0,n-win);let iR=i0;for(let i=i0;i<n;i++)if(B[i].h>=B[iR].h)iR=i;
@@ -6048,7 +6048,11 @@ function dvBukaR(r){if(!r)return;const q=r.q,D=tvDraws(q);
  try{const P=tvLS('cs_pane',{}),k=r.os==='RSI'?'lwr':r.os==='MACD'?'lwm':null;if(k&&!(P[k]>=.18)){P[k]=.22;tvSS('cs_pane',P)}}catch(e){} /* panel osilator setup selalu cukup tinggi */
  DV.sy=scrollY;if(S.p!=='chart')S.hist.push(S.p);S.cq=q;S.cn=null;S.cei=null;S.ctf=r.tf;S.cmode='pro';S.rsi=true;if(r.os==='MACD')S.macd=true;const span=(r.t2-r.t1)*1.35+86400*3,dd=86400,ops=/^\d+$/.test(r.tf)?[['1d',dd],['5d',7*dd],['1M',31*dd],['3M',92*dd]]:[['1M',31*dd],['3M',92*dd],['6M',183*dd],['1Y',366*dd]];S.cr=(ops.find(x=>x[1]>=span)||['Semua'])[0];S.lwvr=null;S.p='chart';render()}
 function dvBukaS(a){const[j,i]=String(a).split(':'),h=DV.hasil||{},r=((j==='turun'?h.turun:j==='hbm'?h.hbm:h.abc)||[])[+i];if(!r)return;
- const D=tvDraws(r.q);for(let k=D.length-1;k>=0;k--)if(String(D[k].id||'').indexOf('dvg_')===0)D.splice(k,1);try{tvSave()}catch(e){}const o=tvOpt();if(o.hide)tvSetOpt({hide:false});
+ const D=tvDraws(r.q);for(let k=D.length-1;k>=0;k--)if(String(D[k].id||'').indexOf('dvg_')===0)D.splice(k,1);
+ /* 21 Des 2026 (pemilik): hidden bullish dibuka di chart = garis di panel RSI yang menghubungkan RSI di S dan RSI di titik kedua */
+ const hb=(j==='hb'||j==='hbm')&&r.hb;if(hb&&hb.ta&&hb.tb&&hb.oS!=null&&hb.oP!=null&&r.os==='RSI')D.push({id:'dvg_'+Date.now().toString(36)+'h',k:'trend',c:'#2962ff',w:1.6,pn:'lwr',pts:[{t:hb.ta,p:hb.oS},{t:hb.tb,p:hb.oP}]});
+ try{tvSave()}catch(e){}const o=tvOpt();if(o.hide)tvSetOpt({hide:false});
+ try{if(hb){const P=tvLS('cs_pane',{});if(!(P.lwr>=.18)){P.lwr=.22;tvSS('cs_pane',P)}}}catch(e){}
  DV.sy=scrollY;if(S.p!=='chart')S.hist.push(S.p);/* Kembali dari chart pulang ke tab screener ini */
  S.cq=r.q;S.cn=null;S.cei=null;S.ctf=r.tf;S.cmode='pro';S.rsi=true;S.cr=/^\d+$/.test(r.tf)?(+r.tf<=60?'1M':'3M'):'1Y';S.lwvr=null;S.p='chart';render()}
 function dvTfL(tf){return(DVTF.find(x=>x[0]===tf)||[0,tf])[1]}

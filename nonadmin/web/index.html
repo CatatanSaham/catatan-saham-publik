@@ -625,7 +625,7 @@ addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)>80){lw=innerWidth;clea
    Permintaan pemilik 17 Nov 2026: chart pro meniru fitur TradingView (indikator, time frame, peralatan).
    Semua dihitung dari OHLCV yang sudah ada di aplikasi (tanpa data baru), rumus baku publik (Wilder, Murphy, dst).
    Dipakai oleh lwDraw di berkas 02 (pane lwx1..lwx4 untuk osilator, series tambahan di chart utama untuk overlay). */
-const TVXO=[['st','Supertrend',[10,3],['ATR','Faktor']],['sar','Parabolic SAR',[.02,.2],['Step','Maks']],['ichi','Ichimoku',[9,26,52],['Tenkan','Kijun','Senkou B']],['don','Donchian',[20],['Periode']],['kel','Keltner',[20,10,2],['EMA','ATR','Faktor']],['wma','WMA',[20],['Periode']],['hma','Hull MA',[21],['Periode']]];
+const TVXO=[['st','Supertrend',[10,3],['ATR','Faktor']],['sar','Parabolic SAR',[.02,.2],['Step','Maks']],['ichi','Ichimoku',[9,26,52],['Tenkan','Kijun','Senkou B']],['don','Donchian',[20],['Periode']],['kel','Keltner',[20,10,2],['EMA','ATR','Faktor']],['wma','WMA',[20],['Periode']],['hma','Hull MA',[21],['Periode']],['cpat','Chart Pattern',[],[]]];
 const TVXP=[['stoch','Stochastic',[5,3,3],['%K','Smooth','%D']],['cci','CCI',[20],['Periode']],['wr','Williams %R',[14],['Periode']],['roc','ROC',[12],['Periode']],['adx','ADX · DI',[14],['Periode']],['atr','ATR',[14],['Periode']],['mfi','MFI',[14],['Periode']],['cmf','Chaikin Money Flow',[20],['Periode']],['obv','OBV',[],[]],['ao','Awesome Osc.',[5,34],['Cepat','Lambat']],['ad','Accum/Dist',[],[]]];
 const TVXT=[['hollow','Candle kosong'],['area','Area'],['base','Baseline'],['step','Garis tangga'],['lmk','Garis + titik'],['cols','Kolom'],['hl','High-Low']];
 const TVXMAX=4;
@@ -633,7 +633,7 @@ const TVXIND=[...TVXO,...TVXP].map(x=>['x_'+x[0],x[1],false]);
 const tvxDef=k=>TVXO.find(x=>x[0]===k)||TVXP.find(x=>x[0]===k);
 
 const tvxPar=k=>{const d=tvxDef(k),o=(tvLS('cs_ixp',{})[k])||[];return d[2].map((v,i)=>{const x=+o[i];return x>0?x:v})};
-const tvxOn=(S0,on)=>{const ov=TVXO.filter(x=>on('x_'+x[0],false)).map(x=>x[0]),pn=TVXP.filter(x=>on('x_'+x[0],false)).map(x=>x[0]).slice(0,TVXMAX);return{ov,pn}};
+const tvxOn=(S0,on)=>{const ov=TVXO.filter(x=>on('x_'+x[0],false)||(x[0]==='cpat'&&typeof cpDari==='function'&&cpDari())).map(x=>x[0]),pn=TVXP.filter(x=>on('x_'+x[0],false)).map(x=>x[0]).slice(0,TVXMAX);return{ov,pn}};
 /* ---- hitungan murni (array sejajar B, null = belum cukup data) ---- */
 const tvxSma=(a,n)=>{const o=new Array(a.length).fill(null);let s=0,c=0;for(let i=0;i<a.length;i++){const v=a[i];if(v==null){s=0;c=0;continue}s+=v;c++;if(c>n)s-=a[i-n];if(c>=n)o[i]=s/n}return o};
 const tvxEma=(a,n)=>{const o=new Array(a.length).fill(null),k=2/(n+1);let p=null,s=0,c=0;for(let i=0;i<a.length;i++){const v=a[i];if(v==null)continue;if(p==null){s+=v;c++;if(c===n){p=s/n;o[i]=p}}else{p=v*k+p*(1-k);o[i]=p}}return o};
@@ -659,6 +659,7 @@ function tvxHma(B,n){const c=B.map(b=>b.c),a=tvxWma(c,Math.max(1,Math.round(n/2)
 const tvxPts=(B,arr,sh)=>{const o=[];arr.forEach((v,i)=>{if(v!=null&&isFinite(v)&&B[i])o.push({time:B[i].t,value:v})});return o};
 /* ---- overlay di chart utama: kembalikan teks legenda ---- */
 function tvxOver(k,ch,B,bs,mute){const p=tvxPar(k),ln=(c,w,ex)=>ch.addLineSeries(Object.assign({color:c,lineWidth:w||1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},ex||{})),add=(c,arr,w,ex)=>{const s=ln(c,w,ex);s.setData(tvxPts(B,arr));return s};
+ if(k==='cpat')return typeof cpOver==='function'?cpOver(ch,B):'';
  if(k==='st'){const r=tvxSuper(B,p[0],p[1]),u=[],d=[];r.v.forEach((v,i)=>{u.push(v!=null&&r.dr[i]===1?v:null);d.push(v!=null&&r.dr[i]===-1?v:null)});add('#26a69a',u,2);add('#ef5350',d,2);return 'Supertrend('+p.join(',')+')'}
  if(k==='sar'){add('#f57c00',tvxSar(B,p[0],p[1]),1,{lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:1.5});return 'SAR('+p.join(',')+')'}
  if(k==='don'){const hh=tvxHH(B.map(b=>b.h),p[0]),ll=tvxLL(B.map(b=>b.l),p[0]);add('#3a8fd8',hh);add('#3a8fd8',ll);add('#3a8fd888',hh.map((x,i)=>x==null?null:(x+ll[i])/2),1,{lineStyle:2});return 'Donchian('+p[0]+')'}
@@ -2275,7 +2276,7 @@ function csMenuTata(){try{const G=n=>MENU.find(x=>x[0]===n),ps=G('Pasar'),sc=G('
  const sk=amb(sc,'siklus');if(sk&&!ps[1].some(x=>x[0]==='siklus'))ps[1].push(sk);
  const bv=amb(sc,'bvhijau');if(bv&&!bi[1].some(x=>x[0]==='bvhijau')){bv[1]='Bandar Volume';const i=bi[1].findIndex(x=>x[0]==='bdm');bi[1].splice(i<0?bi[1].length:i+1,0,bv)}
  const nm={cleanbuy:'Screener Clean Buy',ma:'Screener MA & EMA',fsc:'Screener Formula',dup:'DuPont Analysis'};MENU.forEach(g=>g[1].forEach(x=>{if(nm[x[0]])x[1]=nm[x[0]]}));
- const U=['own','fund','dup','htp','jps','pmg','fsc','ma','cleanbuy','tekn','dvmtf'],rank=id=>{const i=U.indexOf(id);return i<0?99:i};
+ const U=['own','fund','dup','htp','jps','pmg','fsc','ma','cleanbuy','tekn','dvmtf','cpola'],rank=id=>{const i=U.indexOf(id);return i<0?99:i};
  sc[1]=sc[1].map((x,i)=>[x,i]).sort((a,b)=>rank(a[0][0])-rank(b[0][0])||a[1]-b[1]).map(p=>p[0])}catch(e){}}
 const MENUX=()=>{csMenuTata();const adm=[];const pub=MENU.map(([g,l])=>[g,l.filter(x=>{if(HUBH.has(x[0]))return false;if(ADMP.has(x[0])){adm.push([x[0],x[1].replace(/ · admin$/,'')]);return false}return true})]).filter(([g,l])=>l.length||g==='Rencana & Evaluasi');if(!AG.admin||!adm.length)return pub;const ut=[],rs=[];for(const x of adm)(ADMU.includes(x[0])?ut:rs).push(x);ut.sort((a,b)=>ADMU.indexOf(a[0])-ADMU.indexOf(b[0]));return [...pub,['Admin',ut,rs]]};
 /* menu admin: 7 menu utama tampil langsung (urutan pemilik 18 Nov 2026), sisanya masuk folder Riset di dalam Admin */
@@ -5826,7 +5827,8 @@ const DVM={win:700,winD:250,winW:60,wins:[20,60,120,250],baru:80,baruD:40,rsiMax
 const DVTF=[['60','1h','sedang'],['120','2h','sedang'],['240','4h','lebih jelas'],['D','1D','jelas'],['W','1W','paling jelas · lambat']];
 const DVST={valid:['Candle hijau','color:var(--up)'],tunggu:['Tunggu candle hijau','color:var(--gold,#c98a1a)'],dekat:['Baru jebol','color:var(--mute)'],tp:['Target 0,5 kena (bukan divergen lagi)','color:var(--mute)'],lanjut:['Daily sudah tuntas (fase lanjut)','color:var(--mute)'],abc:['Lewat fase divergen (jebol resist)','color:var(--mute)']};
 const DVOS=[['RSI','RSI 14']];/* 14 Des 2026 (pemilik): cukup RSI, MACD dimatikan (struktur MACD pernah menghasilkan fibo 1 yang tidak masuk akal, mis. PADI 4h H 179) */
-const DV={lim:{},fase:'',p:0,tot:0,hasil:null,err:'',tf:'semua',st:'semua',os:'semua',bt:0,liq:true,mode:'div',atf:'semua',ast:'aktif',hst:'aktif',tst:'aktif',acc:false,q:''};
+const DV={lim:{},fase:'',p:0,tot:0,hasil:null,err:'',tf:'semua',st:'semua',os:'semua',bt:0,liq:true,mode:'div',atf:'semua',ast:'aktif',hst:'aktif',tst:'aktif',ptf:'semua',pst:'semua',acc:false,q:''};
+const dvHal=()=>S.p==='dvmtf'||S.p==='cpola';/* 22 Des 2026: halaman Chart Pattern memakai pemindaian yang sama */
 /* fraksi harga BEI */
 const dvTick=p=>p<200?1:p<500?2:p<2000?5:p<5000?10:25;
 function dvOsc(B){return{RSI:lwRsi(B,14)}}/* 14 Des 2026: hanya RSI 14 (MACD dan AO dibuang dari rumus pencarian) */
@@ -6051,17 +6053,17 @@ function dvPantauHitung(p,B,bm){const i2=B.findIndex(b=>b.t>=p.t2);if(i2<0)retur
 function dvHarian(rows){const p=lwPrep(rows,'Daily');/* 16 Des 2026: hari tanpa transaksi (high/low = 0, volume 0; mis. MSIN 21 Okt) dijadikan candle datar di close, supaya low 0 tidak dibaca sebagai support */p.B.forEach(b=>{if(!(b.h>0)||!(b.l>0)){b.o=b.h=b.l=b.c}});const B=p.B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,d:b.d}));
  const W=tvAggDay(p.B,d=>wkOf(d.slice(2).replace(/-/g,''))).map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v}));
  let nil=0,k=0;for(let i=Math.max(0,B.length-20);i<B.length;i++){nil+=B[i].c*B[i].v;k++}return{D:B,W,nil:k?nil/k:0,d:B.length?B[B.length-1].d:''}}
-async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;window.DV_BS_ON=1;dvBS();for(const k in DVT)delete DVT[k];const DVT0=Date.now();DV.err='';DV.p=0;DV.hasil=null;if(S.p==='dvmtf')render();
+async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;window.DV_BS_ON=1;dvBS();for(const k in DVT)delete DVT[k];const DVT0=Date.now();DV.err='';DV.p=0;DV.hasil=null;if(dvHal())render();
  try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}
   const fs=[...new Set(Object.values(CH.idx))].sort(),rows=[],harian={};DV.tot=fs.length+1;
   let bm=null;try{bm=await dvBm()}catch(e){}
-  const PL=dvPList(),PH={},LJT={},ABCR=[],ABTR=[],HBM=[],RPO=rpAdm()?rpLoad():null,RPI={},LT={};if(RPO)RPO.a.forEach(x=>{if(!x.s)(RPI[x.q+'|'+x.tf]=RPI[x.q+'|'+x.tf]||[]).push(x)});
+  const PL=dvPList(),PH={},LJT={},ABCR=[],ABTR=[],HBM=[],CPR=[],RPO=rpAdm()?rpLoad():null,RPI={},LT={};if(RPO)RPO.a.forEach(x=>{if(!x.s)(RPI[x.q+'|'+x.tf]=RPI[x.q+'|'+x.tf]||[]).push(x)});
   const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)});if(RPO&&B.length){LT[q+'|'+tf]=B[B.length-1].t;const L=RPI[q+'|'+tf];if(L)L.forEach(x=>rpNilai(x,B))}};
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
    for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}
     const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisaJ(h.D,DVM.wins,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
-    for(const[tf,B]of[['D',h.D],['W',h.W]]){for(const ax of abcBanyak(B,DVM.winD,tf==='W'?2:3))ABCR.push({q:t,tf,...ax});try{const hm=hbMandiri(B,dvOsc(B),tf==='W'?DVM.winW:DVM.winD);if(hm)HBM.push({q:t,tf,...hm})}catch(e){}{const az=abcTurunAnalisa(B,tf==='W'?DVM.winW:DVM.winD);if(az)ABTR.push({q:t,tf,...az})}/* 9 Des 2026: ABC turun juga dicari di mingguan */const x=dvAnalisaJ(B,DVM.wins,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleJ(B,DVM.wins,DVM.baruD);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
-   sh=null;DV.p++;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}
+    for(const[tf,B]of[['D',h.D],['W',h.W]]){if(tf==='D')try{const cp=cpCari(B);if(cp)CPR.push({q:t,tf,...cp})}catch(e){}for(const ax of abcBanyak(B,DVM.winD,tf==='W'?2:3))ABCR.push({q:t,tf,...ax});try{const hm=hbMandiri(B,dvOsc(B),tf==='W'?DVM.winW:DVM.winD);if(hm)HBM.push({q:t,tf,...hm})}catch(e){}{const az=abcTurunAnalisa(B,tf==='W'?DVM.winW:DVM.winD);if(az)ABTR.push({q:t,tf,...az})}/* 9 Des 2026: ABC turun juga dicari di mingguan */const x=dvAnalisaJ(B,DVM.wins,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleJ(B,DVM.wins,DVM.baruD);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
+   sh=null;DV.p++;if(dvHal())render();await new Promise(z=>setTimeout(z,0))}
   /* intraday dari data 15 menit di HP */
   let ada15=0;const kode=Object.keys(harian).filter(t=>harian[t].nil>=DVM.liq/10||PL.some(p=>p.q===t));
   /* 8 Des 2026: data 15 menit dimuat 6 saham sekaligus (Non Admin: tiap saham = permintaan ke server + Yahoo, sebelumnya satu per satu ±1,5 detik) lalu dianalisis berurutan */
@@ -6069,17 +6071,17 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;wi
   const PAR=6,AHEAD=window.CS_NONADMIN?6:10,Q=new Map(),ambil=i=>{if(i<kode.length&&!Q.has(i))Q.set(i,dvM15(kode[i]).catch(()=>[]))};
   for(let k0=0;k0<kode.length;k0+=PAR){for(let j=k0;j<k0+PAR+AHEAD;j++)ambil(j);const grp=kode.slice(k0,k0+PAR),RS=await Promise.all(grp.map((t,g)=>Q.get(k0+g)));grp.forEach((t,g)=>Q.delete(k0+g));
    for(let g=0;g<grp.length;g++){const t=grp[g],R=RS[g];
-   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,3)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);for(const ax of abcBanyak(B,DVM.win,4))ABCR.push({q:t,tf,...ax});try{const hm=hbMandiri(B,dvOsc(B),DVM.win);if(hm)HBM.push({q:t,tf,...hm})}catch(e){}const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleAnalisa(B);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
+   if(R&&R.length>40){ada15++;for(const[tf]of DVTF.slice(0,3)){const B=tvAggIntra(R,+tf),x=dvAnalisa(B);if(tf!=='120')try{const cp=cpCari(B);if(cp)CPR.push({q:t,tf,...cp})}catch(e){}for(const ax of abcBanyak(B,DVM.win,4))ABCR.push({q:t,tf,...ax});try{const hm=hbMandiri(B,dvOsc(B),DVM.win);if(hm)HBM.push({q:t,tf,...hm})}catch(e){}const az=abcTurunAnalisa(B,DVM.win);if(az)ABTR.push({q:t,tf,...az});if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleAnalisa(B);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
    }
-   if((k0/PAR)%7===0){DV.ket='15 menit: '+Math.min(k0+PAR,kode.length)+'/'+kode.length;if(S.p==='dvmtf')render();await new Promise(z=>setTimeout(z,0))}}
+   if((k0/PAR)%7===0){DV.ket='15 menit: '+Math.min(k0+PAR,kode.length)+'/'+kode.length;if(dvHal())render();await new Promise(z=>setTimeout(z,0))}}
   DV.p=DV.tot;rows.forEach(r=>{if(LJT[r.q]&&r.tf!=='D'&&r.tf!=='W'&&(r.st==='valid'||r.st==='dekat'||r.st==='tunggu'))r.st='lanjut';r.nil=(harian[r.q]||{}).nil||0;const ymdT=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:'99999999';r.ak=dvAkum(bm,r.q,ymdT);r.akd=dvAkumD(bm,r.q,ymdT);r.bt=dvBintang(true,r.ak,false)});
   const PN=PL.map((p,i)=>PH[i]||{...p,ket:'tidak terbaca di pindai ini'});dvPSet(PN);
   const asof=Object.values(harian).reduce((m,h)=>h.d>m?h.d:m,'');
-  const ymdA=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null;/* accum = Bandar Volume 5 sesi terakhir positif (sama dengan bintang di tab Divergen) */ABCR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});ABTR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});{const ada=new Set(ABCR.filter(r=>r.hb).map(r=>r.q+'|'+r.tf+'|'+r.hb.S));for(let i=HBM.length-1;i>=0;i--){const r=HBM[i];if(ada.has(r.q+'|'+r.tf+'|'+r.hb.S))HBM.splice(i,1);else{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null}}}if(RPO){try{rpTambah(RPO,rows,ABCR,LT);rpRapih(RPO);rpSave(RPO)}catch(e){}}dvT('TOTAL PINDAI',DVT0);DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,abc:ABCR,hbm:HBM,turun:ABTR,at:Date.now(),bm:!!bm,bmfb:!!window.DV_BMFB,bmend:bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null};DV.fase='ok';window.DV_BS_ON=0;
+  const ymdA=bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null;/* accum = Bandar Volume 5 sesi terakhir positif (sama dengan bintang di tab Divergen) */ABCR.forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});ABTR.concat(CPR).forEach(r=>{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null});{const ada=new Set(ABCR.filter(r=>r.hb).map(r=>r.q+'|'+r.tf+'|'+r.hb.S));for(let i=HBM.length-1;i>=0;i--){const r=HBM[i];if(ada.has(r.q+'|'+r.tf+'|'+r.hb.S))HBM.splice(i,1);else{r.nil=(harian[r.q]||{}).nil||0;r.ak=ymdA?dvAkum(bm,r.q,ymdA):null}}}if(RPO){try{rpTambah(RPO,rows,ABCR,LT);rpRapih(RPO);rpSave(RPO)}catch(e){}}dvT('TOTAL PINDAI',DVT0);DV.hasil={asof,saham:Object.keys(harian).length,ada15,rows,abc:ABCR,hbm:HBM,turun:ABTR,cp:CPR,at:Date.now(),bm:!!bm,bmfb:!!window.DV_BMFB,bmend:bm&&bm.dates&&bm.dates.length?bm.dates[bm.dates.length-1]:null};DV.fase='ok';window.DV_BS_ON=0;
   /* 10 Des 2026: hasil pindai ±4 MB+ (ABC naik >10 ribu baris) melebihi jatah localStorage (±5 MB bersama kunci lain), sehingga simpanan gagal diam-diam dan setelah aplikasi dibuka ulang yang tampil hasil LAMA (7 Des, 05.27). Kini disimpan di IndexedDB; kunci lama dihapus agar jatah localStorage lega (Rapor Sinyal juga memakainya). */
   try{localStorage.removeItem('cs_dvg4')}catch(e){}dvPut('_hasil',{h:DV.hasil,at:Date.now()})}
  catch(e){DV.err=e.message||String(e);DV.fase='';window.DV_BS_ON=0}
- if(S.p==='dvmtf')render()}
+ if(dvHal())render()}
 function dvBuka(i){dvBukaR((DV.hasil&&DV.hasil.rows||[])[i])}
 function dvBukaR(r){if(!r)return;const q=r.q,D=tvDraws(q);
  for(let k=D.length-1;k>=0;k--)if(String(D[k].id||'').indexOf('dvg_')===0)D.splice(k,1);
@@ -6139,15 +6141,16 @@ const dvEq=h=>{const css='<style>.dvq{display:grid;gap:8px}.dvq>.btn{width:100%;
 function dvmtf(){return dvEq(dvmtf0())}
 /* 14 Des 2026: hasil pindai lama (tersimpan atau masih di memori) bisa berisi baris MACD dan tulisan "(juga MACD)"; buang sekali sebelum tampil */
 function dvBersih(h){if(!h||h._rsi)return h;const R=a=>Array.isArray(a)?a.filter(r=>r.os!=='MACD').map(r=>r.osAll?Object.assign({},r,{osAll:r.osAll.filter(k=>k==='RSI')}):r):a;return Object.assign({},h,{rows:R(h.rows),abc:R(h.abc),turun:R(h.turun),_rsi:1})}
-function dvmtf0(){if(DV.hasil&&!DV.hasil._rsi)DV.hasil=dvBersih(DV.hasil);if(DV.sy){const y=DV.sy;DV.sy=0;setTimeout(()=>scrollTo(0,y),90)}if(!DV.hasil&&DV.fase!=='load'&&!DV.idb){DV.idb=1;dvGet('_hasil').then(c=>{let h=c&&c.h&&c.h.rows?c.h:null;if(!h){try{const o=JSON.parse(localStorage.getItem('cs_dvg4')||'null');if(o&&o.rows)h=o}catch(e){}}if(h&&!DV.hasil&&DV.fase!=='load'){DV.hasil=dvBersih(h);if(S.p==='dvmtf')render()}})}
+function dvmtf0(){if(DV.hasil&&!DV.hasil._rsi)DV.hasil=dvBersih(DV.hasil);if(DV.sy){const y=DV.sy;DV.sy=0;setTimeout(()=>scrollTo(0,y),90)}if(!DV.hasil&&DV.fase!=='load'&&!DV.idb){DV.idb=1;dvGet('_hasil').then(c=>{let h=c&&c.h&&c.h.rows?c.h:null;if(!h){try{const o=JSON.parse(localStorage.getItem('cs_dvg4')||'null');if(o&&o.rows)h=o}catch(e){}}if(h&&!DV.hasil&&DV.fase!=='load'){DV.hasil=dvBersih(h);if(dvHal())render()}})}
  const h=DV.hasil,f=v=>v>=1e3?N(Math.round(v)):N(v,v<10?2:0),fr=v=>String((+v).toFixed(2)).replace('.',',');
  const chip=(k,v,l)=>`<button class="btn${DV[k]===v?' on':''}" data-dvk="${k}" data-dvv="${v}">${l}</button>`;
- const kepala=`<div class="brand">SCREENER</div><div class="card"><h2 style="margin:0 0 4px">Screener Divergen MTF</h2><div class="mu" style="font-size:13px">Bullish divergence di 1h, 2h, 4h, 1D, dan 1W. Struktur: osilator terdalam di kaki turun terakhir = support (L1); harga <b>jebol support</b> sementara osilator tidak lebih dalam. Pemicu: candle hijau atau <b>breakout</b> high pantulan kecil.</div>
+ const kepala=`<div class="brand">SCREENER</div><div class="card">${S.p==='cpola'?'<h2 style="margin:0 0 4px">Chart Pattern</h2><div class="mu" style="font-size:13px">Pola bullish continuation di 1h, 4h, dan 1D. Dipindai bersama Screener Divergen MTF, jadi cukup pindai sekali untuk dua halaman.</div>':`<h2 style="margin:0 0 4px">Screener Divergen MTF</h2><div class="mu" style="font-size:13px">Bullish divergence di 1h, 2h, 4h, 1D, dan 1W. Struktur: osilator terdalam di kaki turun terakhir = support (L1); harga <b>jebol support</b> sementara osilator tidak lebih dalam. Pemicu: candle hijau atau <b>breakout</b> high pantulan kecil.</div>`}
 <div class="row" style="margin-top:8px"><button class="btn on" data-dvgo="1"${DV.fase==='load'?' disabled':''}>${DV.fase==='load'?'Memindai…':h?'Pindai ulang':'Pindai semua saham'}</button></div>
 ${DV.fase==='load'?`<div class="mu" style="font-size:12px">Data harian ${Math.min(DV.p,DV.tot)}/${DV.tot}${DV.ket?' · '+esc(DV.ket):''}</div>`:''}${DV_DIAG&&(typeof AG!=='undefined'&&AG.admin)&&dvTs()?`<div class="mu" style="font-size:11px">⏱ ${esc(dvTs())}</div>`:''}${DV.err?`<div class="note">Gagal memindai: ${esc(DV.err)}</div>`:''}
 ${h?`<div class="mu" style="font-size:12px;margin-top:4px">Data harian s.d. ${esc(h.asof)} · ${N(h.saham)} saham · data 15 menit ada untuk ${N(h.ada15)} saham · dipindai ${new Date(h.at+7*36e5).toISOString().slice(11,16)} WIB</div>`:''}</div>`;
  const modeBar=`<div class="card"><div class="row">${chip('mode','div','Divergen')}${chip('mode','abc','ABC naik')}${chip('mode','hb','Hidden bullish')}${chip('mode','turun','ABC turun')}</div></div>`;
  if(!h)return kepala+`<div class="note">Ketuk <b>Pindai semua saham</b>. Butuh beberapa detik sampai sekitar satu menit tergantung HP.</div>`;
+ if(S.p==='cpola')return kepala+cpHtml(h,chip,f);
  if(DV.mode==='abc')return kepala+modeBar+abcHtml(h,chip,f,fr);
  if(DV.mode==='hb')return kepala+modeBar+hbHtml(h,chip,f);
  if(DV.mode==='turun')return kepala+modeBar+turunHtml(h,chip,f);
@@ -6212,6 +6215,56 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(d.rpx){if(RPV.rst){try{localStorage.removeItem(RP_K)}catch(er){}RPV.rst=0;RPV.j=RPV.tf=null;RPV.sel=0}else RPV.rst=1;render()}});
 try{P.rapor=rapor;if(!window.CS_NONADMIN){const g=MENU.find(x=>x[0]==='Screener');if(g)g[1].push(['rapor','Rapor Sinyal'])}}catch(e){}
 try{if((location.hash||'').slice(1)==='dvmtf'){S.p='dvmtf';render()}}catch(e){}
+</script>
+<script type="text/x-cs">
+/* ===== Chart Pattern: bullish continuation (22 Des 2026, permintaan pemilik; contoh BTPS, MIKA, AALI, MYOR, PSKT, DOID 4h dibenarkan pemilik) =====
+   Kenaikan awal (tiang) sampai puncak p, lalu konsolidasi di antara garis atas dan garis bawah. Garis = lewat 2 pivot, penutupan tidak menembus selama pola terbentuk.
+   Flag, Pennant, Falling Wedge, DBW, Ascending Triangle, Symmetrical Triangle. Cup & Handle, reversal, dan bearish belum ada. Angka ambang = pilihan Claude, bukan aturan pemilik.
+   Dipakai halaman Chart Pattern (dipindai bersama Screener Divergen MTF) dan indikator x_cpat di Chart Pro. */
+const CPTF=[['60','1h'],['240','4h'],['D','1D']];
+const CPST={bentuk:['Terbentuk','color:var(--gold,#c98a1a)'],bo:['Sudah BO','color:var(--up)'],balik:['Kembali ke pola','color:var(--mute)']};
+function cpPiv(B,s,e,k,sg){const P=[];for(let i=s;i<=e;i++){let ok=true;for(let j=Math.max(s,i-2);j<=Math.min(B.length-1,i+2);j++)if(j!==i&&sg*(B[j][k]-B[i][k])>0){ok=false;break}if(!ok)continue;const q=P[P.length-1];if(q!==undefined&&i-q<=3&&B[q][k]===B[i][k])continue;P.push(i)}return P}
+function cpGaris(B,P,k,sg,tol,ms,s,mx){const r=[];for(let x=0;x<P.length;x++)for(let y=x+1;y<P.length;y++){const i=P[x],j=P[y];if(j-i<ms||i>mx)continue;const m=(B[j][k]-B[i][k])/(j-i),at=q=>B[i][k]+m*(q-i);let ok=true;for(let q=s;q<=j;q++)if(sg*(B[q].c-at(q))>tol*.35||sg*(B[q][k]-at(q))>tol){ok=false;break}if(!ok)continue;
+ const T=[];for(const q of P)if(q<=j&&Math.abs(B[q][k]-at(q))<=tol&&(!T.length||q-T[T.length-1]>=3))T.push(q);if(T.length<2)continue;r.push({i,j,m,at,T})}return r}
+function cpCari(B){const n=B.length;let top=null;if(n<60)return null;
+ for(let p=Math.max(30,n-75);p<=n-9;p++){let ok=true;for(let j=p-3;j<=p+3;j++)if(j!==p&&(j<p?B[j].h>=B[p].h:B[j].h>B[p].h)){ok=false;break}if(!ok)continue;
+  let lo=p;for(let j=p-1;j>=Math.max(0,p-60);j--){if(B[j].h>B[p].h)break;if(B[j].l<B[lo].l)lo=j}
+  const PT=B[p].h-B[lo].l;if(!(B[lo].l>0)||PT/B[lo].l<.10||p-lo<3)continue;/* kenaikan awal minimal 10% */
+  let mn=Infinity;for(let j=p;j<n;j++)mn=Math.min(mn,B[j].l);if((B[p].h-mn)/PT>.62)continue;
+  const tk=dvTick(B[p].h),G=B[p].h-mn;if(G<5*tk||G/B[p].h<.04)continue;
+  const H=cpPiv(B,p,n-2,'h',1),L=cpPiv(B,p+1,n-2,'l',-1);if(!H.includes(p))H.unshift(p);if(H.length<2||L.length<2)continue;
+  const tol=Math.max(G*.08,tk*.6),ms=Math.max(5,Math.round((n-p)*.35)),Us=cpGaris(B,H,'h',1,tol,ms,p,p+Math.round((n-p)*.15)),Ds=cpGaris(B,L,'l',-1,tol,ms,p+1,p+Math.round((n-p)*.5));
+  for(const U of Us){let bo=-1;for(let q=U.j+1;q<n;q++)if(B[q].c>U.at(q)+tol*.35){bo=q;break}if(bo>=0&&n-1-bo>4)continue;
+   for(const V of Ds){let jb=false;for(let j=V.j+1;j<n;j++)if(B[j].c<V.at(j)-tol*.35){jb=true;break}if(jb)continue;
+    const e=Math.max(U.j,V.j),w0=U.at(p)-V.at(p),w1=U.at(e)-V.at(e);if(w0<=0||w1<=0||U.at(n-1)<=V.at(n-1))continue;
+    const Z=[...U.T.map(q=>[q,1]),...V.T.map(q=>[q,0])].sort((a,b)=>a[0]-b[0]);let alt=1;for(let q=1;q<Z.length;q++)if(Z[q][1]!==Z[q-1][1])alt++;if(alt<4)continue;
+    const W=Math.max(w0,w1),du=U.m*(e-p)/W,dl=V.m*(e-p)/W,r=w1/w0,f=.12,len=e-p;let nm=null;
+    if(du<-f&&dl<-f)nm=r<.7?'Falling Wedge':r>1.35?'DBW':'Flag';else if(du<-f&&dl>f)nm=len<=16?'Pennant':'Symmetrical Triangle';else if(Math.abs(du)<=f&&dl>f)nm='Ascending Triangle';
+    if(!nm)continue;const sk=alt*3+U.T.length+V.T.length+len/20+PT/B[lo].l*3;if(top&&sk<=top.sk)continue;
+    top={sk,nm,st:bo<0?'bentuk':B[n-1].c>U.at(n-1)?'bo':'balik',tp:B[p].t,u0:U.at(p),um:U.m,d0:V.at(p),dm:V.m,ua:Math.round(U.at(n-1)*100)/100,da:Math.round(V.at(n-1)*100)/100,su:U.T.length,sd:V.T.length,naik:Math.round(PT/B[lo].l*100),lo:B[lo].l,hi:B[p].h,c:B[n-1].c}}}}
+ return top}
+/* indikator Chart Pro: menyala lewat menu fx, atau sementara untuk saham + time frame yang dibuka dari kartu */
+const cpDari=()=>{const c=S.cpq;return c&&S.x_cpat!==false&&c.q===S.cq&&String(c.tf)===String(S.ctf)?c:null};
+function cpOver(ch,B){if(typeof tvxAlt==='function'&&tvxAlt(S.cty))return '';let r=null,p=-1;const k=cpDari();if(k){r=k;p=B.findIndex(b=>b.t===k.tp)}if(p<0){r=cpCari(B);p=r?B.findIndex(b=>b.t===r.tp):-1}
+ if(!r||p<0)return 'Chart Pattern: tidak ada pola';
+ const ln=(c,a,m,tx)=>{const s=ch.addLineSeries({color:c,lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}),o=[];for(let i=p;i<B.length;i++){const v=a+m*(i-p);if(v>0)o.push({time:B[i].t,value:v})}s.setData(o);if(tx&&o.length)s.setMarkers([{time:o[0].time,position:'aboveBar',color:c,shape:'circle',size:.4,text:tx}])};
+ ln('#1565c0',r.u0,r.um,r.nm);ln('#ef6c00',r.d0,r.dm);return 'Chart Pattern: '+r.nm+' ('+CPST[r.st][0].toLowerCase()+')'}
+function cpBuka(i){const r=(DV.hasil&&DV.hasil.cp||[])[+i];if(!r)return;if(S.x_cpat===false)delete S.x_cpat;S.cpq=r;const o=tvOpt();if(o.hide)tvSetOpt({hide:false});
+ DV.sy=scrollY;if(S.p!=='chart')S.hist.push(S.p);S.cq=r.q;S.cn=null;S.cei=null;S.ctf=r.tf;S.cmode='pro';S.cr=r.tf==='60'?'1M':r.tf==='240'?'3M':'1Y';S.lwvr=null;S.p='chart';render()}
+function cpHtml(h,chip,f){if(!h.cp)return '<div class="note">Hasil pindai yang tersimpan belum memuat chart pattern. Ketuk <b>Pindai ulang</b>.</div>';
+ const R=h.cp.filter(r=>(!DV.liq||r.nil>=DVM.liq)&&(!DV.acc||r.ak>0)),T=DV.ptf==='semua'?R:R.filter(r=>r.tf===DV.ptf),cnt=s=>T.filter(r=>r.st===s).length,L=(DV.pst==='semua'?T.slice():T.filter(r=>r.st===DV.pst)).sort((a,b)=>(a.st==='balik')-(b.st==='balik')||b.sk-a.sk);
+ return `<div class="card"><div class="tvsec" style="margin-top:0">TIME FRAME</div><div class="row" style="flex-wrap:wrap">${chip('ptf','semua','Semua')}${CPTF.map(x=>chip('ptf',x[0],x[1])).join('')}</div>
+<div class="tvsec">STATUS</div><div class="row" style="flex-wrap:wrap">${chip('pst','semua','Semua ('+T.length+')')}${Object.entries(CPST).map(([k,v])=>chip('pst',k,v[0]+' ('+cnt(k)+')')).join('')}</div>
+<div class="row"><button class="btn${DV.liq?' on':''}" data-dvliq="1">${DV.liq?'✓ ':''}Saham likuid</button> <button class="btn${DV.acc?' on':''}" data-dvacc="1">${DV.acc?'✓ ':''}Accum</button></div><div class="mu" style="font-size:12px;margin-top:6px">Likuid = nilai rata-rata ≥ Rp1 M/hari · Accum = Bandar Volume 5 sesi positif</div></div>
+<div class="mu" style="font-size:12px;margin:4px 2px">${N(L.length)} pola bullish continuation · ketuk kartu untuk melihat garisnya di chart</div>`+
+ (L.length?L.slice(0,dvLim('cp')).map(r=>{const s=CPST[r.st];return `<div class="card dvr" data-cpi="${h.cp.indexOf(r)}" style="cursor:pointer"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span><b style="font-size:16px">${esc(r.q)}</b> <span style="display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;font-weight:700">${dvTfL(r.tf)}</span>${r.ak>0?' <span style="display:inline-block;padding:1px 8px;border-radius:999px;background:var(--up);color:#fff;font-size:12px;font-weight:700">Accum</span>':''}</span><b style="white-space:nowrap;${s[1]}">${s[0]}</b></div>
+<div style="font-size:15px;font-weight:700;margin-top:4px">${esc(r.nm)}</div>
+<div class="mu" style="font-size:12.5px;font-variant-numeric:tabular-nums">Harga ${f(r.c)} · garis atas ${f(r.ua)} · garis bawah ${f(r.da)}</div>
+<div class="mu" style="font-size:12.5px;font-variant-numeric:tabular-nums">Naik ${f(r.lo)} → ${f(r.hi)} (+${r.naik}%) sebelum pola</div></div>`}).join('')+dvMore('cp',L.length):'<div class="note">Tidak ada pola dengan saringan ini.</div>')+
+ `<details class="det"><summary>Cara baca &amp; batasan</summary><div class="note">Bullish continuation: harga naik dulu minimal 10%, lalu bergerak di antara dua garis. Terbentuk = harga masih di dalam pola. Sudah BO = penutupan terakhir di atas garis atas (paling lama 4 candle). Kembali ke pola = sempat menutup di atas garis atas lalu turun lagi. DBW = Descending Broadening Wedge. Garis ditarik mesin, bisa berbeda dari tarikan mata. Tingkat keberhasilan pola belum diuji. Cup & Handle, pola reversal, dan pola bearish belum tersedia. Hasil screener bukan rekomendasi.</div></details>`}
+function cpola(){S.cpq=null;return dvmtf()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cpi]');if(t&&S.p==='cpola')cpBuka(t.dataset.cpi)});
+try{P.cpola=cpola;const g=MENU.find(x=>x[0]==='Screener');if(g)g[1].push(['cpola','Chart Pattern'])}catch(e){}
 </script>
 <script type="text/x-cs">
 /* ===== Screener Bandar Vol Hijau Konsisten (19 Nov 2026) =====

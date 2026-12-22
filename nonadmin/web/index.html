@@ -5157,7 +5157,7 @@ const LV={on:false,ws:'',q:'',sig:'',px:{},st:null,last:null,at:0,msg:'',err:'',
 const lvList=()=>{try{const a=JSON.parse(localStorage.getItem('cs_lvw')||'[]');return Array.isArray(a)?a.filter(x=>/^[A-Z0-9]{4}$/.test(x)).slice(0,10):[]}catch(e){return[]}};
 const lvListSet=a=>{try{localStorage.setItem('cs_lvw',JSON.stringify(a.slice(0,10)))}catch(e){}};
 const lvP=()=>{if(window.CS_NONADMIN)return null;/* Non Admin: tanpa kunci live, harga dari server (Yahoo, telat ±15 mnt) lewat alLive */const C=window.Capacitor;return C&&C.Plugins&&C.Plugins.CsLive};
-const lvKey=()=>{try{return localStorage.getItem('cs_live_k')||''}catch(e){return ''}};/* 14 Des 2026: kode akses admin ke server Catatan Saham, bukan kunci IDX Edge */
+const lvKey=()=>{try{return localStorage.getItem('cs_live_k')||(window.CS_NONADMIN?'terbuka':'')}catch(e){return window.CS_NONADMIN?'terbuka':''}};/* 22 Des 2026 (pemilik "Bangun"): Non Admin tidak butuh kode; server membuka aliran Live Trade untuk semua, jadi nilai ini hanya penanda *//* 14 Des 2026: kode akses admin ke server Catatan Saham, bukan kunci IDX Edge */
 function lvBuka(){const w=new Date(Date.now()+7*36e5),d=w.getUTCDay(),m=w.getUTCHours()*60+w.getUTCMinutes();return d>=1&&d<=5&&m>=525&&m<=975}
 function lvChip(){const w=document.getElementById('lwwrap');if(!w||!lvP())return null;let c=document.getElementById('lvchip');if(c&&w.contains(c))return c;const top=w.querySelector('.tvtop');if(!top)return null;
  c=document.createElement('button');c.id='lvchip';c.type='button';c.className='btn';c.style.cssText='display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;padding:4px 10px;min-height:30px;font-size:13px;font-variant-numeric:tabular-nums;border-radius:999px';c.onclick=lvSheet;(w.querySelector('#tvlt')||top).after(c);return c}
@@ -5203,12 +5203,12 @@ function lvWant(){const w=document.getElementById('lwwrap'),st=(typeof TVD!=='un
  if(lvwOn())lvList().forEach(c=>{if(!a.includes(c))a.push(c)});return a.slice(0,10)}
 
 /* edisi tanpa Live Trade (Non Admin): tetap pakai soket harga sendiri; edisi admin: harga ikut pipa running trade */
-function lvJaga(){if(typeof ltOpen!=='function')return;/* 14 Des 2026: soket harga lama dimatikan; kode akses tidak boleh dikirim ke IDX Edge */if(!lvP())return;lvTerapkan();const W=lvWant();
+function lvJaga(){if(typeof ltOpen!=='function')return;/* 14 Des 2026: soket harga lama dimatikan; kode akses tidak boleh dikirim ke IDX Edge */if(!lvP()&&!window.CS_NONADMIN)return;/* 22 Des 2026: Non Admin ikut aliran Live Trade (sama seperti admin); tanpa soket IDX Edge dan tanpa kunci */lvTerapkan();const W=lvWant();
  LV.need=!!(lvKey()&&W.length&&!document.hidden&&lvBuka());LV.sub=new Set(W);
  const L=(typeof LT!=='undefined')?LT:{};LV.stop=L.stop||'';LV.err=LV.need?(L.err||''):'';LV.on=LV.need&&!!L.on&&!L.stop;
  lvLabel()}
 setInterval(lvJaga,1500);document.addEventListener('visibilitychange',lvJaga);
-function lvSheet(){if(!lvP()){try{tvToast('Harga live hanya tersedia di APK.')}catch(e){}return}
+function lvSheet(){if(!lvP()){try{tvToast(window.CS_NONADMIN?'Harga live mengikuti aliran Live Trade (jam bursa).':'Harga live hanya tersedia di APK.')}catch(e){}return}
  let d=document.getElementById('lvsh');if(d)d.remove();d=document.createElement('div');d.id='lvsh';
  d.style.cssText='position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.45);display:flex;align-items:flex-end';
  const k=lvKey(),stt=LV.stop||LV.err||(LV.on?'Tersambung · '+(LV.last?'harga '+LV.last.q+' masuk '+Math.max(0,Math.round((Date.now()-LV.at)/1000))+' dtk lalu':'menunggu transaksi'):(lvBuka()?'Belum tersambung':'Bursa tutup, tersambung otomatis saat jam bursa (Senin–Jumat).'));

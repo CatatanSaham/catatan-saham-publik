@@ -915,7 +915,18 @@ async function tvBarsSpec(q,tf){let res,per60=false;try{if(q==='IHSG'&&tvIntra(t
  let B=[];T.forEach((ts,i)=>{const c=Q.close[i];if(c==null)return;const d=new Date((ts+25200)*1e3).toISOString().slice(0,10);if(B.length&&B[B.length-1].d===d)B.pop();B.push({d,o:r2(Q.open[i]||c),h:r2(Q.high[i]||c),l:r2(Q.low[i]||c),c:r2(c),v:Q.volume[i]||0,miss:false})});
  if(tf==='W')B=tvAggDay(B,d=>wkOf(d.slice(2).replace(/-/g,'')));else if(tf==='M')B=tvAggDay(B,d=>d.slice(0,7));else if(tf==='3M')B=tvAggDay(B,d=>d.slice(0,4)+'Q'+Math.floor((+d.slice(5,7)-1)/3));else if(tf==='6M')B=tvAggDay(B,d=>d.slice(0,4)+'H'+(+d.slice(5,7)<=6?1:2));else if(tf==='12M')B=tvAggDay(B,d=>d.slice(0,4));
  return{B:B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,miss:false})),fill:0,intra:false}}
-async function tvBars(q,tf){if(tvIsSpec(q))return tvBarsSpec(String(q).toUpperCase(),tf);if(tvIntra(tf)){if(tf==='1'||tf==='5'){/* 23 Nov 2026: data 1 menit dari robot (cabang m15-harian), khusus APK admin */const R=await m15Adj(q,typeof window.m1Load==='function'?await window.m1Load(q):[]);return{B:tvAggIntra(R,+tf),fill:0,intra:true}}const R=await(typeof window.m15LoadI==='function'?window.m15LoadI:m15Load)(q);return{B:tvAggIntra(R,+tf),fill:0,intra:true}}
+/* 22 Des 2026 (pemilik "Perbaiki"): bar menit HARI INI saham. Robot baru menyimpan data menit sore hari, jadi selama jam bursa candle menit hanya terbentuk dari tick sejak chart dibuka (hanya 1 candle). Bila data robot belum memuat hari ini, bar 1 menit hari ini diambil dari Yahoo (tertunda ~15 menit, cache 3 menit) dan disambung sebelum diagregasi. Gagal = perilaku lama. */
+const TVYH={};
+async function tvYhHari(q){const c=TVYH[q];if(c&&Date.now()-c.at<18e4)return c.r;
+ const url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(q)+'.JK?interval=1m&range=1d',C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;let j;
+ if(H&&H.get){const r=await H.get({url,headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/json'}});if(r.status!==200)throw new Error('HTTP '+r.status);j=typeof r.data==='string'?JSON.parse(r.data):r.data}
+ else{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}
+ const res=j&&j.chart&&j.chart.result&&j.chart.result[0],Q=res&&res.indicators&&res.indicators.quote&&res.indicators.quote[0];if(!res||!res.timestamp||!Q)throw new Error('kosong');
+ const hari=Math.floor((Date.now()/6e4+420)/1440)*1440,r2=x=>Math.round(x*100)/100,r=[];
+ res.timestamp.forEach((ts,i)=>{const c=Q.close[i];if(!(c>0))return;const m=Math.floor(ts/60)+420;if(m<hari+540)return;r.push([m,r2(Q.open[i]||c),r2(Q.high[i]||c),r2(Q.low[i]||c),r2(c),Q.volume[i]||0])});
+ TVYH[q]={at:Date.now(),r};return r}
+async function tvHariIni(q,R){try{if(!Array.isArray(R))return R;const hari=Math.floor((Date.now()/6e4+420)/1440)*1440;if(R.some(x=>x[0]>=hari))return R;const Y=await tvYhHari(q);return Y.length?R.concat(Y):R}catch(e){return R}}
+async function tvBars(q,tf){if(tvIsSpec(q))return tvBarsSpec(String(q).toUpperCase(),tf);if(tvIntra(tf)){if(tf==='1'||tf==='5'){/* 23 Nov 2026: data 1 menit dari robot (cabang m15-harian), khusus APK admin */const R=await tvHariIni(q,await m15Adj(q,typeof window.m1Load==='function'?await window.m1Load(q):[]));return{B:tvAggIntra(R,+tf),fill:0,intra:true}}const R=await tvHariIni(q,await(typeof window.m15LoadI==='function'?window.m15LoadI:m15Load)(q));return{B:tvAggIntra(R,+tf),fill:0,intra:true}}
  let rows=await chLoad(q);if(!rows)return null;await opiSiap();const EVO=((CH.ev&&CH.ev[q])||[]).map(e=>[String(e[0]),+e[1]]).filter(e=>e[1]>0&&e[1]!==1);/* 6 Des 2026: Open robot belum disesuaikan aksi korporasi (FORU: spike ke 3.200). Bagi dengan faktor kejadian setelah tanggal candle. */if(OPI.d)rows=rows.map(x=>{let o=OPI.d['20'+x[0]]&&OPI.d['20'+x[0]][q];if(o>0&&EVO.length){const dt='20'+x[0].slice(0,2)+'-'+x[0].slice(2,4)+'-'+x[0].slice(4,6);for(const e of EVO)if(dt<e[0])o/=e[1]}if(!(o>0)||Math.abs(o-x[1])<1e-6*Math.max(1,o))return x;const h=Math.max(x[2]||0,o),l=x[3]>0?Math.min(x[3],o):x[3];return [x[0],o,h,l,...x.slice(4)]})/* Open koreksi robot juga menimpa Open BEI yang salah (hari janggal, mis. 16 Okt) */;const p=lwPrep(rows,'Daily');let B=p.B;
  if(tf==='W')B=tvAggDay(B,d=>wkOf(d.slice(2).replace(/-/g,'')));else if(tf==='M')B=tvAggDay(B,d=>d.slice(0,7));else if(tf==='3M')B=tvAggDay(B,d=>d.slice(0,4)+'Q'+Math.floor((+d.slice(5,7)-1)/3));else if(tf==='6M')B=tvAggDay(B,d=>d.slice(0,4)+'H'+(+d.slice(5,7)<=6?1:2));else if(tf==='12M')B=tvAggDay(B,d=>d.slice(0,4));
  return{B:B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,miss:b.miss})),fill:p.fill,intra:false}}
@@ -5164,6 +5175,7 @@ async function lvClose(){LV.on=false;LV.ws='';clearTimeout(LV.rt);const P=lvP();
 /* 22 Des 2026 (pemilik "Isi"): candle hari ini di Chart Pro hanya terbentuk dari tick sejak chart dibuka (open = tick pertama, high/low sempit, volume 0).
    Sekarang open/high/low/volume hari ini diambil dari Yahoo (tertunda ~15 menit, tiap 5 menit sekali), lalu tick live meneruskan harga terakhir dan memperlebar high/low. Gagal ambil = perilaku lama. Tidak menulis ke Cloudflare. */
 const LVH={d:{},at:{}};
+const lvHariIni=at=>{const w=t=>new Date(t+7*36e5).toISOString().slice(0,10);return w(at)===w(Date.now())};
 const lvHi=c=>{const k=LVH.d[c];return k?{open:k.o,high:k.h,low:k.l,vol:k.v}:{}};
 async function lvAwal(code){try{code=String(code||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code))return;if(Date.now()-(LVH.at[code]||0)<3e5)return;LVH.at[code]=Date.now();
  const url='https://query1.finance.yahoo.com/v8/finance/chart/'+code+'.JK?interval=1d&range=5d',C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;let j;
@@ -5174,7 +5186,8 @@ async function lvAwal(code){try{code=String(code||'').toUpperCase();if(!/^[A-Z0-
  const o=+q.open[i],h=+q.high[i],l=+q.low[i],v=+q.volume[i];if(!(o>0&&h>0&&l>0&&h>=l))return;
  LVH.d[code]={o,h,l,v:v>0?v:0};
  const st=(typeof TVD!=='undefined')?TVD.st:null,x=LV.px[code];
- if(st&&st.alive&&st.q===code&&typeof st.live==='function'&&x&&Date.now()-x.at<6e5){const prev=x.c>-100?x.p/(1+x.c/100):0;st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(code)))}
+ if(st&&st.alive&&st.q===code&&typeof st.live==='function'){if(x&&lvHariIni(x.at)){const prev=x.c>-100?x.p/(1+x.c/100):0;st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(code)))}
+  else if(!/^\d+$/.test(String(st.tf))){const cl=q.close.map(Number).filter(v=>v>0);if(cl.length)st.live(Object.assign({harga:cl[cl.length-1],prev:cl.length>1?cl[cl.length-2]:0,baru:true},lvHi(code)))}}
 }catch(e){}}
 function lvPx(code,p,c,ts){if(!(p>0))return;const o=LV.px[code];LV.px[code]={p,c,ts,at:Date.now(),dir:o?(p>o.p?1:p<o.p?-1:o.dir||0):0,flash:o&&p!==o.p?Date.now():(o&&o.flash)||0};LV.at=Date.now();
  if(code===LV.q){LV.last={q:code,p,c,ts};
@@ -5182,7 +5195,7 @@ function lvPx(code,p,c,ts){if(!(p>0))return;const o=LV.px[code];LV.px[code]={p,c
   if(st&&st.alive&&st.q===code&&typeof st.live==='function'){const prev=c>-100?p/(1+c/100):0;lvAwal(code);st.live(Object.assign({harga:p,prev,baru:true},lvHi(code)));try{ALR.live[code]={harga:p,prev,ts}}catch(e){}}}}
 /* chart yang baru digambar (ganti interval, buka ulang) langsung diberi harga live terakhir; kalau tidak, saham yang jarang transaksi
    (mis. ARA terkunci) tidak punya tick baru dan candle hari ini tidak pernah muncul */
-function lvTerapkan(){const st=(typeof TVD!=='undefined')?TVD.st:null;if(!st||!st.alive||typeof st.live!=='function'||LV.stIsi===st)return;const x=LV.px[st.q];if(!x||Date.now()-x.at>6e5)return;LV.stIsi=st;const prev=x.c>-100?x.p/(1+x.c/100):0;lvAwal(st.q);try{st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(st.q)))}catch(e){}}
+function lvTerapkan(){const st=(typeof TVD!=='undefined')?TVD.st:null;if(!st||!st.alive||typeof st.live!=='function'||LV.stIsi===st)return;lvAwal(st.q);const x=LV.px[st.q];if(!x||!lvHariIni(x.at))return;LV.stIsi=st;const prev=x.c>-100?x.p/(1+x.c/100):0;lvAwal(st.q);try{st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(st.q)))}catch(e){}}
 function lvFeed(r){if(!LV.need||!LV.sub||!r||!LV.sub.has(r.t)||!(r.p>0))return;lvPx(r.t,r.p,r.pc,Date.now())}
 /* penjaga: sambung/putus mengikuti layar */
 function lvWant(){const w=document.getElementById('lwwrap'),st=(typeof TVD!=='undefined')?TVD.st:null,a=[];LV.q='';

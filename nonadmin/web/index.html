@@ -5927,7 +5927,7 @@ function abcStruk(B,i0,kp){const L0=B[i0].l;let jh=-1,ok=false;for(let j=i0-1;j>
 function abcBebas(B,kp){const n=B.length,a0=Math.max(kp,n-600),res=new Map();
  for(let i0=a0;i0<n-kp;i0++){if(!abcPv(B,i0,kp,false))continue;const L0=B[i0].l,H2=abcStruk(B,i0,kp);if(H2<0)continue;let cur=null,first=null;
   for(let iA=i0;iA<n-kp;iA++){if(iA>i0&&B[iA].l<L0)break;if(!abcPv(B,iA,Math.max(1,kp-1),true))continue;const A=B[iA].h;if(A<L0*1.08)continue;if(!cur&&A>=H2)break;/* A harus LH */
-   let lo=Infinity,iB=-1,iBO=-1,rusak=false;const tol=L0-.1*(A-L0);/* dasar ganda: B boleh sedikit di bawah 0 (10% tinggi A-0) */
+   let lo=Infinity,iB=-1,iBO=-1,rusak=false;const tol=L0;/* 22 Des 2026 (pemilik "Satu", AVIA 288/286 dan BUKA 93/90): B boleh sama dengan 0 tetapi tidak boleh menembusnya; kelonggaran 10% yang lama dihapus */
    for(let j=iA+1;j<n;j++){if(B[j].l<tol){rusak=true;break}if(iBO<0){if(B[j].c>A)iBO=j;else if(B[j].l<lo){lo=B[j].l;iB=j}}}/* 0 yang kemudian ditembus (juga sesudah BO) = gugur */
    if(rusak){if(cur)break;continue}if(iB<0)continue;const ret=(A-lo)/(A-L0);
    if(!cur){if(ret>=.3&&ret<=1.1)cur=first={iA,A,iB,iBO,lo}}

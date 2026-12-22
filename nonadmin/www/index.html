@@ -907,9 +907,11 @@ async function tvSpecGet(q,iv,rng){const k=q+'|'+iv;if(TVSPC[k]&&Date.now()-TVSP
    else{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}
    const res=j&&j.chart&&j.chart.result&&j.chart.result[0];if(res&&res.timestamp&&res.timestamp.length){TVSPC[k]={at:Date.now(),r:res};return res}}catch(e){er=e.message||String(e)}}
  throw new Error(er||'data kosong')}
-async function tvBarsSpec(q,tf){let res;try{res=await tvSpecGet(q,tvIntra(tf)?'15m':'1d',tvIntra(tf)?'60d':'5y')}catch(e){return null}
+/* 22 Des 2026 (pemilik, pilihan "Dua"): IHSG lebih panjang. Harian: seluruh riwayat Yahoo (max; XAUUSD tetap 5 tahun). 1j/2j/4j: dari bar 60 menit Yahoo 2 tahun (bila gagal, kembali ke 15 menit 60 hari). 15 menit ke bawah tetap 60 hari Yahoo, lalu disambung data robot IDX Edge (ihsg15.json, menumpuk sejak 22 Des 2026; hanya APK admin). */
+async function tvBarsSpec(q,tf){let res,per60=false;try{if(q==='IHSG'&&tvIntra(tf)&&+tf>=60){try{res=await tvSpecGet(q,'60m','2y');per60=true}catch(e){res=null}}
+ if(!res)res=await tvSpecGet(q,tvIntra(tf)?'15m':'1d',tvIntra(tf)?'60d':(q==='IHSG'?'max':'5y'))}catch(e){return null}
  const Q=res.indicators.quote[0],T=res.timestamp,r2=x=>Math.round(x*100)/100;
- if(tvIntra(tf)){const R=[];T.forEach((ts,i)=>{const c=Q.close[i];if(c==null)return;R.push([Math.floor(ts/60)+420,r2(Q.open[i]||c),r2(Q.high[i]||c),r2(Q.low[i]||c),r2(c),Q.volume[i]||0])});return{B:tvAggIntra(R,+tf),fill:0,intra:true}}
+ if(tvIntra(tf)){const R=[];T.forEach((ts,i)=>{const c=Q.close[i];if(c==null)return;R.push([Math.floor(ts/60)+420,r2(Q.open[i]||c),r2(Q.high[i]||c),r2(Q.low[i]||c),r2(c),Q.volume[i]||0])});let RR=R;if(q==='IHSG'&&!per60&&typeof window.ihsg15Load==='function'){try{const X=await window.ihsg15Load();if(X&&X.length){const m=new Map();for(const x of R)m.set(x[0],x);for(const x of X)m.set(x[0],x);RR=[...m.values()].sort((a,b)=>a[0]-b[0])}}catch(e){}}return{B:tvAggIntra(RR,+tf),fill:0,intra:true}}
  let B=[];T.forEach((ts,i)=>{const c=Q.close[i];if(c==null)return;const d=new Date((ts+25200)*1e3).toISOString().slice(0,10);if(B.length&&B[B.length-1].d===d)B.pop();B.push({d,o:r2(Q.open[i]||c),h:r2(Q.high[i]||c),l:r2(Q.low[i]||c),c:r2(c),v:Q.volume[i]||0,miss:false})});
  if(tf==='W')B=tvAggDay(B,d=>wkOf(d.slice(2).replace(/-/g,'')));else if(tf==='M')B=tvAggDay(B,d=>d.slice(0,7));else if(tf==='3M')B=tvAggDay(B,d=>d.slice(0,4)+'Q'+Math.floor((+d.slice(5,7)-1)/3));else if(tf==='6M')B=tvAggDay(B,d=>d.slice(0,4)+'H'+(+d.slice(5,7)<=6?1:2));else if(tf==='12M')B=tvAggDay(B,d=>d.slice(0,4));
  return{B:B.map(b=>({t:Date.UTC(+b.d.slice(0,4),+b.d.slice(5,7)-1,+b.d.slice(8,10))/1000,o:b.o,h:b.h,l:b.l,c:b.c,v:b.v,miss:false})),fill:0,intra:false}}

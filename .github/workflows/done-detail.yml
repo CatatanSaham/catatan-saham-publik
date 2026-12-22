@@ -17,8 +17,8 @@ on:
   workflow_dispatch:
     inputs:
       tanggal:
-        description: "Tanggal bursa (YYYY-MM-DD)"
-        default: "2026-11-18"
+        description: "YYYY-MM-DD, kosong = sesi broksum terbaru"
+        default: ""
       maks:
         description: "Batas panggilan API run ini"
         default: "25000"

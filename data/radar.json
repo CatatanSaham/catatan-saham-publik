@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-21 16:37 WIB",
- "baru": 5,
+ "upd": "2026-12-22 16:37 WIB",
+ "baru": 19,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -10,23 +10,277 @@
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
-  "Google Berita: 2",
-  "Google Berita: 0",
+  "Google Berita: 9",
   "Google Berita: 8",
-  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
-  "Kontan (via Google): 34",
-  "Bisnis (via Google): 31",
-  "Kabar Bursa (via Google): 31",
-  "IDX Channel (via Google): 13",
-  "Google Berita: 8",
-  "Google Berita: 11",
-  "Google Berita: 34",
   "Google Berita: 19",
-  "Google Berita: 14",
+  "Google Berita: 21",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 33",
+  "Kabar Bursa (via Google): 27",
+  "IDX Channel (via Google): 14",
+  "Google Berita: 8",
+  "Google Berita: 30",
+  "Google Berita: 50",
+  "Google Berita: 34",
+  "Google Berita: 15",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Saham PACK ARB usai Update Rights Issue, Harga Pelaksanaan Rp150 per Saham",
+   "link": "https://www.idxchannel.com/market-news/saham-pack-arb-usai-update-rights-issue-harga-pelaksanaan-rp150-per-saham",
+   "src": "IDX Channel",
+   "ts": 1797929280,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "PACK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Harga Rp150/saham",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "PACK Siap Rights Issue Rp8,17 Triliun, Rp5,73 Triliun untuk Akuisisi",
+   "link": "https://www.idxchannel.com/market-news/pack-siap-rights-issue-rp817-triliun-rp573-triliun-untuk-akuisisi",
+   "src": "IDX Channel",
+   "ts": 1797926400,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "PACK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "Usai Diambil Alih Nawasena, IDEA Siap Beralih ke Bisnis Energi dan Pertambangan",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObWFvMGhSdTcwdkhKNGRmOFFTY3dYS2tPTEtWdExlcmI3NGw2Z2tqbnJIakg4Zk5TQVZfNW02cFlxZnVUd3NsZmVvZW9teS0yRUNYUm55dWQ2ZHZUQkp4TUdIOFU4WDhlZWx5YTVfZFcyalJkQzlESGh6dXRkdnNxRms5c1NtVkUwWGdiWDVSSnB5clh1ejVVMXdKaWVJOHRtanQyQ1hUSlB0QUV6dDNOTncwRmHSAawBQVVfeXFMUDVuaW9NUUpoVGdvU09tRFhNRnlJUnAybjloNXNsaDJNdmhDV1hublh5dWx6c2FnSUJzQW9CdlNybUo1cG16YUdIYzA1MGhlU2QxVzdFRnZ1TVpJOFRaSVRsblpqdnl6UlBqaHJtRzRvMERsenZNOGtObkwxSW5pMHlDVXBVNHBhclc4R2tkekpJSTkxQ2dwOHFkV21zNFNEZ0lyMVpYTmVkZ1IwVw?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1797922730,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "IDEA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "Kedawung Setia (KDSI) Umumkan Dividen Interim Rp40,5 Miliar",
+   "link": "https://www.idxchannel.com/market-news/kedawung-setia-kdsi-umumkan-dividen-interim-rp405-miliar",
+   "src": "IDX Channel",
+   "ts": 1797921600,
+   "cat": "Buyback / dividen",
+   "k": [
+    "KDSI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "Emiten Tommy Soeharto HITS Delisting dari Bursa, Ini Alasannya",
+   "link": "https://www.cnbcindonesia.com/market/20261222090025-17-796217/emiten-tommy-soeharto-hits-delisting-dari-bursa-ini-alasannya",
+   "src": "CNBC Indonesia",
+   "ts": 1797906939,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "HITS"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "AEP Pinago (PNGO) Genjot Produksi Sawit dan Karet Usai Ganti Pengendali",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX3ZiRW54ZzlZbkxQV214Y0ZITUF0a1JmUHd2NVRNT0xCa0QwWUpOOTZhXzBILXkzWFJmd293UkFHZHNfTUE4LXBleHYxM3NxSGM1TXNEd05FWFdVRTdVeDV2bFc4d3FLbV9vbVR4VXJKM0szOGJNWms3MzlzSE4ySUJINzdBTG9Ybk1NVjJ5Q0M1cEtCcFpkbTJNeTVEcjFDVS1pRHgwU3hVR2ozMGM1WW1zMU1vUGRFSGs2cC13?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1797901131,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "PNGO"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "IPAC Berencana Go Private, APAC Siap Tender Sukarela",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBha0FGUm54UGdyQ1RBbjZaZ2w0NWY3VlZmMnV5Yjh1RV9SQVl5WnM2ei12bDByYnJPOVNrdDFTMmtqc1VZRnZReEZkVXZUTE1nb25LVXBCa1hyQzV0MWl1NHF3?oc=5",
+   "src": "KONTAN",
+   "ts": 1797899168,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "IPAC"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "Harga Rights Issue GIAA Lebih Mahal dari Pasar, Siapa Sebenarnya yang Diuntungkan?",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNFlsNS1KVnZnTnhVNGpTNGx3VjVZWjhRbUYtV2ZObExyLXdKT0tDc0t5TkREbXc2OHRaNVNCeUlVS1Noc010TC1tbWNZMFgxMm1BSTdPWHZzZ0hVanF6VldDV3hhWFVPVWhaSGZNM0JZOXR0TV9CQkp2SUlHODAxeFR1X2YxT3U4T3Y2S19FMlhCVG1VcUl5Z21IY3EtRkJCdTMweFJ2cmFOU0F1eC1sNTF1UTc?oc=5",
+   "src": "KONTAN",
+   "ts": 1797899062,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "GIAA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "United Tractors (UNTR) Ambil Alih Piutang Acset (ACST) Senilai Rp 1,21 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeUpnbzVsMW1EaHk1cFNIOVJXZkFwUDN4d2d3UUZEQ2Uta19iaFAyclV3UGZCUnZjVWZXU0lKYW5ZZF9qMHBKamVIZThOSmVVNkQ5WVBYWGR3T3lXZXI3bjZqSkJZaGtyVmxjOWdzRjJmLVRwR3hSeHNIWjVvRjdQZWlYV2R5cjlodFpnd09reXhsN0ZnYkJ0TnRyNWpramJnbkRxNC13?oc=5",
+   "src": "Inforiau",
+   "ts": 1797892012,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "UNTR",
+    "ACST"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "Gelombang Dividen Interim Akhir Desember 2026, Ada TOWR & ARCI",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONVJNb3RKZnlYT200MkpFRTI4Y1JHN3NBX2VTQlVOTG5JWUlOU2YwZFVZLWlQV0FzVzJFX3VCTTlLU0ltN2pRcWtzNV9VLWU4bXJ6STBSUUl4QjFubHhfVzZfMzZoY0RWelBaRnpra21iLTUzQzJVT2pVcjdBZktvVzdlbHpkVzFUM3RvdzMzQy1jTGlnUXV2SVRaY3ZqR28xTXR3LUlUOE40cFFRQklXd2JKbw?oc=5",
+   "src": "Bloomberg Technoz",
+   "ts": 1797885659,
+   "cat": "Buyback / dividen",
+   "k": [
+    "TOWR",
+    "ARCI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "Saham BBNI Ditutup Melemah Tipis 0,60% ke Rp3.300 di Tengah Sorotan Dividen",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSElNelNKLVFoTkVHcVRtVF93WHVhWW9TaEhTYUgtck1lYTRkX1ktcld5UnhqbE93TjZzQ3JNeUhMZ1JTazRtQ01hYXYxanNSdzdnMVpYeUdxdzhsb0hwS3V0YmNyVENmUzVETjNiYlYtU0EzWjRqSlEzZkpkbW1FODhJeDJlVTdpZE5DcEhNSHdkRXk1ZWlDNEtWY3JhcnhnajNCNE56eEFRM3lCRXRaQzlOS2M?oc=5",
+   "src": "JournalArta",
+   "ts": 1797880194,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBNI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "IHSG Hari Ini Menguat 0,01%: IPO 2026 Hanya 10 Emiten, SRTG Tawarkan Dividend Yield 8,26%",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUHNKOEFrc1Rtak9udkhLQlNpSFU0ZFM1NXdtSUlyNmoxdk1qdGR3WHk1ZVJyaVBOdHdrajVqb2Zra1Y2VkNFX3JZbmxDVXNMTFp1cE9PSHo2WmhXVHV3WWNUdUJiT003TE5fV3Zwa0hZNDdpZEdoQmQwRkdnNGlwOGF0Z1FBWVU0ZFBPQmc0OA?oc=5",
+   "src": "Ajaib",
+   "ts": 1797870705,
+   "cat": "Buyback / dividen",
+   "k": [
+    "SRTG"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "WIKA Kena Suspensi Seluruh Pasar, BEI Soroti Indikasi Kelangsungan Usaha",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMDduVFVRVV9aUTZFRDJManFndGtDSlB0amRsZktsd0daek10WVo2QVVsdEhWYjdjc0NlVmx0MTJBcFBtdGpTM1lSNFZqUUFucG9sWXdlTngyZGxqSDYtMVRSZXBtVWR4UGVOWlA1Y3lXVnZGUzBVT1RaaVZxWWpVRTVJNHg5akRwVGtRX2QyOTFjcnhScnFkTzJVRkxUREpRSXNpMUN1dkZuOUZTcFkxOXZR?oc=5",
+   "src": "Newest Indonesia",
+   "ts": 1797869132,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "WIKA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "DMS Propertindo (KOTA) Rights Issue Rp 5,12 Triliun, Harga Pelaksanaan di Rp 52",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ1ZsaDBEOWZSdFM3UDdYTndld3h1OGZFd0tSWTlqdWlDNVJ4UzFoOTg4c2VkNmxIUUlQR3hrcFZTUi14VFV2MG1qU0hRdWJtZWpKYl94UnBKNEtoanlrNEc2Wk01SGUzYUtRQzAydjUzN2lwRmFvczVKSkJ1dHV3QzRlUC1IQkgzVEFfMEtsQXctVjdqUld1STBrN0FfOTJzTFdRZTlkeXBObnNQNHBST9IBqAFBVV95cUxQd0hSWHRGOGlMQ29VUThZbUNxWEhqdUEtY29oaDMyWmNiYTh2ZFgxOFJaOW5FdnB5ZlQyOW1xQkpYYk1qNXhtNVc5dmJURFU5WmxKMzVJeWFFWkp3M2VDYzBwaHNEMkd0ZVRmVVV5Z2RJNGwyd3N2MmVLLXFiWlF4NVpHdkFlbWdpUjB0MC1lWU1SZWFHTzNRNUN5VzNqanMwY21oa3ljcGw?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1797866752,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "KOTA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "Grahaprima Suksesmandiri (GTRA) Siap Gelar Private Placement Maksimal 10% Saham Buat Lunasi Utang",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaHRMUXR5eTl6eFNUM3ZFNGFxOFI0SDhVNXFJdjRCdVdoc2txUjZ4SzUybW1VN052Y3lhTDhnREdEUlY3VzNOV0lSOHhBV0NVZGVFS3AtM0pnUFhLdFFMLUN6ZFNsZ0JUMXZLZms3RTdNUy1UZm9LbjFHcnA2bTB3SkdVWEVDcVlqVXdoR2RnUlA4VHczRzdPTHVmeXdWMHRENDZsZ2Q0VHpyQVVEcTRuMmdjM2VRQmhfc2FNQjZ3?oc=5",
+   "src": "Berita Moneter",
+   "ts": 1797859380,
+   "cat": "Private placement",
+   "k": [
+    "GTRA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Porsi 10%",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "MINA Baru Gunakan 10,51 Persen Dana Rights Issue",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MUzBHejQtYTcwbEpzS3l6eWRlTWZTVnRfZXVpVTRqNDZSUjAwT1dCMXlvUlh0X2dWUmt0NFNyaFVFOUxvbnJla3Q5cDlMR3E5N1VqTHFHc1Jma3M4VVpBVGppc2xYeXVpMHgyVQ?oc=5",
+   "src": "CentralBatam",
+   "ts": 1797857547,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "MINA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "IRSX Rights Issue Rp3,71 Triliun, Harga Rp300 per Saham",
+   "link": "https://www.kabarbursa.com/market-hari-ini/irsx-rights-issue-rp371-triliun-harga-rp300-per-saham",
+   "src": "Kabar Bursa",
+   "ts": 1797846840,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "IRSX"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Harga Rp300/saham",
+   "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "COCO Siapkan Rp1,15 Triliun untuk Akuisisi Produsen Momogi",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBhY2EzUEhod3dUeGMzMndnTnBhc1VNcVBmTklvSEZFVmJyZXZhRXJuN3NhMU5TUXQwMU9RdTlya2stcUYzRVg0UHRxUGpqWXpyczQxNzhiUlVOck1HeTNV?oc=5",
+   "src": "Peradaban.id",
+   "ts": 1797829977,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "COCO"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
+  },
   {
    "t": "Turun 18% Pasca Pembukaan Suspensi, Intip Profil Saham MORA dan Kinerja Terbaru",
    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZFZXMkFzZlZBbVRpNlNrZG9ETUVSRmRJdEdZVzQxd3B4dkhmOGRmZ29PQ054UEtEVDdkUE8walA1ZXBiNjhvS0pMU0RGc3Z5eXVXa0FuZzdKNVhaa1lsMDZPUjJHVTZxZmtSWk9GdndqRkhHcXlEbkhCUkM5THpFcVhkdWJpYm1Vc3JTM1llZWN2aFlJcXVQQ3VERm9qUmJuTDQzek16TjkyQzVvVTNPSEJlSkhNSzg?oc=5",
@@ -84,6 +338,20 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-21 16:37"
+  },
+  {
+   "t": "Gaspol, CBRE Right Issue 48 Miliar Lembar",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE42UXFOZkxMZjN2bm9ZZEIwMmsxTmllaFpZZE1TYkMtbXQ3T0dhekJjU0I5UThUUll3d09ubC1hZ0JEcWo0Q1BjR0hoaUVVUF9aSWtxZ0hfZmpDTDFLQVE3Q3lRSXdudjhQaXktTXZvWDdLRzdraGtr?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797808260,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "CBRE"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-22 16:37"
   },
   {
    "t": "KOTA Rights Issue Rp5,12 Triliun, Siapkan Rp4,4 Triliun untuk Akuisisi Dua Perusahaan",
@@ -170,20 +438,6 @@
    "found": "2026-12-20 16:37"
   },
   {
-   "t": "Win&Co Group (COCO) Akuisisi Saham Produsen Momogi Rp1,15 Triliun",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOenJvTnRVZFh2XzRBQmJNQXViOTFjTDZWM2VRUlQ0TXRWTi0yZVlsN29UbHRnMmltRmZNUEFELTdLTzlOcFh4T1FvYWV5c3RwUlBkdVpjc0JhQ3pOSVFSMUJaNUctaGpPcUt2UTNfUDVsZ2dLQVc2d240OUE0OU5aMTIwTDFkMktDUXpSSGltUXNmYm5NbVNJeUVFdVl0UlYyb1poOUZtaUNzZVlIaGxPRTlRTQ?oc=5",
-   "src": "Bisnis.com - Market",
-   "ts": 1797668220,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "COCO"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-20 16:37"
-  },
-  {
    "t": "BBCA, BBRI, hingga BMRI Bagikan Dividen Interim 2026, Siapa Paling Jumbo?",
    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNmo3NmhEVUExYS1YeVd1UW9OdnhYZ0dOVV9Sc2JjNzdsMGRQdHR5RW1DQ2ViaEgxeFduZGhNOE10eVlpa3JyVnJVdFBGdG1XdkxNZTVBSmMxUHByaVFleFNRUThUNGJ6T2x2d3RVX0NNN0Q5b2FhV0ZNWlZKaXQtNGZ3ZW9XcFpqd1dTTHhSNEpaYl95OFR2dG53?oc=5",
    "src": "Infobanknews",
@@ -193,20 +447,6 @@
     "BBCA",
     "BBRI",
     "BMRI"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-20 16:37"
-  },
-  {
-   "t": "KOTA Tetapkan Harga Tebus Rights Issue Rp52, Berpotensi Raih Dana Rp5,13 Triliun",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObjBzQzNpUlBUd09rbGN2U09UVHVUaXViT0syUWY0R1duTHJUREhOSkxQZl94bEhZbnJ0ZzVlaGlRYXdDbEc1ZElmTnVwbWJoWm0taUwzT1lBYjNmYWpCdHp3bVFBaEVQQjVrbjJlT0FsenUwR2VKMnRybkQtczVnMDdZRkMzUVM2SVEwbWROX0JZMl9SRTlvMEpTeDdKdHlBR3VtRG1odDI1UXljeTk0ZEQ2TmkzYl9K0gG-AUFVX3lxTE90V1BNRGs1dTU4QzBQWk1lS0tUUDlTc1lSbG9md2pldmgySDVTT3VOZHBnb3FWVjUzVFBfVmdRVWNWZVRsT2ZObW9VbnVMY2c1VGNjNzRPSUIxLWtjTkV1VVV5MkNLRlljMm93Q2Q5N2Q1aU5sX3NXMGZRM051NTJYQml0SVB0cjE4LWxFT0xEWm9fakNHeWxDOTNfbUNheksyYS15VkE0alRFYlZXSWxyajJLZmJJcWJONl93a0E?oc=5",
-   "src": "IDX Channel",
-   "ts": 1797660300,
-   "cat": "HMETD / waran / konversi utang",
-   "k": [
-    "KOTA"
    ],
    "impact": "Tinggi",
    "tahap": "",
@@ -242,22 +482,6 @@
    "found": "2026-12-20 16:37"
   },
   {
-   "t": "BBNI Berpotensi Tawarkan Yield Dividen 10,5 Persen, BMRI-BBRI Masih Menanti Dividen Final",
-   "link": "https://www.kabarbursa.com/makro/bbni-berpotensi-tawarkan-yield-dividen-105-persen-bmri-bbri-masih-menanti-dividen-final",
-   "src": "Kabar Bursa",
-   "ts": 1797645600,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BBNI",
-    "BMRI",
-    "BBRI"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-20 16:37"
-  },
-  {
    "t": "CBMF meneken pinjaman Rp20 miliar saat masuk radar delisting",
    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPOGtURFNXWHlXbjdVLUphZlBMRjdZSkxCaXBzRWtWdFJmeWcyV3phb3VHSjNfYV9UQm9PTG5vaThPWmswMHZUVHpxZzgtWnVlZ3VTY3FVTC1SSjdGVVBzOHgtS3V1c3VOQnhNMWxBTlcxblRKTXBVV1NEVGtXbXhHZFg0MVBOWll6b0tQMmtNYTYyUDE3MXc1ZVBPc1B3Y3NhWGJz?oc=5",
    "src": "JournalArta",
@@ -265,20 +489,6 @@
    "cat": "Restrukturisasi / suspensi / delisting",
    "k": [
     "CBMF"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-20 16:37"
-  },
-  {
-   "t": "Emiten SRTG Sebar Tambahan Dividen Tunai Final Rp 147,47, Cek Jadwalnya",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMldKcmZNSktQVjlMZ0doWDAwaUltbFNzNVYySWlyY1FrajBRRWtBRkNDQjF1MFREWlU0dzVqWmFnd0F3cEFOblBiSk5MZGZBclVsUG5pc0JoaG1rWFc2bmx0YVQxYUU5b2pQWWxTMDk4dW85N3d3REQ1SElzT3gzV1dnVDBlWHY2YVcyVml0VmtFQTk4cEZlS1kwT1BZQ0M4WGF0Z3R4LXlNOGJ6bjNOakZUT2XSAaoBQVVfeXFMTVRjMTVPRlQwcWxxSHRhZ2pnQ2tJenpseU9lM2FjWHkzMjBPWWpfWl9YYlZOTjR6WFpJRnl0cFBJWTVxSmhCbGFqTFBtdzVYODNfc3lIdmpFdmN4SzgyXzNOcmIzODRUZmQydWtEbW00d0dlU3JDOExVNTI0Y3YyRDk1dTh6bWxxdmMzQ2tubGZRVDJTSmJVVlZ6RmoybEd1WWE0U09VZjdfLXc?oc=5",
-   "src": "Liputan6.com",
-   "ts": 1797641637,
-   "cat": "Buyback / dividen",
-   "k": [
-    "SRTG"
    ],
    "impact": "Tinggi",
    "tahap": "",
@@ -2281,36 +2491,6 @@
    "cat": "Buyback / dividen",
    "k": [
     "EXCL"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-23 18:40",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "SMGR EXCL dan ELSA Gelar Buyback Saham Rp1,33 Triliun",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5QNXVMb2l2Y0taTy11VjFWX3lON0ZtNjMwZ3Qtcjc1QVNyX1JaTjlNc0dMVWRTYVhxUzg2ZUdrTG9zcGVaMjdBRF92VGttSDd0WTRpUnNPYkMwZ3hi?oc=5",
-   "src": "SuaraGarut.ID",
-   "ts": 1795305878,
-   "cat": "Buyback / dividen",
-   "k": [
-    "SMGR",
-    "EXCL",
-    "ELSA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-23 18:40",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Penjualan Batu Bara PKPK Capai 1 Juta Ton, Nilai Kontrak Sebedar Rp1,38 Triliun Jadi Sorotan Pasar",
-   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOcmFjVFVieTFfMTJIUVRzOXd1RFJTdWI2X2pDWlFxNjcyZDh1dkx0Wm9WaElBa1FsX0RpN3hPMEhUSlpPXzcxTVliTUIwRUZYSFNjSHZMZktLd0lXa1dYQjZWTHJpVm0tVXZHNXgtYWNGX0FqQjUzZjlxREhJMlVFemlBSF9SNnFPcmxNamlrMl9hTDZnUTNKc1AtY3NLVlNqeXZ3V2hoTy1Hem45TFpSZTA0b1gxVzk2N2xZVFpMQzhRdEtDbTJyZmw4ZzNLdUl6ZXBMcXhmaUjSAd4BQVVfeXFMUEo0ZXlpb25SR2hKUjk4WU9oQjJyWFBES3RIYnRvTnotcVltM1ppeFhWX0VPZkRzb3ZqRXFCUUdWNDlhSXRsMi1iN0R5dWJtV3h2R1BpZ25zQXVVUHR6Nkk0ODV1TmUwSkJyUG9oa09VOGN1UGRRRnBfbjVoakd4TkFERFhzNG1jMjZsYnItTGRKdFZ3RXRLTU1wWnNsZ1RhOTl3WURGTkFqcmJKN0hmQjNVUWFtVnJRMEp5aTdjYS1hR1FoQ3hnZU9ENXJwMDM2TlBPcVEwSUgyVlFtbVh3?oc=5",
-   "src": "Hallo Bisnis",
-   "ts": 1795300200,
-   "cat": "Kontrak / proyek",
-   "k": [
-    "PKPK"
    ],
    "impact": "Tinggi",
    "found": "2026-11-23 18:40",

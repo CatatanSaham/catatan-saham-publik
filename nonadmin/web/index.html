@@ -5197,7 +5197,24 @@ function lvPx(code,p,c,ts){if(!(p>0))return;const o=LV.px[code];LV.px[code]={p,c
 /* chart yang baru digambar (ganti interval, buka ulang) langsung diberi harga live terakhir; kalau tidak, saham yang jarang transaksi
    (mis. ARA terkunci) tidak punya tick baru dan candle hari ini tidak pernah muncul */
 function lvTerapkan(){const st=(typeof TVD!=='undefined')?TVD.st:null;if(!st||!st.alive||typeof st.live!=='function'||LV.stIsi===st)return;lvAwal(st.q);const x=LV.px[st.q];if(!x||!lvHariIni(x.at))return;LV.stIsi=st;const prev=x.c>-100?x.p/(1+x.c/100):0;lvAwal(st.q);try{st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(st.q)))}catch(e){}}
-function lvFeed(r){if(!LV.need||!LV.sub||!r||!LV.sub.has(r.t)||!(r.p>0))return;lvPx(r.t,r.p,r.pc,Date.now())}
+/* 22 Des 2026 (pemilik "Pencegah"): penahan lompatan harga nego. Aliran Live Trade tidak menyebut papan (reguler/nego), jadi dinilai dari harganya.
+   Dibuang: harga di luar fraksi BEI atau di luar batas ARA/ARB dari penutupan kemarin. Ditahan: harga yang melompat >3% (dan >3 fraksi) dari harga terakhir yang diterima.
+   Tahanan dilepas bila harga baru terbukti asli: >=3 transaksi di sekitar harga itu dengan >=2 harga berbeda, atau 3 transaksi tepat di harga ARA, atau 60 transaksi, atau sudah 2 menit dengan >=2 transaksi.
+   Satu saja transaksi di sekitar harga lama = lompatan dibuang. Nego sering beruntun di SATU harga, karena itu dua harga berbeda yang disyaratkan.
+   Diputar ulang pada transaksi mentah 48 hari bursa: 11.053 dari 12.004 transaksi nego yang harganya jauh tertahan. Hanya untuk candle dan harga di chart; halaman Live Trade tidak diubah. */
+const LVN={d:'',k:{},n:0,L:[]};
+const lvFr=p=>p<200?1:p<500?2:p<2000?5:p<5000?10:25;
+function lvNego(r,now){const hr=new Date(now+7*36e5).toISOString().slice(0,10);if(LVN.d!==hr){LVN.d=hr;LVN.k={};LVN.n=0;LVN.L=[]}
+ const p=r.p,c=+r.pc,o=LVN.k[r.t]||(LVN.k[r.t]={P:0,Q:null}),f=lvFr(p),catat=()=>{LVN.n++;LVN.L.unshift({t:r.t,a:r.a||'',p,h:o.P});if(LVN.L.length>20)LVN.L.length=20;return true};
+ if(Math.abs(p/f-Math.round(p/f))>1e-6)return catat();
+ let ara=false;if(Number.isFinite(c)&&c>-100){const pv=p/(1+c/100),b=pv<=200?35:pv<=5000?25:20;if(c>b+.7||c<-b-.7)return catat();ara=(p+f)/pv-1>b/100+.0005&&c>5}
+ const dekat=(x,y)=>Math.abs(x-y)<=Math.max(y*.03,3*lvFr(y));
+ if(!o.P||dekat(p,o.P)){o.P=p;o.Q=null;return false}
+ if(!o.Q||!dekat(p,o.Q.p))o.Q={n:0,s:{},t:now,p};const q=o.Q;q.n++;q.s[p]=1;q.p=p;
+ if((q.n>=3&&(ara||Object.keys(q.s).length>=2))||q.n>=60||(q.n>=2&&now-q.t>=12e4)){o.P=p;o.Q=null;return false}
+ return catat()}
+function lvNegoInfo(){if(LVN.d!==new Date(Date.now()+7*36e5).toISOString().slice(0,10)||!LVN.n)return 'Lompatan harga ditahan hari ini: 0.';const x=LVN.L[0];return 'Lompatan harga ditahan hari ini: '+LVN.n+', terakhir '+x.t+' '+x.a+' harga '+x.p+(x.h?' (chart '+x.h+')':'')+'.'}
+function lvFeed(r){if(!LV.need||!LV.sub||!r||!LV.sub.has(r.t)||!(r.p>0))return;const now=Date.now();if(lvNego(r,now))return;lvPx(r.t,r.p,r.pc,now)}
 /* penjaga: sambung/putus mengikuti layar */
 function lvWant(){const w=document.getElementById('lwwrap'),st=(typeof TVD!=='undefined')?TVD.st:null,a=[];LV.q='';
  if(w&&st&&st.alive&&st.q){LV.q=String(st.q).toUpperCase();a.push(LV.q)}
@@ -5209,11 +5226,11 @@ function lvJaga(){if(typeof ltOpen!=='function')return;/* 14 Des 2026: soket har
  const L=(typeof LT!=='undefined')?LT:{};LV.stop=L.stop||'';LV.err=LV.need?(L.err||''):'';LV.on=LV.need&&!!L.on&&!L.stop;
  lvLabel()}
 setInterval(lvJaga,1500);document.addEventListener('visibilitychange',lvJaga);
-function lvSheet(){if(!lvP()){try{tvToast(window.CS_NONADMIN?'Harga live mengikuti aliran Live Trade (jam bursa).':'Harga live hanya tersedia di APK.')}catch(e){}return}
+function lvSheet(){if(!lvP()){try{tvToast(window.CS_NONADMIN?'Harga live mengikuti aliran Live Trade (jam bursa). '+lvNegoInfo():'Harga live hanya tersedia di APK.')}catch(e){}return}
  let d=document.getElementById('lvsh');if(d)d.remove();d=document.createElement('div');d.id='lvsh';
  d.style.cssText='position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.45);display:flex;align-items:flex-end';
  const k=lvKey(),stt=LV.stop||LV.err||(LV.on?'Tersambung · '+(LV.last?'harga '+LV.last.q+' masuk '+Math.max(0,Math.round((Date.now()-LV.at)/1000))+' dtk lalu':'menunggu transaksi'):(lvBuka()?'Belum tersambung':'Bursa tutup, tersambung otomatis saat jam bursa (Senin–Jumat).'));
- d.innerHTML=`<div class="card" style="width:100%;margin:0;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))"><b>⚡ Kode akses Live</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Data live dipegang server Catatan Saham. Isi kode akses admin (sama dengan secret LIVE_ADMIN_KEY di Cloudflare). Kode disimpan di HP ini saja; kunci IDX Edge tidak ada di aplikasi.</div><input class="sel" id="lvk" type="password" autocomplete="off" placeholder="kode akses" value="${k?'••••••••':''}" style="width:100%;box-sizing:border-box"><div class="mu" style="font-size:12px;margin:8px 0">${esc(stt)}</div><div class="row"><button class="btn" id="lvs">Simpan &amp; sambung</button>${k?'<button class="btn" id="lvh">Hapus kode</button>':''}<button class="btn" id="lvx">Tutup</button></div></div>`;
+ d.innerHTML=`<div class="card" style="width:100%;margin:0;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))"><b>⚡ Kode akses Live</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Data live dipegang server Catatan Saham. Isi kode akses admin (sama dengan secret LIVE_ADMIN_KEY di Cloudflare). Kode disimpan di HP ini saja; kunci IDX Edge tidak ada di aplikasi.</div><input class="sel" id="lvk" type="password" autocomplete="off" placeholder="kode akses" value="${k?'••••••••':''}" style="width:100%;box-sizing:border-box"><div class="mu" style="font-size:12px;margin:8px 0">${esc(stt)}<br>${esc(lvNegoInfo())}</div><div class="row"><button class="btn" id="lvs">Simpan &amp; sambung</button>${k?'<button class="btn" id="lvh">Hapus kode</button>':''}<button class="btn" id="lvx">Tutup</button></div></div>`;
  document.body.appendChild(d);const tutup=()=>d.remove();d.onclick=e=>{if(e.target===d)tutup()};d.querySelector('#lvx').onclick=tutup;
  d.querySelector('#lvs').onclick=()=>{const v=d.querySelector('#lvk').value.trim();if(v&&v!=='••••••••'){if(!/^[A-Za-z0-9]{12,64}$/.test(v)){d.querySelector('#lvk+.mu').textContent='Kode harus 12–64 huruf/angka, tanpa spasi.';return}try{localStorage.setItem('cs_live_k',v)}catch(e){}}
   LV.stop='';LV.err='';LV.retry=0;LV.tutup=0;lvClose().then(lvJaga);if(typeof LT!=='undefined'){LT.stop='';LT.err='';LT.retry=0;if(typeof ltClose==='function')ltClose().then(()=>{LT.tutup=0})}tutup();try{tvToast(lvBuka()?'Menyambung live…':'Kode tersimpan. Live aktif saat jam bursa.')}catch(e){}};

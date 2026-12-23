@@ -1,0 +1,46 @@
+# Isi mundur broksum lama (2025 ke belakang) per broker dari IDX Edge; permintaan pemilik 24 Des 2026.
+# Kode & hasil: cabang privat catatan-saham-api `broksum-mundur`. Log publik hanya jumlah dan tanggal. Belum dibaca aplikasi.
+name: Isi mundur broksum lama
+on:
+  schedule:
+    - cron: "35 18 * * *"   # 01.35 WIB, sesudah kuota harian reset; tidak memakai kuota bila semua tanggal sudah selesai
+  workflow_dispatch:
+    inputs:
+      cadangan:
+        description: "Sisa kuota IDX Edge yang disisakan untuk robot harian"
+        default: "8000"
+      maks_hari:
+        description: "Batas hari bursa di run ini"
+        default: "400"
+permissions:
+  contents: read
+concurrency:
+  group: broksum-mundur
+  cancel-in-progress: false
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      REPO_PRIVAT: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-api.git
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Ambil cabang
+        run: git clone -q --depth 1 --branch broksum-mundur "$REPO_PRIVAT" out
+      - name: Ambil data
+        env:
+          IDX_EDGE_KEY: ${{ secrets.IDX_EDGE_KEY }}
+          CAD: ${{ github.event.inputs.cadangan || '8000' }}
+          MAKS: ${{ github.event.inputs.maks_hari || '400' }}
+        run: python out/ambil.py --maks-hari "$MAKS" --cadangan "$CAD"
+      - name: Simpan (hanya bila berubah)
+        if: always()
+        run: |
+          cd out
+          git config user.name "Robot Broksum Mundur"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Tidak ada perubahan."; exit 0; }
+          git commit -q -m "broksum-mundur: tambah hasil"
+          for i in 1 2 3; do git push -q origin HEAD:broksum-mundur && break; [ "$i" = 3 ] && exit 1; sleep 5; done

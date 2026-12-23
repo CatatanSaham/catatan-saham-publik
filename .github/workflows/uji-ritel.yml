@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       maks_tanggal:
-        description: "Batas tanggal di run ini"
-        default: "600"
+        description: "Batas sinyal di run ini"
+        default: "40000"
 permissions:
   contents: read
 concurrency:
@@ -28,8 +28,8 @@ jobs:
       - name: Ambil data
         env:
           IDX_EDGE_KEY: ${{ secrets.IDX_EDGE_KEY }}
-          MAKS: ${{ github.event.inputs.maks_tanggal || '600' }}
-        run: python out/ambil.py --maks-tanggal "$MAKS" --maks-baris 9000 --cadangan 15000
+          MAKS: ${{ github.event.inputs.maks_tanggal || '40000' }}
+        run: python out/ambil.py --maks "$MAKS" --cadangan 0
       - name: Simpan (hanya bila berubah)
         if: always()
         run: |

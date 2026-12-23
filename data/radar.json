@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-22 16:37 WIB",
- "baru": 19,
+ "upd": "2026-12-23 16:37 WIB",
+ "baru": 9,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -10,23 +10,136 @@
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
-  "Google Berita: 9",
+  "Google Berita: 7",
   "Google Berita: 8",
-  "Google Berita: 19",
   "Google Berita: 21",
+  "Google Berita: 32",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 33",
-  "Kabar Bursa (via Google): 27",
-  "IDX Channel (via Google): 14",
-  "Google Berita: 8",
-  "Google Berita: 30",
-  "Google Berita: 50",
-  "Google Berita: 34",
-  "Google Berita: 15",
+  "Bisnis (via Google): 57",
+  "Kabar Bursa (via Google): 8",
+  "IDX Channel (via Google): 40",
+  "Google Berita: 10",
+  "Google Berita: 43",
+  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
+  "Google Berita: 45",
+  "Google Berita: 17",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "ITMG hingga GEMS, Ini Daftar 10 Emiten dengan Dividen Terbesar Sepanjang 2026",
+   "link": "https://katadata.co.id/finansial/bursa/6b2b75062729d/itmg-hingga-gems-ini-daftar-10-emiten-dengan-dividen-terbesar-sepanjang-2026",
+   "src": "Katadata",
+   "ts": 1798010100,
+   "cat": "Buyback / dividen",
+   "k": [
+    "ITMG",
+    "GEMS"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "Sah! Saham WSKT Kembali Diperdagangkan Setelah Disuspensi Lebih dari Tiga Tahun",
+   "link": "https://stockwatch.id/saham-saham-wskt-kembali-diperdagangkan-setelah-disuspensi-lebih-dari-tiga-tahun/",
+   "src": "StockWatch",
+   "ts": 1798009487,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "WSKT"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "Chandra Asri (TPIA) Hentikan Buyback Saham Rp2 Triliun Lebih Awal",
+   "link": "https://www.idxchannel.com/market-news/chandra-asri-tpia-hentikan-buyback-saham-rp2-triliun-lebih-awal",
+   "src": "IDX Channel",
+   "ts": 1798005180,
+   "cat": "Buyback / dividen",
+   "k": [
+    "TPIA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "PRK Gelar Tender Sukarela 65,25 Juta Saham TRUK, Bidik Posisi Pengendali Baru",
+   "link": "https://www.idxchannel.com/market-news/prk-gelar-tender-sukarela-6525-juta-saham-truk-bidik-posisi-pengendali-baru",
+   "src": "IDX Channel",
+   "ts": 1798003980,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "TRUK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "Minta Restu Delisting, Solusi Bangun (SMCB) Gelar RUPSLB Januari 2027",
+   "link": "https://www.cnbcindonesia.com/market/20261223113601-17-796696/minta-restu-delisting-solusi-bangun--smcb--gelar-rupslb-januari-2027",
+   "src": "CNBC Indonesia",
+   "ts": 1798003803,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "SMCB"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Jadwal Januari 2027",
+   "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "IBST Bagikan Dividen Interim Rp150 Miliar kepada Pemegang Saham",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE56YWNhYWVSdjhHdFNuTUVZdl9DUnNKWkQtbUtnR21pNWtEQlVwQjU0N1VzZ3FBRVl4bXhsSjFmRGtCQlFjcExHcXZNdWJteGE4NDA1bjNrekdWMGtGQWhvTWJtaw?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1797999089,
+   "cat": "Buyback / dividen",
+   "k": [
+    "IBST"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "Saham PTRO Melesat Belasan Persen, Analis Pola Teknikal dan Rights Issue",
+   "link": "https://www.idxchannel.com/market-news/saham-ptro-melesat-belasan-persen-analis-pola-teknikal-dan-rights-issue",
+   "src": "IDX Channel",
+   "ts": 1797994860,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "PTRO"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "Adhi Karya (ADHI) Alihkan Sisa Dana Rights Issue Rp378,69 Miliar Jadi Modal Kerja",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOamZ4blVqZktTdUxpR2Z0UzcwUTJYcEtvMllTQ2ZDbnVjZjRPMXNRY05WZ3gyMnYxQVNOUmJCVXVRbU41UldPUWo0SFRxUXo2RVJNVDNNWkUzTGdoek13dmNPVlQ0X0JHYzUwTlJ1eGdfS2dJLS1tckczM3laSUg1NnJkRTBiODdEZWVUUWNBTjhUeEtkdXFyLXZpcHladmRJcWszVTRFcnE5aVQ2d3VVU3NKbjNHY2xEMDA1REJzd3AxampwSnZNRHVB?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1797982469,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "ADHI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
+  },
   {
    "t": "Saham PACK ARB usai Update Rights Issue, Harga Pelaksanaan Rp150 per Saham",
    "link": "https://www.idxchannel.com/market-news/saham-pack-arb-usai-update-rights-issue-harga-pelaksanaan-rp150-per-saham",
@@ -82,6 +195,20 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-22 16:37"
+  },
+  {
+   "t": "ADCP Gagal Bayar Rp15,7 Miliar, CGIF Jadi Penjamin",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOTTMydmtDcGI4TWxWTlpXdHBFYmdQMHlYdWY1a044ZEVvbW10S1d2cDVUVTRWbFFFbnB6Vm1VdWs0N2owY2hFQWRCbG51X2NfZUhpSjZ6Z2ZGSXNJV2ljSENIQ2ExXzRzcko4SFdDbm9DZ3RwSnNoOUNMTW40Sk55blluaHJJN1U?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1797907200,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "ADCP"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-23 16:37"
   },
   {
    "t": "Emiten Tommy Soeharto HITS Delisting dari Bursa, Ini Alasannya",
@@ -2463,34 +2590,6 @@
    "cat": "Buyback / dividen",
    "k": [
     "CDIA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-23 18:40",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "PPRE Catat Kontrak Baru Rp1,7 Triliun hingga September 2026",
-   "link": "https://www.idxchannel.com/market-news/ppre-catat-kontrak-baru-rp17-triliun-hingga-september-2026",
-   "src": "IDX Channel",
-   "ts": 1795423980,
-   "cat": "Kontrak / proyek",
-   "k": [
-    "PPRE"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-23 18:40",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "EXCL Buyback Saham Rp1 Triliun, Intip Profil Emiten hingga Kinerja Terbarunya",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcFNzZzdfNXh1RFJfQmhUR1c1VFJXbTk0MVhpcGhFY3ZYZjJBZERKWkVtcHEydDJTV0dPZ29KTDdjdVBmT3MxaVdJRUs5TkZXVHhUc0FtSTVTUlpOTzlhcDAwS3RUSWRrWUM0WTFjZk9IaVVBQVpVNE9OMDZ5WDc1RE5acm5yc0FkVG5wbkw3ZEhnQ0lNa0wzdDE2YklJbDdwOFhRMXdtUUZ6bDBPQnZFa1ZTOA?oc=5",
-   "src": "KONTAN",
-   "ts": 1795400116,
-   "cat": "Buyback / dividen",
-   "k": [
-    "EXCL"
    ],
    "impact": "Tinggi",
    "found": "2026-11-23 18:40",

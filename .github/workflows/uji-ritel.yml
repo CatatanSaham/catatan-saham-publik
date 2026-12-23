@@ -1,5 +1,5 @@
 # SEMENTARA (24 Des 2026, izin pemilik di chat): ambil data broker 2020-2025 untuk menguji aturan "ritel jual". Hapus setelah selesai.
-# Kode, daftar tanggal, dan hasil: cabang privat catatan-saham-mtf `experiment/uji-ritel`. Log publik ini hanya berisi jumlah.
+# Kode, daftar tanggal, dan hasil: cabang privat catatan-saham-asing `experiment/uji-ritel`. Log publik ini hanya berisi jumlah.
 name: Uji ritel jual (sementara)
 on:
   schedule:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
-      REPO_PRIVAT: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-mtf.git
+      REPO_PRIVAT: https://x-access-token:${{ secrets.PRIVAT_TOKEN }}@github.com/CatatanSaham/catatan-saham-asing.git
     steps:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}

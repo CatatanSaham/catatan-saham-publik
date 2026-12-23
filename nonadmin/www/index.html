@@ -919,6 +919,8 @@ async function tvBarsSpec(q,tf){let res,per60=false;try{if(q==='IHSG'&&tvIntra(t
 /* 22 Des 2026 (pemilik "Perbaiki"): bar menit HARI INI saham. Robot baru menyimpan data menit sore hari, jadi selama jam bursa candle menit hanya terbentuk dari tick sejak chart dibuka (hanya 1 candle). Bila data robot belum memuat hari ini, bar 1 menit hari ini diambil dari Yahoo (tertunda ~15 menit, cache 3 menit) dan disambung sebelum diagregasi. Gagal = perilaku lama. */
 const TVYH={};
 async function tvYhHari(q){const c=TVYH[q];if(c&&Date.now()-c.at<18e4)return c.r;
+ /* 23 Des 2026: sumber utama = bar 1 menit dari server Catatan Saham (IDX Edge, pasar reguler, tidak tertunda); Yahoo cadangan */
+ if(typeof dtGet==='function'&&/^[A-Z]{4}$/.test(q)&&q!=='IHSG')try{const j=await dtGet('https://stock.arjum.com/api/chart/'+q+'?interval=60&limit=500&board=rg'),hr=new Date(Date.now()+7*36e5).toISOString().slice(0,10);if(j&&Array.isArray(j.bars)&&j.date===hr&&j.bars.length){const h0=Math.floor((Date.now()/6e4+420)/1440)*1440,r=[];for(const b of j.bars){const m=Math.floor(+b[0]/60)+420;if(m>=h0+540&&+b[4]>0)r.push([m,+b[1]||+b[4],+b[2]||+b[4],+b[3]||+b[4],+b[4],+b[5]||0])}if(r.length){TVYH[q]={at:Date.now(),r};return r}}}catch(e){}
  const url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(q)+'.JK?interval=1m&range=1d',C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;let j;
  if(H&&H.get){const r=await H.get({url,headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/json'}});if(r.status!==200)throw new Error('HTTP '+r.status);j=typeof r.data==='string'?JSON.parse(r.data):r.data}
  else{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}
@@ -5153,12 +5155,13 @@ setTimeout(async()=>{try{if(!pgaApk()||window.CS_APK_ADMIN)return;try{await pgaR
 <script>
 /* ===== Harga live (khusus APK admin) =====
    14 Des 2026: harga live ikut aliran running trade dari server Catatan Saham (lihat 18o-live-trade.js); tidak ada koneksi ke IDX Edge dari aplikasi.
-   Kode akses admin disimpan di HP saja (localStorage cs_live_k). */
+   23 Des 2026: tidak ada kode akses di aplikasi. */
 const LV={on:false,ws:'',q:'',sig:'',px:{},st:null,last:null,at:0,msg:'',err:'',retry:0,rt:0,lis:false,stop:''};
 const lvList=()=>{try{const a=JSON.parse(localStorage.getItem('cs_lvw')||'[]');return Array.isArray(a)?a.filter(x=>/^[A-Z0-9]{4}$/.test(x)).slice(0,10):[]}catch(e){return[]}};
 const lvListSet=a=>{try{localStorage.setItem('cs_lvw',JSON.stringify(a.slice(0,10)))}catch(e){}};
 const lvP=()=>{if(window.CS_NONADMIN)return null;/* Non Admin: tanpa kunci live, harga dari server (Yahoo, telat ±15 mnt) lewat alLive */const C=window.Capacitor;return C&&C.Plugins&&C.Plugins.CsLive};
-const lvKey=()=>{try{return localStorage.getItem('cs_live_k')||(window.CS_NONADMIN?'terbuka':'')}catch(e){return window.CS_NONADMIN?'terbuka':''}};/* 22 Des 2026 (pemilik "Bangun"): Non Admin tidak butuh kode; server membuka aliran Live Trade untuk semua, jadi nilai ini hanya penanda *//* 14 Des 2026: kode akses admin ke server Catatan Saham, bukan kunci IDX Edge */
+const lvKey=()=>'terbuka';/* 23 Des 2026 (pemilik memilih "2"): kode akses dihapus juga di admin. Server membuka aliran Live Trade untuk semua sejak 15 Des 2026, jadi nilai ini hanya penanda sambungan */
+try{localStorage.removeItem('cs_live_k')}catch(e){}
 function lvBuka(){const w=new Date(Date.now()+7*36e5),d=w.getUTCDay(),m=w.getUTCHours()*60+w.getUTCMinutes();return d>=1&&d<=5&&m>=525&&m<=975}
 function lvChip(){const w=document.getElementById('lwwrap');if(!w||!lvP())return null;let c=document.getElementById('lvchip');if(c&&w.contains(c))return c;const top=w.querySelector('.tvtop');if(!top)return null;
  c=document.createElement('button');c.id='lvchip';c.type='button';c.className='btn';c.style.cssText='display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;padding:4px 10px;min-height:30px;font-size:13px;font-variant-numeric:tabular-nums;border-radius:999px';c.onclick=lvSheet;(w.querySelector('#tvlt')||top).after(c);return c}
@@ -5167,7 +5170,7 @@ function lvLabel(){const ch=lvChip();if(ch){if(LV.on&&LV.last&&LV.last.q===LV.q)
  const el=document.getElementById('lwlive');if(!el)return;el.style.cursor='pointer';el.onclick=lvSheet;
  if(LV.on&&LV.last&&LV.last.q===LV.q){const p=LV.last.p,c=LV.last.c;el.className='lwlive '+(c>=0?'u':'d');el.textContent='⚡ '+Number(p).toLocaleString('id-ID',{maximumFractionDigits:2})+' '+(c>=0?'+':'')+String(c.toFixed(2)).replace('.',',')+'%'}
  else if(!el.textContent&&lvP())el.textContent=lvKey()?'⚡ Live':'⚡ Live: atur kode'}
-async function lvClose(){LV.on=false;LV.ws='';clearTimeout(LV.rt);const P=lvP();if(P)try{await P.close({ch:'price'})}catch(e){}}
+
 
 
 
@@ -5178,25 +5181,31 @@ async function lvClose(){LV.on=false;LV.ws='';clearTimeout(LV.rt);const P=lvP();
 const LVH={d:{},at:{}};
 const lvHariIni=at=>{const w=t=>new Date(t+7*36e5).toISOString().slice(0,10);return w(at)===w(Date.now())};
 const lvHi=c=>{const k=LVH.d[c];return k?{open:k.o,high:k.h,low:k.l,vol:k.v}:{}};
-async function lvAwal(code){try{code=String(code||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code))return;if(Date.now()-(LVH.at[code]||0)<3e5)return;LVH.at[code]=Date.now();
- const url='https://query1.finance.yahoo.com/v8/finance/chart/'+code+'.JK?interval=1d&range=5d',C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;let j;
- if(H&&H.get){const r=await H.get({url,headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/json'}});if(r.status!==200)return;j=typeof r.data==='string'?JSON.parse(r.data):r.data}
- else{const r=await fetch(url);if(!r.ok)return;j=await r.json()}
- const res=j&&j.chart&&j.chart.result&&j.chart.result[0],q=res&&res.indicators&&res.indicators.quote&&res.indicators.quote[0];if(!res||!res.timestamp||!q)return;
- const i=res.timestamp.length-1,tg=t=>new Date((t+7*3600)*1000).toISOString().slice(0,10);if(tg(res.timestamp[i])!==tg(Date.now()/1000))return;
- const o=+q.open[i],h=+q.high[i],l=+q.low[i],v=+q.volume[i];if(!(o>0&&h>0&&l>0&&h>=l))return;
- LVH.d[code]={o,h,l,v:v>0?v:0};
- const st=(typeof TVD!=='undefined')?TVD.st:null,x=LV.px[code];
- if(st&&st.alive&&st.q===code&&typeof st.live==='function'){if(x&&lvHariIni(x.at)){const prev=x.c>-100?x.p/(1+x.c/100):0;st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(code)))}
-  else if(!/^\d+$/.test(String(st.tf))){const cl=q.close.map(Number).filter(v=>v>0);if(cl.length)st.live(Object.assign({harga:cl[cl.length-1],prev:cl.length>1?cl[cl.length-2]:0,baru:true},lvHi(code)))}}
-}catch(e){}}
+/* 23 Des 2026 (pemilik: chart lama tidak jalan, contoh VIVA): saham sepi tidak punya transaksi baru saat chart dibuka, jadi candle hari ini tidak muncul bila Yahoo gagal. Sekarang bar hari ini diambil dulu dari server Catatan Saham
+   (sumber IDX Edge, pasar reguler, tidak tertunda; server menyimpan 15 detik per saham), Yahoo hanya cadangan. Gagal = coba lagi 30 detik (dulu 5 menit). */
+const lvTerap=(code,mulai)=>{const k=LVH.d[code],st=(typeof TVD!=='undefined')?TVD.st:null,x=LV.px[code];if(!k||k.hari!==new Date(Date.now()+7*36e5).toISOString().slice(0,10)||!st||!st.alive||st.q!==code||typeof st.live!=='function')return false;
+ if(x&&lvHariIni(x.at)&&x.at>=(k.at||0)-6e4){const prev=x.c>-100?x.p/(1+x.c/100):0;return st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(code)))}
+ const b=(typeof PB!=='undefined'&&PB.st)?PB.st[code]:null,pv=b&&b.p>0&&Number.isFinite(+b.pc)&&b.pc>-100?b.p/(1+b.pc/100):k.pv||0;if(pv>0&&LV.q===code){LV.px[code]={p:k.c,c:(k.c/pv-1)*100,at:k.at,dir:0,flash:0};LV.at=k.at;LV.last={q:code,p:k.c,c:(k.c/pv-1)*100}}
+ return /^\d+$/.test(String(st.tf))?true:st.live(Object.assign({harga:k.c,prev:pv,baru:true},lvHi(code)))};
+async function lvServer(code,hari){const j=await dtGet('https://stock.arjum.com/api/chart/'+code+'?interval=900&limit=60&board=rg');if(!j||!Array.isArray(j.bars))throw new Error('kosong');if(j.date!==hari||!j.bars.length)return null;
+ let o=0,h=0,l=Infinity,c=0,v=0;for(const b of j.bars){if(!(+b[4]>0))continue;if(!o)o=+b[1]||+b[4];h=Math.max(h,+b[2]);l=Math.min(l,+b[3]);c=+b[4];v+=+b[5]||0}return c>0&&h>=l?{o,h,l,v,c,pv:0}:null}
+async function lvYahoo(code,hari){const url='https://query1.finance.yahoo.com/v8/finance/chart/'+code+'.JK?interval=1d&range=5d',C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.CapacitorHttp;let j;
+ if(H&&H.get){const r=await H.get({url,headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36','Accept':'application/json'}});if(r.status!==200)throw new Error('HTTP '+r.status);j=typeof r.data==='string'?JSON.parse(r.data):r.data}
+ else{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}
+ const res=j&&j.chart&&j.chart.result&&j.chart.result[0],q=res&&res.indicators&&res.indicators.quote&&res.indicators.quote[0];if(!res||!res.timestamp||!q)throw new Error('kosong');
+ const i=res.timestamp.length-1;if(new Date((res.timestamp[i]+7*3600)*1000).toISOString().slice(0,10)!==hari)return null;
+ const o=+q.open[i],h=+q.high[i],l=+q.low[i],c=+q.close[i],v=+q.volume[i];return o>0&&h>0&&l>0&&h>=l&&c>0?{o,h,l,v:v>0?v:0,c,pv:i>0?+q.close[i-1]||0:0}:null}
+async function lvAwal(code){code=String(code||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code)||code==='IHSG')return;const t0=Date.now();if(t0-(LVH.at[code]||0)<3e5)return;LVH.at[code]=t0;
+ const hari=new Date(t0+7*36e5).toISOString().slice(0,10);let k=null,ok=false;try{k=await lvServer(code,hari);ok=true}catch(e){}
+ if(!k)try{k=await lvYahoo(code,hari);ok=true}catch(e){}
+ if(!ok){LVH.at[code]=t0-27e4;return}if(!k)return;k.hari=hari;k.at=t0;LVH.d[code]=k;try{lvTerap(code)}catch(e){}}
 function lvPx(code,p,c,ts){if(!(p>0))return;const o=LV.px[code];LV.px[code]={p,c,ts,at:Date.now(),dir:o?(p>o.p?1:p<o.p?-1:o.dir||0):0,flash:o&&p!==o.p?Date.now():(o&&o.flash)||0};LV.at=Date.now();
  if(code===LV.q){LV.last={q:code,p,c,ts};
   const st=(typeof TVD!=='undefined')?TVD.st:null;
   if(st&&st.alive&&st.q===code&&typeof st.live==='function'){const prev=c>-100?p/(1+c/100):0;lvAwal(code);st.live(Object.assign({harga:p,prev,baru:true},lvHi(code)));try{ALR.live[code]={harga:p,prev,ts}}catch(e){}}}}
 /* chart yang baru digambar (ganti interval, buka ulang) langsung diberi harga live terakhir; kalau tidak, saham yang jarang transaksi
    (mis. ARA terkunci) tidak punya tick baru dan candle hari ini tidak pernah muncul */
-function lvTerapkan(){const st=(typeof TVD!=='undefined')?TVD.st:null;if(!st||!st.alive||typeof st.live!=='function'||LV.stIsi===st)return;lvAwal(st.q);const x=LV.px[st.q];if(!x||!lvHariIni(x.at))return;LV.stIsi=st;const prev=x.c>-100?x.p/(1+x.c/100):0;lvAwal(st.q);try{st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(st.q)))}catch(e){}}
+function lvTerapkan(){const st=(typeof TVD!=='undefined')?TVD.st:null;if(!st||!st.alive||typeof st.live!=='function')return;lvAwal(st.q);if(LV.stIsi===st)return;const x=LV.px[st.q];if(!x||!lvHariIni(x.at)){if(LVH.d[st.q]&&LV.stK!==st&&lvTerap(st.q))LV.stK=st;return}LV.stIsi=st;const prev=x.c>-100?x.p/(1+x.c/100):0;lvAwal(st.q);try{st.live(Object.assign({harga:x.p,prev,baru:true},lvHi(st.q)))}catch(e){}}
 /* 22 Des 2026 (pemilik "Pencegah"): penahan lompatan harga nego. Aliran Live Trade tidak menyebut papan (reguler/nego), jadi dinilai dari harganya.
    Dibuang: harga di luar fraksi BEI atau di luar batas ARA/ARB dari penutupan kemarin. Ditahan: harga yang melompat >3% (dan >3 fraksi) dari harga terakhir yang diterima.
    Tahanan dilepas bila harga baru terbukti asli: >=3 transaksi di sekitar harga itu dengan >=2 harga berbeda, atau 3 transaksi tepat di harga ARA, atau 60 transaksi, atau sudah 2 menit dengan >=2 transaksi.
@@ -5225,16 +5234,10 @@ function lvJaga(){if(typeof ltOpen!=='function')return;/* 14 Des 2026: soket har
  LV.need=!!(lvKey()&&W.length&&!document.hidden&&lvBuka());LV.sub=new Set(W);
  const L=(typeof LT!=='undefined')?LT:{};LV.stop=L.stop||'';LV.err=LV.need?(L.err||''):'';LV.on=LV.need&&!!L.on&&!L.stop;
  lvLabel()}
-setInterval(lvJaga,1500);document.addEventListener('visibilitychange',lvJaga);
-function lvSheet(){if(!lvP()){try{tvToast(window.CS_NONADMIN?'Harga live mengikuti aliran Live Trade (jam bursa). '+lvNegoInfo():'Harga live hanya tersedia di APK.')}catch(e){}return}
- let d=document.getElementById('lvsh');if(d)d.remove();d=document.createElement('div');d.id='lvsh';
- d.style.cssText='position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.45);display:flex;align-items:flex-end';
- const k=lvKey(),stt=LV.stop||LV.err||(LV.on?'Tersambung · '+(LV.last?'harga '+LV.last.q+' masuk '+Math.max(0,Math.round((Date.now()-LV.at)/1000))+' dtk lalu':'menunggu transaksi'):(lvBuka()?'Belum tersambung':'Bursa tutup, tersambung otomatis saat jam bursa (Senin–Jumat).'));
- d.innerHTML=`<div class="card" style="width:100%;margin:0;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))"><b>⚡ Kode akses Live</b><div class="mu" style="font-size:12px;margin:4px 0 8px">Data live dipegang server Catatan Saham. Isi kode akses admin (sama dengan secret LIVE_ADMIN_KEY di Cloudflare). Kode disimpan di HP ini saja; kunci IDX Edge tidak ada di aplikasi.</div><input class="sel" id="lvk" type="password" autocomplete="off" placeholder="kode akses" value="${k?'••••••••':''}" style="width:100%;box-sizing:border-box"><div class="mu" style="font-size:12px;margin:8px 0">${esc(stt)}<br>${esc(lvNegoInfo())}</div><div class="row"><button class="btn" id="lvs">Simpan &amp; sambung</button>${k?'<button class="btn" id="lvh">Hapus kode</button>':''}<button class="btn" id="lvx">Tutup</button></div></div>`;
- document.body.appendChild(d);const tutup=()=>d.remove();d.onclick=e=>{if(e.target===d)tutup()};d.querySelector('#lvx').onclick=tutup;
- d.querySelector('#lvs').onclick=()=>{const v=d.querySelector('#lvk').value.trim();if(v&&v!=='••••••••'){if(!/^[A-Za-z0-9]{12,64}$/.test(v)){d.querySelector('#lvk+.mu').textContent='Kode harus 12–64 huruf/angka, tanpa spasi.';return}try{localStorage.setItem('cs_live_k',v)}catch(e){}}
-  LV.stop='';LV.err='';LV.retry=0;LV.tutup=0;lvClose().then(lvJaga);if(typeof LT!=='undefined'){LT.stop='';LT.err='';LT.retry=0;if(typeof ltClose==='function')ltClose().then(()=>{LT.tutup=0})}tutup();try{tvToast(lvBuka()?'Menyambung live…':'Kode tersimpan. Live aktif saat jam bursa.')}catch(e){}};
- const h=d.querySelector('#lvh');if(h)h.onclick=()=>{try{localStorage.removeItem('cs_live_k')}catch(e){}lvClose();if(typeof ltClose==='function')ltClose();LV.last=null;tutup();const el=document.getElementById('lwlive');if(el)el.textContent=''}}
+setInterval(lvJaga,1500);document.addEventListener('visibilitychange',()=>{/* kembali ke aplikasi: transaksi selama layar mati terlewat, ambil ulang bar hari ini */if(!document.hidden)for(const c in LVH.at)if(Date.now()-LVH.at[c]>6e4)LVH.at[c]=0;lvJaga()});
+function lvSheet(){const stt=LV.stop||LV.err||(LV.on?'Tersambung ke aliran Live Trade.':lvBuka()?'Sedang menyambung…':'Bursa tutup, tersambung otomatis saat jam bursa (Senin–Jumat).');
+ if(LV.stop||LV.err){LV.stop='';LV.err='';if(typeof LT!=='undefined'){LT.stop='';LT.err='';LT.retry=0;if(typeof ltClose==='function')ltClose().then(()=>{LT.tutup=0})}}
+ try{tvToast(stt+' '+lvNegoInfo())}catch(e){}}
 
 /* ===== Pantau Live: sampai 10 saham favorit, harga bergerak bersamaan (satu koneksi price, batas server 10 kode) ===== */
 /* dipakai sebagai tab di halaman Live Trade (S.p='ltrade', LT.view='pantau'); halaman lama lvpantau tetap ada untuk tautan lama */
@@ -5247,7 +5250,7 @@ ${apk?'':'<div class="note" role="alert">Pantau Live hanya tersedia di APK Catat
 <div class="card" style="padding:4px 10px"><div id="lvwl"></div></div>
 <div class="mu" style="font-size:11px">Maksimal 10 kode (batas server) dan 1 koneksi per akun. Daftar tersimpan di HP ini.</div>`}
 function lvwPaint(){if(!lvwOn())return;const l=document.getElementById('lvwl');if(!l)return;const L=lvList(),n=Date.now();
- const st=document.getElementById('lvwst');if(st){const k=lvKey();st.innerHTML=!lvP()?'':!k?'Kode akses belum diisi. <a href="#" data-lvwk="1">Isi kode ⚡</a>':LV.stop?esc(LV.stop)+' <a href="#" data-lvwk="1">Kode ⚡</a>':LV.on?'<span style="color:var(--up,#1f9d55)">● Tersambung</span> · '+L.length+'/10 kode':lvBuka()?(LV.err?esc(LV.err):'Menyambung…'):'Bursa tutup. Harga live mengalir Senin–Jumat saat jam bursa.'}
+ const st=document.getElementById('lvwst');if(st){const k=lvKey();st.innerHTML=!lvP()?'':!k?'Kode akses belum diisi. <a href="#" data-lvwk="1">Isi kode ⚡</a>':LV.stop?esc(LV.stop)+' <a href="#" data-lvwk="1">Sambungkan lagi ⚡</a>':LV.on?'<span style="color:var(--up,#1f9d55)">● Tersambung</span> · '+L.length+'/10 kode':lvBuka()?(LV.err?esc(LV.err):'Menyambung…'):'Bursa tutup. Harga live mengalir Senin–Jumat saat jam bursa.'}
  l.innerHTML=L.length?L.map(c=>{const x=LV.px[c],fr=x&&x.flash&&n-x.flash<1500;return`<div style="display:grid;grid-template-columns:1fr auto auto 34px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums"><b data-lvq="${c}" style="cursor:pointer;font-size:15px">${c}</b>${x?`<span style="font-size:16px;font-weight:700;${fr?'background:'+(x.dir>0?'rgba(31,157,85,.22)':'rgba(214,69,69,.22)')+';border-radius:6px;padding:0 4px':''}">${x.dir>0?'▲ ':x.dir<0?'▼ ':''}${Number(x.p).toLocaleString('id-ID',{maximumFractionDigits:2})}</span><span class="${x.c>=0?'u':'d'}" style="min-width:64px;text-align:right;color:var(${x.c>=0?'--up,#1f9d55':'--dn,#d64545'})">${x.c>=0?'+':''}${String(x.c.toFixed(2)).replace('.',',')}%</span>`:'<span class="mu">—</span><span></span>'}<button class="btn" data-lvwx="${c}" aria-label="Hapus ${c}" style="padding:2px 0;min-height:30px">✕</button></div>`}).join(''):'<div class="mu" style="font-size:12px;padding:10px 2px">Belum ada saham. Tambahkan kode di atas, maksimal 10.</div>'}
 setInterval(lvwPaint,400);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lvwa],[data-lvwx],[data-lvq],[data-lvwk]');if(!b||!lvwOn())return;const d=b.dataset;
@@ -5565,7 +5568,7 @@ function dtHtmlMasuk(){const C=dtCodes();if(!C.length)return '<div class="mu" st
 ${r.or?`<div class="row" style="margin-top:6px"><button class="btn" data-dtrp="${k}">Hitung rencana</button></div>`:''}</div>`}).join('')}
 
 function dtStat(){const el=document.getElementById('dtst');if(!el)return;const t=!ltP()?'Hanya di APK':!ltKey()?'Kode akses belum diisi':LT.stop?LT.stop:LT.on?'Tersambung':LT.err||'Menyambung…',fl=LT.fAkt?'<div class="note" role="alert" style="flex-basis:100%">Filter Live Trade sedang aktif, jadi aliran hanya sebagian saham. Reset filter di menu Live Trade agar papan lengkap.</div>':'';
- el.innerHTML=`<span class="ltdot${LT.on?' on':''}"></span><b>${esc(t)}</b><span class="mu">· ${ltN(DT.n)} transaksi${DT.mulai!=null?' sejak '+dtJam(DT.mulai)+' WIB':''}</span>${ltP()?'<button class="btn" data-dtk="1" style="margin-left:auto;padding:4px 10px;min-height:30px">⚡ Kunci</button>':''}${fl}`}
+ el.innerHTML=`<span class="ltdot${LT.on?' on':''}"></span><b>${esc(t)}</b><span class="mu">· ${ltN(DT.n)} transaksi${DT.mulai!=null?' sejak '+dtJam(DT.mulai)+' WIB':''}</span>${ltP()?'<button class="btn" data-dtk="1" style="margin-left:auto;padding:4px 10px;min-height:30px">⚡ Status</button>':''}${fl}`}
 function dtPaint(force){if(!dtAktif())return;const now=Date.now();if(!force&&now-DT.pt<900)return;DT.pt=now;dtStat();
  if(DT.tab==='gerak')dtMov();else if(DT.tab==='masuk')dtCodes().forEach(dtBf);const g=document.getElementById('dtg');if(g)g.innerHTML=dtHtmlGerak();const m=document.getElementById('dtm');if(m)m.innerHTML=dtHtmlMasuk()}
 function dtBody(){ltCss();DT.tab='gerak';setTimeout(()=>{ltJaga();dtPaint(true)},0);const f=DT.f;

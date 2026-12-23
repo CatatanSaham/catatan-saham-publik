@@ -2709,6 +2709,8 @@ for(let i=0;i<jobs.length;i+=6)await Promise.all(jobs.slice(i,i+6).map(f=>f()));
 /* Harga harian yang masuk SETELAH shard chart dirakit (unggahan harian / repo publik, lewat udApply → UDX.ch) ikut dipakai;
    dulu tanggal baru berisi NaN sehingga rumus harga di tanggal terbaru selalu 0 hasil (terutama Non Admin). */
 try{if(typeof UDX!=='undefined')for(const d6 of UDX.dates){const k=ai['20'+d6],m=UDX.ch[d6];if(k==null||!m)continue;for(const t in m){const r=m[t];const o=px[t]||(px[t]={o:new Array(n).fill(NaN),h:new Array(n).fill(NaN),l:new Array(n).fill(NaN),c:new Array(n).fill(NaN),v:new Array(n).fill(NaN)});if(!isFinite(o.c[k])){o.o[k]=r[1]||NaN;o.h[k]=r[2]||NaN;o.l[k]=r[3]||NaN;o.c[k]=r[4]||NaN;o.v[k]=r[5]}}}}catch(e){}
+/* 23 Des 2026: harga sebelum split/right issue baru (aksi.json) disesuaikan, sama dengan chart 1D dan screener lain. Harga dibagi faktor, volume dikali faktor. */
+try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}for(const t in CH.ev){const o=px[t];if(!o)continue;for(const e of CH.ev[t]){const f=+e[1],hr=String(e[0]).replace(/-/g,'');if(e[2]!=='a'||!(f>0)||f===1)continue;for(let k=0;k<n&&ax[k]<hr;k++){o.o[k]/=f;o.h[k]/=f;o.l[k]/=f;o.c[k]/=f;o.v[k]*=f}}}}catch(e){}
 const dv=ax.map(d=>{const o={},v=D.days[d];v.t.forEach((t,i)=>o[t]=[v.a[i]*1e6,v.f[i]]);return o});
 const blank=()=>({o:new Array(n).fill(NaN),h:new Array(n).fill(NaN),l:new Array(n).fill(NaN),c:new Array(n).fill(NaN),v:new Array(n).fill(NaN)});
 FS.ai=ai;FS.px=t=>px[t]||(px[t]=blank());FS.E=FSE.mk({ax,px:t=>px[t]||(px[t]=blank()),val:(t,i)=>{const x=dv[i]&&dv[i][t];return x?x[0]:NaN},fnet:(t,i)=>{const x=dv[i]&&dv[i][t];return x?x[1]:NaN},brk:(t,i)=>br[i]&&br[i][t],uni:i=>D.days[ax[i]].t});

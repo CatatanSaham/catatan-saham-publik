@@ -4640,6 +4640,8 @@ m15Load=async function(q){
   await Promise.all([dariServer(q).then(x=>{S=x},e=>{eS=(e&&e.message)||String(e)}),(ty=>dariYahoo(q).finally(()=>{try{window.dvT('yahoo',ty)}catch(e){}}))(Date.now()).then(x=>{Y=x},e=>{eY=(e&&e.message)||String(e)})]);
   if(!(eS||eY)||S.length||Y.length)break;await new Promise(z=>setTimeout(z,1500))}
   if(eS)gal.push(eS);if(eY)gal.push(eY);
+  /* 23 Des 2026: data 15 menit server berisi harga mentah; harga sebelum split/right issue disesuaikan (PRDA 1h 3.060 -> 590). Yahoo sudah disesuaikan dari sananya */
+  if(S.length&&typeof m15Adj==='function')S=await m15Adj(q,S);
   S.sort((a,b)=>a[0]-b[0]);Y.sort((a,b)=>a[0]-b[0]);
   const akhir=S.length?hari(S[S.length-1][0]):-1;
   const A=S.concat(Y.filter(x=>hari(x[0])>akhir));
@@ -4655,7 +4657,7 @@ m15Load=async function(q){
    lalu menampilkan (1) daftar saham yang lolos dan (2) BUKTI HISTORIS sinyal yang sama: seberapa sering naik, dan apakah lebih baik
    daripada rata-rata saham lain di hari yang sama. Hanya close + volume; tanpa data broker. Aman untuk edisi Non Admin.
    Mandiri: tidak memakai global dari 18e/18f. Ide dari FinceptTerminal (AGPL-3.0); kode ditulis sendiri. */
-const TKN_LIQ0=1e9,TKN_LONCAT=.4,TKN_HZ=[5,10,20],TKN_BIAYA=.004,TKN_V=1,TKN_TGL21=210101,TKN_BATAS=60;
+const TKN_LIQ0=1e9,TKN_LONCAT=.4,TKN_HZ=[5,10,20],TKN_BIAYA=.004,TKN_V=2,TKN_TGL21=210101,TKN_BATAS=60;
 const TKN_MODE=[['r10','RSI(14) di bawah 10'],['r15','RSI(14) di bawah 15'],['r20','RSI(14) di bawah 20'],['r25','RSI(14) di bawah 25'],['r30','RSI(14) di bawah 30'],['mg','MACD golden cross'],['mg0','MACD golden cross di bawah garis nol'],['c520','Silang MA 5 naik di atas MA 20'],['c1050','Silang MA 10 naik di atas MA 50'],['combo','RSI pernah di bawah 30, lalu MACD golden cross']];
 const TKN_BUKTI={r10:[['r10f','Hari pertama di bawah 10'],['r10c','Hari berikutnya di bawah 10']],r15:[['r15f','Hari pertama di bawah 15'],['r15c','Hari berikutnya di bawah 15']],r20:[['r20f','Hari pertama di bawah 20'],['r20c','Hari berikutnya di bawah 20']],r25:[['r25f','Hari pertama di bawah 25'],['r25c','Hari berikutnya di bawah 25']],r30:[['r30f','Hari pertama di bawah 30'],['r30c','Hari berikutnya di bawah 30']],
  mg:[['mg','Semua cross MACD'],['mg0','Cross, MACD di bawah 0'],['mgp','Cross, MACD di atas 0']],mg0:[['mg0','Cross, MACD di bawah 0'],['mg','Semua cross MACD (pembanding)']],
@@ -4727,7 +4729,7 @@ async function tknMulai(paksa){if(TKN.fase==='load')return;TKN.err='';
  try{if(!CH.idx){const j=await (await fetch('shards/index.json')).json();CH.idx=j.idx;CH.ev=await evGabung(j.ev)}
   const fs=[...new Set(Object.values(CH.idx))].sort(),ctx=tknBaru(),rows=[];TKN.tot=fs.length;
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
-   for(const t of Object.keys(sh)){let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw)}catch(e){}const r=tknAnalisa(t,rw,ctx);if(r)rows.push(r)}
+   for(const t of Object.keys(sh)){let rw=sh[t];try{if(typeof udCh==='function')rw=evAutoRows(t,udCh(t,rw))/* 23 Des 2026: split/right issue baru disesuaikan */}catch(e){}const r=tknAnalisa(t,rw,ctx);if(r)rows.push(r)}
    sh=null;TKN.p++;TKN.jml=rows.length;if(S.p==='tekn')render();await new Promise(z=>setTimeout(z,0))}
   let ad=0;for(const r of rows)if(r.d>ad)ad=r.d;const st=tknRingkas(ctx),kecil=rows.filter(r=>r.d===ad);
   TKN.hasil={kunci:tknKunci(),asof:ad,dipindai:rows.length,rows:kecil,st};TKN.fase='ok';
@@ -5932,7 +5934,7 @@ async function dvBm(){if(window.CS_NONADMIN||typeof CSW==='undefined'||typeof cs
 async function dvM15(q){if(window.CS_NONADMIN){const t0=Date.now();try{return await m15Load(q)}finally{dvT('15m (Non Admin)',t0)}}
  const t1=Date.now();const[T,B]=await Promise.all([dvPubTutup(q).finally(()=>dvT('tutup',t1)),dvPubBerjalan(q).finally(()=>dvT('berjalan',t1))]);
  if(!T||!T.length){const t3=Date.now();try{return await m15Load(q)}finally{dvT('lokal',t3)}}
- const S=B&&B.length?T.concat(B):T;S.sort((a,b)=>a[0]-b[0]);
+ const S=(await m15Adj(q,B&&B.length?T.concat(B):T)).slice()/* 23 Des 2026: harga mentah disesuaikan split/right issue */;S.sort((a,b)=>a[0]-b[0]);
  const hr=m=>Math.floor(m/1440),akhir=hr(S[S.length-1][0]);let L=[];const t2=Date.now();try{L=await m15Load(q)}catch(e){}dvT('lokal',t2);
  return S.concat(L.filter(x=>hr(x[0])>akhir))}
 /* BO = lower high terakhir sebelum L2 (pantulan kecil terdekat, pivot 2 candle); bila tidak ada, high candle sebelum L2 */
@@ -6092,7 +6094,7 @@ async function dvMulai(){if(DV.fase==='load')return;DV.fase='load';DV_BS=null;wi
   const PL=dvPList(),PH={},LJT={},ABCR=[],ABTR=[],HBM=[],CPR=[],HRR=[],YR={}/* harga tertinggi & terendah setahun, untuk letak pola reversal */,RPO=rpAdm()?rpLoad():null,RPI={},LT={};if(RPO)RPO.a.forEach(x=>{if(!x.s)(RPI[x.q+'|'+x.tf]=RPI[x.q+'|'+x.tf]||[]).push(x)});
   const pantau=(q,tf,B)=>{PL.forEach((p,i)=>{if(p.q===q&&p.tf===tf)PH[i]=dvPantauHitung(p,B,bm)});if(RPO&&B.length){LT[q+'|'+tf]=B[B.length-1].t;const L=RPI[q+'|'+tf];if(L)L.forEach(x=>rpNilai(x,B))}};
   for(const f of fs){let sh=CH.sh&&CH.sh[f];if(!sh)sh=await (await fetch('shards/'+f)).json();
-   for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=udCh(t,rw.slice())}catch(e){}
+   for(const t of Object.keys(sh)){if(!/^[A-Z]{4}$/.test(t))continue;let rw=sh[t];try{if(typeof udCh==='function')rw=evAutoRows(t,udCh(t,rw.slice()))/* 23 Des 2026: split/right issue baru (aksi.json) disesuaikan, sama dengan chart 1D */}catch(e){}
     const h=dvHarian(rw);if(!h.D.length)continue;harian[t]={nil:h.nil,d:h.d};/* time frame besar dulu: divergen daily sudah kena target / jebol resist = fase lanjut */{const xl=dvAnalisaJ(h.D,DVM.wins,250);if(xl&&(xl.st==='tp'||xl.st==='abc'))LJT[t]=1}
     for(const[tf,B]of[['D',h.D],['W',h.W]]){if(tf==='D')try{const y=B.slice(-250);YR[t]=[Math.max(...y.map(b=>b.h)),Math.min(...y.map(b=>b.l>0?b.l:Infinity))];for(const cp of [cpCari(B),cpTurun(cpCari,B)].concat(cpRev(B,tf,YR[t][0],YR[t][1])))if(cp)CPR.push({q:t,tf,...cp})}catch(e){}if(tf==='D')try{for(const x of hrPindai(B))HRR.push({q:t,tf,...x})}catch(e){}for(const ax of abcBanyak(B,DVM.winD,tf==='W'?2:3))ABCR.push({q:t,tf,...ax});try{const hm=hbMandiri(B,dvOsc(B),tf==='W'?DVM.winW:DVM.winD);if(hm)HBM.push({q:t,tf,...hm})}catch(e){}{const az=abcTurunAnalisa(B,tf==='W'?DVM.winW:DVM.winD);if(az)ABTR.push({q:t,tf,...az})}/* 9 Des 2026: ABC turun juga dicari di mingguan */const x=dvAnalisaJ(B,DVM.wins,DVM.baruD); /* mingguan: kaki turun terakhir ±1 tahun (kasus ATLA) */if(x)rows.push({q:t,tf,...x});{const xd=dvDoubleJ(B,DVM.wins,DVM.baruD);if(xd){if(x&&x.L1===xd.L1&&x.Hm===xd.Hm&&x.L2===xd.L2)rows[rows.length-1].dbl=1;else rows.push({q:t,tf,...xd})}}pantau(t,tf,B)}}
    sh=null;DV.p++;if(dvHal())render();await new Promise(z=>setTimeout(z,0))}

@@ -4,14 +4,15 @@ name: Isi mundur broksum lama
 on:
   schedule:
     - cron: "35 18 * * *"   # 01.35 WIB, sesudah kuota harian reset; tidak memakai kuota bila semua tanggal sudah selesai
+    - cron: "35 0 * * *"    # 07.35 WIB: susulan bila jadwal malam terlewat
   workflow_dispatch:
     inputs:
       cadangan:
-        description: "Sisa kuota IDX Edge yang disisakan untuk robot harian"
-        default: "8000"
+        description: "Sisa kuota IDX Edge yang disisakan untuk robot harian; kosong = otomatis (0 saat libur s.d. 27 Des 2026, lalu 15000)"
+        default: ""
       maks_hari:
         description: "Batas hari bursa di run ini"
-        default: "400"
+        default: "600"
 permissions:
   contents: read
 concurrency:
@@ -31,8 +32,8 @@ jobs:
       - name: Ambil data
         env:
           IDX_EDGE_KEY: ${{ secrets.IDX_EDGE_KEY }}
-          CAD: ${{ github.event.inputs.cadangan || '8000' }}
-          MAKS: ${{ github.event.inputs.maks_hari || '400' }}
+          CAD: ${{ github.event.inputs.cadangan || '' }}
+          MAKS: ${{ github.event.inputs.maks_hari || '600' }}
         run: python out/ambil.py --maks-hari "$MAKS" --cadangan "$CAD"
       - name: Simpan (hanya bila berubah)
         if: always()

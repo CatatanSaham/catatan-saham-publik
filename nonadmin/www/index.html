@@ -5243,6 +5243,7 @@ function pengaturan(){setTimeout(()=>pgaMuat(false),0);
   else if(!apk)upd='<div class="mu" style="font-size:13px;line-height:1.6">Kamu memakai versi web, yang selalu terbaru. Untuk aplikasi Android, buka menu <b>Pasang Aplikasi Android</b>.</div>';
   else{const b=window.CS_APK_BUILT;upd=`<div class="mu" style="font-size:13px;line-height:1.7">APK terpasang: ${b?pgaTgl(b):'tidak diketahui'}<br>Tampilan: ${typeof csVer==='function'&&csVer()||'bawaan APK'} (diperbarui otomatis)<br>Rilis APK terbaru: ${PGA.rel?pgaTgl(PGA.rel.pub):(PGA.load?'memeriksa…':'belum diketahui')}</div>`+(pgaBaru()?`<div class="note" style="border-left-color:var(--gold)"><b>Ada APK baru.</b> ${plug?'Ada perbaikan pada bagian dalam aplikasi.':'APK ini belum memuat notifikasi HP.'} Ketuk Unduh, buka file-nya, lalu pasang di atas aplikasi lama. Data di HP tidak hilang.<div class="row"><a class="btn on" href="${PGA_URL}" target="_blank" rel="noopener">Unduh APK terbaru</a></div></div>`:(PGA.rel?'<div class="note" style="font-size:12.5px">✓ APK ini sudah yang terbaru.</div>':''))+(PGA.err?`<div class="note" style="font-size:12px">${esc(PGA.err)}</div>`:'')+'<div class="row"><button class="btn" onclick="pgaCek()">Cek pembaruan</button></div>'}
   return `<div class="brand">PENGATURAN</div><h1>Pengaturan</h1>
+${temaKartu()}
 <div class="card"><b>Notifikasi</b>${err}${nHarga}${baris('Berita (News)','Segera hadir.','<span class="mu" style="font-size:12px">segera</span>')}${baris('Lainnya','Menyusul sesuai kebutuhan.','<span class="mu" style="font-size:12px">segera</span>')}</div>
 <div class="card"><b>Update APK</b>${upd}</div>
 <div class="card"><b>Bahasa</b>${baris('Bahasa aplikasi','Indonesia (bawaan). English menyusul bertahap.','<span class="mu" style="font-size:12px">ID</span>')}</div>`}
@@ -5250,6 +5251,72 @@ try{P.pengaturan=pengaturan;if(!MENU.some(g=>g[1].some(x=>x[0]==='pengaturan')))
 /* spanduk sekali per rilis: "Ada APK baru" (khusus APK Non Admin) */
 setTimeout(async()=>{try{if(!pgaApk()||window.CS_APK_ADMIN)return;try{await pgaRel(false)}catch(e){}if(!pgaBaru())return;const m=pnPlug()?(PGA.rel&&PGA.rel.pub):'push1';if(!m||localStorage.getItem('cs_pga_bn')===m)return;localStorage.setItem('cs_pga_bn',m);
   alToast(`⬆️ <b>Ada APK baru</b>${pnPlug()?'':' dengan notifikasi HP'}.<br><a href="${PGA_URL}" target="_blank" rel="noopener" style="font-weight:700">Unduh APK</a> · atau buka Pengaturan → Update APK`)}catch(e){}},7000);
+</script>
+<style>
+/* ===== Tema tambahan (24 Des 2026, contoh gambar disetujui pemilik): Bersih (terang), Hitam pekat dan Biru malam (gelap).
+   Klasik = tanpa atribut data-tema, jadi tampilan lama tidak berubah. data-tema="hitam|biru" = tema gelap pilihan;
+   saat data-theme="light" keduanya memakai Bersih, jadi tombol bulan tetap pindah terang/gelap. Di-include sesudah 18c5. ===== */
+:root[data-tema][data-theme="light"]{--bg:#f5f6f8;--bg2:#f5f6f8;--card:#fff;--card2:#fff;--chip:#eef1f6;--line:#dfe3ea;--ink:#131722;--mute:#626878;--gold:#2962ff;--navy:#2962ff;--neon:#2962ff;--neon2:#2962ff;--up:#067a6c;--dn:#d6263a;--on:#fff;--glow:none;--shadow:0 1px 3px #0000000f}
+:root[data-tema="hitam"][data-theme="dark"]{--bg:#000;--bg2:#000;--card:#0d0d0f;--card2:#0d0d0f;--chip:#1a1a1e;--line:#2a2a30;--ink:#f2f2f4;--mute:#9a9aa3;--gold:#f5c451;--navy:#1a1a1e;--neon:#f5c451;--neon2:#f5c451;--up:#22c48b;--dn:#ff5c69;--on:#000;--glow:none;--shadow:none}
+:root[data-tema="biru"][data-theme="dark"]{--bg:#0e1726;--bg2:#0e1726;--card:#162338;--card2:#162338;--chip:#20304a;--line:#2f4263;--ink:#e6edf7;--mute:#93a4bd;--gold:#7fb2ff;--navy:#20304a;--neon:#7fb2ff;--neon2:#7fb2ff;--up:#3ccf9a;--dn:#ff7a85;--on:#0e1726;--glow:none;--shadow:0 2px 8px #0003}
+:root[data-tema][data-theme] body{background:var(--bg)}
+:root[data-tema] h1,:root[data-tema] h2,:root[data-tema] h2 *,:root[data-tema] h3,:root[data-tema] .big,:root[data-tema] .mkt,:root[data-tema] .st b{font-family:Nunito,system-ui,sans-serif}
+:root[data-tema][data-theme] .menu,:root[data-tema][data-theme] .rnd,:root[data-tema][data-theme] .pill,:root[data-tema][data-theme] .sub,:root[data-tema][data-theme] .card{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+:root[data-tema][data-theme] .card.gr{border-left-color:var(--up)}
+:root[data-tema][data-theme] .mkc{background:var(--card);box-shadow:var(--shadow)}
+:root[data-tema][data-theme] .pill b{color:var(--ink);text-shadow:none}
+:root[data-tema][data-theme] .btn{background:var(--card);border-color:var(--line);box-shadow:none}
+:root[data-tema][data-theme] .btn.on{background:var(--gold);color:var(--on);border-color:var(--gold);box-shadow:none;text-shadow:none}
+:root[data-tema][data-theme] .btn.on .mu,:root[data-tema][data-theme] .btn.on small{color:inherit}
+:root[data-tema][data-theme] .tk{background:var(--chip);border-color:var(--line);color:var(--ink);box-shadow:none}
+:root[data-tema][data-theme] th{background:var(--chip);color:var(--mute)}
+:root[data-tema][data-theme] td{background:transparent}
+:root[data-tema][data-theme] .brand,:root[data-tema][data-theme] .det summary{color:var(--gold);text-shadow:none}
+:root[data-tema][data-theme] .note{border-left-color:var(--gold)}
+:root[data-tema][data-theme] nav{background:var(--bg);border-top-color:var(--line);box-shadow:none}
+:root[data-tema][data-theme] nav button.on{border-color:transparent;color:var(--gold);box-shadow:none}
+:root[data-tema] .mkp,:root[data-tema] .kb{color:var(--on)}
+:root[data-tema] .rkb{border-color:var(--line);background:var(--card)}
+:root[data-tema] .menu .rk,:root[data-tema] .rk{filter:none}
+:root[data-tema][data-theme] .slg{color:var(--gold);text-shadow:none;animation:none}
+:root[data-tema][data-theme="light"] .nwt{background:#131722;color:#fff}:root[data-tema][data-theme="dark"] .nwt{background:var(--gold);color:var(--on)}
+:root[data-tema] .bk{color:var(--ink)}:root[data-tema] .bah .mu{color:#3d4438}:root[data-tema] main a:not([class]):not([style*="color"]){color:var(--gold)}
+/* laci menu */
+:root[data-tema] #dm b[style*="#ffd24a"]{color:var(--ink)!important}:root[data-tema] #dm small{color:var(--mute)!important}:root[data-tema] #dm img{box-shadow:none!important}
+:root[data-tema][data-theme] #dr{background:#0007}
+:root[data-tema][data-theme] #dr>div{background:var(--card)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+:root[data-tema][data-theme] #dr .slg,:root[data-tema][data-theme] #dm .slg{color:var(--gold)!important;text-shadow:none!important}
+:root[data-tema][data-theme] #dr .gh,:root[data-tema][data-theme] #dr .gh:hover{background:var(--chip)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+:root[data-tema][data-theme] #dr .sm{border-left:2px solid var(--line)!important}
+:root[data-tema][data-theme] #dr a{color:var(--ink)!important}:root[data-tema][data-theme] #dr a .ar{color:var(--gold)!important}
+:root[data-tema][data-theme] #dr a:hover,:root[data-tema][data-theme] #dr a:active{background:var(--chip)!important;box-shadow:none!important}
+:root[data-tema][data-theme] #dr a.act{background:var(--gold)!important;color:var(--on)!important;box-shadow:none!important;text-shadow:none!important}
+:root[data-tema][data-theme] #dr a.act .ar,:root[data-tema][data-theme] #dr a.act:after{color:var(--on)!important}
+:root[data-tema][data-theme="dark"] .fdsc{filter:brightness(1.7)}
+/* warna tulisan gelap yang ditulis langsung di halaman, dicerahkan di tema malam */
+:root[data-tema][data-theme="dark"] :is([style^="color:#c2410c"],[style*=";color:#c2410c"],[style*="; color:#c2410c"],[style^="color:#b45309"],[style*=";color:#b45309"],[style*="; color:#b45309"],[style^="color:#b7791f"],[style*=";color:#b7791f"],[style*="; color:#b7791f"]):not([style*="background:#"]){color:#ffab5e!important}
+:root[data-tema][data-theme="dark"] :is([style^="color:#0369a1"],[style*=";color:#0369a1"],[style*="; color:#0369a1"],[style^="color:#2f6fd0"],[style*=";color:#2f6fd0"],[style*="; color:#2f6fd0"],[style^="color:#2962ff"],[style*=";color:#2962ff"],[style*="; color:#2962ff"]):not([style*="background:#"]){color:#7cc0ff!important}
+:root[data-tema][data-theme="dark"] :is([style^="color:#0f766e"],[style*=";color:#0f766e"],[style*="; color:#0f766e"],[style^="color:#15803d"],[style*=";color:#15803d"],[style*="; color:#15803d"]):not([style*="background:#"]){color:#4fd6a8!important}
+:root[data-tema][data-theme="dark"] :is([style^="color:#7c3aed"],[style*=";color:#7c3aed"],[style*="; color:#7c3aed"]):not([style*="background:#"]){color:#b99bff!important}
+/* bilah Kembali/Home menempel tepat di bawah bilah atas (dulu tertutup kotak tanggal) */
+.sub{top:var(--topH,78px)}
+.tmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tmp button{display:block;text-align:left;border:2px solid var(--line);border-radius:14px;padding:8px;background:var(--card);cursor:pointer}
+.tmp button.on{border-color:var(--gold)}.tmp i{display:block;height:44px;border-radius:9px;border:1px solid #8886;margin-bottom:6px;padding:8px}
+.tmp i:before{content:"";display:block;width:62%;height:9px;border-radius:5px;background:var(--a);margin-bottom:6px}.tmp i:after{content:"";display:block;width:40%;height:7px;border-radius:4px;background:var(--b)}
+.tmp b{font-size:14px}.tmp small{display:block;font-size:12px;color:var(--mute)}
+</style>
+<script>
+/* ===== Pilihan tema: kunci 'cs-tema' = '' (Klasik) | 'hitam' | 'biru'; terang/gelap tetap di 'cs-theme' ===== */
+const TEMA=[['klasik','Klasik','Krem dan neon','#f1e6c6','#8a6a1f','#0b0d13'],['bersih','Bersih','Putih, terang','#f5f6f8','#2962ff','#131722'],['hitam','Hitam pekat','Hitam, emas','#000','#f5c451','#9a9aa3'],['biru','Biru malam','Biru tua, lembut','#0e1726','#7fb2ff','#93a4bd']];
+function temaSet(v){const d=document.documentElement;if(v==='hitam'||v==='biru')d.dataset.tema=v;else delete d.dataset.tema}
+try{temaSet(localStorage.getItem('cs-tema'))}catch(e){}
+function temaKini(){const d=document.documentElement.dataset;return!d.tema?'klasik':d.theme==='dark'?d.tema:'bersih'}
+function temaPilih(k){const v=k==='klasik'?'':k==='bersih'?(document.documentElement.dataset.tema||'hitam'):k;temaSet(v);
+  const t=k==='bersih'?'light':k==='klasik'?document.documentElement.dataset.theme:'dark';if(k!=='klasik')applyTheme(t);
+  try{localStorage.setItem('cs-tema',v);if(k!=='klasik')localStorage.setItem('cs-theme',t)}catch(e){}render()}
+function temaKartu(){const k=temaKini();return `<div class="card"><b>Tema</b><div class="tmp">${TEMA.map(([id,n,s,bg,a,b])=>`<button type="button" class="${id===k?'on':''}" aria-pressed="${id===k}" onclick="temaPilih('${id}')"><i style="background:${bg};--a:${a};--b:${b}"></i><b>${id===k?'✓ ':''}${n}</b><small>${s}</small></button>`).join('')}</div><div class="mu" style="font-size:12.5px;line-height:1.5;margin-top:10px">Tombol bulan di atas tetap untuk pindah terang dan gelap.</div></div>`}
+try{const t=document.querySelector('.top'),f=()=>document.documentElement.style.setProperty('--topH',t.offsetHeight+'px');f();new ResizeObserver(f).observe(t)}catch(e){}
 </script>
 <script>
 /* ===== Harga live (khusus APK admin) =====

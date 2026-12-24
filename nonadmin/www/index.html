@@ -4354,7 +4354,7 @@ function naBroker(B,h){const key=B+':'+h;if(NA.b[key])return true;
   NA.b[key]=1});return false}
 // Bandarmologi satu saham → BM.d / BM.bs, dihitung di HP dari broksum lengkap saham itu (rumus sama dengan admin:
 // net lot tiap broker; 5 net beli terbesar dan 5 net jual terbesar per sesi). Semua sesi terisi, tanpa permintaan tambahan ke server.
-function naBmFill(K){if(NA.bmAll)return;const ds=Object.keys(D.days).sort().filter(d=>d>='20260701');
+function naBmFill(K){if(NA.bmAll){naBmAll();return}const ds=Object.keys(D.days).sort().filter(d=>d>='20260701');
  if(!BM.d||BM.d.dates.length!==ds.length||BM.d.dates.at(-1)!==ds.at(-1)){BM.d={dates:ds,t:{}};BM.bs={dates:ds,t:{}};BM.ser={};BM.wk=null;NA.bm={}}
  if(NA.bm[K])return;const net=[],bs=[];let ada=false;
  for(const d of ds){const a=BF[d]&&typeof BF[d]!=='string'&&BF[d].t&&BF[d].t[K];if(!a||!a.length){net.push(0);bs.push(null,null);continue}ada=true;
@@ -4387,15 +4387,19 @@ baAll=function(from,to,n){const j=NA.ba[from+'|'+to],g={3:2,5:4,10:6}[n];if(!j||
 function naModul(){if(NA.md)return true;naOnce('modul',async()=>{const j=await naGet('pasar/modul');X.mx.dates=j.mx.dates;X.mx.i=j.mx.i;X.ea.i=j.ea.i;X.ea.counts=j.ea.counts;X.asOf=j.asOf;NA.md=1});return false}
 const naEks=h=>h.replace(/<div class="row"><button class="btn" id="awcsv">[\s\S]*?<\/button><button class="btn" id="awpdf">[\s\S]*?<\/button><\/div>/,'');
 // Bandarmologi seluruh pasar (bentuk bm.json + bs.json).
-function naBmAll(){if(NA.bmAll)return true;naOnce('bmall',async()=>{const j=await naGet('pasar/bm');
+/* 24 Des 2026 (pemilik, SMDR 1W: Bandar Vol lebih pendek dari Intensity, berhenti 2 Nov): dulu dipotong sekali menurut harga harian yang SAAT ITU sudah ada di HP lalu dipakai terus. Kini data server disimpan utuh dan dipotong ulang setiap harga harian bertambah; bila server sudah punya hari yang lebih baru, diambil lagi (paling sering 10 menit sekali). */
+const naHariAkhir=()=>Object.keys(D.days).sort().at(-1)||'';
+function naBmAll(){if(NA.bmRaw){const r=NA.bmRaw.d.dates;if(naHariAkhir()>r[r.length-1]&&Date.now()-NA.bmAt>6e5){NA.bmAt=Date.now();naGet('pasar/bm').then(j=>{NA.bmRaw=j;NA.bmSig=-1;naBmIris();naRe()}).catch(()=>{})}naBmIris();return true}
+ naOnce('bmall',async()=>{NA.bmRaw=await naGet('pasar/bm');NA.bmAt=Date.now();NA.bmSig=-1;naBmIris()});return false}
+function naBmIris(){const j=NA.bmRaw,sig=j.d.dates.filter(d=>D.days[d]).length;if(NA.bmSig===sig)return;NA.bmSig=sig;
   // hanya sesi yang harga hariannya sudah ada di aplikasi (mesin grafik membaca D.days per sesi)
   const ix=[];j.d.dates.forEach((d,i)=>{if(D.days[d])ix.push(i)});const ds=ix.map(i=>j.d.dates[i]),td={},tb={};
   for(const k in j.d.t){const a=j.d.t[k],b=j.bs.t[k]||[];td[k]=ix.map(i=>a[i]??null);tb[k]=ix.flatMap(i=>[b[2*i]??null,b[2*i+1]??null])}
-  BM.d={dates:ds,t:td};BM.bs={dates:ds,t:tb};BM.ser={};BM.all={};BM.wk=null;BM.err='';NA.bmAll=1});return false}
+  BM.d={dates:ds,t:td};BM.bs={dates:ds,t:tb};BM.ser={};BM.all={};BM.wk=null;BM.err='';NA.bmAll=1}
 
 bfLoad=function(){};bmLoad=async function(){};
 // Bandar Vol di chart: ambil broksum saham itu dari server lalu hitung (dulu kosong kalau halaman Bandarmologi saham itu belum pernah dibuka).
-xdBm=async function(q){q=(q||'').toUpperCase();/* tanpa kode (screener seluruh pasar): muat bandarmologi seluruh pasar dari server sekali */if(!q){for(let k=0;k<300;k++){if(naBmAll())break;if(NA.err&&k>20)break;await new Promise(r=>setTimeout(r,100))}return BM.d||null}if(q&&!(BM.d&&BM.d.t&&BM.d.t[q])){for(let k=0;k<150;k++){if(naBandar(q))break;if(NA.err&&k>5)break;await new Promise(r=>setTimeout(r,100))}}return BM.d||null};
+xdBm=async function(q){q=(q||'').toUpperCase();/* tanpa kode (screener seluruh pasar): muat bandarmologi seluruh pasar dari server sekali */if(!q){for(let k=0;k<300;k++){if(naBmAll())break;if(NA.err&&k>20)break;await new Promise(r=>setTimeout(r,100))}return BM.d||null}if(NA.bmAll)naBmAll();if(q&&!(BM.d&&BM.d.t&&BM.d.t[q]&&(NA.bmAll||BM.d.dates.at(-1)===naHariAkhir()))){for(let k=0;k<150;k++){if(naBandar(q))break;if(NA.err&&k>5)break;await new Promise(r=>setTimeout(r,100))}}return BM.d||null};
 const bbH=()=>{const n=S.n==='r'?60:Math.min(20,+S.n||5);return [1,3,5,10,20,60].find(x=>x>=n)||60},bbSel=()=>{const q0=(S.q||'YP').toUpperCase();return (S.bbs?S.bbs:[/^[A-Z0-9]{2}$/.test(q0)?q0:'YP']).filter(x=>/^[A-Z0-9]{2}$/.test(x))};
 bbEnsure=async function(){throw new Error('Periode di luar 60 sesi terakhir')};
 const oBdet=P.bdet,oBbroker=P.bbroker,oBdm=P.bdm,oHub=P.saham,oTab=bdTab;

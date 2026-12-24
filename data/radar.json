@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-23 16:37 WIB",
- "baru": 9,
+ "upd": "2026-12-24 16:37 WIB",
+ "baru": 4,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -10,23 +10,65 @@
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
-  "Google Berita: 7",
+  "Google Berita: 9",
   "Google Berita: 8",
-  "Google Berita: 21",
-  "Google Berita: 32",
-  "Kontan (via Google): 100",
-  "Bisnis (via Google): 57",
-  "Kabar Bursa (via Google): 8",
-  "IDX Channel (via Google): 40",
-  "Google Berita: 10",
-  "Google Berita: 43",
-  "Google Berita: gagal (HTTP Error 429: Too Many Requests)",
+  "Google Berita: 15",
   "Google Berita: 45",
-  "Google Berita: 17",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 73",
+  "Kabar Bursa (via Google): 4",
+  "IDX Channel (via Google): 58",
+  "Google Berita: 9",
+  "Google Berita: 18",
+  "Google Berita: 38",
+  "Google Berita: 42",
+  "Google Berita: 18",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Kepemilikan Terdilusi Usai Rights Issue, Djajus Tak Lagi Jadi Pengendali YOII",
+   "link": "https://www.idxchannel.com/market-news/kepemilikan-terdilusi-usai-rights-issue-djajus-tak-lagi-jadi-pengendali-yoii",
+   "src": "IDX Channel",
+   "ts": 1798086780,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "YOII"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-24 16:37"
+  },
+  {
+   "t": "Dividen Saham Bank Mandiri (BMRI) 2026: Jadwal Cum Date, Besaran & Dividend Yield",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPb2RYTVFPOVpGeUQ0Q3VNYWFpbW9BOXM1X3NhbmlaYzFwa1dHMFp0aUVGN2pBQkpQZnBGbU5EMTBmREg0Njd2VTNkTzJSU083Q3NBUmpoeWFxVE84dVpKa1dwN1MwQ3NnaTV6QTU0RmpWQmJCeVVtWVVoelp5VXNlUWJzX29YdWZFcHNoY1lNMm0?oc=5",
+   "src": "Ajaib",
+   "ts": 1798082860,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BMRI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-24 16:37"
+  },
+  {
+   "t": "TOBA Teken Kontrak Jangka Panjang dengan PLN untuk PLTA Wado Senilai Rp10,38 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPX2VGYVZJMGVETFFIY05RamxMNGRhelJhSDBmWmVMZkJSY1dyY0hTRl9qaTlBbzZYdVV0LWhtY1BFQnlNWHgxOTlhWVY5VzRCem1lUkxudndxLWFFRUVQVjNaTElOUFRBZGRzRnRMcS1qaG9za0x5cmxFV25oUFdPZUdwMUZLVkRaV0JoVXBod1dpdWh4ek0ybnNBWnpoQUF0TjMxNzloSlE2UEJQSVA0LWNWQkZPS1ZEbWEtcG80Y9IBxAFBVV95cUxOZll2d09pMXJReTBucjA4QXVkM29WeXNSdTkxaktzRmdYd1JsVFhhTEhYYlFXU2JaWXNPbnh6V2pXNXQ2SUgxdlJyWkVjM05MVUpDdzNEbkpvMFBNcDl1RENuQzl1eGx2bHFYb1ZuUHJWMlB2NnJ3Ym1zdFpvMzBuT2dzYVpKS3dqa2E0R2ZzX3h0UlBoZnM3OXBxWW1oc0xpakI0VE9NeV82bll3NlZGUUNaWVlIQlpXN1BnWlBuWmJKRTVs?oc=5",
+   "src": "IDX Channel",
+   "ts": 1798066800,
+   "cat": "Kontrak / proyek",
+   "k": [
+    "TOBA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-24 16:37"
+  },
   {
    "t": "ITMG hingga GEMS, Ini Daftar 10 Emiten dengan Dividen Terbesar Sepanjang 2026",
    "link": "https://katadata.co.id/finansial/bursa/6b2b75062729d/itmg-hingga-gems-ini-daftar-10-emiten-dengan-dividen-terbesar-sepanjang-2026",
@@ -125,6 +167,20 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-23 16:37"
+  },
+  {
+   "t": "Bank Ina Perdana Raup Rp 750 Miliar lewat PMTHMETD",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRGllNzR5VUVGOVMwU0JCanZrNzZLTnpmMk9BRjhqQTZmU3IyUFhFZFJkcEV0NWtuZGM4Q3VhTGRVUzE0cXg4blZLRVlfbEFfLVFCb0x6U3ZRak5pNWVIcDQwMzdqSXdmNXcwNkNONk9JRGtYMjFFLWlwcmdpc2oxajZPaXU5d0RJMy1DRFBoUEsxTGpjbzhyOHU0NDlISDl5TWNz?oc=5",
+   "src": "JournalArta",
+   "ts": 1797988261,
+   "cat": "Private placement",
+   "k": [
+    "BINA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-24 16:37"
   },
   {
    "t": "Adhi Karya (ADHI) Alihkan Sisa Dana Rights Issue Rp378,69 Miliar Jadi Modal Kerja",
@@ -2523,76 +2579,6 @@
    ],
    "impact": "Tinggi",
    "found": "2026-11-25 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "AdhI Karya (ADHI) Hadapi Gugatan PKPU, Begini Penjelasan Manajemen",
-   "link": "https://stockwatch.id/adhi-karya-adhi-hadapi-gugatan-pkpu-begini-penjelasan-manajemen/",
-   "src": "StockWatch",
-   "ts": 1795511497,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "ADHI"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-24 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Wibowo Group Akuisisi 82,5% Saham MBSS Senilai Rp4,2 Triliun",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeHpTcHF5cGNVYWNmMUs5VmJQUTdNbk01WnVzX05Nd3k2Z0J2Umg3dmstNFoxVjc5MndHX3RLbEhQMFFuSldZRHhUeWdsWENPVmpFYzJjMjdQdkk5eWJ4T2E3MU5HSERPN1dpNFZ1WGNRZXlvc0FZUnNVNWZGM2ktRDZ3X05lS00?oc=5",
-   "src": "Beritakota",
-   "ts": 1795508220,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "MBSS"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-24 16:37",
-   "tahap": "",
-   "rinci": "Porsi 82,5%"
-  },
-  {
-   "t": "BEI Cabut Suspensi Saham INPS Milik Andry Hakim",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5TQjVNQUhDSGtsQXNBWlJJYjNmSWxzTEMtU25ma3ZhOGlsa2lXOS1taV9wMUgtWm5zelAzT0RzbDRsQ1RTQTJndkhoVTBIOTBhNDZHbzh0TVpOY1VoQlhMQjk0bWpRXzhwNUxSamFB?oc=5",
-   "src": "MediaKompeten",
-   "ts": 1795499406,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "INPS"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-24 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Suspensi PPGL Dibuka, Negosiasi Pengembangan Usaha Gagal",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQd1dVVlBWYVZoZmpBa0VSZ1Q0YzhoNE50czN6MFZId2tEQUZUdHZfdW41clR4c2d6cTkxeTlZbVNjRVBJdVhzXzVldzI0THlLY0tkODh2M1VkOHZGSkp1d01HWk0tVTJaX2Jzc3NVdDlkUmFHemQ0a0FyZWE2Rjl4LW5zbmQ?oc=5",
-   "src": "StockWatch.id",
-   "ts": 1795486953,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "PPGL"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-24 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "CDIA Siapkan Buyback Saham Rp1 Triliun hingga Februari 2027",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE12TmtyVjE0OE85cER2NGhoeDZCaWNTWGxCYnRCbV9CaTBqNEE1d2JCM1dUNHJuWUl6dTJpVk4tM0lWemE0SWltaUMyd0djcFh5VGdjMXNmb3l0OUtfMVVzemRxd0NIV3luaFBKMFotTQ?oc=5",
-   "src": "BeritaJejaring.co.id",
-   "ts": 1795430047,
-   "cat": "Buyback / dividen",
-   "k": [
-    "CDIA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-23 18:40",
    "tahap": "",
    "rinci": ""
   }

@@ -1,15 +1,12 @@
 # Isi mundur broksum lama (2025 ke belakang) per broker dari IDX Edge; permintaan pemilik 24 Des 2026.
 # Kode & hasil: cabang privat catatan-saham-api `broksum-mundur`. Log publik hanya jumlah dan tanggal. Belum dibaca aplikasi.
 name: Isi mundur broksum lama
-on:
-  schedule:
-    - cron: "35 18 * * *"   # 01.35 WIB, sesudah kuota harian reset; tidak memakai kuota bila semua tanggal sudah selesai
-    - cron: "35 0 * * *"    # 07.35 WIB: susulan bila jadwal malam terlewat
+on:   # manual saja (permintaan pemilik 27 Des 2026): jalankan malam SESUDAH semua robot harian selesai, sebelum 00.00 WIB
   workflow_dispatch:
     inputs:
       cadangan:
-        description: "Sisa kuota IDX Edge yang disisakan untuk robot harian; kosong = otomatis (0 saat libur s.d. 27 Des 2026, lalu 15000)"
-        default: ""
+        description: "Sisa kuota IDX Edge yang disisakan untuk robot harian (0 = boleh habis, karena data harian sudah selesai)"
+        default: "0"
       maks_hari:
         description: "Batas hari bursa di run ini"
         default: "600"

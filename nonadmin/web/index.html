@@ -3385,7 +3385,7 @@ const AIC_RE_INS=/insider|orang dalam|direksi|direktur|komisaris|pengendali/i,AI
 function aicKodeFitur(q){const ks=aicKodeDisebut(q||'');if(!ks.length&&AIC_RE_HK.test(q||'')){for(const w of String(q).match(/\b[A-Za-z]{4}\b/g)||[]){const u=w.toUpperCase();if(NM[u]&&!/^(HAKA|HAKI|YANG|SAJA|HARI|SESI|LAGI|JUGA|DARI|BISA)$/.test(u)&&!ks.includes(u))ks.push(u)}}if(!ks.length&&S.p==='saham'){try{ks.push(hubSync())}catch(e){}}return ks.slice(0,2)}
 /* ---- Harga wajar (27 Des 2026) ----
    Angkanya dari pita PBV yang sama dengan kartu "Valuasi pita PBV" di tab Fundamental (q3Live: harga penutupan terbaru, aksi korporasi dijaga).
-   Ditulis aplikasi, bukan AI. PBV wajar DuPont tidak dipakai: 407 emiten tanpa data dividen dihitung seolah laba ditahan semua, jadi ketinggian (BBRI). */
+   Ditulis aplikasi, bukan AI. PBV wajar DuPont (dari ROE dan dividen) sengaja tidak dicampur di sini. */
 const AIC_RE_HW=/harga (yang )?wajar|nilai wajar|wajar(nya)?\b|valuasi|\bmurah|\bmahal|kemahalan|kemurahan|under ?value|over ?value|fair value/i;
 function aicWajarKode(q){let ks=aicKodeDisebut(q||'');if(!ks.length&&S.p==='saham'){try{ks=[hubSync()]}catch(e){}}if(!ks.length)ks=aicKodeDisebut(AIC.qInv||'').slice(-1);return ks.slice(0,3)}
 function aicWajar(c){if(!FDJ||!c)return null;const q=q3Live(FDJ,c),b=q&&q.pb,s=htpPx(c),R=v=>'Rp '+N(v,0),P=v=>(v>0?'+':v<0?'−':'')+N(Math.abs(v),1)+'%',px=s?s.c:b&&b.px,hr=px?'Harga sekarang '+R(px)+(s?' (penutupan '+fd(s.d)+')':'')+'.':'';
@@ -3827,7 +3827,11 @@ function fdMed(J,x){if(!x)return{};fdLive(J);const F=J.f,si=F.indexOf('sektor'),
  const key=x.subind;if(FDM[key])return FDM[key];const E=Object.entries(J.d).filter(([k,r])=>r[si]==='Keuangan'&&r[ui]===key);if(E.length<5)return FDM[key]=fdMed(J,Object.assign({},x,{subind:''}));
  const md=(f,pos)=>{const i=F.indexOf(f);return mdv(E.map(([k,r])=>r[i]).filter(v=>v!=null&&isFinite(v)&&(!pos||v>0)))};
  return FDM[key]={pbv:pbvs(E),per:pers(E),roe:md('roe'),der:md('der'),npm:md('npm'),n:E.length,lab:key==='Banks'?'bank':key}}
-function fdJust(J,x){const q=J.q3&&J.q3[x.k],roe=x.roe;if(!(roe>0))return null;let rr=1;if(q&&q.li0>0){const dv=q.s&&q.s.div!=null?q.s.div:0;rr=Math.max(0,1-Math.min(1.5,dv/(q.li0*4/3)))}const g=Math.max(0,Math.min(DUPG,roe*rr,DUPK-2));return Math.min(6,Math.max(0.3,(roe-g)/(DUPK-g)))}
+/* 27 Des 2026: porsi laba yang dibagikan. (1) dividen di laporan 9 bulan; (2) bila tidak tercatat di situ, dividen ÷ laba laporan tahunan 2025 (contoh BBRI 92%);
+   (3) laporan 9 bulan terbaca rinci tetapi tanpa pos dividen = memang tidak membagi; (4) rincian tidak ada sama sekali = tidak diketahui, PBV wajar tidak dihitung. */
+function fdDiv(J,k){const q=J.q3&&J.q3[k];if(!q)return{na:1};const s=q.s,L=q.li0>0?q.li0*4/3:null;if(s&&s.div!=null)return{dv:s.div,dpr:L?Math.min(1.5,s.div/L):null,src:'9m'};
+ const l=J.lk25&&J.lk25[k],li=l&&l.li&&l.li[0];if(l&&l.div!=null&&li>0)return{dv:l.div,dpr:Math.min(1.5,l.div/li),src:'25'};return s?{dv:0,dpr:L?0:null,src:'nol'}:{na:1,dv:0,dpr:null}}
+function fdJust(J,x){const roe=x.roe;if(!(roe>0))return null;const v=fdDiv(J,x.k);if(v.na&&J.q3&&J.q3[x.k])return null;const rr=v.dpr!=null?Math.max(0,1-v.dpr):1;const g=Math.max(0,Math.min(DUPG,roe*rr,DUPK-2));return Math.min(6,Math.max(0.3,(roe-g)/(DUPK-g)))}
 function fdBkMed(J){if(FDM.__bk)return FDM.__bk;const L=Object.values(J.q3||{}).map(q=>q.bk).filter(Boolean),md=f=>{const v=L.map(b=>b[f]).filter(v=>v!=null&&isFinite(v)).sort((a,b)=>a-b);if(!v.length)return null;const h=v.length>>1;return v.length%2?v[h]:(v[h-1]+v[h])/2};return FDM.__bk={nim:md('nim'),casa:md('casa'),ldr:md('ldr'),cov:md('cov'),n:L.length}}
 const fdRow=(J,k)=>{const a=J.d[k];if(!a)return null;const o={k};J.f.forEach((f,i)=>o[f]=a[i]);const p=fdLive(J).px[k];if(p&&o.bv>0){const b=J.bpx&&J.bpx[k];o.pbv=p.c/o.bv;if(o.per>0&&b){const po=o.per;o.per=po*p.c/b;if(o.eps>=5&&Math.abs(b/po/o.eps-1)>.15){o.per=p.c/o.eps;o.perx=1}}o.lpx=p.c;o.lpd=p.d}if(aksBaru(k).length){o.pbv=null;o.per=null;o.aks=1}o.lolos=o.aks||fdWhy(o,J).length?0:1;return o};
 const fdN=(v,d=2,s='')=>v==null?'—':N(v,d)+s;
@@ -3976,15 +3980,16 @@ function dupCalc(J,k){const q0=J.q3&&J.q3[k];if(!q0)return null;let q=q0;try{con
  const a=mk(q.li,q.rev,q.aset,q.eki||q.ek),b=mk(q.li0,q.rev0,q.aset0,q.eki0);if(!a)return null;
  const roe=a.npm*a.ato*a.em*100,roe0=b?b.npm*b.ato*b.em*100:null,bank=row.sektor==='Keuangan';
  let drv=null;if(b&&b.npm>0&&a.npm>0){const dR=roe-roe0;const ch=[['m',Math.log(a.npm/b.npm)],['t',Math.log(a.ato/b.ato)],['l',Math.log(a.em/b.em)]].filter(z=>(z[1]>0)===(dR>0)).sort((u,v)=>Math.abs(v[1])-Math.abs(u[1]));drv=ch.length?ch[0][0]:null}
- const pbv=row.pbv>0&&row.pbv<1000?row.pbv:null;
+ /* 27 Des 2026: ROE dihitung dari ekuitas pemilik induk, jadi PBV pembandingnya juga harus memakai nilai buku induk (q.bv). PBV tabel BEI memakai ekuitas total; pada emiten berporsi nonpengendali besar (ICBP, INDF) harga wajarnya jadi ketinggian. */
+ const pxI=row.lpx||q.px,pbv0=!row.aks&&q.eki>0&&q.bv>0&&pxI>0?pxI/q.bv:row.pbv,pbv=pbv0>0&&pbv0<1000?pbv0:null;
  const levUp=b?a.em>b.em*1.05:false,hiLev=!bank&&a.em>3,extreme=roe>60;
  const salesFlat=q.rev0>0&&q.rev<=q.rev0*1.05,jump=q.li>0&&q.li0!=null&&(q.li0<=0||q.li>q.li0*1.5),noSales=jump&&salesFlat;
  const oneoff=(q.gli!=null&&q.gli>100)||noSales;
  const cfoNeg=!bank&&q.cfo!=null&&q.li>0&&q.cfo<0,cfoLow=!bank&&!cfoNeg&&q.cfo!=null&&q.li>0&&q.cfo<0.5*q.li;
  const nci=q.eki>0&&q.ek>0&&q.eki<0.75*q.ek?1-q.eki/q.ek:0;
  const s=q.s||{},opx=s.op,luar=opx!=null&&s.ebt>0?(s.ebt-opx+(s.intx||0))/s.ebt:null,core=opx!=null&&opx>0&&(luar==null||luar<=0.4)&&q.cfo!=null&&q.cfo>0;
- const dvNa=s.div==null,dv=dvNa?0:s.div,L25=q.li0>0?q.li0*4/3:null,dpr=L25?Math.min(1.5,dv/L25):null,rr=dpr==null?null:Math.max(0,1-dpr),gExp=rr!=null&&roe0!=null&&roe0>0?roe0*rr:null,gNext=rr!=null&&roe>0?roe*rr:null,gAct=q.gli!=null&&q.li0>0?q.gli:null,kej=gExp!=null&&gAct!=null?gAct-gExp:null,kaget=kej!=null&&dpr>=0.3&&kej>=5&&roe>=12&&gAct<100&&!oneoff&&!extreme&&!hiLev,kecewa=kej!=null&&dpr>=0.3&&kej<=-10;
- const gF=roe>0?Math.max(0,Math.min(DUPG,roe*(rr!=null?rr:1),DUPK-2)):null,fair=roe>0?Math.min(6,Math.max(0.3,(roe-gF)/(DUPK-gF))):null,disc=pbv&&fair?fair/pbv-1:null;
+ const dV=fdDiv(J,k),dvNa=!!dV.na,dvS=dV.src,dv=dV.dv,dpr=dV.dpr,rr=dpr==null?null:Math.max(0,1-dpr),gExp=rr!=null&&roe0!=null&&roe0>0?roe0*rr:null,gNext=rr!=null&&roe>0?roe*rr:null,gAct=q.gli!=null&&q.li0>0?q.gli:null,kej=gExp!=null&&gAct!=null?gAct-gExp:null,kaget=kej!=null&&dpr>=0.3&&kej>=5&&roe>=12&&gAct<100&&!oneoff&&!extreme&&!hiLev,kecewa=kej!=null&&dpr>=0.3&&kej<=-10;
+ const gF=roe>0&&!dvNa?Math.max(0,Math.min(DUPG,roe*(rr!=null?rr:1),DUPK-2)):null,fair=gF!=null?Math.min(6,Math.max(0.3,(roe-gF)/(DUPK-gF))):null,disc=pbv&&fair?fair/pbv-1:null;
  let cat='lain';
  if(roe<=0)cat='rugi';
  else if(!bank&&(hiLev||(b&&roe>roe0&&drv==='l')))cat='utang';
@@ -3994,7 +3999,7 @@ function dupCalc(J,k){const q0=J.q3&&J.q3[k];if(!q0)return null;let q=q0;try{con
  var sc=Math.min(roe,40)+(roe0!=null?Math.max(-10,Math.min(10,(roe-roe0)/2)):0)+(cat==='kualitas'?10:cat==='membaik'?5:cat==='balikU'?5:cat==='balik'?0:cat==='utang'?-15:0)+(disc!=null?Math.max(-10,Math.min(10,disc*10)):0)-(oneoff?8:0)-(extreme?15:0)-(cfoNeg?5:cfoLow?2:0);
  const cfrR=!bank&&s.cfr!=null&&q.rev>0?s.cfr/q.rev:null,liab=q.aset!=null&&q.ek!=null?q.aset-q.ek:null,cof=!bank&&s.intx>0&&liab>0?s.intx*4/3/liab:null,bungaOp=!bank&&s.intx>0&&opx!=null&&s.intx>Math.max(0,opx);
  sc+=(kaget?3:0)-(kecewa?3:0)-(bungaOp?5:0);
- return{k,row,q,a,b,roe,roe0,drv,dvNa,dv,dpr,rr,gExp,gNext,gAct,gF,kej,kaget,kecewa,cfrR,liab,cof,bungaOp,pbv,fair,disc,levUp,hiLev,oneoff,noSales,salesFlat,cfoNeg,cfoLow,nci,extreme,bank,cat,sc,core,luar,opx,op0:s.op0}}
+ return{k,row,q,a,b,roe,roe0,drv,dvNa,dvS,dv,dpr,rr,gExp,gNext,gAct,gF,kej,kaget,kecewa,cfrR,liab,cof,bungaOp,pbv,fair,disc,levUp,hiLev,oneoff,noSales,salesFlat,cfoNeg,cfoLow,nci,extreme,bank,cat,sc,core,luar,opx,op0:s.op0}}
 function kgtB(c){if(KGT0.p[c])return KGT0.p[c];const x=D.days['20261030'];if(!x)return null;const i=x.t.indexOf(c);return i<0?null:x.c[i]}
 function kgtNow(c){const s=hubSer(c);return s.length?s.at(-1):null}
 function kgtLine(c){const b=kgtB(c),n=kgtNow(c);if(!b)return '<div style="font-size:12px;margin-top:4px;color:#b45309">⚡ Baru masuk daftar kaget setelah 30/10/2026 (belum ada harga awal pantauan).</div>';if(!n)return '';const r=(n.c/b-1)*100;return `<div style="font-size:12px;margin-top:4px">⚡ Pantauan sejak 30/10/2026: Rp ${N(b,0)} → Rp ${N(n.c,0)} (<b class="${r>=0?'up':'dn'}">${r>=0?'+':''}${N(r,1)}%</b>)</div>`}
@@ -4004,9 +4009,10 @@ function dupWhy(d){const P=v=>N(v*100,1)+'%',X=v=>N(v,2)+'×',w=[];const up=d.ro
  w.push('ROE '+N(d.roe,1)+'%'+(d.roe0!=null?' ('+(d.roe>=d.roe0?'naik ':'turun ')+N(Math.abs(d.roe-d.roe0),1)+' poin)':'')+(d.drv?', terutama karena '+W[d.drv]:'')+'.');
  if(d.b)w.push('Margin '+P(d.b.npm)+' → '+P(d.a.npm)+'; perputaran aset '+X(d.b.ato)+' → '+X(d.a.ato)+'; leverage '+X(d.b.em)+' → '+X(d.a.em)+'.');
  else w.push('Margin '+P(d.a.npm)+', perputaran aset '+X(d.a.ato)+', leverage '+X(d.a.em)+'.');
- if(d.pbv&&d.fair)w.push('PBV '+X(d.pbv)+' vs wajar ~'+X(d.fair)+' (= (ROE '+N(d.roe,1)+'% − tumbuh '+N(d.gF,1)+'%) ÷ ('+DUPK+'% − '+N(d.gF,1)+'%); harga wajar ≈ Rp '+N(d.fair*((d.row&&d.row.lpx)||d.q.px)/d.pbv,0)+')'+(d.disc>0.15?' → terlihat murah.':d.disc<-0.15?' → terlihat mahal.':' → kurang lebih wajar.'));
+ if(d.pbv&&d.fair)w.push('PBV '+X(d.pbv)+(d.nci?' (ekuitas induk)':'')+' vs wajar ~'+X(d.fair)+' (= (ROE '+N(d.roe,1)+'% − tumbuh '+N(d.gF,1)+'%) ÷ ('+DUPK+'% − '+N(d.gF,1)+'%); harga wajar ≈ Rp '+N(d.fair*((d.row&&d.row.lpx)||d.q.px)/d.pbv,0)+')'+(d.disc>0.15?' → terlihat murah.':d.disc<-0.15?' → terlihat mahal.':' → kurang lebih wajar.'));
+ if(d.dvNa&&d.roe>0)w.push('PBV wajar tidak dihitung karena data dividennya belum ada.');
  if(d.q.pb)w.push(d.q.pb.ok===0?'Pita PBV saham ini tidak andal (nilai buku atau PBV-nya berubah terlalu jauh), jadi tidak dipakai sebagai harga wajar.':'Pita PBV 1 tahun: harga wajar moderat Rp '+N(d.q.pb.fm,0)+' ('+(d.q.pb.mid>0?'+':'')+N(d.q.pb.mid,0)+'% dari harga).');
- if(d.gExp!=null)w.push((d.dvNa?'Tidak tercatat pembayaran dividen di 9M 2026, jadi laba 2025 dianggap ditahan semua':'Dividen dibayar 9M '+fdRp(d.dv)+' ≈ '+N(d.dpr*100,0)+'% dari laba 2025 (perkiraan), laba ditahan '+N(d.rr*100,0)+'%')+'. Pertumbuhan wajar dari laba ditahan (SGR = ROE tahun lalu × laba ditahan) ≈ '+N(d.gExp,1)+'% per tahun'+(d.gAct!=null?', nyatanya laba 9M tumbuh '+(d.gAct>=0?'+':'')+N(d.gAct,1)+'% → '+(d.kaget?'⚡ saham "kaget": sudah bagi dividen besar tapi labanya tetap tumbuh melampaui SGR.':d.kej>=3?'di atas SGR.':d.kecewa?'jauh di bawah SGR (pasar bisa kecewa).':d.kej<=-3?'di bawah SGR.':'sesuai SGR.'):'.')+(d.gNext!=null?' Dengan ROE sekarang, pertumbuhan wajar tahun depan ≈ '+N(d.gNext,1)+'% per tahun bila porsi dividen sama.':''));
+ if(d.gExp!=null)w.push((d.dvS==='nol'?'Laporan 9M 2026 tidak mencatat pembayaran dividen, jadi laba 2025 dianggap ditahan semua':d.dvS==='25'?'Dividen dari laporan tahunan 2025: '+fdRp(d.dv)+' ≈ '+N(d.dpr*100,0)+'% dari laba 2025, laba ditahan '+N(d.rr*100,0)+'%':'Dividen dibayar 9M '+fdRp(d.dv)+' ≈ '+N(d.dpr*100,0)+'% dari laba 2025 (perkiraan), laba ditahan '+N(d.rr*100,0)+'%')+'. Pertumbuhan wajar dari laba ditahan (SGR = ROE tahun lalu × laba ditahan) ≈ '+N(d.gExp,1)+'% per tahun'+(d.gAct!=null?', nyatanya laba 9M tumbuh '+(d.gAct>=0?'+':'')+N(d.gAct,1)+'% → '+(d.kaget?'⚡ saham "kaget": sudah bagi dividen besar tapi labanya tetap tumbuh melampaui SGR.':d.kej>=3?'di atas SGR.':d.kecewa?'jauh di bawah SGR (pasar bisa kecewa).':d.kej<=-3?'di bawah SGR.':'sesuai SGR.'):'.')+(d.gNext!=null?' Dengan ROE sekarang, pertumbuhan wajar tahun depan ≈ '+N(d.gNext,1)+'% per tahun bila porsi dividen sama.':''));
  if(d.cfrR!=null)w.push('Kas diterima dari pelanggan '+N(d.cfrR*100,0)+'% dari penjualan'+(d.cfrR>=0.9?' (bagus).':d.cfrR>=0.8?' (cukup).':' (rendah).'));
  if(d.bank){const bk=d.q.bk;w.push('Bank/keuangan: leverage tinggi itu normal (dana nasabah tercatat sebagai utang), jadi tidak dicap waspada utang'+(bk?'. NIM ≈ '+N(bk.nim,1)+'%, CASA '+N(bk.casa,0)+'%, LDR '+N(bk.ldr,0)+'%, cadangan '+N(bk.cov,1)+'% dari kredit.':'.'))}
  if(d.cat==='balikU')w.push('✓ Laba dari usaha inti: laba usaha '+fdRp(d.opx)+(d.op0!=null?' (tahun lalu '+fdRp(d.op0)+')':'')+(d.luar!=null?', hanya '+N(Math.max(0,d.luar*100),0)+'% laba sebelum pajak dari luar usaha':'')+', arus kas operasi '+fdRp(d.q.cfo)+'.');

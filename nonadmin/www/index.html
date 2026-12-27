@@ -3280,7 +3280,9 @@ function aicRingkasSaham(c){try{const SR=hubSer(c);if(!SR.length)return'';const 
 /* 20 Nov 2026: kode dikenali juga bila belum ada di daftar nama (mis. MPPA, ISAP, PURA, NANO) asal ada di data harga; sampai 8 kode */
 const AIC_KATA=new Set('DARI DATA YANG SAJA JUGA LAGI BISA AKAN ATAU DONG KASI KASIH COBA MANA BAGI SAMA PADA HARI SESI TAHU TAU MINTA BUAT BELI JUAL NAIK TURUN LIAT LIHAT SUDA UDAH BARU LAMA BANK SAYA AKUN APAKAH APAH KALO KALAU MANA SINI SITU'.split(' '));
 function aicKodeAda(u){if(NM[u])return true;try{const x=D.days[dates.at(-1)];return!!(x&&x.t.includes(u))}catch(e){return false}}
-function aicKodeDisebut(q){const ada=new Set(),kecil=/saham|emiten|kode|analisa|analisis/i.test(q);for(const w of q.match(/\b[A-Za-z]{4}\b/g)||[]){const u=w.toUpperCase();if((w===u||(kecil&&!AIC_KATA.has(u)))&&aicKodeAda(u))ada.add(u)}return[...ada].slice(0,8)}
+/* 27 Des 2026: kode huruf kecil dikenali tanpa kata "saham" ("harga wajar bbri brp"), kecuali kode yang juga kata sehari-hari (naik, guna, kota…); kode itu tetap perlu huruf besar atau kata "saham". */
+const AIC_BIASA=new Set('NAIK BAIK BELI BUKA CUAN DATA EMAS BANK ASLI DADA BOLA BUAH DAYA KOTA KOPI JAWA AYAM IKAN ROTI PADI BATA BAJA KAYU KEJU JELI NASI MEJA LABA MARI MEGA JAYA RAJA RATU BALI AREA ATAP AWAN SAGE LUCK LIVE LINK CENT META CITY LIFE LION LEAD PART PACK PLAN PLAY FIRE FAST FOOD FISH GOLD GOLF GOOD HOPE HOME HERO IDEA KING LAND MAIN MARK MINE NICE NINE PIPA POLA POOL PRAY PURE PURA REAL RISE ROCK SAFE SAME SOUL STAR SURE TALK TAXI TECH TOOL TOTO TRUE UANG UNIT WINE WIFI WOOD WOWS ZONE KLAS GULA GUNA AUTO BIKE BIRD BELL BEST BLOG BLUE BOAT BOSS CAMP CARE CARS CASH CASA CHIP COAL COIN DEAL DEFI EAST EDGE ELIT FILM FORE HEAL KIOS SILO ZINC ARTI TAMU LAJU HILL HITS HIGH NEST SOFA BOLT BULL BEEF BEER DEWI AKSI RUNS SHIP PORT SONA VIVA KOIN KUAS LUCY TARA GEMA PALM BABY HADE'.split(' '));
+function aicKodeDisebut(q){const ada=new Set(),kecil=/saham|emiten|kode|analisa|analisis/i.test(q);for(const w of q.match(/\b[A-Za-z]{4}\b/g)||[]){const u=w.toUpperCase();if((w===u||(!AIC_KATA.has(u)&&(kecil||!AIC_BIASA.has(u))))&&aicKodeAda(u))ada.add(u)}return[...ada].slice(0,8)}
 /* Data lengkap per saham dari server (sama dengan MCP ringkasan_saham + fundamental): harga & MA, Clean Buy, bandar 5 sesi, broker 5 sesi, profil, rasio */
 const AIC_SH={};
 window.sahamSiap=function(kode){if(typeof CSW==='undefined'||typeof csDev!=='function'||!kode)return Promise.resolve();if(AIC_SH[kode])return AIC_SH[kode].p||Promise.resolve();
@@ -3381,7 +3383,21 @@ window.akumTeks=function(q){const tg=d=>d?String(d).slice(6,8)+'/'+String(d).sli
  return'=== DAFTAR SAHAM SELURUH PASAR MENURUT KESIMPULAN BROKER (hitung otomatis dari broksum harian) ===\n'+L.join('\n')+'\nATURAN JAWABAN: ini jawaban utama untuk pertanyaan daftar saham akumulasi/distribusi seluruh pasar. Sebut kode saham dari daftar ini apa adanya dengan skornya; jangan menambah saham yang tidak ada di daftar dan jangan memakai tabel halaman lain sebagai pengganti. Sebut tanggal data dan bahwa hanya saham bernilai transaksi minimal yang tertulis. Skor = selisih lot 5 broker net beli teratas dan 5 broker net jual teratas, dibagi jumlah keduanya (≥ +10% Akumulasi). 5 sesi = sekitar seminggu, 20 sesi = sekitar sebulan; bila periode tidak disebut tampilkan keduanya dan beri tahu bisa dipilih ("5 sesi" atau "20 sesi"). Ini sinyal dari data broksum, bukan rekomendasi beli. Jangan memakai kata "verdik".\n'};
 const AIC_RE_INS=/insider|orang dalam|direksi|direktur|komisaris|pengendali/i,AIC_RE_ASG=/asing|foreign/i,AIC_RE_KW=/kuartal|quarter|\bq[1-4]\b|laba|pendapatan|penjualan|kinerja|laporan keuangan/i;
 function aicKodeFitur(q){const ks=aicKodeDisebut(q||'');if(!ks.length&&AIC_RE_HK.test(q||'')){for(const w of String(q).match(/\b[A-Za-z]{4}\b/g)||[]){const u=w.toUpperCase();if(NM[u]&&!/^(HAKA|HAKI|YANG|SAJA|HARI|SESI|LAGI|JUGA|DARI|BISA)$/.test(u)&&!ks.includes(u))ks.push(u)}}if(!ks.length&&S.p==='saham'){try{ks.push(hubSync())}catch(e){}}return ks.slice(0,2)}
-async function aicSiapBaru(q){const ks=aicKodeFitur(q),J=[];
+/* ---- Harga wajar (27 Des 2026) ----
+   Angkanya dari pita PBV yang sama dengan kartu "Valuasi pita PBV" di tab Fundamental (q3Live: harga penutupan terbaru, aksi korporasi dijaga).
+   Ditulis aplikasi, bukan AI. PBV wajar DuPont tidak dipakai: 407 emiten tanpa data dividen dihitung seolah laba ditahan semua, jadi ketinggian (BBRI). */
+const AIC_RE_HW=/harga (yang )?wajar|nilai wajar|wajar(nya)?\b|valuasi|\bmurah|\bmahal|kemahalan|kemurahan|under ?value|over ?value|fair value/i;
+function aicWajarKode(q){let ks=aicKodeDisebut(q||'');if(!ks.length&&S.p==='saham'){try{ks=[hubSync()]}catch(e){}}if(!ks.length)ks=aicKodeDisebut(AIC.qInv||'').slice(-1);return ks.slice(0,3)}
+function aicWajar(c){if(!FDJ||!c)return null;const q=q3Live(FDJ,c),b=q&&q.pb,s=htpPx(c),R=v=>'Rp '+N(v,0),P=v=>(v>0?'+':v<0?'−':'')+N(Math.abs(v),1)+'%',px=s?s.c:b&&b.px,hr=px?'Harga sekarang '+R(px)+(s?' (penutupan '+fd(s.d)+')':'')+'.':'';
+ const kosong=w=>({ok:0,t:'**Harga wajar '+c+'**\n'+(hr?hr+'\n\n':'')+'Belum bisa dihitung dengan andal, jadi angkanya tidak ditampilkan.\nAlasannya: '+w+'.'});
+ if(!q)return kosong('laporan 9 bulan '+c+' belum ada di data');if(!b)return kosong('ekuitas negatif, nilai buku tidak lengkap, atau riwayat harga kurang dari 150 hari');
+ if(b.ok===0||b.sp)return kosong(((b.why&&b.why.length?b.why:['kebiasaan PBV-nya berubah terlalu jauh']).join('; ')).replace(/\.$/,'').replace(/(\d)\.(\d)/g,'$1,$2'));
+ const x=px,u=v=>P((v/x-1)*100),pos=x<b.fk?'di bawah batas bawah: lebih murah dari kebiasaannya setahun terakhir. Cek juga kenapa pasar menghargainya rendah':x<=b.fm?'di antara batas bawah dan tengah: cenderung murah dibanding kebiasaannya':x<=b.fa?'di antara batas tengah dan atas: cenderung mahal dibanding kebiasaannya':'di atas batas atas: lebih mahal dari kebiasaannya setahun terakhir',tg=d=>fd('20'+d);
+ return{ok:1,t:'**Harga wajar '+c+'**\n'+hr+'\n\n- Batas bawah: **'+R(b.fk)+'** ('+u(b.fk)+')\n- Tengah: **'+R(b.fm)+'** ('+u(b.fm)+')\n- Batas atas: **'+R(b.fa)+'** ('+u(b.fa)+')\n\nSekarang '+pos+'.\n\nDihitung dari kebiasaan PBV '+c+' setahun ('+tg(b.dari)+' sampai '+tg(b.sampai)+') dikali nilai buku laporan 30 Sep 2026. Ini perkiraan, bukan rekomendasi.'}}
+/* pertanyaan yang memang hanya menanyakan harga wajar dijawab langsung tanpa memakai jatah AI; "kenapa murah", perbandingan, dan daftar tetap ke AI dengan angka ini di DATA */
+function aicWajarLangsung(q){if(!AIC_RE_HW.test(q||'')||/kenapa|mengapa|knp|sebab|alasan|jelaskan|arti|apa itu|maksud|cara|rumus|banding|sektor|broker|bandar|asing|laba|dividen|daftar|list|carikan|saham (apa|mana)|apa (saja|aja)/i.test(q))return null;const L=aicWajarKode(q).map(aicWajar).filter(Boolean);return L.length?L.map(x=>x.t).join('\n\n'):null}
+function aicWajarTeks(q){if(!AIC_RE_HW.test(q||''))return'';return aicWajarKode(q).map(aicWajar).filter(Boolean).map(x=>'=== '+x.t.replace(/\*\*/g,'').replace('\n',' ===\n')+'\n').join('\n')}
+async function aicSiapBaru(q){const ks=aicKodeFitur(q),J=[];if(AIC_RE_HW.test(q||''))J.push(fdLoad());
  if(window.sahamSiap)aicKodeDisebut(q||'').forEach(k=>J.push(sahamSiap(k)));
  if(AIC_RE_INS.test(q||'')&&window.insiderSiap){if(ks.length)ks.forEach(k=>J.push(insiderSiap(k)));else J.push(insiderSiap(''))}
  if(AIC_RE_ASG.test(q||'')&&window.asingSiap)ks.forEach(k=>J.push(asingSiap(k)));
@@ -3390,7 +3406,7 @@ async function aicSiapBaru(q){const ks=aicKodeFitur(q),J=[];
  if(AIC_RE_HK.test(q||'')&&window.hakaSiap){if(ks.length)ks.forEach(k=>J.push(hakaSiap(k,q)));else J.push(hakaSiap('',q))}
  if(aicAkmYa(q)&&window.akumSiap)J.push(akumSiap(q));
  if(J.length)await Promise.race([Promise.all(J.map(p=>Promise.resolve(p).catch(()=>{}))),new Promise(r=>setTimeout(r,7000))])}
-function aicTeksBaru(q){const ks=aicKodeFitur(q);let t='';
+function aicTeksBaru(q,tanpaW){const ks=aicKodeFitur(q);let t='';if(!tanpaW)try{t=aicWajarTeks(q)}catch(e){}
  try{if(window.sahamTeks)aicKodeDisebut(q||'').forEach(k=>t+=sahamTeks(k));if(AIC_RE_INS.test(q||'')&&window.insiderTeks){if(ks.length)ks.forEach(k=>t+=insiderTeks(k));else t+=insiderTeks('')}
  if(AIC_RE_ASG.test(q||'')&&window.asingTeks)ks.forEach(k=>t+=asingTeks(k));
  if(AIC_RE_BR.test(q||'')&&!/untung.?rugi|floating|mengambang|nyangkut|sangkut/i.test(q||'')&&window.brokerTeks)ks.forEach(k=>t+=brokerTeks(k,q));
@@ -3408,6 +3424,7 @@ const aicNamaDisebut=t=>/(ada di|di saham|saham apa|pegang|punya|milik|investor|
 function aicKonteks(maks,hp,q,tanpaLain){const lab=aicLabel();let kop='';
  if(S.p==='saham'){try{kop=aicRingkasSaham(hubSync())}catch(e){}}
  for(const c of aicKodeDisebut(q||''))if(!kop.includes('Saham '+c+' '))kop+=(kop?'\n':'')+aicRingkasSaham(c);
+ if(!tanpaLain)try{const w=aicWajarTeks(q);if(w)kop=w+(kop?'\n'+kop:'')}catch(e){}
  const H=aicHalaman();let teks=H.t,lain='';const tabelLain=[];
  /* halaman lain yang disebut di pertanyaan */
  const hl=tanpaLain?[]:aicCariHalaman(q||'').slice(0,hp?1:2);
@@ -3421,7 +3438,7 @@ function aicKonteks(maks,hp,q,tanpaLain){const lab=aicLabel();let kop='';
  teks=teks.replace(/⟦TABEL (\d+)⟧/g,(_,i)=>{const T=H.tabel[i-1];return T?'[Tabel '+i+']\n'+aicTabelTeks(T,Math.max(perTabel,600),hp?5:0):''});
  if(kop.length+teks.length>maks)teks=teks.slice(0,Math.max(500,maks-kop.length))+'\n…(halaman dipotong)';
  let inv='';if(!tanpaLain&&aicNamaDisebut(AIC.qInv||q)){const R=aicInvestor(AIC.qInv||q);if(R){inv='\n=== Hasil "Cari investor" untuk "'+R.nm+'" (data Pemegang Saham ≥1% & ≥5%, '+R.A.length+' kepemilikan) ===\nKode | Investor | % | Sumber\n'+R.A.slice(0,hp?15:60).map(a=>a[0]+' | '+a[1]+' | '+(a[2]==null?'—':String(a[2]).replace('.',','))+'% | '+a[3]).join('\n')+'\n';hl.push('pmgi')}}
- const baru=tanpaLain?'':aicTeksBaru(AIC.qInv||q);
+ const baru=tanpaLain?'':aicTeksBaru(AIC.qInv||q,1);
  return{lab,teks:(kop?kop+'\nIsi halaman:\n':'')+teks+lain+inv+baru,tabel:H.tabel,tabelLain,lainLab:hl}}
 /* model kecil di HP: aturan pendek dan tegas (aturan panjang justru membuatnya bingung) */
 /* Kamus istilah Catatan Saham untuk AI (dari keterangan aplikasi & dokumen rumus); jangan sebut nama sumber data pihak lain. */
@@ -3449,6 +3466,7 @@ const AIC_KAMUS='KAMUS ISTILAH CATATAN SAHAM (pakai arti ini, jangan menebak art
 '- (3) Broker yang menyambar sedikit tapi antri beli besar dan net besar bisa jadi pembeli sebenarnya (MNCN: HAKA 45% tetapi GR net +186.623). Crossing = lot pembeli sama dengan penjual; diberi label hanya bila satu pasangan ≥ 25% lot dan ≥ Rp 1 miliar, tanpa label bukan berarti tidak ada. Data satu hari bukan tren dan tidak memastikan harga naik.\n'+
 '- Menu lain (jelaskan artinya, sarankan buka menunya, jangan mengarang angka bila tidak ada di DATA): Heatmap Sektor = perubahan harga per sektor berbobot nilai transaksi satu hari. Top Gainer & Loser mode Periode = perubahan harga antara dua tanggal bebas (tanpa penyesuaian split, lonjakan ekstrem perlu dicek). Bandar Vol Hijau Konsisten = saham dengan Bandar Volume positif n hari berturut-turut. Radar Keterbukaan = berita/keterbukaan terbaru dari judul media (bukan dokumen resmi). Siklus Ekonomi = PDB, inflasi, BI-Rate.\n'+
 '- PBV WAJAR BUKAN harga ÷ BVPS (itu PBV sekarang). PBV wajar dihitung aplikasi dari ROE, laju pertumbuhan, dan porsi laba yang dibagikan (imbal hasil yang disyaratkan 12%); hasilnya ada di menu Screener → DuPont Analysis dan tab Fundamental per saham. Jangan menghitung atau menebak angkanya; bila tidak ada di DATA, arahkan ke menu itu.\n'+
+'- HARGA WAJAR: bila DATA memuat "Harga wajar KODE", pakai tiga angkanya persis (batas bawah, tengah, atas) dan sebut itu perkiraan dari kebiasaan PBV setahun. Bila tertulis belum bisa dihitung dengan andal, sampaikan alasannya dan jangan memberi angka.\n'+
 '- DILARANG MENGISI ANGKA SENDIRI: ekuitas, jumlah saham, BVPS, harga, dan rasio hanya dari DATA. Bila saham yang ditanya tidak punya angka itu di DATA (mis. pertanyaan diajukan dari halaman lain), tulis "angka ini tidak ada di data halaman ini" dan sarankan membuka Profil Emiten → Fundamental saham itu. Lebih baik menjawab singkat tanpa angka daripada menulis angka tebakan.\n'+
 '- MENJELASKAN KENAPA LABA NAIK ATAU TURUN: jangan menyimpulkan "efisiensi", "margin membaik", atau "beban bunga lebih ringan" kecuali angkanya ada di DATA dan searah. (a) Cek margin laba kotor: bila turun, jangan sebut efisiensi. (b) Bila laba naik lebih dari 100% sementara pendapatan naik jauh lebih kecil, atau sebagian besar laba 9 bulan jatuh di satu kuartal, katakan lonjakan itu kemungkinan datang dari pos di luar usaha utama (untung nilai wajar investasi, selisih kurs, jual aset, untung sekali) dan sarankan cek rincian di laporan keuangan. (c) Bila DATA tidak memuat laba usaha atau pos lain-lain, katakan terus terang penyebabnya belum bisa dipastikan. (d) Beban bunga: sebut naik atau turun hanya bila ada di DATA; rasio utang turun bisa karena ekuitas membesar oleh laba, bukan karena utang berkurang.\n'+
 '- Semua hasil adalah catatan analisis, bukan rekomendasi beli/jual.';
@@ -3716,6 +3734,7 @@ async function aicKirim(){if(AIC.busy)return;const ta=$('#aict'),foto=AIC.foto||
  AIC.msgs.push({r:'u',t:q,img:foto||null},{r:'a',t:'',done:false});const jw=AIC.msgs.at(-1);
  const fm=!foto&&aicFormulaTanya(AIC.qInv);
  {const hl=foto?null:aicHargaLangsung(q);if(hl){jw.t=hl.t;jw.fm=hl.fm;jw.done=true;jw.sb='Sumber: data harga Catatan Saham, dihitung langsung (bukan tebakan AI)';return aicDraw()}}
+ {const hw=foto?null:aicWajarLangsung(q);if(hw){jw.t=hw;jw.done=true;jw.sb='Dihitung aplikasi, bukan tebakan AI';return aicDraw()}}
  const ls=foto||(fm&&/formula|rumus/i.test(AIC.qInv))?null:aicDaftarLangsung(q,k);
  if(ls){jw.t=ls;jw.done=true;jw.sb='Sumber: tabel Catatan Saham';return aicDraw()}
  AIC.busy=true;AIC.batal=false;const no=++AIC.no;AIC.viaHp=hp;aicDraw();

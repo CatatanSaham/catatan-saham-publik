@@ -189,6 +189,10 @@ jobs:
                   item = {}
                   if ticker in fund.get("q3", {}):
                       item["q3"] = fund["q3"][ticker]
+                      # 27 Des 2026: dividen 9 bulan tidak terbaca -> bawa dividen & laba laporan tahunan 2025 (PBV wajar /dupont)
+                      lk = (fund.get("lk25") or {}).get(ticker) or {}
+                      if (item["q3"].get("s") or {}).get("div") is None and lk.get("div") is not None and (lk.get("li") or [0])[0]:
+                          item["lk25"] = {"div": lk["div"], "li": lk["li"][0]}
                   if ticker in fund.get("d", {}):
                       item["latest"] = dict(zip(legacy_fields, fund["d"][ticker]))
                   if ticker in fund.get("prof", {}):

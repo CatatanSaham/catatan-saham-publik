@@ -1,32 +1,160 @@
 {
- "upd": "2026-12-27 16:37 WIB",
- "baru": 7,
+ "upd": "2026-12-28 16:38 WIB",
+ "baru": 9,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: 25",
+  "Katadata: gagal (The read operation timed out)",
   "CNBC Indonesia: 100",
-  "Kontan: gagal (HTTP Error 403: Forbidden)",
+  "Kontan: 25",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Kabar Bursa: 50",
-  "Google Berita: 2",
+  "Kabar Bursa: gagal (HTTP Error 403: Forbidden)",
+  "Google Berita: 8",
   "Google Berita: 0",
+  "Google Berita: 10",
+  "Google Berita: 18",
+  "Kontan (via Google): 83",
+  "Bisnis (via Google): 19",
+  "Kabar Bursa (via Google): 29",
+  "IDX Channel (via Google): 3",
   "Google Berita: 7",
-  "Google Berita: 12",
-  "Kontan (via Google): 47",
-  "Bisnis (via Google): 17",
-  "Kabar Bursa (via Google): 39",
-  "IDX Channel (via Google): 1",
-  "Google Berita: 0",
-  "Google Berita: 7",
-  "Google Berita: 15",
-  "Google Berita: 19",
-  "Google Berita: 9",
+  "Google Berita: 10",
+  "Google Berita: 33",
+  "Google Berita: 32",
+  "Google Berita: 10",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "ADCP Ajukan Pinjaman Rp173 Miliar ke ADHI, Ini Progres Pemulihan Suspensi Saham",
+   "link": "https://stockwatch.id/adcp-ajukan-pinjaman-rp173-miliar-ke-adhi-ini-progres-pemulihan-suspensi-saham/",
+   "src": "StockWatch",
+   "ts": 1798449948,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "ADCP",
+    "ADHI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "Penuhi Free Float, KIAS Kaji Divestasi hingga Rights Issue",
+   "link": "https://www.idxchannel.com/market-news/penuhi-free-float-kias-kaji-divestasi-hingga-rights-issue",
+   "src": "IDX Channel",
+   "ts": 1798449000,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "KIAS"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "SMCB Gelar RUPSLB 14 Januari 2027, Minta Restu Go Private dan Delisting",
+   "link": "https://stockwatch.id/smcb-gelar-rupslb-14-januari-2027-minta-restu-go-private-dan-delisting/",
+   "src": "StockWatch",
+   "ts": 1798444762,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "SMCB"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Jadwal 14 Januari 2027",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "Perkuat Modal Perusahaan, Asuransi Bintang (ASBI) Siapkan Rights Issue di 2027",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeGRDbXdjeVI2SlZEZjhKcUllZ19rYTFXeFFJZkVDZ1lKX0gtVVBZeXdkNjloQkxLdGhjNGI2UUU0OUJkaVF1dmVvZkY4eE4yRXRVSHY2ak9FZW9xRm8wMUQ1bVp3VEoyMmNiWGlUdHAtMGRtTGtLa094SFJnR0VjcDRIeHk0YVgyTF9ieUVqN1FmVXRtbXdtOGttQmswUGxBVmg5MGc2ejZVNkZmUDlJMk5KRjd3bGZ2?oc=5",
+   "src": "Media Asuransi News",
+   "ts": 1798439400,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "ASBI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "Saham FREN Delisting: Status dan Merger XLSmart (EXCL)",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOeDdVTkpFZk91UHlmUHczeXZoQVMxQzg3dG5XcTAxSGluOEVzdWRuTVNlbGQ3dEE3clo0NzJESWZwRFh4d182aXlCVGxSeGpSeXBocTNUdHhUNkt1bm1GWERxcFFsSmhhQ0dZWDFEbWpaOGpLZm9JQ1ZhRHZFVzFEYnU3ZTA?oc=5",
+   "src": "Pluang",
+   "ts": 1798433820,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "EXCL"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "Saham PTPP Milik Siapa? Profil PP (Persero), Bisnis BUMN, dan Status Suspensi BEI",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONi1ob0twWHlpZnZYdzg4c1lCYk9jcnFyQjVVUzQ4WEE4bENtSnhZZVZWQ051dnRsNk5kY2wwSlJXQjJrUVlBLU8tTjN5bEVoRHJNNHlfM2NBWjltYlRYZjlhR3laaWkwY01LaG5wLWJGMXZDS0ZQQVF2U2NLczFtTVpn?oc=5",
+   "src": "Pluang",
+   "ts": 1798432920,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "PTPP"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "IBST Umumkan Dividen Interim Rp150 Miliar Jelang Delisting",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Za0xLS1M0VUxWSnJ4Z1ZBLTFOdmtfMDJDMUFrRDdGLXRBNTAtUU5EMzBrU0Q4NS1BVzNBMEwzZ3BkYkIwRkxPaVNCYnc4eFdDaUdkQkk2MWpuLU1BNlhpZXF4ZkZFbW9fREVDZnR2NA?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1798426411,
+   "cat": "Buyback / dividen",
+   "k": [
+    "IBST"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "BEI Cabut Suspensi Saham VOKS, Kembali Diperdagangkan 28 Desember 2026",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORm9IUUlaWmdYcFl5Nno4ejFBZ0p3UjU4dWlSNk5QS1JrWXlIU2Y4cEpFU1Q5UTFIbXZfUkZuY21mTGEycGlXOXNURDZwLW1LckQ2UkNkV0F4X1ZBVkpnQTVEcWVxYVExaDJRNXBtRW8yT0pGOGlHRmJSUEpyUm80RGpvM01EcUItS0U0eTluWTlIZmpDdklz?oc=5",
+   "src": "StockWatch.id",
+   "ts": 1798423652,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "VOKS"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "BMRI hingga TLKM Tebar Dividen Jumbo, Yield Historis Tembus 12%",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYVNNaDFyZzJwek1zRWJQdUt3S2d4S0l0YXFYVzlGTHMxak84RDlEUzJqNUhZc2FoSU9uM084WmpzMHpjSlVBOUNZdm12XzU5X0E0aGsxemlfaXQtbjlqTHc4c2dRcUszRWNESkFfTUdXQVoyWWVPRzBkaTA4Z2xvekNKRzBGbldJbERDWjRtc2VaazFMdm1mQVpRNDM4WDNt0gGmAUFVX3lxTFBZaWxzckhPLVNjUDVCR3hoWk1kZk1kN19CZXpoOU1iN0pQMktwbEwxWnVGM09KWF9WV0d3QmNyVEV0aXp5TTBzclJQRGJ1UUpJNGRvbnZ3MC1nZUlUY280b1lKenZfejJaLU1wTTdaNXpscDl5WDRxZk45aW1IZmlqRVJmdUEwV0hOcFhUNUlRUnFfNnNMbnZ0cFRCVlY4VnBFTU1KN3c?oc=5",
+   "src": "Warta Ekonomi",
+   "ts": 1798380000,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BMRI",
+    "TLKM"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-28 16:38"
+  },
   {
    "t": "Pencairan Dividen Lima Emiten Menanti di Akhir Tahun, Ada UNVR–GEMS",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOb0d4YkU4SEQtZm1ZR0VPWGFSVkxlYjJQVngxSFpUaHVmMndJczlPTUYya2xPU29PYW9ncEtXdlMwbHBKdjlLVVo4aGo2ekNzUjVWNXYyQ191NGNPYV9mUTlGREZBSHFYcHhINEdQc29qTkNHZ3VwOThLOEwtRDU2T3ZjYVJCMXZDOGFHYkZMLTVKOS1OMjJUUXFWWXBIUQ?oc=5",

@@ -1,32 +1,158 @@
 {
- "upd": "2026-12-28 16:38 WIB",
- "baru": 9,
+ "upd": "2026-12-29 16:37 WIB",
+ "baru": 10,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
   "StockWatch: 12",
-  "Katadata: gagal (The read operation timed out)",
+  "Katadata: 25",
   "CNBC Indonesia: 100",
-  "Kontan: 25",
+  "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
-  "Kabar Bursa: gagal (HTTP Error 403: Forbidden)",
-  "Google Berita: 8",
-  "Google Berita: 0",
-  "Google Berita: 10",
-  "Google Berita: 18",
-  "Kontan (via Google): 83",
-  "Bisnis (via Google): 19",
-  "Kabar Bursa (via Google): 29",
-  "IDX Channel (via Google): 3",
+  "Kabar Bursa: 50",
+  "Google Berita: 12",
   "Google Berita: 7",
-  "Google Berita: 10",
-  "Google Berita: 33",
-  "Google Berita: 32",
-  "Google Berita: 10",
+  "Google Berita: 15",
+  "Google Berita: 24",
+  "Kontan (via Google): 48",
+  "Bisnis (via Google): 30",
+  "Kabar Bursa (via Google): 12",
+  "IDX Channel (via Google): 43",
+  "Google Berita: 15",
+  "Google Berita: 23",
+  "Google Berita: 44",
+  "Google Berita: 43",
+  "Google Berita: 17",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Paragon (PKPK) Akuisisi 99,99% Saham Perusahaan Kapal Rp 722 Miliar, Ini Prospeknya",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVko4MEFCai1GWjgwaUxncjFCU1dzUFhZektnZ09CUFplWi1Xd0ZXcHlPWXRLMlN5VjhLUWFtXzRMdHh0a2NoQ0VzQ00zUXd2ZjBKLVZkZTQ1anBWQ1QzcS1QMFlrNXJRZDk4bWZ4d29sWFlhSVNhSWFxUjdMVWQ1MDhNRnhHTTBuUHdCTzhpQUhrckh0SVc5UnZHN2hxNWRzN0RnWENzaVlSaHI4Z21rdzBIc0jSAawBQVVfeXFMTmdZYkJDMVRrR0RkRmRsNkIxR192Zm5tXzYyNDBRREk1bERuRE1oZHBPbkVRMTlwRUMwN1ZOd0stV0o5aWJKY1ozbWRhbG01Qkg2bXN4cnNpLVpHeEdaOGRYSGhidHBQZXZ5b2xQUHVjVUE0eWtyVng5RGlScFVTazZtcHI1TDlsNnlwRTNVYUtXYmFWaDVYQW1sd3M4WjBVNkZXZ1NkekN0ZkY4Zg?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1798534840,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "PKPK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Porsi 99,99%",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "Harta Djaya (MEJA) Akan Rights Issue Rp 1,34 Triliun, Gelar RUPSLB Awal Februari 2027",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVFZLZTR4SVZTOERFOTZ0LWZyc01fZDFFRmV5bkNIcXVXbnptWVF4d2h1YTBOaG95ZTdPQlhCc0otM1FaNjJNUzVPWm96blNwZzNKenhEM3pBbnlUczI1X0NzR1B5LXBFQ2x2WTZ4bklOQ3BwUjhYSzV2eEx2UFVLYjM1R0JGTGtId2dFbVcyMHVzOXI1bF8tZlU5d0xWcVFUaTczTVM5bFdEb1l1RDJQaHFlMzE0R3lI0gGwAUFVX3lxTE1GSEVwV3hYUjZvX2tTTDF5YldvcXRBcVlnUzg3TmVlb1ZRdThaTXJ6a0ExWnk5aEk1WDFsclhVc1hDMlhDRlQ4akx2UEdfWGFxRmdGWHVkcWpsZ3FzT2NUZ1RKOFlEWWZRVklESWE5UlpYS0RzbVE0aW15eGRyY05XVWIyb2ZoS25BXzdfamJfTVN1cXNZRW5YZTJlSVBaTWxKQlVNYU5NR1hZTi10blJv?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1798530929,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "MEJA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Jadwal Februari 2027",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "MEJA Rights Issue Rp1,34 Triliun, Bidik Akuisisi 45 Persen Saham Tambang Batu Bara",
+   "link": "https://www.idxchannel.com/market-news/meja-rights-issue-rp134-triliun-bidik-akuisisi-45-persen-saham-tambang-batu-bara",
+   "src": "IDX Channel",
+   "ts": 1798529520,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "MEJA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "Porsi 45%",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "Solid Capital Siap Ambil Alih DEWI, Ditargetkan Rampung Kuartal I-2027",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3o1LW1Pc2NaTWprOE54YkxzUjdSYUdfZ0NfUmxKN0xLZnVoeEQwbC1YTjBMajAzOEIzQkN5VmZpVWc4TVF2MXJnNVpYTHY3MExNaVBNUzdWT3oxbjNBTFNjMEpzS2Q2NXZ0M2p4OWxfcGxobENjYVRVQmxjejFBUjQ2ZUlXLWRTUWFUMGhMcVZSLXVqMG5XeWJsa25zSnFRYWZuM1BRYVNLUHkx?oc=5",
+   "src": "TopBusiness.id",
+   "ts": 1798529280,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "DEWI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Selesai",
+   "rinci": "",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "KDSI Bagikan Dividen Interim Rp25 per Saham",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNb2p0eE5vVkVfN3NKZndWdXg2YmYtb1RkbWhyZzhVb3N2Nk1BdEQyNTNiRDN4M3pVNmQxR2JTQmxfX1c3T25YNUJmX2FxNzI3blEza3paOXVSQWNXeUtXY3NqZ2M4ckJOTDV1MVpzWTF3MWhwbVpFMDB0WEllUGxPZw?oc=5",
+   "src": "MediaKompeten",
+   "ts": 1798518307,
+   "cat": "Buyback / dividen",
+   "k": [
+    "KDSI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Dividen Rp25/saham",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "Diburu Tenggat Free Float, CNMA Opsi Right Issue di Tengah Saham Lesu",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX1JpTl81M2Y4ZlZMYW93dm9HYzVsakh1cGd3bndPeWZhRHdscVhYV3laSTdRblN5MkZfQlRVLVJZRElTbnlhcjdBbUxxWDVzMDA0SkdyYmNaZTFDT2RBTk94NmFmeFE4ck9yZnNfWllTWWtqeHFsYXhQTlJMWTM1eXhhUGgzalloX2FMTnJLNURsZlA1MUxjTmlsa0xFZw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1798515900,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "CNMA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "Emiten Grup Djarum (IBST) Delisting Dari Bursa RI, Alasannya Terungkap",
+   "link": "https://www.cnbcindonesia.com/market/20261229085926-17-797952/emiten-grup-djarum--ibst--delisting-dari-bursa-ri-alasannya-terungkap",
+   "src": "CNBC Indonesia",
+   "ts": 1798511729,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "IBST"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "LPIN Bagikan Dividen Interim Rp 68 per Saham",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9UVDM1ZWhtb0c4YlhCUDdGLXdMZUd0eU9jWjNLMnliNWZxS3hkaFFXNDd5SXFEcjJaMF85a083R0M3SVZGQ1JwUVYwUFRfdWJEc3dva21ldUJtRVoyN2xHR0VjaU9zZw?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1798502437,
+   "cat": "Buyback / dividen",
+   "k": [
+    "LPIN"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Dividen Rp68/saham",
+   "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "6 Emiten Berencana Voluntary Delisting dari BEI, Ada IGAR",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOb2RfTUlydHpPbDZYODdVaGV0cjctc3l2UzBkSFZBVVo0TEx5RHRHWHo5MkJGNlJKTzhkNzFoQ3FDMFNBX2tBS3R2QVduSk5DbmE3ZUd2M1plSEdXRGNUVnMwWUpGRktDcnZua0dnSkZfcjF6NVdWZU5Sb1dUQU9odGtCM3AzNGRiV09OVDVYQU0teTBHUk9XRl95RUh3NXp2WE9B0gGoAUFVX3lxTE5zWE90TUw2NlpkUFB2VHBfM1hwR3lFcllKVFNuZkJBQU90aS1yNklYMVNLRWVJRFlYSW1LOWY1TDY3U2pxZlYtMHZLR1d3amkxNU1jTVlxU2dkU19yUFVtcG9YaFZSNHl1blhxRlIyaWtpZF9sT1NtWmdfR0RmbGdwQjdmRTJUOEtmNVd2Z0x6NTVQWWprdVRJNlltRkJ4OHl3Y1p2T1dVTw?oc=5",
+   "src": "FORTUNE Indonesia",
+   "ts": 1798450200,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "IGAR"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-29 16:37"
+  },
   {
    "t": "ADCP Ajukan Pinjaman Rp173 Miliar ke ADHI, Ini Progres Pemulihan Suspensi Saham",
    "link": "https://stockwatch.id/adcp-ajukan-pinjaman-rp173-miliar-ke-adhi-ini-progres-pemulihan-suspensi-saham/",
@@ -69,6 +195,20 @@
    "tahap": "",
    "rinci": "Jadwal 14 Januari 2027",
    "found": "2026-12-28 16:38"
+  },
+  {
+   "t": "Saham PTPP Milik Siapa? Profil, Dividen & Harga 1 Lot",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONi1ob0twWHlpZnZYdzg4c1lCYk9jcnFyQjVVUzQ4WEE4bENtSnhZZVZWQ051dnRsNk5kY2wwSlJXQjJrUVlBLU8tTjN5bEVoRHJNNHlfM2NBWjltYlRYZjlhR3laaWkwY01LaG5wLWJGMXZDS0ZQQVF2U2NLczFtTVpn?oc=5",
+   "src": "Pluang",
+   "ts": 1798442588,
+   "cat": "Buyback / dividen",
+   "k": [
+    "PTPP"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-29 16:37"
   },
   {
    "t": "Perkuat Modal Perusahaan, Asuransi Bintang (ASBI) Siapkan Rights Issue di 2027",
@@ -2531,20 +2671,6 @@
    "cat": "Buyback / dividen",
    "k": [
     "CDIA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-30 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "OJK Belum Tahu Soal Rencana Delisting Saham SMBC Indonesia (BTPN): Siapa yang Bilang Itu?",
-   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZzcxVjJuazVFcF9OVUU5N0FzVk1LcnlqRGVwanFQUGVlaUNjMEI1a3BWLUxWQUZrRURGeWxDVERlS01kbVNSa3pBMDRrSnlmTUdZYmR5REdqcndqWE9EMVFBTWNubGFfbXdOWnlCdTdlUVU0S1NFbHU0QmhodW1BOUJpcWdyWXRyTTRZcTlidEUtN0h0c08zXzJVajRXVm9CNDBZWWluaXZUVVhHWXViUUdIeWpuNUVqa0NOZEExYlQ2R25DanBMd0NPRHVQZ9IB0wFBVV95cUxPOVB4TzVYV1JCQkJrYnZlXzRoTDZXRnZJbWFQVGhSYV94MFpFSnIyU3FtVkVxLWFQRElvMEtscHBadlExUDRnR2RIejZ4b2U5SkpPQlhUYlFvZjhiTHVpTERmQXFaWG80U0lSVVlNME9ZMlE3Wkk4aGZpcldpWDliWmhqZE40ejhUdmEwX2lfT1hYVWo2MldQd1o0RXNrbDBhelBZX0FTT2RuVWR2SFVkS3NzWGNSMUNuT0Y4VDdlWEcxcE1NMGZETHNqaHBMZGtoNVhB?oc=5",
-   "src": "Sinar Harapan",
-   "ts": 1795911213,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "BTPN"
    ],
    "impact": "Tinggi",
    "found": "2026-11-30 16:37",

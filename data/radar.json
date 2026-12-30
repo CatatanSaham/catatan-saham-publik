@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-29 16:37 WIB",
- "baru": 10,
+ "upd": "2026-12-30 16:37 WIB",
+ "baru": 17,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -10,23 +10,194 @@
   "Kontan: gagal (HTTP Error 403: Forbidden)",
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
-  "Google Berita: 12",
-  "Google Berita: 7",
-  "Google Berita: 15",
-  "Google Berita: 24",
-  "Kontan (via Google): 48",
-  "Bisnis (via Google): 30",
-  "Kabar Bursa (via Google): 12",
-  "IDX Channel (via Google): 43",
-  "Google Berita: 15",
-  "Google Berita: 23",
-  "Google Berita: 44",
-  "Google Berita: 43",
+  "Google Berita: 9",
   "Google Berita: 17",
+  "Google Berita: 31",
+  "Google Berita: 49",
+  "Kontan (via Google): 100",
+  "Bisnis (via Google): 77",
+  "Kabar Bursa (via Google): 8",
+  "IDX Channel (via Google): 74",
+  "Google Berita: 19",
+  "Google Berita: 30",
+  "Google Berita: 47",
+  "Google Berita: 50",
+  "Google Berita: 22",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "Perkuat Bisnis Penerbangan, HELI Ambil Alih Mayoritas Saham Putra Elang Angkasaraya",
+   "link": "https://www.idxchannel.com/market-news/perkuat-bisnis-penerbangan-heli-ambil-alih-mayoritas-saham-putra-elang-angkasaraya",
+   "src": "IDX Channel",
+   "ts": 1798618980,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "HELI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "WSBP Konversi Utang Rp1,56 Triliun, Ini Progres Pemulihan Suspensi Saham",
+   "link": "https://stockwatch.id/wsbp-konversi-utang-rp156-triliun-ini-progres-pemulihan-suspensi-saham/",
+   "src": "StockWatch",
+   "ts": 1798618944,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "WSBP"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "OJK Pastikan Delisting dan Go Private SMBC Indonesia Tak Ganggu Operasional Bank",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYUc3WkhrcUZMT0dtUGFvSEZrZm0xSHQzNngyMU9DOEs5TC1kbm5TYWRNdUVKNjJJckFtV2RTOVE5RE9NMzJwNkRPM1hNUFJvd3F1NVAxVHdoWm1iYnp0YkpvdU00UklfOF9ncU5QYzBnV3d5TU9yWERuRWFMdTY1YjBpS2dfSzA4NlJ5YkQ5NkhPSXdleFVVbzAwYXl4OHJhNWd4dnV0eDc4Zks3WUNjWFNHNHM5d9IBrwFBVV95cUxNeHJZNUxmbUREMnhaMnVXOHgwZEh3anJsXy1sYnBPNmxGdXFHNG9ET2ZxQ0lrdmo4cHhRWVhmQndpODBaRUsyQ1MxMmNoWDlOc3otZWJtdEh3bGhZVktQbGxjanh2WFRUeHg2QWhfNjRpbk1sY3A3ZXQtOF81dkI2M3BMSkptbnZqNlFzNmdXWmpYbXRpbUtHZnZDTFJXeTB3RnRhTTFTbGRBZ3J1dWFz?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1798615855,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BTPN"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Proses Akuisis Masih Berjalan, HRME Pede Bakal Kedatangan Pengendali Baru di Q1 2027",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdUVuSmk5SGxhN1dkcjVIUnJ6a3g2NmowMTVYbFNOdFJBQm5wOHo2NThFMlFqMjZkVlg5Qm40TW1famNrSXJvR1RGMi1qbDExdkhpTE5nMG5xTUozWlRCZXBWZWdhRUFwOUJjcWpWdVJyM3ZsR2RvbHdZUGowMHU4U0x1Q2hSemxkLW9qZ0tJd2RIcFdPNVBOSVpSLTJiWFFYSWdfd0JZWmZnY0Rldm1qcEZFbUVNb3p5?oc=5",
+   "src": "KONTAN",
+   "ts": 1798615841,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "HRME"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Daftar Emiten Gelar Rights Issue Sepanjang 2026, Ada FORU, BNBR, hingga GIAA",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTnJtRUtvaDhlZU9tVG52a3ZfRF9iZi15Vm9reXVoX3QyNUstZXJObEtyOHlGLWhIdmJrTGxuUlpoRDlnOFdSbFlrcXZDeHppdjRxWFZjaHk1Si1jQksyMnhGQm5POVFYTEJOcGVobVhjSUJ2cDdZdTVza3F6aFh2czd2Q2F2OXhnLVBtcFFaaG1JaGV0TmFWWG01X0hiMTYtdmVqcVktQjVyczhnRnpZNmlER1NLd3I5a3F4cHc1cktfR0U?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1798615254,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "FORU",
+    "BNBR",
+    "GIAA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Private Placement Tuntas, Jaya Trishindo (HELI) Resmi Akusisi 60% Saham PEAR",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcmdGYTdRaFFyX0lNZkV5RDZ1NGVBNEV4UE9uQ2JSdjJmUnJsNkE4TDFycGZFdEhOaTBnM0lkLUZ3YlJCaGdkZGpPSTByRUdhRFRKZ0p3TXJVQzA1MjlCekp2V29oZERXVUdiR3hIMXlkNWstZlhXZS1QLVNacENJZUF2VFM1TTUyRlRSaDdfakU3UUdUUldCcW9rUGx6VEpLS01ZeXBBdlVsdDlH0gGkAUFVX3lxTE9DUmsyZlNNS1ZBNWdadUtkbS1YeE1mQllGd0JYeTBHTmZvWDQ4QXV5NHRIcDR1YTJNX0RXWXhUSWV1dUdQSTEtSWk1cUlEaWhXbWVaQmdVQ09QT1RpS3c2V0ZYY2Z5UEN0ZmNRSU0wQ0NZbW5DVUpwbzczX0lFTEVlWUNUbUhadi14YlE4Q2xfVm1KSTdHc2dkWmgyVnpJTTFzQWZN?oc=5",
+   "src": "kontan.co.id",
+   "ts": 1798612541,
+   "cat": "Private placement",
+   "k": [
+    "HELI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Selesai",
+   "rinci": "Porsi 60%",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Emiten Haji Isam (PACK) Akuisisi Tambang Nikel, Siapkan Rights Issue Rp8,17 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdHZVYUdxTWZBcXU4R3VJbTVCbjh4a0hfVkkzYndFUEJZME5TRWttR0JQVXVKUmg1Y2NucGVoZVU3ZmoweWpvb213ZkkyTFRyNzhZcU40TEg0eWVrMV9VWkllYVR1bFVDcUV2bjVXM2I0ME9rSDk2T2dBcFFBUUtTZEFjMVJQWUw2SDFvMmpSaExTbXFnYXVoX0cwb1JNem1peE9EV0dQNEpaZE5DRDhHQnZEVVZzVVFEX0NxNl9PcWxGeG1LMjNTYkVTZw?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1798609946,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "PACK"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Rencana",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "BEI Suspensi Saham NATO Mulai 30 Desember 2026, DPNS Masih Disetop, Ini Penyebabnya",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZkRPWnRaREVXd0FUcnpBUHlmRGJLV1oyM2E4aUp4dWczMk5sQjVuT2xzZWVUYVhOaEJlYm9Cc3Y0ZHBHc3RhTjVGZGk1ZVExTkUyZm1xOUdCYUJlaWtnSmRHRTJBTHhQdFNzQXk0b1Axc0FTbGZzdDU2TXpBQlUzQS0zRVM3Q1BDbzdXNlJMY3Z5bWlFS1NqSzU2UFhmcTNjMklJS2FRcw?oc=5",
+   "src": "StockWatch.id",
+   "ts": 1798602066,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "NATO",
+    "DPNS"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Jadwal 30 Desember 2026",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Tiga Emiten Cum Date Dividen, Rights Issue GIAA Dimulai",
+   "link": "https://www.kabarbursa.com/market-hari-ini/tiga-emiten-cum-date-dividen-rights-issue-giaa-dimulai",
+   "src": "Kabar Bursa",
+   "ts": 1798597800,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "GIAA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Caplok 51,18 Persen, GMP Siap Tender Wajib Saham ASPI",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOR1lhSWo0bGV0amhzLWR6Tk1TSkpNZVFYdmZ6WmhfNHg3bm9rTktQaU5BbkhGcGlmNE9ZeDZJXzVTSXhoX0hnbVBzNzU4V2JkcmU5TWlFTTZ4VXR1SEJWa0lJcl9HUGVlS3d6RDlFX2trdjhhZTlQbHY5b3htVEtlM0NhVHZUdw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1798593480,
+   "cat": "Ganti pengendali / tender offer",
+   "k": [
+    "ASPI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "Berjalan",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "GEMS Salurkan Dividen Interim Kedua Rp1,83 Triliun",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE02M3Vid09XSnJRNUE0T3B0SDJDMzRORktIQldfS1JWamJwYzIyYkFvOFBGbXpkcFR1UVJDZGlNRVVZR3hIZENXb2ZITklsc1ZrcjFKcVZZUU5LOHVEWXdnWWNYWmdQOE1UdEJDTQ?oc=5",
+   "src": "Demokratis.co.id",
+   "ts": 1798588320,
+   "cat": "Buyback / dividen",
+   "k": [
+    "GEMS"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Rights Issue Tuntas, FASW Justru Catat Free Float Turun",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNeU96MDJFRElOWXdibm9xdXY4ZVBGeHc5SFBhQVpla0lEcWU2Nk5zQjhjWFJPX1V5Y0FTc1V3Nlp1UFQ2Zk5hU3dGd0hqS1RadHVJZ1N1R3ZLd1BqejhnYjd1cUtEeVk4V1BoZWJweWxWOUtYVmhRbmNHMmRSekU5YlZyQXBqU04zbWc?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1798537500,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "FASW"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
   {
    "t": "Paragon (PKPK) Akuisisi 99,99% Saham Perusahaan Kapal Rp 722 Miliar, Ini Prospeknya",
    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVko4MEFCai1GWjgwaUxncjFCU1dzUFhZektnZ09CUFplWi1Xd0ZXcHlPWXRLMlN5VjhLUWFtXzRMdHh0a2NoQ0VzQ00zUXd2ZjBKLVZkZTQ1anBWQ1QzcS1QMFlrNXJRZDk4bWZ4d29sWFlhSVNhSWFxUjdMVWQ1MDhNRnhHTTBuUHdCTzhpQUhrckh0SVc5UnZHN2hxNWRzN0RnWENzaVlSaHI4Z21rdzBIc0jSAawBQVVfeXFMTmdZYkJDMVRrR0RkRmRsNkIxR192Zm5tXzYyNDBRREk1bERuRE1oZHBPbkVRMTlwRUMwN1ZOd0stV0o5aWJKY1ozbWRhbG01Qkg2bXN4cnNpLVpHeEdaOGRYSGhidHBQZXZ5b2xQUHVjVUE0eWtyVng5RGlScFVTazZtcHI1TDlsNnlwRTNVYUtXYmFWaDVYQW1sd3M4WjBVNkZXZ1NkekN0ZkY4Zg?oc=5",
@@ -40,6 +211,20 @@
    "tahap": "",
    "rinci": "Porsi 99,99%",
    "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "INOV Jual Saham Urecel Rp260M, Tak Sejalan Bisnis Inti & Nihil Dividen",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeTF2ME5tbUNmUUs2LXFvSmluWGd3WUJlOUFUa2RjaHBkUEthMWpHWTYxMEhRRlNwaVluUVV3THM4WWJjemUxTjNwVlhlQXR0YUpDcDVGZ2R5WkFHdVA1Z0ctelI5RGVEemV5ZGhWOVdYRGlHbTRDQmlXb29XcU1uWVJnMzFyTnhzVEQyVE9GM1l6Sm8xQnA2ekRsWQ?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1798534560,
+   "cat": "Buyback / dividen",
+   "k": [
+    "INOV"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
   },
   {
    "t": "Harta Djaya (MEJA) Akan Rights Issue Rp 1,34 Triliun, Gelar RUPSLB Awal Februari 2027",
@@ -84,6 +269,34 @@
    "found": "2026-12-29 16:37"
   },
   {
+   "t": "Dividen UNVR Rp6.000 per Lot Cair, Broker ini Ramai Borong Saham",
+   "link": "https://www.kabarbursa.com/market-hari-ini/dividen-unvr-rp6000-per-lot-cair-broker-ini-ramai-borong-saham",
+   "src": "Kabar Bursa",
+   "ts": 1798525980,
+   "cat": "Buyback / dividen",
+   "k": [
+    "UNVR"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "BBCA Masuk Daftar, Ini 3 Emiten yang Bagikan Dividen 4 Kali pada 2026",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQ1JfaXltekVOZWF1MUUzWnJ1SHF2Y3JrYVItT0FJWXpHcWVvd3cyYkNGR01ZYmRaMWF0dmJGSFlZSEljTi0ydWpLQWF4dXhVc2NMbXpBNUc0LUloTDRRZEFtc3NYemhJSmlrWGxObjBFY2NiazVIY1VMSlVlNGVJdkt1Sm5RVmdGZGZOblhVZ09jbm8wcGdCa041T28wa0hibkRlRkg4SFE?oc=5",
+   "src": "KONTAN",
+   "ts": 1798518389,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBCA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
    "t": "KDSI Bagikan Dividen Interim Rp25 per Saham",
    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNb2p0eE5vVkVfN3NKZndWdXg2YmYtb1RkbWhyZzhVb3N2Nk1BdEQyNTNiRDN4M3pVNmQxR2JTQmxfX1c3T25YNUJmX2FxNzI3blEza3paOXVSQWNXeUtXY3NqZ2M4ckJOTDV1MVpzWTF3MWhwbVpFMDB0WEllUGxPZw?oc=5",
    "src": "MediaKompeten",
@@ -124,6 +337,35 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-29 16:37"
+  },
+  {
+   "t": "BBRI dan BMRI Tebar Dividen Interim, Ini Batas Akhir Beli Agar Kebagian",
+   "link": "https://www.cnbcindonesia.com/market/20261229080341-17-797928/bbri-bmri-tebar-dividen-interim-ini-batas-akhir-beli-agar-kebagian",
+   "src": "CNBC Indonesia",
+   "ts": 1798508741,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BBRI",
+    "BMRI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "Bursa Suspensi Saham Multi Medika (MMIX) Akibat Harga Terus Melorot",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTERrRzBta3lZbEo4NWdiNUdEMXVOaWlLUmhmQVJHSkhkTDB4NUhQWUdCVDc3TVowR1VHcENJZld3Si1lZVhrLWhXbVhKeWl4VFpaM1ZUT2NnVkZRSU9Jb2RUWXM0Nmx1REVnRTEwOTJmb1FtWW5UOWVJd0hFVnkxVGdpeXl4RlJlTFE5ODZPeDAyVjBHMEl0Z3dXUG9uUEtOeWk0akFXSzBWb3pJTFEzTWwtalNMUQ?oc=5",
+   "src": "Bisnis.com - Market",
+   "ts": 1798505759,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "MMIX"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-30 16:37"
   },
   {
    "t": "LPIN Bagikan Dividen Interim Rp 68 per Saham",
@@ -296,36 +538,6 @@
    "found": "2026-12-28 16:38"
   },
   {
-   "t": "Pencairan Dividen Lima Emiten Menanti di Akhir Tahun, Ada UNVR–GEMS",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOb0d4YkU4SEQtZm1ZR0VPWGFSVkxlYjJQVngxSFpUaHVmMndJczlPTUYya2xPU29PYW9ncEtXdlMwbHBKdjlLVVo4aGo2ekNzUjVWNXYyQ191NGNPYV9mUTlGREZBSHFYcHhINEdQc29qTkNHZ3VwOThLOEwtRDU2T3ZjYVJCMXZDOGFHYkZMLTVKOS1OMjJUUXFWWXBIUQ?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1798359900,
-   "cat": "Buyback / dividen",
-   "k": [
-    "UNVR",
-    "GEMS"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-27 16:37"
-  },
-  {
-   "t": "BBRI, BMRI, & 5 Saham Ini Cum Dividen di Akhir Tahun, Ada Yield Jumbo!",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQb3JCN1pHVjRRNWd2SHU1dXd0czMtSm9yQ2JUTnJ0VTVqSzg5TnZ2SUhNVG9yYUZtUVBJUzR2SHA3WlYzZk1Fam9DbHJqUUpOTHRHTHp4S1daODVDY3daX045Tl9JVWhWNHZ4ZTJENWxPU2V0ZVVKUkdvbWdYbk1yYi15RW1EM2RKYzVyWVRqTzJHb3IxbG1UZGF4bGc?oc=5",
-   "src": "Emitennews.com",
-   "ts": 1798355400,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BBRI",
-    "BMRI"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-27 16:37"
-  },
-  {
    "t": "ADHI Karya Kantongi Penjaminan Rp1 Triliun dari Danantara, Dukung Proyek Baru",
    "link": "https://stockwatch.id/adhi-karya-kantongi-penjaminan-rp1-triliun-dari-danantara-dukung-proyek-baru/",
    "src": "StockWatch",
@@ -347,20 +559,6 @@
    "cat": "Kontrak / proyek",
    "k": [
     "PIPA"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-27 16:37"
-  },
-  {
-   "t": "Bukan BBCA! Ini Saham Big Caps dengan Dividend Yield Paling Menggiurkan",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWllkTy1TZkowM0MtWGhkZXpNS09ab25CcVZPWkpDeXRoSnBmcXN6ZUxmakl3SmFPeUN1R2lEU1VCXzNaZ2Y4SzY2a3loeFJKbkh6TUMxQWZMSTdOc1Axa1M4MXJUZEwtTGItaXFtaXlNTDdOMlVoVnB1dHBLczlRRFhzQ0ZfZHRaVlRiQTVtZU9UVFpIS0Y3QzlobFZDYW5YTjlneThqdTNmUVBJNUE?oc=5",
-   "src": "InvestorTrust",
-   "ts": 1798343100,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BBCA"
    ],
    "impact": "Tinggi",
    "tahap": "",
@@ -2618,62 +2816,6 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-01 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Tokyu Construction Resmi Akuisisi 25% Saham DGIK, Ini Dampaknnya",
-   "link": "https://stockwatch.id/tokyu-construction-resmi-akuisisi-25-saham-dgik-ini-dampaknnya/",
-   "src": "StockWatch",
-   "ts": 1796023286,
-   "cat": "Backdoor / akuisisi",
-   "k": [
-    "DGIK"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-30 16:37",
-   "tahap": "Selesai",
-   "rinci": "Porsi 25%"
-  },
-  {
-   "t": "Saham Ambles 73,79%, Bangun Kosambi (CBDK) Siapkan Dana Rp 150 Miliar untuk Buyback",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYkxYMkFycHl5QVNETUdpZjd6NFFBLTRhN1BoMUxfbGVKWF8xYXBLSXBnd1pUTUxlNDJrZ2lPQThDNkxSTkpmMDVubkszN2gzZFExVzFjZXNVdHl4RVl4ODdKbUNEMURFVkRGc1l4aDRMcFV0ZUM5MHZlQ0YzRW5nZGxET3U2VFpNUWsySE5JSWk2LWFDN2otbl93dndHX0NqRlExQlpxdTJiSnJNM09nM18yVUTSAawBQVVfeXFMT1h5dmtwM3hlVkoxaHVSMDZYeU9VSE43MnI3ZU5yUTRKNU9sOWw5dExfQVNBR2FUTVBycmZyOGZ2MTZrX24zd2habkE2VWZCUHNfb2Y2Qk1FRzVvUll2eWZNUkRtZjFkdFlJbUlWaWxRNVNqTEdteExpX01TVklQM29PMl9sdXBJNjVRbW1paHRSaGtNa1k2TmZ3ZGM1ajVWQkxNUmU1aHF2TElYWA?oc=5",
-   "src": "kontan.co.id",
-   "ts": 1796022984,
-   "cat": "Buyback / dividen",
-   "k": [
-    "CBDK"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-30 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "BEI Kembali Suspensi Saham INRU akibat Laporan Keuangan Terlambat",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8xeWNOcTEwVm1JUTltdmZOR0l4cTBZU2N4V1VrMjViNklDUngyYWt0UmptRWNPWjU3X0QtOWtFSjFsZ3d3cjJoOGNMT0FEQWgwWktsSUl6OXREWW9PRHNGTWpTNXUyNF9mQ0psd1ZSVmpuTmUyTHZRWlcwUGs?oc=5",
-   "src": "MediaKompeten",
-   "ts": 1796011080,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "INRU"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-30 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Saham CDIA Melonjak 30,32 Persen Usai Umumkan Buyback Rp1 Triliun",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9vN2ZURDViVTgwdktrZTJOdjFoX21rTGUyVlZ3RGZRU3hRT2xxVmh1Nks5TjJDa0RxSkQ0V0twdmdWNXFRX3ZfalNET0RrajRxN253?oc=5",
-   "src": "شبكة تواصل الإخبارية",
-   "ts": 1796009332,
-   "cat": "Buyback / dividen",
-   "k": [
-    "CDIA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-11-30 16:37",
    "tahap": "",
    "rinci": ""
   }

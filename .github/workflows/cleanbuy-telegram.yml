@@ -103,14 +103,21 @@ jobs:
           marker="bot-data/cleanbuy-delivery/$session.json"
           marker_tamu="bot-data/cleanbuy-delivery/$session.tamu.json"
           # Setelah ZIP sesi berhasil diproses, marker sent menghentikan pengiriman ulang.
+          UTAMA_SUDAH=0
           if [ -e "data/$marker" ] && [ "${{ inputs.kirim_ulang }}" != "ya" ]; then
             cat "data/$marker"
             if grep -q '"pending"' "data/$marker"; then
               echo "Status kirim belum pasti. Periksa topik sebelum membuka ulang pengiriman."
               exit 1
             fi
-            exit 0
+            # 29 Des 2026: grup utama sudah, grup tamu belum pernah sampai (kuncinya dibuka lagi) -> lanjut hanya untuk grup tamu.
+            if [ -e "data/$marker_tamu" ]; then exit 0; fi
+            UTAMA_SUDAH=1
           fi
+          # 29 Des 2026 (izin pemilik): simpan_penanda BERKAS PESAN; buka_kunci dipakai bila pasti belum ada pesan yang sampai ke Telegram.
+          dorong() { for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push -q origin HEAD:apk-data && return 0; sleep $((i*3)); done; return 1; }
+          buka_kunci() { git -C data rm -q "$1"; git -C data commit -q -m "Buka kunci Clean Buy $session: belum ada pesan yang terkirim"; dorong || echo "Kunci gagal dibuka di server."; }
+          TAMU_GAGAL=0
           unzip -p "$zip" "$session.json" > "$RUNNER_TEMP/cleanbuy-session.json"
           # 23 Nov 2026: bila APK belum mengunggah broksum sesi ini, pakai broksum robot IDX Edge (cabang broksum-harian).
           python3 tools/broksum/sesi_dari_robot.py --sesi "$RUNNER_TEMP/cleanbuy-session.json" --bf "bfr/harian/bf_$session.json.gz" || true
@@ -131,8 +138,8 @@ jobs:
           if [ "${{ inputs.kirim_ulang }}" != "ya" ]; then
             if [ -e "data/$marker_tamu" ]; then
               if grep -q '"pending"' "data/$marker_tamu"; then
-                echo "Status kirim grup tamu belum pasti. Periksa topik Screening Broksum sebelum membuka ulang pengiriman."
-                exit 1
+                echo "Status kirim grup tamu belum pasti. Periksa topik Screening Broksum sebelum membuka ulang pengiriman. Grup Catatan Saham tetap dilanjutkan."
+                TAMU_GAGAL=1
               fi
             else
               mkdir -p "data/$(dirname "$marker_tamu")"
@@ -140,14 +147,22 @@ jobs:
               git -C data add "$marker_tamu"
               git -C data commit -q -m "Reserve Clean Buy guest delivery for $session"
               for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push -q origin HEAD:apk-data && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); done
-              ids_tamu=$(TUJUAN=tamu node bot/send-cleanbuy.cjs "$RUNNER_TEMP/cleanbuy.json")
-              printf '{"status":"sent","message_ids":%s}\n' "$ids_tamu" > "data/$marker_tamu"
-              git -C data add "$marker_tamu"
-              git -C data commit -q -m "Confirm Clean Buy guest delivery for $session"
-              for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push -q origin HEAD:apk-data && break; sleep $((i*3)); done
-              echo "Clean Buy $session sent to guest group (Screening Broksum), messages $ids_tamu"
+              # Gangguan di grup tamu tidak menahan grup Catatan Saham (29 Des 2026).
+              kode=0; ids_tamu=$(TUJUAN=tamu node bot/send-cleanbuy.cjs "$RUNNER_TEMP/cleanbuy.json") || kode=$?
+              if [ "$kode" = 0 ]; then
+                printf '{"status":"sent","message_ids":%s}\n' "$ids_tamu" > "data/$marker_tamu"
+                git -C data add "$marker_tamu"
+                git -C data commit -q -m "Confirm Clean Buy guest delivery for $session"
+                dorong || true
+                echo "Clean Buy $session sent to guest group (Screening Broksum), messages $ids_tamu"
+              else
+                TAMU_GAGAL=1
+                if [ "$kode" = 3 ]; then echo "Grup tamu: belum ada pesan yang sampai; dicoba lagi di jadwal berikutnya."; buka_kunci "$marker_tamu"
+                else echo "Grup tamu: status kirim belum pasti, dikunci supaya tidak dobel. Grup Catatan Saham tetap dilanjutkan."; fi
+              fi
             fi
           fi
+          if [ "$UTAMA_SUDAH" = 1 ]; then echo "Grup Catatan Saham sudah dikirimi sebelumnya."; exit "$TAMU_GAGAL"; fi
           # Tahan dulu sampai unduhan running trade + done detail sesi ini SELESAI (status.json: saham_selesai >= saham_total),
           # baru dianalisa HAKA/HAKI (22 Nov 2026, permintaan pemilik). Belum selesai -> tunggu jadwal berikutnya;
           # lewat 23.30 WIB kirim dengan tanda "HAKA belum diperiksa" pada saham yang datanya tidak ada. Log hanya jumlah.
@@ -158,7 +173,7 @@ jobs:
           if [ "$SELESAI" != 1 ]; then
             if [ "$(TZ=Asia/Jakarta date +%H%M)" -lt 2330 ]; then
               echo "Sesi $session: unduhan running trade belum selesai; Clean Buy ditahan sampai jadwal berikutnya (batas 23.30 WIB)."
-              exit 0
+              exit "$TAMU_GAGAL"
             fi
             echo "Sesi $session: lewat 23.30 WIB dan unduhan belum selesai; dikirim dengan tanda HAKA belum diperiksa."
           fi
@@ -171,9 +186,16 @@ jobs:
           git -C data commit -m "Reserve Clean Buy delivery for $session"
           # APK sering mengirim beberapa berkas ke apk-data bersamaan; tanpa pull dulu push ditolak dan Clean Buy tidak terkirim.
           for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push origin HEAD:apk-data && break; [ "$i" = 5 ] && exit 1; sleep $((i*3)); done
-          message_ids=$(TUJUAN=utama node bot/send-cleanbuy.cjs "$RUNNER_TEMP/cleanbuy.json" "$CEK")
+          kode=0; message_ids=$(TUJUAN=utama node bot/send-cleanbuy.cjs "$RUNNER_TEMP/cleanbuy.json" "$CEK") || kode=$?
+          if [ "$kode" != 0 ]; then
+            # kirim_ulang menimpa penanda sesi yang sudah terkirim, jadi kuncinya tidak dibuka otomatis.
+            if [ "$kode" = 3 ] && [ "${{ inputs.kirim_ulang }}" != "ya" ]; then echo "Grup Catatan Saham: belum ada pesan yang sampai; dicoba lagi di jadwal berikutnya."; buka_kunci "$marker"
+            else echo "Status kirim belum pasti. Periksa topik sebelum membuka ulang pengiriman."; fi
+            exit 1
+          fi
           printf '{"status":"sent","message_ids":%s}\n' "$message_ids" > "data/$marker"
           git -C data add "$marker"
           git -C data commit -m "Confirm Clean Buy delivery for $session"
           for i in 1 2 3 4 5; do git -C data pull -q --rebase origin apk-data && git -C data push origin HEAD:apk-data && break; sleep $((i*3)); done
           echo "Clean Buy $session sent to topic 5633, messages $message_ids"
+          exit "$TAMU_GAGAL"

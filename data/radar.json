@@ -1,6 +1,6 @@
 {
- "upd": "2026-12-30 16:37 WIB",
- "baru": 17,
+ "upd": "2026-12-31 16:37 WIB",
+ "baru": 7,
  "sumber": [
   "IDX Channel: 10",
   "Antara: 20",
@@ -11,22 +11,107 @@
   "Bisnis: gagal (HTTP Error 403: Forbidden)",
   "Kabar Bursa: 50",
   "Google Berita: 9",
-  "Google Berita: 17",
+  "Google Berita: 12",
   "Google Berita: 31",
-  "Google Berita: 49",
+  "Google Berita: 32",
   "Kontan (via Google): 100",
-  "Bisnis (via Google): 77",
-  "Kabar Bursa (via Google): 8",
-  "IDX Channel (via Google): 74",
-  "Google Berita: 19",
-  "Google Berita: 30",
-  "Google Berita: 47",
-  "Google Berita: 50",
+  "Bisnis (via Google): 57",
+  "Kabar Bursa (via Google): 11",
+  "IDX Channel (via Google): 91",
+  "Google Berita: 13",
   "Google Berita: 22",
+  "Google Berita: 43",
+  "Google Berita: 48",
+  "Google Berita: 16",
   "BEI: gagal (HTTP Error 403: Forbidden)"
  ],
  "aturan": "Berita aksi korporasi berefek besar: ganti pengendali / tender offer, backdoor / akuisisi, private placement, HMETD / waran / konversi utang, buyback / dividen besar, kontrak / proyek besar, restrukturisasi / suspensi / delisting. Dari judul media; cek keterbukaan BEI.",
  "items": [
+  {
+   "t": "BSSR Tebar Dividen Interim Rp1,107 Triliun, Saham BSSR Rp423,27 per Lembar",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPby1wbjVyTTdLV1Y5RjRKSFZfU3JtaHllQzF1ekZvQUdKUHRxR1dvOTdJeS1TTHZKZVlnc01ucUZrQ3JUZDB2cGY0V01Ua3FVLVFfYWZ1RGUxQ0RUN2lfVEd4OUlCQjB1QmVRZWpGQ3V5RzJab1A1TmRuWnNpS0JKYkdUUzgzdTYtaE80R1Y1a0FlUldWMEUyUFJyTnExeHhrcG1v?oc=5",
+   "src": "Inforiau",
+   "ts": 1798704599,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BSSR"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-31 16:37"
+  },
+  {
+   "t": "Ingin Buka Suspensi Saham, Direktur MTPS Beber Progres Ini",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdHRvQmhtUXhXREh5YU9aTkFES3E1XzNkblcxR2IxTHVldzA5ZGdiMk9TRGNmRmVxOG1rWTlRLURyT1NmYnNFcVoxbFl5RXpvZWFLQkQxTEthYkZvR3Zzd0F6V1NWYTBMMGlodkdaN2c3bS1fck9mRjV1M2tFZmFVQmNKQmdqUk5XWTZ3ckhR?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1798702200,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "MTPS"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-31 16:37"
+  },
+  {
+   "t": "Demi Pulihkan Suspensi Saham, BIMA Kejar Jual Aset Lunasi Utang ke PPA",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNlljRUswRWJpYlh2SWhNMU5YRmNjekZ0RmNsZ3lfbXc0bXIyZjRHTFVRazNocnhiRC1NUGtpakgwZVVYZVhMRzV4RlcycXZSRHBaeEtrVmE3dUdjam5ReXZtZ2JRaC0wR2FRZnpjU1hLRXpkUmdBR1QtY1hBNW1xVVREREhiRU9PSXZONjBfdmM5bmRRZUxOblJ4UDRiZw?oc=5",
+   "src": "Emitennews.com",
+   "ts": 1798689600,
+   "cat": "Restrukturisasi / suspensi / delisting",
+   "k": [
+    "BIMA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-31 16:37"
+  },
+  {
+   "t": "HELI Akuisisi 60% Saham Putra Elang Angkasaraya",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUy1DMFdXYTEyRmhadWVBX0kzNUFNZ25Uem0wMzNXVHZHTWxTLUNUX3V5ZjZSMnZIMDQ3ckwzRGpBdWhRY3lEWjhnTDV2V0tDMUtld1FtRnlzMVZYOERPVkp0eXJLbkZsLUhycng4bHFiOGhndU4zcHZUb0NwdWs0eTV3MkgxQm8?oc=5",
+   "src": "KONTAN",
+   "ts": 1798679251,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "HELI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "Porsi 60%",
+   "found": "2026-12-31 16:37"
+  },
+  {
+   "t": "Prajogo Pangestu habiskan Rp16,6 triliun caplok porsi ThaiOil di TPIA",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNy0yOFV1MVo5bHpnQV93Yll0MkhibEFWaFJSYnpZS2thVmw0UWV1S21QcFlVMExxb09YSTZLVi1uZ0JQZ1FmcHVNQm5XZElVNUdTdjB0bmJ2d2JXaUxQZlNiYlhyXzBKejhhWUplMll2TmFHUkh4eHFwWXRjYkVUZ0h4Sm9IVlB2X0lmdzlMSDRQU0o1TVZrOURFOVpEZW1zSi04V2VTNHB3b1Y0RVZKWlBFVQ?oc=5",
+   "src": "IDNFinancials",
+   "ts": 1798627800,
+   "cat": "Backdoor / akuisisi",
+   "k": [
+    "TPIA"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-31 16:37"
+  },
+  {
+   "t": "Selain dari BMRI, Lo Kheng Hong, Danantara, Hingga Investor Malaysia Dapat Dividen Jumbo BBRI",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdGRWaVlwM1hJYU8zSWlqdEJoRUQ3ZUZPemxESWQ2ZG5vdENPNzZ6RXJaLTFFXzBXb3BfQ0cwZlhoWGF2RVdzYXhPTjNHU0d1MmRBWHl4UndieUNxbnNtbXFCeU00OWVHNnYxWlo1ZkNCSUFlVWtoSDd2cFRWajhHV01nQXZSQU9wVXhHUUpnOHRpNm5lakd3dHUwS2pYRTZfUDVCY28yOXUyb3R3a1QxVVRHTnk3WEtlRWpmaF9JWjg1YU5CNWZTODF1YVllSHoyVXpzaHZEa2lucHM?oc=5",
+   "src": "Bisnis Indonesia Premium",
+   "ts": 1798621200,
+   "cat": "Buyback / dividen",
+   "k": [
+    "BMRI",
+    "BBRI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-31 16:37"
+  },
   {
    "t": "Perkuat Bisnis Penerbangan, HELI Ambil Alih Mayoritas Saham Putra Elang Angkasaraya",
    "link": "https://www.idxchannel.com/market-news/perkuat-bisnis-penerbangan-heli-ambil-alih-mayoritas-saham-putra-elang-angkasaraya",
@@ -54,6 +139,20 @@
    "tahap": "",
    "rinci": "",
    "found": "2026-12-30 16:37"
+  },
+  {
+   "t": "ASBI Siapkan Rights Issue 2027, Masih Catat Kerugian hingga November",
+   "link": "https://www.kabarbursa.com/market-hari-ini/asbi-siapkan-rights-issue-2027-masih-catat-kerugian-hingga-november",
+   "src": "Kabar Bursa",
+   "ts": 1798615920,
+   "cat": "HMETD / waran / konversi utang",
+   "k": [
+    "ASBI"
+   ],
+   "impact": "Tinggi",
+   "tahap": "",
+   "rinci": "",
+   "found": "2026-12-31 16:37"
   },
   {
    "t": "OJK Pastikan Delisting dan Go Private SMBC Indonesia Tak Ganggu Operasional Bank",
@@ -453,20 +552,6 @@
    "found": "2026-12-29 16:37"
   },
   {
-   "t": "Perkuat Modal Perusahaan, Asuransi Bintang (ASBI) Siapkan Rights Issue di 2027",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeGRDbXdjeVI2SlZEZjhKcUllZ19rYTFXeFFJZkVDZ1lKX0gtVVBZeXdkNjloQkxLdGhjNGI2UUU0OUJkaVF1dmVvZkY4eE4yRXRVSHY2ak9FZW9xRm8wMUQ1bVp3VEoyMmNiWGlUdHAtMGRtTGtLa094SFJnR0VjcDRIeHk0YVgyTF9ieUVqN1FmVXRtbXdtOGttQmswUGxBVmg5MGc2ejZVNkZmUDlJMk5KRjd3bGZ2?oc=5",
-   "src": "Media Asuransi News",
-   "ts": 1798439400,
-   "cat": "HMETD / waran / konversi utang",
-   "k": [
-    "ASBI"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-28 16:38"
-  },
-  {
    "t": "Saham FREN Delisting: Status dan Merger XLSmart (EXCL)",
    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOeDdVTkpFZk91UHlmUHczeXZoQVMxQzg3dG5XcTAxSGluOEVzdWRuTVNlbGQ3dEE3clo0NzJESWZwRFh4d182aXlCVGxSeGpSeXBocTNUdHhUNkt1bm1GWERxcFFsSmhhQ0dZWDFEbWpaOGpLZm9JQ1ZhRHZFVzFEYnU3ZTA?oc=5",
    "src": "Pluang",
@@ -516,21 +601,6 @@
    "cat": "Restrukturisasi / suspensi / delisting",
    "k": [
     "VOKS"
-   ],
-   "impact": "Tinggi",
-   "tahap": "",
-   "rinci": "",
-   "found": "2026-12-28 16:38"
-  },
-  {
-   "t": "BMRI hingga TLKM Tebar Dividen Jumbo, Yield Historis Tembus 12%",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYVNNaDFyZzJwek1zRWJQdUt3S2d4S0l0YXFYVzlGTHMxak84RDlEUzJqNUhZc2FoSU9uM084WmpzMHpjSlVBOUNZdm12XzU5X0E0aGsxemlfaXQtbjlqTHc4c2dRcUszRWNESkFfTUdXQVoyWWVPRzBkaTA4Z2xvekNKRzBGbldJbERDWjRtc2VaazFMdm1mQVpRNDM4WDNt0gGmAUFVX3lxTFBZaWxzckhPLVNjUDVCR3hoWk1kZk1kN19CZXpoOU1iN0pQMktwbEwxWnVGM09KWF9WV0d3QmNyVEV0aXp5TTBzclJQRGJ1UUpJNGRvbnZ3MC1nZUlUY280b1lKenZfejJaLU1wTTdaNXpscDl5WDRxZk45aW1IZmlqRVJmdUEwV0hOcFhUNUlRUnFfNnNMbnZ0cFRCVlY4VnBFTU1KN3c?oc=5",
-   "src": "Warta Ekonomi",
-   "ts": 1798380000,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BMRI",
-    "TLKM"
    ],
    "impact": "Tinggi",
    "tahap": "",
@@ -2732,90 +2802,6 @@
    ],
    "impact": "Tinggi",
    "found": "2026-12-02 14:14",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "CIMB Niaga (BNGA) Umumkan Dividen Interim Rp1,35 Triliun",
-   "link": "https://www.idxchannel.com/market-news/cimb-niaga-bnga-umumkan-dividen-interim-rp135-triliun",
-   "src": "IDX Channel",
-   "ts": 1796115180,
-   "cat": "Buyback / dividen",
-   "k": [
-    "BNGA"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-12-01 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Bank SMBC (BTPN) Tawarkan Tender Offer Rp 4.500 per Saham, Delisting Kian Dekat?",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWmJxby1QcWJWNmVnWGFwUXZfdjFEbVVTQWJjWlFISmVBTDN0dnZYN051eHVTOTRmaDhyUE14bXVVRXkxWjBpRHExSm85LU1uQUdtdzY0Qi16LXU3N3Y2SGhGZjFyLVpxeXUycWdhMjJNN2o1Z2RKcklWWExrdE5CejZ0bkY2NERvZmVSY2U3S2lIVTd3TnprNlJGVEtWS0RzTWhwQmFaQWluSlVNT1lGN0stZlVCS1NneWRYeWJ5UmFIQkNuSGh30gHMAUFVX3lxTE55a2hPalNNZVZRX0RRdnl5MnJvUjBTVERMQzFtaVhLUU1pN085MHplaXppTnZDWHIxRnJWLVJBU3NuWEFTQy1iMTRoZ25RcVFQN0lZaDA2anNILVBRdFRWVkhmXzNZN0p3cHRmZnVETkNiemVfV2owN0U1WGFCa3VqdmFHNXhjdDBYaVFkNnhVbWRtR3B6UEZIVU1FUXp3OHB3SEQwRWUySEoyQVZlU2hjaEdaV2p5Rk9UQ2Zmdi0zeVBCZHdaQmhMZkllVg?oc=5",
-   "src": "Katadata.co.id",
-   "ts": 1796103720,
-   "cat": "Ganti pengendali / tender offer",
-   "k": [
-    "BTPN"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-12-01 16:37",
-   "tahap": "",
-   "rinci": "Harga Rp4.500/saham"
-  },
-  {
-   "t": "GMFI Bidik Free Float 12,5% Lewat Rights Issue, RUPSLB Digelar 8 Desember 2026",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRlpGeUptd2hSYkFlU2xNV3NhTkxZdmdPM1BjMzF6Si1kSDdDZU40ZzdxREo5M2NDTVhLNjRlQWZibDRvY2o5Z1poMmFOUFZkUUJNYmZLZEhMTUQ5VklwV0o0Wkg5OGlrZGlnVHhnVGF4ZktZN1hxS3JIazlOSko5UVNQR3BORTltTWFpU3Aya1AzOUxjYW43cmFhRjZ4Nlp6V0hXdVBUNE9naVItQ2czbWRMWG5oNTVpREVOUFRVTjd0SnpGZXc?oc=5",
-   "src": "Bisnis.com - Market",
-   "ts": 1796095790,
-   "cat": "HMETD / waran / konversi utang",
-   "k": [
-    "GMFI"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-12-01 16:37",
-   "tahap": "",
-   "rinci": "Jadwal 8 Desember 2026"
-  },
-  {
-   "t": "ADRO Bagikan Dividen Interim Rp6,43 Triliun Desember 2026",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA4S05pLU1hakZ6dFRITEtRS1J5S1ZMTHBXTFY0LUFLUjBhT1FYcmVhTUJrMkxBbE9GR00xb1kyRDNvMjZMSVJibnNnT3cwS3VzTWw1ZmoxQkpmTzdhN3lPc2c2cnN0UGJFaklz?oc=5",
-   "src": "Demokratis.co.id",
-   "ts": 1796091828,
-   "cat": "Buyback / dividen",
-   "k": [
-    "ADRO"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-12-01 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Rogoh Dana Rp 500 miliar, MTEL Eksekusi Buyback Saham",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOFJlVldWbmh0cmNPVm1jUDlONmdMNWJlZWlyMlNlS1NfalVSWmJvR3ZkU0IyLURZUU9ITXR3cGZzMW0ydFZJMEF1azQxbFdsQjBLUF9uZk4xZWk3SVJ2aGZ2TXEza2NWb0FGazlQTnVybFZkNml5REY0cDU3V0dFX2R0cFh1S2M0RFVFZUhiMA?oc=5",
-   "src": "KONTAN",
-   "ts": 1796085766,
-   "cat": "Buyback / dividen",
-   "k": [
-    "MTEL"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-12-01 16:37",
-   "tahap": "",
-   "rinci": ""
-  },
-  {
-   "t": "Emiten Data Center Indointernet (EDGE) Delisting di BEI Mulai Hari Ini, Ada Apa?",
-   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQN2g4Rk1QN3liSFU1WkdFVi1STldla19nejFIQXoxSGg5eTZpVjFiR3o4RU5Lc2N3dE5jSmI1ZEstMmdwWlBCQW95VWFTVFFEbkJsTGUwaFdCZ21PbmZleG54QmxxQks0MWlrYUZjMmljSGE1eTFDTTV6VzI4SWIxa21qYmM4NmZQc0plTVE2b3RBMGxkYW4yVktCbnZ4TFhBczI4ajZjQkdXbGpjaVNDRDZHRmh1YmxrVEpSRUJTc19TREJUVFNha9IBzgFBVV95cUxPOXl5OHdOcHVaOW5QbEQtSTQ5ZGZsdFpGVlNyZmpPT3ROWXh6MlpfbDVBUmllbnBtbWp1N2NsRkdsTzNYd2o1Y0FaTFZNUXJLZWJSYXA4WFNkS1JaSlBCNFdyalRjTHU5ZndUYTNibHpsN3o0Rl9jVVR4cjZ6WW9GUlhOODBrbU1HTnVReHRZUElJOWFXdFJiS0tqcENfV1FWWV9iYmM2cGxKa2tNWllLT3dLR1pnSlU0Nzk3OVg5WFpzUm5oMlVCbXVESWJ0Zw?oc=5",
-   "src": "Katadata.co.id",
-   "ts": 1796081520,
-   "cat": "Restrukturisasi / suspensi / delisting",
-   "k": [
-    "EDGE"
-   ],
-   "impact": "Tinggi",
-   "found": "2026-12-01 16:37",
    "tahap": "",
    "rinci": ""
   }
